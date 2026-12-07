@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1086" height="355" viewBox="0 0 1086 355" role="img" aria-label="Captura de terminal: analista@lab-ubuntu: ~">
+<defs><filter id="s" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity="0.35"/></filter></defs>
+<rect x="4" y="4" width="1078" height="347" rx="10" fill="#0d1117" filter="url(#s)"/>
+<path d="M4 14 a10 10 0 0 1 10 -10 h1058 a10 10 0 0 1 10 10 v20 h-1078 z" fill="#21262d"/>
+<circle cx="24" cy="19" r="6" fill="#ff5f57"/><circle cx="44" cy="19" r="6" fill="#febc2e"/><circle cx="64" cy="19" r="6" fill="#28c840"/>
+<text x="543" y="23" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">analista@lab-ubuntu: ~</text>
+<g font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,monospace" font-size="14" fill="#c9d1d9">
+<text x="18" y="64" xml:space="preserve"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#ffffff">aws sts get-caller-identity</tspan></text>
+<text x="18" y="83" xml:space="preserve">{</text>
+<text x="18" y="102" xml:space="preserve">    "UserId": "AROAEXAMPLEROLEID:analista",</text>
+<text x="18" y="121" xml:space="preserve">    "Account": "111122223333",</text>
+<text x="18" y="140" xml:space="preserve">    "Arn": "arn:aws:sts::111122223333:assumed-role/SecurityAudit/analista"</text>
+<text x="18" y="159" xml:space="preserve">}</text>
+<text x="18" y="178" xml:space="preserve"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#ffffff">aws iam get-credential-report --query Content --output text | base64 -d | cut -d, -f1,4,5,8,9,11 | column -t -s,</tspan></text>
+<text x="18" y="197" xml:space="preserve">user                  password_enabled  password_last_used         mfa_active  access_key_1_active  access_key_1_last_rotated</text>
+<text x="18" y="216" xml:space="preserve">&lt;root_account&gt;        not_supported     2026-11-02T08:11:40+00:00  <tspan fill="#3fb950">true</tspan>        <tspan fill="#3fb950">false</tspan>                N/A</text>
+<text x="18" y="235" xml:space="preserve">admin-legacy          true              <tspan fill="#e3b341">2025-03-14T10:22:01+00:00</tspan>  <tspan fill="#ff7b72">false</tspan>       true                 <tspan fill="#ff7b72">2022-06-01T09:00:00+00:00</tspan></text>
+<text x="18" y="254" xml:space="preserve">svc-backup            false             N/A                        false       true                 <tspan fill="#ff7b72">2023-01-17T12:30:00+00:00</tspan></text>
+<text x="18" y="273" xml:space="preserve">deploy-ci             false             N/A                        false       true                 2026-10-30T07:45:12+00:00</text>
+<text x="18" y="292" xml:space="preserve"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#ffffff">aws iam list-users --query 'Users[?CreateDate&gt;=`2026-12-06`].[UserName,CreateDate]' --output text</tspan></text>
+<text x="18" y="311" xml:space="preserve"><tspan fill="#ff7b72">support-sync    2026-12-07T03:14:22+00:00</tspan>     <tspan fill="#ff7b72">← creado a las 03:14 por svc-backup</tspan></text>
+<text x="18" y="330" xml:space="preserve"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#ffffff"># Hallazgos: admin sin MFA, claves con años sin rotar, usuario nuevo sospechoso</tspan></text>
+</g>
+</svg>

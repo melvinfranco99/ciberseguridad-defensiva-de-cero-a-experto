@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Modelo de responsabilidad compartida">
+<rect width="960" height="560" rx="16" fill="#f8fafc"/>
+<text x="480" y="36" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">Modelo de responsabilidad compartida</text>
+<text x="216" y="116" text-anchor="end" font-size="14" fill="#0f172a" font-weight="700">Datos</text>
+<text x="216" y="156" text-anchor="end" font-size="14" fill="#0f172a" font-weight="700">Identidades y accesos</text>
+<text x="216" y="196" text-anchor="end" font-size="14" fill="#0f172a">Dispositivos</text>
+<text x="216" y="236" text-anchor="end" font-size="14" fill="#0f172a">Aplicación</text>
+<text x="216" y="276" text-anchor="end" font-size="14" fill="#0f172a">Controles de red</text>
+<text x="216" y="316" text-anchor="end" font-size="14" fill="#0f172a">Sistema operativo</text>
+<text x="216" y="356" text-anchor="end" font-size="14" fill="#0f172a">Hosts físicos</text>
+<text x="216" y="396" text-anchor="end" font-size="14" fill="#0f172a">Red física</text>
+<text x="216" y="436" text-anchor="end" font-size="14" fill="#0f172a">Centro de datos</text>
+<text x="315.0" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">On-premises</text>
+<rect x="230" y="90" width="170" height="36" rx="6" fill="#1d4ed8"/>
+<text x="315.0" y="114" text-anchor="middle" font-size="13" fill="#fff">Cliente</text>
+<rect x="230" y="130" width="170" height="36" rx="6" fill="#1d4ed8"/>
+<text x="315.0" y="154" text-anchor="middle" font-size="13" fill="#fff">Cliente</text>
+<rect x="230" y="170" width="170" height="36" rx="6" fill="#1d4ed8"/>
+<text x="315.0" y="194" text-anchor="middle" font-size="13" fill="#fff">Cliente</text>
+<rect x="230" y="210" width="170" height="36" rx="6" fill="#1d4ed8"/>
+<text x="315.0" y="234" text-anchor="middle" font-size="13" fill="#fff">Cliente</text>
+<rect x="230" y="250" width="170" height="36" rx="6" fill="#1d4ed8"/>
+<text x="315.0" y="274" text-anchor="middle" font-size="13" fill="#fff">Cliente</text>
+<rect x="230" y="290" width="170" height="36" rx="6" fill="#1d4ed8"/>
+<text x="315.0" y="314" text-anchor="middle" font-size="13" fill="#fff">Cliente</text>
+<rect x="230" y="330" width="170" height="36" rx="6" fill="#1d4ed8"/>
+<text x="315.0" y="354" text-anchor="middle" font-size="13" fill="#fff">Cliente</text>
+<rect x="230" y="370" width="170" height="36" rx="6" fill="#1d4ed8"/>
+<text x="315.0" y="394" text-anchor="middle" font-size="13" fill="#fff">Cliente</text>
+<rect x="230" y="410" width="170" height="36" rx="6" fill="#1d4ed8"/>
+<text x="315.0" y="434" text-anchor="middle" font-size="13" fill="#fff">Cliente</text>
+<text x="493.0" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">IaaS</text>
+<rect x="408" y="90" width="170" height="36" rx="6" fill="#1d4ed8"/>
+<text x="493.0" y="114" text-anchor="middle" font-size="13" fill="#fff">Cliente</text>
+<rect x="408" y="130" width="170" height="36" rx="6" fill="#1d4ed8"/>
+<text x="493.0" y="154" text-anchor="middle" font-size="13" fill="#fff">Cliente</text>
+<rect x="408" y="170" width="170" height="36" rx="6" fill="#1d4ed8"/>
+<text x="493.0" y="194" text-anchor="middle" font-size="13" fill="#fff">Cliente</text>
+<rect x="408" y="210" width="170" height="36" rx="6" fill="#1d4ed8"/>
+<text x="493.0" y="234" text-anchor="middle" font-size="13" fill="#fff">Cliente</text>
+<rect x="408" y="250" width="170" height="36" rx="6" fill="#1d4ed8"/>
+<text x="493.0" y="274" text-anchor="middle" font-size="13" fill="#fff">Cliente</text>
+<rect x="408" y="290" width="170" height="36" rx="6" fill="#1d4ed8"/>
+<text x="493.0" y="314" text-anchor="middle" font-size="13" fill="#fff">Cliente</text>
+<rect x="408" y="330" width="170" height="36" rx="6" fill="#94a3b8"/>
+<text x="493.0" y="354" text-anchor="middle" font-size="13" fill="#fff">Proveedor</text>
+<rect x="408" y="370" width="170" height="36" rx="6" fill="#94a3b8"/>
+<text x="493.0" y="394" text-anchor="middle" font-size="13" fill="#fff">Proveedor</text>
+<rect x="408" y="410" width="170" height="36" rx="6" fill="#94a3b8"/>
+<text x="493.0" y="434" text-anchor="middle" font-size="13" fill="#fff">Proveedor</text>
+<text x="671.0" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">PaaS</text>
+<rect x="586" y="90" width="170" height="36" rx="6" fill="#1d4ed8"/>
+<text x="671.0" y="114" text-anchor="middle" font-size="13" fill="#fff">Cliente</text>
+<rect x="586" y="130" width="170" height="36" rx="6" fill="#1d4ed8"/>
+<text x="671.0" y="154" text-anchor="middle" font-size="13" fill="#fff">Cliente</text>
+<rect x="586" y="170" width="170" height="36" rx="6" fill="#1d4ed8"/>
+<text x="671.0" y="194" text-anchor="middle" font-size="13" fill="#fff">Cliente</text>
+<rect x="586" y="210" width="170" height="36" rx="6" fill="#7c3aed"/>
+<text x="671.0" y="234" text-anchor="middle" font-size="13" fill="#fff">Compartido</text>
+<rect x="586" y="250" width="170" height="36" rx="6" fill="#7c3aed"/>
+<text x="671.0" y="274" text-anchor="middle" font-size="13" fill="#fff">Compartido</text>
+<rect x="586" y="290" width="170" height="36" rx="6" fill="#94a3b8"/>
+<text x="671.0" y="314" text-anchor="middle" font-size="13" fill="#fff">Proveedor</text>
+<rect x="586" y="330" width="170" height="36" rx="6" fill="#94a3b8"/>
+<text x="671.0" y="354" text-anchor="middle" font-size="13" fill="#fff">Proveedor</text>
+<rect x="586" y="370" width="170" height="36" rx="6" fill="#94a3b8"/>
+<text x="671.0" y="394" text-anchor="middle" font-size="13" fill="#fff">Proveedor</text>
+<rect x="586" y="410" width="170" height="36" rx="6" fill="#94a3b8"/>
+<text x="671.0" y="434" text-anchor="middle" font-size="13" fill="#fff">Proveedor</text>
+<text x="849.0" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">SaaS</text>
+<rect x="764" y="90" width="170" height="36" rx="6" fill="#1d4ed8"/>
+<text x="849.0" y="114" text-anchor="middle" font-size="13" fill="#fff">Cliente</text>
+<rect x="764" y="130" width="170" height="36" rx="6" fill="#1d4ed8"/>
+<text x="849.0" y="154" text-anchor="middle" font-size="13" fill="#fff">Cliente</text>
+<rect x="764" y="170" width="170" height="36" rx="6" fill="#1d4ed8"/>
+<text x="849.0" y="194" text-anchor="middle" font-size="13" fill="#fff">Cliente</text>
+<rect x="764" y="210" width="170" height="36" rx="6" fill="#94a3b8"/>
+<text x="849.0" y="234" text-anchor="middle" font-size="13" fill="#fff">Proveedor</text>
+<rect x="764" y="250" width="170" height="36" rx="6" fill="#94a3b8"/>
+<text x="849.0" y="274" text-anchor="middle" font-size="13" fill="#fff">Proveedor</text>
+<rect x="764" y="290" width="170" height="36" rx="6" fill="#94a3b8"/>
+<text x="849.0" y="314" text-anchor="middle" font-size="13" fill="#fff">Proveedor</text>
+<rect x="764" y="330" width="170" height="36" rx="6" fill="#94a3b8"/>
+<text x="849.0" y="354" text-anchor="middle" font-size="13" fill="#fff">Proveedor</text>
+<rect x="764" y="370" width="170" height="36" rx="6" fill="#94a3b8"/>
+<text x="849.0" y="394" text-anchor="middle" font-size="13" fill="#fff">Proveedor</text>
+<rect x="764" y="410" width="170" height="36" rx="6" fill="#94a3b8"/>
+<text x="849.0" y="434" text-anchor="middle" font-size="13" fill="#fff">Proveedor</text>
+<rect x="226" y="86" width="712" height="84" rx="8" fill="none" stroke="#b91c1c" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="480" y="482" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">Datos e identidades: SIEMPRE responsabilidad del cliente</text>
+<rect x="260" y="502" width="22" height="22" rx="4" fill="#1d4ed8"/><text x="290" y="519" font-size="14">Cliente</text>
+<rect x="430" y="502" width="22" height="22" rx="4" fill="#7c3aed"/><text x="460" y="519" font-size="14">Compartido</text>
+<rect x="600" y="502" width="22" height="22" rx="4" fill="#94a3b8"/><text x="630" y="519" font-size="14">Proveedor</text>
+</svg>

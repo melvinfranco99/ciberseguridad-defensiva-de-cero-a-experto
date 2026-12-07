@@ -1,0 +1,18 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=1280,height=720"><link rel="stylesheet" href="_base.css">
+<style>.side{background:#232f3e}.side a.on{background:#37475a;border-left:3px solid #ff9900}.logo{color:#ff9900!important}
+.top{background:#232f3e;color:#fff;padding:8px 16px;font-size:13px;display:flex;gap:20px}.top b{color:#ff9900}
+.det{background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:12px 16px;margin-top:12px;font-size:13px;display:grid;grid-template-columns:200px 1fr;gap:4px 12px}.det .k{color:#64748b}</style></head><body>
+<div class="win"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><div class="url"><b>🔒</b>https://eu-west-1.console.aws.amazon.com/guardduty/home?region=eu-west-1#/findings</div></div>
+<div class="app"><div class="side"><div class="logo">GuardDuty</div><a>Resumen</a><a class="on">Hallazgos</a><a>Secuencias de ataque</a><a>Protection plans</a><a>Malware Protection</a><a>Runtime Monitoring</a><a>Cuentas</a><a>Configuración</a></div>
+<div class="main"><h1>Hallazgos · cuenta 111122223333 · eu-west-1</h1>
+<div class="cards"><div class="card"><div class="k">Críticos</div><div class="v" style="color:#7f1d1d">1</div></div><div class="card"><div class="k">Altos</div><div class="v" style="color:#b91c1c">3</div></div><div class="card"><div class="k">Medios</div><div class="v" style="color:#ea580c">5</div></div><div class="card"><div class="k">Bajos</div><div class="v" style="color:#64748b">12</div></div></div>
+<table><tr><th>Severidad</th><th>Tipo de hallazgo</th><th>Recurso</th><th>Última vez</th><th>Nº</th></tr>
+<tr><td><span class="sev crit">Crítica</span></td><td>AttackSequence:IAM/CompromisedCredentials</td><td>IAMUser: svc-backup</td><td class="mono">hace 12 min</td><td>1</td></tr>
+<tr><td><span class="sev high">Alta</span></td><td>Persistence:IAMUser/AnomalousBehavior</td><td>IAMUser: svc-backup</td><td class="mono">hace 14 min</td><td>4</td></tr>
+<tr><td><span class="sev high">Alta</span></td><td>Stealth:IAMUser/CloudTrailLoggingDisabled</td><td>IAMUser: svc-backup</td><td class="mono">hace 16 min</td><td>1</td></tr>
+<tr><td><span class="sev high">Alta</span></td><td>UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS</td><td>Role: web-app-role</td><td class="mono">hace 2 h</td><td>7</td></tr>
+<tr><td><span class="sev med">Media</span></td><td>Discovery:IAMUser/AnomalousBehavior</td><td>IAMUser: svc-backup</td><td class="mono">hace 21 min</td><td>38</td></tr>
+<tr><td><span class="sev med">Media</span></td><td>Recon:EC2/PortProbeUnprotectedPort</td><td>Instance: i-0abc123</td><td class="mono">hace 3 h</td><td>212</td></tr>
+</table>
+<div class="det"><div class="k">Hallazgo seleccionado</div><div><b>AttackSequence:IAM/CompromisedCredentials</b></div><div class="k">Secuencia</div><div>Discovery (ListUsers, GetAccountAuthorizationDetails) → Persistence (CreateUser, CreateAccessKey) → Defense Evasion (StopLogging)</div><div class="k">IP de origen</div><div class="mono">203.0.113.77 · ASN de hosting · país no habitual</div><div class="k">Técnicas MITRE</div><div>T1087.004 · T1136.003 · T1098.001 · T1562.008</div></div>
+</div></div></div><div class="note">Recreación ilustrativa · laboratorio</div></body></html>

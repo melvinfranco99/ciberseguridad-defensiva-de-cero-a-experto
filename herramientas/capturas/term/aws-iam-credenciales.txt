@@ -1,0 +1,17 @@
+analista@lab-ubuntu: ~
+bash
+$ aws sts get-caller-identity
+{
+    "UserId": "AROAEXAMPLEROLEID:analista",
+    "Account": "111122223333",
+    "Arn": "arn:aws:sts::111122223333:assumed-role/SecurityAudit/analista"
+}
+$ aws iam get-credential-report --query Content --output text | base64 -d | cut -d, -f1,4,5,8,9,11 | column -t -s,
+user                  password_enabled  password_last_used         mfa_active  access_key_1_active  access_key_1_last_rotated
+<root_account>        not_supported     2026-11-02T08:11:40+00:00  [[verde:true]]        [[verde:false]]                N/A
+admin-legacy          true              [[amarillo:2025-03-14T10:22:01+00:00]]  [[rojo:false]]       true                 [[rojo:2022-06-01T09:00:00+00:00]]
+svc-backup            false             N/A                        false       true                 [[rojo:2023-01-17T12:30:00+00:00]]
+deploy-ci             false             N/A                        false       true                 2026-10-30T07:45:12+00:00
+$ aws iam list-users --query 'Users[?CreateDate>=`2026-12-06`].[UserName,CreateDate]' --output text
+[[rojo:support-sync    2026-12-07T03:14:22+00:00]]     [[rojo:← creado a las 03:14 por svc-backup]]
+$ # Hallazgos: admin sin MFA, claves con años sin rotar, usuario nuevo sospechoso
