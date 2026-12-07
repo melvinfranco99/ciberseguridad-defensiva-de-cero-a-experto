@@ -1,0 +1,15 @@
+root@sensor01: ~
+bash
+# tcpdump -nni eth1 -c 9 host 10.10.0.21
+listening on eth1, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+12:31:04.118204 IP 10.10.0.21.61022 > 10.10.0.10.53: 4711+ A? [[amarillo:update-cdn-check.com]]. (40)
+12:31:04.141877 IP 10.10.0.10.53 > 10.10.0.21.61022: 4711 1/0/0 A [[rojo:203.0.113.77]] (56)
+12:31:04.142512 IP 10.10.0.21.51544 > 203.0.113.77.443: Flags [[[verde:S]]], seq 2210038911, win 64240, length 0
+12:31:04.189034 IP 203.0.113.77.443 > 10.10.0.21.51544: Flags [[[verde:S.]]], seq 991204551, ack 2210038912, win 65160, length 0
+12:31:04.189201 IP 10.10.0.21.51544 > 203.0.113.77.443: Flags [[[verde:.]]], ack 1, win 1026, length 0
+12:31:04.190011 IP 10.10.0.21.51544 > 203.0.113.77.443: Flags [P.], seq 1:518, ack 1, length 517   [[gris:← ClientHello TLS]]
+12:31:04.237744 IP 203.0.113.77.443 > 10.10.0.21.51544: Flags [P.], seq 1:1401, ack 518, length 1400
+12:32:04.201377 IP 10.10.0.21.51551 > 203.0.113.77.443: Flags [S], seq 31840011, win 64240, length 0
+12:33:04.214902 IP 10.10.0.21.51559 > 203.0.113.77.443: Flags [S], seq 77310042, win 64240, length 0
+9 packets captured
+# # Fíjate en la hora: nueva conexión cada 60 s exactos → posible beaconing

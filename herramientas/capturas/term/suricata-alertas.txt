@@ -1,0 +1,14 @@
+analista@lab-ubuntu: ~/casos/pcap01
+bash
+$ suricata -r infeccion.pcap -l ./salida/ -k none 2>/dev/null; wc -l salida/fast.log
+7 salida/fast.log
+$ cut -c1-150 salida/fast.log
+12/07/2026-12:31:04.18 [**] [1:2027863:4] [[rojo:ET INFO Observed DNS Query to Suspicious Domain]] [**] {UDP} 10.10.0.21:61022 -> 10.10.0.10:53
+12/07/2026-12:31:04.24 [**] [1:2034567:2] [[rojo:ET MALWARE Possible Cobalt Strike Default TLS Certificate]] [**] {TCP} 203.0.113.77:443 -> 10.10.0.21:51544
+12/07/2026-12:35:11.02 [**] [1:9000001:1] [[amarillo:LAB Descarga de ejecutable desde IP directa]] [**] {TCP} 10.10.0.21:51600 -> 203.0.113.80:80
+12/07/2026-12:41:57.77 [**] [1:2025701:3] [[amarillo:ET POLICY PsExec service created]] [**] {TCP} 10.10.0.21:51702 -> 10.10.0.30:445
+$ jq -r 'select(.event_type=="alert") | .alert.signature' salida/eve.json | sort | uniq -c | sort -rn
+      3 ET INFO Observed DNS Query to Suspicious Domain
+      2 ET MALWARE Possible Cobalt Strike Default TLS Certificate
+      1 LAB Descarga de ejecutable desde IP directa
+      1 ET POLICY PsExec service created

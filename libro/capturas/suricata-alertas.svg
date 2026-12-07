@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1271" height="298" viewBox="0 0 1271 298" role="img" aria-label="Captura de terminal: analista@lab-ubuntu: ~/casos/pcap01">
+<defs><filter id="s" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity="0.35"/></filter></defs>
+<rect x="4" y="4" width="1263" height="290" rx="10" fill="#0d1117" filter="url(#s)"/>
+<path d="M4 14 a10 10 0 0 1 10 -10 h1243 a10 10 0 0 1 10 10 v20 h-1263 z" fill="#21262d"/>
+<circle cx="24" cy="19" r="6" fill="#ff5f57"/><circle cx="44" cy="19" r="6" fill="#febc2e"/><circle cx="64" cy="19" r="6" fill="#28c840"/>
+<text x="635.5" y="23" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">analista@lab-ubuntu: ~/casos/pcap01</text>
+<g font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,monospace" font-size="14" fill="#c9d1d9">
+<text x="18" y="64" xml:space="preserve"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#ffffff">suricata -r infeccion.pcap -l ./salida/ -k none 2&gt;/dev/null; wc -l salida/fast.log</tspan></text>
+<text x="18" y="83" xml:space="preserve">7 salida/fast.log</text>
+<text x="18" y="102" xml:space="preserve"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#ffffff">cut -c1-150 salida/fast.log</tspan></text>
+<text x="18" y="121" xml:space="preserve">12/07/2026-12:31:04.18 [**] [1:2027863:4] <tspan fill="#ff7b72">ET INFO Observed DNS Query to Suspicious Domain</tspan> [**] {UDP} 10.10.0.21:61022 -&gt; 10.10.0.10:53</text>
+<text x="18" y="140" xml:space="preserve">12/07/2026-12:31:04.24 [**] [1:2034567:2] <tspan fill="#ff7b72">ET MALWARE Possible Cobalt Strike Default TLS Certificate</tspan> [**] {TCP} 203.0.113.77:443 -&gt; 10.10.0.21:51544</text>
+<text x="18" y="159" xml:space="preserve">12/07/2026-12:35:11.02 [**] [1:9000001:1] <tspan fill="#e3b341">LAB Descarga de ejecutable desde IP directa</tspan> [**] {TCP} 10.10.0.21:51600 -&gt; 203.0.113.80:80</text>
+<text x="18" y="178" xml:space="preserve">12/07/2026-12:41:57.77 [**] [1:2025701:3] <tspan fill="#e3b341">ET POLICY PsExec service created</tspan> [**] {TCP} 10.10.0.21:51702 -&gt; 10.10.0.30:445</text>
+<text x="18" y="197" xml:space="preserve"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#ffffff">jq -r 'select(.event_type=="alert") | .alert.signature' salida/eve.json | sort | uniq -c | sort -rn</tspan></text>
+<text x="18" y="216" xml:space="preserve">      3 ET INFO Observed DNS Query to Suspicious Domain</text>
+<text x="18" y="235" xml:space="preserve">      2 ET MALWARE Possible Cobalt Strike Default TLS Certificate</text>
+<text x="18" y="254" xml:space="preserve">      1 LAB Descarga de ejecutable desde IP directa</text>
+<text x="18" y="273" xml:space="preserve">      1 ET POLICY PsExec service created</text>
+</g>
+</svg>

@@ -1,0 +1,15 @@
+analista@so-sensor: /nsm/zeek/logs/2026-12-07
+bash
+$ cat conn.log | zeek-cut id.orig_h id.resp_h id.resp_p service duration orig_bytes resp_bytes | sort -k6 -nr | head -4
+10.10.0.21    [[rojo:198.51.100.44]]  443  ssl   3388.21  [[rojo:2147483120]]  88213     [[rojo:← 2 GB subidos]]
+10.10.0.30    10.10.0.10      445  smb   1201.88  10822304    992118
+10.10.0.21    142.250.184.14  443  ssl     60.01  412021      9381220
+10.10.0.22    10.10.0.10      88   krb      0.01  1544        1720
+$ cat dns.log | zeek-cut query qtype_name | awk '{print length($1), $0}' | sort -nr | head -3
+[[amarillo:63 dGhpcyBpcyBzZWNyZXQgZGF0YSBjaHVuayAwMDAx.d.exfil-lab.net TXT]]
+[[amarillo:63 Y2h1bmsgMDAwMiBjb250aW51YXRpb24gb2YgdGhl.d.exfil-lab.net TXT]]
+[[amarillo:62 bGFzdCBjaHVuayBvZiB0aGUgc2VjcmV0IGZpbGUu.d.exfil-lab.net TXT]]
+$ cat dns.log | zeek-cut query | awk -F. '{print $(NF-1)"."$NF}' | sort | uniq -c | sort -rn | head -3
+   [[rojo:4821 exfil-lab.net]]     [[rojo:← túnel DNS]]
+    912 microsoft.com
+    344 google.com

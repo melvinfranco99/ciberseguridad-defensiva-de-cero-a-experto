@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1036" height="317" viewBox="0 0 1036 317" role="img" aria-label="Captura de terminal: analista@so-sensor: /nsm/zeek/logs/2026-12-07">
+<defs><filter id="s" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity="0.35"/></filter></defs>
+<rect x="4" y="4" width="1028" height="309" rx="10" fill="#0d1117" filter="url(#s)"/>
+<path d="M4 14 a10 10 0 0 1 10 -10 h1008 a10 10 0 0 1 10 10 v20 h-1028 z" fill="#21262d"/>
+<circle cx="24" cy="19" r="6" fill="#ff5f57"/><circle cx="44" cy="19" r="6" fill="#febc2e"/><circle cx="64" cy="19" r="6" fill="#28c840"/>
+<text x="518" y="23" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">analista@so-sensor: /nsm/zeek/logs/2026-12-07</text>
+<g font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,monospace" font-size="14" fill="#c9d1d9">
+<text x="18" y="64" xml:space="preserve"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#ffffff">cat conn.log | zeek-cut id.orig_h id.resp_h id.resp_p service duration orig_bytes resp_bytes | sort -k6 -nr | head -4</tspan></text>
+<text x="18" y="83" xml:space="preserve">10.10.0.21    <tspan fill="#ff7b72">198.51.100.44</tspan>  443  ssl   3388.21  <tspan fill="#ff7b72">2147483120</tspan>  88213     <tspan fill="#ff7b72">← 2 GB subidos</tspan></text>
+<text x="18" y="102" xml:space="preserve">10.10.0.30    10.10.0.10      445  smb   1201.88  10822304    992118</text>
+<text x="18" y="121" xml:space="preserve">10.10.0.21    142.250.184.14  443  ssl     60.01  412021      9381220</text>
+<text x="18" y="140" xml:space="preserve">10.10.0.22    10.10.0.10      88   krb      0.01  1544        1720</text>
+<text x="18" y="159" xml:space="preserve"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#ffffff">cat dns.log | zeek-cut query qtype_name | awk '{print length($1), $0}' | sort -nr | head -3</tspan></text>
+<text x="18" y="178" xml:space="preserve"><tspan fill="#e3b341">63 dGhpcyBpcyBzZWNyZXQgZGF0YSBjaHVuayAwMDAx.d.exfil-lab.net TXT</tspan></text>
+<text x="18" y="197" xml:space="preserve"><tspan fill="#e3b341">63 Y2h1bmsgMDAwMiBjb250aW51YXRpb24gb2YgdGhl.d.exfil-lab.net TXT</tspan></text>
+<text x="18" y="216" xml:space="preserve"><tspan fill="#e3b341">62 bGFzdCBjaHVuayBvZiB0aGUgc2VjcmV0IGZpbGUu.d.exfil-lab.net TXT</tspan></text>
+<text x="18" y="235" xml:space="preserve"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#ffffff">cat dns.log | zeek-cut query | awk -F. '{print $(NF-1)"."$NF}' | sort | uniq -c | sort -rn | head -3</tspan></text>
+<text x="18" y="254" xml:space="preserve">   <tspan fill="#ff7b72">4821 exfil-lab.net</tspan>     <tspan fill="#ff7b72">← túnel DNS</tspan></text>
+<text x="18" y="273" xml:space="preserve">    912 microsoft.com</text>
+<text x="18" y="292" xml:space="preserve">    344 google.com</text>
+</g>
+</svg>
