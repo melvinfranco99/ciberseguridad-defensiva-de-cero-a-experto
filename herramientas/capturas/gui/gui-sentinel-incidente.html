@@ -1,0 +1,24 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=1280,height=600"><link rel="stylesheet" href="_base.css">
+<style>.side{background:#1b1a19}.side a.on{background:#323130;border-left:3px solid #0078d4}.logo{color:#fff!important}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}.box{background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:12px 16px;font-size:13px}
+.box h3{margin:0 0 8px;font-size:14px}.tl{border-left:3px solid #cbd5e1;margin-left:6px;padding-left:12px}.tl div{margin-bottom:9px;position:relative}.tl div.rr{color:#991b1b}.tl div:before{content:"";position:absolute;left:-19px;top:4px;width:10px;height:10px;border-radius:50%;background:#0078d4}.tl div.rr:before{background:#b91c1c}
+.ent{display:flex;flex-wrap:wrap;gap:8px}.ent span{background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;padding:3px 10px;font-size:12.5px}
+pre{background:#0f172a;color:#e2e8f0;border-radius:6px;padding:10px;font-size:11.5px;margin:6px 0 0;white-space:pre-wrap}</style></head><body>
+<div class="win"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><div class="url"><b>🔒</b>https://security.microsoft.com/incidents/41027?tid=…</div></div>
+<div class="app"><div class="side"><div class="logo">Microsoft Defender</div><a>Inicio</a><a class="on">Incidentes y alertas</a><a>Búsqueda avanzada</a><a>Microsoft Sentinel</a><a>Identidades</a><a>Correo y colaboración</a><a>Activos</a><a>Informes</a></div>
+<div class="main"><h1>Incidente 41027 · Acceso inicial con robo de sesión (AiTM) y regla de buzón sospechosa</h1>
+<div class="cards"><div class="card"><div class="k">Gravedad</div><div class="v" style="color:#b91c1c">Alta</div></div><div class="card"><div class="k">Estado</div><div class="v" style="font-size:20px">Activo · asignado a N2</div></div><div class="card"><div class="k">Alertas</div><div class="v">5</div></div><div class="card"><div class="k">Técnicas</div><div class="v" style="font-size:17px">T1566.002 · T1557 · T1114.003</div></div></div>
+<div class="grid"><div class="box"><h3>Línea temporal de alertas</h3><div class="tl">
+<div><b>08:12</b> Usuario hace clic en enlace de phishing (Safe Links: veredicto tardío)</div>
+<div><b>08:13</b> Inicio de sesión correcto de agarcia desde 10.10.0.21 (MFA push aprobado)</div>
+<div class="rr"><b>08:13</b> <b>Atacante en el medio (AiTM)</b>: token usado desde 198.51.100.23 · país no habitual</div>
+<div class="rr"><b>08:21</b> Regla de buzón sospechosa: mover correos con «factura», «IBAN» a <i>RSS Feeds</i></div>
+<div class="rr"><b>08:34</b> Envío de 214 correos internos desde la cuenta comprometida</div></div></div>
+<div class="box"><h3>Entidades</h3><div class="ent"><span>👤 agarcia@empresa.es</span><span>🌐 198.51.100.23</span><span>🌐 login-microsoftonline.verify-sso[.]top</span><span>📧 Mensaje: «Documento compartido»</span><span>💻 WS01</span></div>
+<h3 style="margin-top:12px">Consulta KQL (búsqueda avanzada)</h3><pre>SigninLogs
+| where UserPrincipalName == "agarcia@empresa.es"
+| where TimeGenerated between (datetime(2026-12-07 08:00) .. 2h)
+| project TimeGenerated, IPAddress, Location, ResultType,
+          AppDisplayName, DeviceDetail.isCompliant</pre>
+<h3 style="margin-top:12px">Acciones recomendadas</h3>✔ Revocar sesiones · ✔ Restablecer contraseña · ✔ Eliminar regla de buzón · ✔ Purgar 214 correos</div></div>
+</div></div></div><div class="note">Recreación ilustrativa · laboratorio</div></body></html>
