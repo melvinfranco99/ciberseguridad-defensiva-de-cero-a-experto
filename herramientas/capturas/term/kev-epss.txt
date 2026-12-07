@@ -1,0 +1,13 @@
+analista@lab-ubuntu: ~/vulns
+bash
+$ python3 priorizar.py --entrada openvas-export.csv --kev kev.json --epss epss.csv | column -t -s,
+Activo        Exposición  CVE              CVSS  EPSS   KEV  Criticidad  Prioridad  SLA
+FW01          [[rojo:Internet]]    CVE-2024-3400    10.0  [[rojo:0.94]]   [[rojo:Sí]]   Alta        [[rojo:P0]]         [[rojo:24-72 h]]
+SRV-WEB01     [[rojo:Internet]]    CVE-2023-46604   10.0  [[rojo:0.97]]   [[rojo:Sí]]   Media       [[rojo:P0]]         [[rojo:24-72 h]]
+DC01          Interna     CVE-2020-1472    10.0  0.94   [[amarillo:Sí]]   [[rojo:Tier 0]]      [[amarillo:P1]]         7 días
+WS01          Interna     CVE-2023-36884    8.8  0.92   Sí   Baja        [[amarillo:P1]]         7 días
+SRV-LNX01     Interna     CVE-2024-6387     8.1  0.40   No   Media       P2         30 días
+WS01          Interna     CVE-2024-38063    9.8  [[verde:0.02]]   No   Baja        P2         30 días
+SRV-LNX01     Interna     CVE-2023-4911     7.8  0.03   Sí   Media       P1         7 días
+IMP-PLANTA2   Interna     CVE-2022-24675    7.5  [[verde:0.001]]  No   Baja        [[verde:P3]]         90 días
+[[gris:8 vulnerabilidades · 2 P0 · 3 P1 · 2 P2 · 1 P3   (fuente: CISA KEV + FIRST EPSS, datos ilustrativos)]]

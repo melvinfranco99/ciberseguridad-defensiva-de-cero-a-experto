@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Priorización de vulnerabilidades">
+<rect width="900" height="470" rx="16" fill="#f8fafc"/>
+<text x="450" y="36" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">Priorizar: ¿se explota? × ¿está expuesto e importa?</text>
+<rect x="200" y="70" width="320" height="170" rx="12" fill="#fdba74"/>
+<text x="360.0" y="140" text-anchor="middle" font-size="24" font-weight="800" fill="#0f172a">P1 · 7 días</text><text x="360.0" y="172" text-anchor="middle" font-size="14">Explotada, pero interna</text><text x="360.0" y="192" text-anchor="middle" font-size="14">o activo de menor valor</text>
+<rect x="530" y="70" width="320" height="170" rx="12" fill="#ef4444"/>
+<text x="690.0" y="140" text-anchor="middle" font-size="24" font-weight="800" fill="#0f172a">P0 · 24–72 h</text><text x="690.0" y="172" text-anchor="middle" font-size="14">Explotada (KEV / EPSS alto)</text><text x="690.0" y="192" text-anchor="middle" font-size="14">y expuesta o Tier 0</text>
+<rect x="200" y="250" width="320" height="170" rx="12" fill="#86efac"/>
+<text x="360.0" y="320" text-anchor="middle" font-size="24" font-weight="800" fill="#0f172a">P3 · 90 días</text><text x="360.0" y="352" text-anchor="middle" font-size="14">Sin explotación conocida</text><text x="360.0" y="372" text-anchor="middle" font-size="14">interna, poco crítica</text>
+<rect x="530" y="250" width="320" height="170" rx="12" fill="#fde68a"/>
+<text x="690.0" y="320" text-anchor="middle" font-size="24" font-weight="800" fill="#0f172a">P2 · 30 días</text><text x="690.0" y="352" text-anchor="middle" font-size="14">Sin explotación conocida</text><text x="690.0" y="372" text-anchor="middle" font-size="14">pero expuesta o crítica</text>
+<text x="525" y="456" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">Exposición y criticidad del activo →</text>
+<text x="360.0" y="436" text-anchor="middle" font-size="12.5" fill="#475569">interna · baja criticidad</text><text x="690.0" y="436" text-anchor="middle" font-size="12.5" fill="#475569">Internet · Tier 0 · datos sensibles</text>
+<text transform="translate(60 245) rotate(-90)" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">Explotación →</text>
+<text x="188" y="155.0" text-anchor="end" font-size="12.5" fill="#475569">KEV / EPSS alto</text><text x="188" y="335.0" text-anchor="end" font-size="12.5" fill="#475569">sin explotación</text>
+</svg>
