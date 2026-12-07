@@ -1,0 +1,20 @@
+Administrador: Windows PowerShell — DC01
+powershell
+PS C:\> Get-ADUser -Filter {ServicePrincipalName -like "*"} -Properties ServicePrincipalName,PasswordLastSet | ft SamAccountName,PasswordLastSet,ServicePrincipalName
+
+SamAccountName PasswordLastSet      ServicePrincipalName
+-------------- ---------------      --------------------
+krbtgt         14/03/2019 10:02:11  {kadmin/changepw}
+[[rojo:svc_sql        02/06/2017 08:41:55  {MSSQLSvc/srv-sql01.empresa.local:1433}]]
+
+PS C:\> Get-ADUser -Filter {DoesNotRequirePreAuth -eq $true} | select -Expand SamAccountName
+[[rojo:old_scanner]]
+PS C:\> Get-ADComputer -Filter {TrustedForDelegation -eq $true -and PrimaryGroupID -ne 516} | select -Expand Name
+[[rojo:SRV-PRINT01]]
+PS C:\> Get-ADUser -Filter * -Properties Description | ? Description -match 'pass|contrase' | ft SamAccountName,Description
+
+SamAccountName Description
+-------------- -----------
+[[amarillo:svc_backup     Cuenta de copias. Contraseña: Backup2021!  (no cambiar)]]
+
+PS C:\> # krbtgt sin rotar desde 2019 y svc_sql con contraseña de 2017: hallazgos críticos
