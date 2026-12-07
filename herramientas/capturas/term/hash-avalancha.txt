@@ -1,0 +1,9 @@
+analista@lab-ubuntu: ~
+bash
+$ echo -n "Hola" | sha256sum
+[[verde:e633f4fc79badea1dc5db970cf397c8248bac47cc3acf9915ba60b5d76b0e88f]]  -
+$ echo -n "hola" | sha256sum
+[[rojo:b221d9dbb083a7f33428d7c2a3c3198ae925614d70210e28716ccaa7cd4ddb79]]  -
+$ echo -n "Hola" | md5sum
+f688ae26e9cfa3ba6235477831d5122e  -
+$ # Una sola letra (H → h) cambia el hash por completo: efecto avalancha

@@ -1,0 +1,14 @@
+analista@lab-ubuntu: ~
+bash
+$ openssl s_client -connect www.ejemplo.com:443 -servername www.ejemplo.com </dev/null 2>/dev/null \
+    | openssl x509 -noout -subject -issuer -dates -ext subjectAltName -fingerprint -sha256
+subject=[[verde:CN = www.ejemplo.com]]
+issuer=C = US, O = Let's Encrypt, CN = R11
+notBefore=Nov  2 08:14:51 2026 GMT
+notAfter=[[amarillo:Jan 31 08:14:50 2027 GMT]]
+X509v3 Subject Alternative Name:
+    [[verde:DNS:ejemplo.com, DNS:www.ejemplo.com]]
+sha256 Fingerprint=4A:9C:1E:77:0B:D2:58:6F:A3:91:2C:E8:15:6B:F0:3D:92:7A:C4:11:5E:8B:02:DA:6C:39:F7:A0:84:2E:BB:13
+$ echo | openssl s_client -connect www.ejemplo.com:443 2>/dev/null | grep -E "Protocol|Cipher"
+    Protocol  : [[verde:TLSv1.3]]
+    Cipher    : [[verde:TLS_AES_256_GCM_SHA384]]

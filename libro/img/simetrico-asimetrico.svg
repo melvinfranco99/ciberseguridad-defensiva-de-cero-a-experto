@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Cifrado simétrico frente a asimétrico">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="900" height="500" rx="16" fill="#f8fafc"/>
+<text x="450" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Simétrico vs. asimétrico</text>
+<g font-size="14">
+<rect x="20" y="56" width="860" height="200" rx="12" fill="#eff6ff" stroke="#1d4ed8"/>
+<text x="40" y="84" font-size="18" font-weight="700" fill="#1d4ed8">🔑 Simétrico: la MISMA llave cierra y abre</text>
+<g text-anchor="middle"><rect x="50" y="110" width="130" height="60" rx="8" fill="#fff" stroke="#334155"/><text x="115" y="136">📄 «Hola Ana»</text><text x="115" y="156" fill="#64748b">texto claro</text>
+<rect x="270" y="110" width="150" height="60" rx="8" fill="#1d4ed8"/><text x="345" y="136" fill="#fff" font-weight="700">AES + 🔑 K</text><text x="345" y="156" fill="#dbeafe">cifrar</text>
+<rect x="500" y="110" width="130" height="60" rx="8" fill="#334155"/><text x="565" y="146" fill="#fff" font-family="monospace">8f#Qz!x0…</text>
+<rect x="710" y="110" width="150" height="60" rx="8" fill="#1d4ed8"/><text x="785" y="136" fill="#fff" font-weight="700">AES + 🔑 K</text><text x="785" y="156" fill="#dbeafe">descifrar</text></g>
+<g stroke="#475569" stroke-width="3" marker-end="url(#a)"><line x1="182" y1="140" x2="266" y2="140"/><line x1="422" y1="140" x2="496" y2="140"/><line x1="632" y1="140" x2="706" y2="140"/></g>
+<text x="40" y="206" fill="#334155">✅ Muy rápido (AES, ChaCha20)    ⚠️ Problema: ¿cómo envío la llave K a Ana sin que la copien?</text>
+<text x="40" y="232" fill="#64748b">Analogía: caja fuerte con una llave y copias de esa llave.</text>
+<rect x="20" y="276" width="860" height="204" rx="12" fill="#f0fdf4" stroke="#15803d"/>
+<text x="40" y="304" font-size="18" font-weight="700" fill="#15803d">🔓🔒 Asimétrico: candado PÚBLICO para cerrar, llave PRIVADA para abrir</text>
+<g text-anchor="middle"><rect x="50" y="330" width="130" height="60" rx="8" fill="#fff" stroke="#334155"/><text x="115" y="356">📄 «Hola Ana»</text><text x="115" y="376" fill="#64748b">texto claro</text>
+<rect x="250" y="330" width="190" height="60" rx="8" fill="#15803d"/><text x="345" y="356" fill="#fff" font-weight="700">🔓 Pública de Ana</text><text x="345" y="376" fill="#dcfce7">cualquiera puede cifrar</text>
+<rect x="500" y="330" width="130" height="60" rx="8" fill="#334155"/><text x="565" y="366" fill="#fff" font-family="monospace">Zk1@rP9w…</text>
+<rect x="690" y="330" width="190" height="60" rx="8" fill="#b45309"/><text x="785" y="356" fill="#fff" font-weight="700">🗝️ Privada de Ana</text><text x="785" y="376" fill="#fef3c7">solo Ana descifra</text></g>
+<g stroke="#475569" stroke-width="3" marker-end="url(#a)"><line x1="182" y1="360" x2="246" y2="360"/><line x1="442" y1="360" x2="496" y2="360"/><line x1="632" y1="360" x2="686" y2="360"/></g>
+<text x="40" y="428" fill="#334155">✅ Resuelve el reparto de llaves y permite firmar    ⚠️ Lento (RSA, ECC): se usa para acordar una clave AES</text>
+<text x="40" y="456" fill="#64748b">En la práctica (TLS, SSH): asimétrico para acordar la clave → simétrico para los datos = cifrado HÍBRIDO.</text>
+</g>
+</svg>

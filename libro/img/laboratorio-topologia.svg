@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Topología del laboratorio">
+<rect width="960" height="560" rx="16" fill="#f8fafc"/>
+<text x="480" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Laboratorio «Empresa Lab» (empresa.local)</text>
+<rect x="20" y="60" width="920" height="480" rx="14" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="36" y="84" font-size="14" fill="#64748b">Tu PC / servidor con hipervisor (VirtualBox · VMware · Proxmox)</text>
+<ellipse cx="480" cy="120" rx="90" ry="26" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><text x="480" y="126" text-anchor="middle" font-weight="700" fill="#0369a1">Internet (NAT)</text>
+<line x1="480" y1="146" x2="480" y2="180" stroke="#475569" stroke-width="3"/>
+<rect x="380" y="180" width="200" height="56" rx="10" fill="#b91c1c"/><text x="480" y="204" text-anchor="middle" fill="#fff" font-weight="700">🧱 FW01 · OPNsense</text><text x="480" y="224" text-anchor="middle" fill="#fee2e2" font-size="13">LAN 10.10.0.1 · DHCP · IDS</text>
+<line x1="480" y1="236" x2="480" y2="290" stroke="#475569" stroke-width="3"/>
+<rect x="60" y="290" width="840" height="20" rx="10" fill="#334155"/><text x="480" y="305" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Red interna aislada «labnet» · 10.10.0.0/24</text>
+<line x1="170" y1="310" x2="170" y2="350" stroke="#475569" stroke-width="3"/>
+<rect x="100" y="350" width="140" height="110" rx="10" fill="#1d4ed8"/><text x="170" y="378" text-anchor="middle" fill="#fff" font-weight="800" font-size="15">DC01</text><text x="170" y="400" text-anchor="middle" fill="#fff" font-size="13">Windows Server</text><text x="170" y="420" text-anchor="middle" fill="#f1f5f9" font-size="12">AD DS · DNS</text><text x="170" y="444" text-anchor="middle" fill="#fff" font-size="12" font-family="monospace">10.10.0.10</text>
+<line x1="330" y1="310" x2="330" y2="350" stroke="#475569" stroke-width="3"/>
+<rect x="260" y="350" width="140" height="110" rx="10" fill="#2563eb"/><text x="330" y="378" text-anchor="middle" fill="#fff" font-weight="800" font-size="15">WS01</text><text x="330" y="400" text-anchor="middle" fill="#fff" font-size="13">Windows 11</text><text x="330" y="420" text-anchor="middle" fill="#f1f5f9" font-size="12">Sysmon · usuario</text><text x="330" y="444" text-anchor="middle" fill="#fff" font-size="12" font-family="monospace">10.10.0.21</text>
+<line x1="490" y1="310" x2="490" y2="350" stroke="#475569" stroke-width="3"/>
+<rect x="420" y="350" width="140" height="110" rx="10" fill="#ea580c"/><text x="490" y="378" text-anchor="middle" fill="#fff" font-weight="800" font-size="15">SRV-LNX01</text><text x="490" y="400" text-anchor="middle" fill="#fff" font-size="13">Ubuntu 24.04</text><text x="490" y="420" text-anchor="middle" fill="#f1f5f9" font-size="12">Nginx · SSH</text><text x="490" y="444" text-anchor="middle" fill="#fff" font-size="12" font-family="monospace">10.10.0.30</text>
+<line x1="650" y1="310" x2="650" y2="350" stroke="#475569" stroke-width="3"/>
+<rect x="580" y="350" width="140" height="110" rx="10" fill="#7c3aed"/><text x="650" y="378" text-anchor="middle" fill="#fff" font-weight="800" font-size="15">SIEM01</text><text x="650" y="400" text-anchor="middle" fill="#fff" font-size="13">Wazuh</text><text x="650" y="420" text-anchor="middle" fill="#f1f5f9" font-size="12">SIEM / XDR</text><text x="650" y="444" text-anchor="middle" fill="#fff" font-size="12" font-family="monospace">10.10.0.50</text>
+<line x1="810" y1="310" x2="810" y2="350" stroke="#475569" stroke-width="3"/>
+<rect x="740" y="350" width="140" height="110" rx="10" fill="#be123c"/><text x="810" y="378" text-anchor="middle" fill="#fff" font-weight="800" font-size="15">ATK01</text><text x="810" y="400" text-anchor="middle" fill="#fff" font-size="13">Kali Linux</text><text x="810" y="420" text-anchor="middle" fill="#f1f5f9" font-size="12">Atomic · pruebas</text><text x="810" y="444" text-anchor="middle" fill="#fff" font-size="12" font-family="monospace">10.10.0.66</text>
+<rect x="700" y="160" width="210" height="80" rx="10" fill="#0f766e"/><text x="805" y="190" text-anchor="middle" fill="#fff" font-weight="700">🔭 Security Onion</text><text x="805" y="212" text-anchor="middle" fill="#ccfbf1" font-size="12">Zeek · Suricata · PCAP</text><text x="805" y="229" text-anchor="middle" fill="#ccfbf1" font-size="12">(modo promiscuo)</text>
+<path d="M805 240 L805 290" stroke="#0f766e" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="480" y="500" text-anchor="middle" font-size="14" fill="#334155">Los agentes de Wazuh envían logs de DC01, WS01 y SRV-LNX01 a SIEM01. Haz instantáneas «limpias» de todo.</text>
+<text x="480" y="522" text-anchor="middle" font-size="13" fill="#b91c1c">Nunca conectes la red del laboratorio con tu red doméstica.</text></svg>

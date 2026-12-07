@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 330" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Cyber Kill Chain">
+<rect width="940" height="330" rx="16" fill="#f8fafc"/>
+<text x="470" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Cyber Kill Chain: rompe un eslabón y detienes el ataque</text>
+<polygon points="20,70 134,70 152,130 134,190 20,190 38,130" fill="#64748b"/>
+<text x="86.0" y="112" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">1</text>
+<text x="86.0" y="140" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Reconocimiento</text>
+<text x="86.0" y="160" text-anchor="middle" font-size="10.5" fill="#f1f5f9">LinkedIn, escaneos</text>
+<rect x="26" y="215" width="112" height="44" rx="8" fill="#ecfdf5" stroke="#15803d"/>
+<text x="82.0" y="234" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">🛡️ Defensa</text>
+<text x="82.0" y="250" text-anchor="middle" font-size="10.5" fill="#14532d">Reducir exposición</text>
+<polygon points="148,70 262,70 280,130 262,190 148,190 166,130" fill="#475569"/>
+<text x="214.0" y="112" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">2</text>
+<text x="214.0" y="140" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Armamento</text>
+<text x="214.0" y="160" text-anchor="middle" font-size="10.5" fill="#f1f5f9">macro, exploit</text>
+<rect x="154" y="215" width="112" height="44" rx="8" fill="#ecfdf5" stroke="#15803d"/>
+<text x="210.0" y="234" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">🛡️ Defensa</text>
+<text x="210.0" y="250" text-anchor="middle" font-size="10.5" fill="#14532d">CTI</text>
+<polygon points="276,70 390,70 408,130 390,190 276,190 294,130" fill="#2563eb"/>
+<text x="342.0" y="112" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">3</text>
+<text x="342.0" y="140" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Entrega</text>
+<text x="342.0" y="160" text-anchor="middle" font-size="10.5" fill="#f1f5f9">correo, web, USB</text>
+<rect x="282" y="215" width="112" height="44" rx="8" fill="#ecfdf5" stroke="#15803d"/>
+<text x="338.0" y="234" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">🛡️ Defensa</text>
+<text x="338.0" y="250" text-anchor="middle" font-size="10.5" fill="#14532d">Filtro correo/web</text>
+<polygon points="404,70 518,70 536,130 518,190 404,190 422,130" fill="#7c3aed"/>
+<text x="470.0" y="112" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">4</text>
+<text x="470.0" y="140" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Explotación</text>
+<text x="470.0" y="160" text-anchor="middle" font-size="10.5" fill="#f1f5f9">fallo o usuario</text>
+<rect x="410" y="215" width="112" height="44" rx="8" fill="#ecfdf5" stroke="#15803d"/>
+<text x="466.0" y="234" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">🛡️ Defensa</text>
+<text x="466.0" y="250" text-anchor="middle" font-size="10.5" fill="#14532d">Parches, ASR</text>
+<polygon points="532,70 646,70 664,130 646,190 532,190 550,130" fill="#c026d3"/>
+<text x="598.0" y="112" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">5</text>
+<text x="598.0" y="140" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Instalación</text>
+<text x="598.0" y="160" text-anchor="middle" font-size="10.5" fill="#f1f5f9">malware, persistencia</text>
+<rect x="538" y="215" width="112" height="44" rx="8" fill="#ecfdf5" stroke="#15803d"/>
+<text x="594.0" y="234" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">🛡️ Defensa</text>
+<text x="594.0" y="250" text-anchor="middle" font-size="10.5" fill="#14532d">EDR, control apps</text>
+<polygon points="660,70 774,70 792,130 774,190 660,190 678,130" fill="#dc2626"/>
+<text x="726.0" y="112" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">6</text>
+<text x="726.0" y="140" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Mando y control</text>
+<text x="726.0" y="160" text-anchor="middle" font-size="10.5" fill="#f1f5f9">beacon HTTPS/DNS</text>
+<rect x="666" y="215" width="112" height="44" rx="8" fill="#ecfdf5" stroke="#15803d"/>
+<text x="722.0" y="234" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">🛡️ Defensa</text>
+<text x="722.0" y="250" text-anchor="middle" font-size="10.5" fill="#14532d">DNS/proxy, IDS</text>
+<polygon points="788,70 902,70 920,130 902,190 788,190 806,130" fill="#991b1b"/>
+<text x="854.0" y="112" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">7</text>
+<text x="854.0" y="140" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Acciones</text>
+<text x="854.0" y="160" text-anchor="middle" font-size="10.5" fill="#f1f5f9">robo, cifrado</text>
+<rect x="794" y="215" width="112" height="44" rx="8" fill="#ecfdf5" stroke="#15803d"/>
+<text x="850.0" y="234" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">🛡️ Defensa</text>
+<text x="850.0" y="250" text-anchor="middle" font-size="10.5" fill="#14532d">DLP, backups</text>
+<text x="470" y="295" text-anchor="middle" font-size="14" fill="#334155">Cuanto antes se corta (más a la izquierda), menos daño. Pero hay que vigilar todas las fases.</text>
+<text x="470" y="315" text-anchor="middle" font-size="12" fill="#64748b">Modelo de Lockheed Martin (2011). Para lo que pasa dentro de la red, usa MITRE ATT&amp;CK.</text></svg>
