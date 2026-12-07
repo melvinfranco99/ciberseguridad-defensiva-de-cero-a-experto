@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Arquitectura de un SIEM">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="980" height="470" rx="16" fill="#f8fafc"/>
+<text x="490" y="36" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">Arquitectura de un SIEM moderno</text>
+<g font-size="13" text-anchor="middle">
+<text x="105" y="72" font-weight="700" fill="#334155">FUENTES</text>
+<rect x="20" y="84" width="170" height="38" rx="8" fill="#dbeafe"/><text x="105" y="108">🪪 Identidad (AD, Entra)</text>
+<rect x="20" y="130" width="170" height="38" rx="8" fill="#dbeafe"/><text x="105" y="154">💻 Endpoints / EDR</text>
+<rect x="20" y="176" width="170" height="38" rx="8" fill="#dbeafe"/><text x="105" y="200">☁️ Nube y SaaS</text>
+<rect x="20" y="222" width="170" height="38" rx="8" fill="#dbeafe"/><text x="105" y="246">🧱 Firewall, proxy, DNS</text>
+<rect x="20" y="268" width="170" height="38" rx="8" fill="#dbeafe"/><text x="105" y="292">🖥️ Servidores, apps</text>
+<rect x="20" y="314" width="170" height="38" rx="8" fill="#dbeafe"/><text x="105" y="338">🌐 Zeek / NetFlow</text>
+<text x="315" y="72" font-weight="700" fill="#334155">RECOGIDA</text>
+<rect x="240" y="84" width="150" height="268" rx="12" fill="#0f766e"/><text x="315" y="150" fill="#fff" font-weight="700">Agentes</text><text x="315" y="172" fill="#ccfbf1" font-size="12">syslog / WEF</text><text x="315" y="194" fill="#ccfbf1" font-size="12">APIs cloud</text><text x="315" y="234" fill="#fff" font-weight="700">Pipeline</text><text x="315" y="256" fill="#ccfbf1" font-size="12">filtrar · parsear</text><text x="315" y="278" fill="#ccfbf1" font-size="12">normalizar · enrutar</text><text x="315" y="300" fill="#ccfbf1" font-size="12">(Cribl, Logstash…)</text>
+<text x="555" y="72" font-weight="700" fill="#334155">SIEM</text>
+<rect x="440" y="84" width="230" height="268" rx="12" fill="#7c3aed"/>
+<rect x="456" y="100" width="198" height="46" rx="8" fill="#6d28d9"/><text x="555" y="128" fill="#fff">🧩 Enriquecimiento (CTI, activos)</text>
+<rect x="456" y="154" width="198" height="46" rx="8" fill="#6d28d9"/><text x="555" y="182" fill="#fff">🗄️ Almacén caliente</text>
+<rect x="456" y="208" width="198" height="46" rx="8" fill="#6d28d9"/><text x="555" y="236" fill="#fff">⚙️ Reglas / correlación / UEBA</text>
+<rect x="456" y="262" width="198" height="46" rx="8" fill="#6d28d9"/><text x="555" y="290" fill="#fff">🔎 Búsqueda (KQL / SPL / ES|QL)</text>
+<text x="555" y="335" fill="#ede9fe" font-size="12">normalizado: ECS · OCSF · ASIM · CIM</text>
+<text x="830" y="72" font-weight="700" fill="#334155">USO</text>
+<rect x="720" y="84" width="240" height="56" rx="10" fill="#fee2e2" stroke="#b91c1c"/><text x="840" y="108" font-weight="700" fill="#b91c1c">🚨 Alertas → incidentes</text><text x="840" y="127" font-size="12">triaje del SOC (cap. 28)</text>
+<rect x="720" y="150" width="240" height="56" rx="10" fill="#fef3c7" stroke="#b45309"/><text x="840" y="174" font-weight="700" fill="#b45309">🤖 SOAR</text><text x="840" y="193" font-size="12">playbooks automáticos</text>
+<rect x="720" y="216" width="240" height="56" rx="10" fill="#dcfce7" stroke="#15803d"/><text x="840" y="240" font-weight="700" fill="#15803d">🎯 Threat hunting</text><text x="840" y="259" font-size="12">hipótesis (cap. 30)</text>
+<rect x="720" y="282" width="240" height="56" rx="10" fill="#e0f2fe" stroke="#0369a1"/><text x="840" y="306" font-weight="700" fill="#0369a1">📊 Dashboards y cumplimiento</text><text x="840" y="325" font-size="12">métricas, informes</text>
+<rect x="440" y="378" width="230" height="64" rx="12" fill="#e2e8f0" stroke="#64748b"/><text x="555" y="404" font-weight="700">🧊 Almacén frío / data lake</text><text x="555" y="424" font-size="12">barato · retención larga · inmutable</text>
+</g>
+<g stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#a)"><line x1="192" y1="218" x2="236" y2="218"/><line x1="392" y1="218" x2="436" y2="218"/><line x1="672" y1="112" x2="716" y2="112"/><line x1="672" y1="178" x2="716" y2="178"/><line x1="672" y1="244" x2="716" y2="244"/><line x1="672" y1="310" x2="716" y2="310"/><line x1="555" y1="354" x2="555" y2="374"/><path d="M315 354 V410 H436"/></g>
+</svg>

@@ -1,0 +1,15 @@
+Microsoft Sentinel · Logs · law-soc-prod
+bash
+# [[gris:// Fallos de inicio de sesión por IP (últimas 24 h)]]
+# SecurityEvent
+# | where TimeGenerated > ago(24h) and EventID == 4625
+# | summarize Fallos = count(), Cuentas = dcount(TargetUserName), Ejemplos = make_set(TargetUserName, 3) by IpAddress
+# | where Fallos > 20 | order by Fallos desc
+
+IpAddress        Fallos   Cuentas   Ejemplos
+───────────────  ───────  ────────  ─────────────────────────────────────────
+[[rojo:203.0.113.77]]     [[rojo:1.482]]    [[rojo:311]]       ["administrador","agarcia","backup"]
+10.10.0.66        214      [[amarillo:58]]        ["svc_sql","blopez","test"]
+198.51.100.23      41       1         ["cperez"]
+10.10.0.21         23       1         ["agarcia"]
+[[gris:4 registros · 0,84 s · rango: últimas 24 horas]]
