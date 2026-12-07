@@ -1,0 +1,17 @@
+analista@srv-lnx01: /var/log/nginx
+bash
+$ grep -Eaic "union(%20|\+|\s)+select|information_schema" access.log
+[[rojo:214]]
+$ awk -F'"' '{print $6}' access.log | grep -Eai "sqlmap|nikto|nuclei|gobuster" | sort | uniq -c | sort -rn
+    [[rojo:214 sqlmap/1.8.11#stable (https://sqlmap.org)]]
+     [[amarillo:87 Mozilla/5.0 (compatible; Nuclei - Open-source project (github.com/projectdiscovery/nuclei))]]
+$ grep "203.0.113.77" access.log | awk '{print $9, $10}' | sort | uniq -c | sort -rn | head -4
+    188 500 512
+     21 200 4521
+      4 200 [[rojo:918233]]     [[rojo:← respuesta enorme: posible volcado de datos]]
+      1 200 61
+$ grep "203.0.113.77" access.log | grep -v productos.php | tail -3
+203.0.113.77 - - [07/Dec/2026:12:58:10 +0100] "POST /uploads/[[rojo:img.php]] HTTP/1.1" 200 61 "-" "python-requests/2.32"
+203.0.113.77 - - [07/Dec/2026:12:58:14 +0100] "GET /uploads/img.php?[[rojo:cmd=id]] HTTP/1.1" 200 54 "-" "python-requests/2.32"
+203.0.113.77 - - [07/Dec/2026:12:58:19 +0100] "GET /uploads/img.php?[[rojo:cmd=cat%20/etc/passwd]] HTTP/1.1" 200 1789 "-" "python-requests/2.32"
+$ # Conclusión: SQLi con éxito + webshell activa → incidente, escalar a N2
