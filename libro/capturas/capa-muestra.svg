@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="742" height="545" viewBox="0 0 742 545" role="img" aria-label="Captura de terminal: remnux@remnux: ~/casos/INC-0412">
+<svg xmlns="http://www.w3.org/2000/svg" width="734" height="545" viewBox="0 0 734 545" role="img" aria-label="Captura de terminal: remnux@remnux: ~/casos/INC-0412">
 <defs><filter id="s" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity="0.35"/></filter></defs>
-<rect x="4" y="4" width="734" height="537" rx="10" fill="#0d1117" filter="url(#s)"/>
-<path d="M4 14 a10 10 0 0 1 10 -10 h714 a10 10 0 0 1 10 10 v20 h-734 z" fill="#21262d"/>
+<rect x="4" y="4" width="726" height="537" rx="10" fill="#0d1117" filter="url(#s)"/>
+<path d="M4 14 a10 10 0 0 1 10 -10 h706 a10 10 0 0 1 10 10 v20 h-726 z" fill="#21262d"/>
 <circle cx="24" cy="19" r="6" fill="#ff5f57"/><circle cx="44" cy="19" r="6" fill="#febc2e"/><circle cx="64" cy="19" r="6" fill="#28c840"/>
-<text x="371" y="23" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">remnux@remnux: ~/casos/INC-0412</text>
+<text x="367" y="23" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">remnux@remnux: ~/casos/INC-0412</text>
 <g font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,monospace" font-size="14" fill="#c9d1d9">
 <text x="18" y="64" xml:space="preserve"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#ffffff">capa upd.dll</tspan></text>
 <text x="18" y="83" xml:space="preserve">┌──────────────┬───────────────────────────────────────────────────────────────┐</text>
-<text x="18" y="102" xml:space="preserve">│ md5          │ 6e1f0c2b8f4a1d3c9b7e5a2f0d4c8b1a                              │</text>
-<text x="18" y="121" xml:space="preserve">│ sha256       │ 9b2c4e1f7a3d5c8b0e6f2a4d1c7b9e3f5a8d0c2e4b6f1a3c5e7d9b0f2a4c6e8d1 │</text>
+<text x="18" y="102" xml:space="preserve">│ md5          │ 2fd37ca5dd64efb2eb19069a5314d167                              │</text>
+<text x="18" y="121" xml:space="preserve">│ sha256       │ 468b63b27579eb65c68ff05ef2e7258df2fd624f58505805074e664a4ca9b7d9 │</text>
 <text x="18" y="140" xml:space="preserve">│ os / format  │ windows / pe (dll) · arch amd64                               │</text>
 <text x="18" y="159" xml:space="preserve">└──────────────┴───────────────────────────────────────────────────────────────┘</text>
 <text x="18" y="178" xml:space="preserve">┌──────────────────────────┬────────────────────────────────────────────────────┐</text>
