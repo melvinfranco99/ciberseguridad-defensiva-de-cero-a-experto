@@ -1,0 +1,16 @@
+analista@lab-ubuntu: ~
+bash
+$ dig www.example.com A +noall +answer
+www.example.com.        3600    IN      A       [[verde:93.184.215.14]]
+$ dig example.com MX +short
+0 .
+$ dig gmail.com MX +short
+5 gmail-smtp-in.l.google.com.
+10 alt1.gmail-smtp-in.l.google.com.
+20 alt2.gmail-smtp-in.l.google.com.
+$ dig _dmarc.gmail.com TXT +short
+[[amarillo:"v=DMARC1; p=none; sp=quarantine; rua=mailto:mailauth-reports@google.com"]]
+$ dig -x 1.1.1.1 +short
+one.one.one.one.
+$ dig a9x7k2qpzt4vb.example-dga.biz +short
+$ # sin respuesta (NXDOMAIN): muchos así seguidos → posible malware con DGA

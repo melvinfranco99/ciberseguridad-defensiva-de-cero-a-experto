@@ -1,0 +1,14 @@
+root@srv-web01: ~
+bash
+# ss -tulpn
+Netid State  Recv-Q Send-Q  Local Address:Port   Peer Address:Port Process
+udp   UNCONN 0      0       127.0.0.53%lo:53          0.0.0.0:*     users:(("systemd-resolve",pid=655,fd=13))
+tcp   LISTEN 0      4096    127.0.0.53%lo:53          0.0.0.0:*     users:(("systemd-resolve",pid=655,fd=14))
+tcp   LISTEN 0      128           0.0.0.0:22          0.0.0.0:*     users:(("sshd",pid=844,fd=3))
+tcp   LISTEN 0      511           0.0.0.0:443         0.0.0.0:*     users:(("nginx",pid=1012,fd=6))
+tcp   LISTEN 0      80          127.0.0.1:3306        0.0.0.0:*     users:(("mariadbd",pid=1100,fd=21))
+tcp   LISTEN 0      5             [[rojo:0.0.0.0:4444]]        0.0.0.0:*     users:(([[rojo:"python3",pid=3391]],fd=3))
+# ls -l /proc/3391/exe; cat /proc/3391/cmdline | tr '\0' ' '; echo
+lrwxrwxrwx 1 www-data www-data 0 dic  7 11:40 /proc/3391/exe -> /usr/bin/python3.12
+[[rojo:python3 -c import socket,subprocess,os;s=socket.socket(...);s.bind(("0.0.0.0",4444))...]]
+# # ¡Una "bind shell" escuchando en 4444 lanzada por www-data! → incidente

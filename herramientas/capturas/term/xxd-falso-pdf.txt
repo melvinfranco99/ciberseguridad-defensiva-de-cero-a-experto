@@ -1,0 +1,15 @@
+analista@soc-ws: ~/cuarentena
+bash
+$ ls -l factura.pdf
+-rw-r--r-- 1 analista analista 248320 dic  7 11:02 factura.pdf
+$ file factura.pdf
+factura.pdf: [[rojo:PE32+ executable (GUI) x86-64, for MS Windows]], 6 sections
+$ xxd factura.pdf | head -6
+00000000: [[rojo:4d5a]] 9000 0300 0000 0400 0000 ffff 0000  [[rojo:MZ]]..............
+00000010: b800 0000 0000 0000 4000 0000 0000 0000  ........@.......
+00000020: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+00000030: 0000 0000 0000 0000 0000 0000 f800 0000  ................
+00000040: 0e1f ba0e 00b4 09cd 21b8 014c cd21 5468  ........!..L.!Th
+00000050: 6973 2070 726f 6772 616d 2063 616e 6e6f  [[amarillo:is program canno]]
+$ sha256sum factura.pdf
+9f2c6d1e4b7a0c83e5d91f27a6b40c3e8d72f5a19b6e04c2d38f71a5e9c0b2d4  factura.pdf

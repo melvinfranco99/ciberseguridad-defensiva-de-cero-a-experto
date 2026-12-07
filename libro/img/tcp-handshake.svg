@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Saludo de tres vías TCP">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<rect width="820" height="440" rx="16" fill="#f8fafc"/>
+<text x="410" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">El saludo de tres vías de TCP</text>
+<g text-anchor="middle"><rect x="70" y="60" width="160" height="60" rx="10" fill="#1d4ed8"/><text x="150" y="88" fill="#fff" font-weight="700" font-size="17">💻 Cliente</text><text x="150" y="108" fill="#dbeafe" font-size="13">10.0.0.5:51544</text>
+<rect x="590" y="60" width="160" height="60" rx="10" fill="#15803d"/><text x="670" y="88" fill="#fff" font-weight="700" font-size="17">🖥️ Servidor</text><text x="670" y="108" fill="#dcfce7" font-size="13">10.0.0.10:443</text></g>
+<line x1="150" y1="120" x2="150" y2="420" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 6"/><line x1="670" y1="120" x2="670" y2="420" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 6"/>
+<g stroke-width="4" fill="none"><line x1="155" y1="160" x2="660" y2="200" stroke="#1d4ed8" marker-end="url(#a)"/><line x1="665" y1="240" x2="160" y2="280" stroke="#15803d" marker-end="url(#a)"/><line x1="155" y1="320" x2="660" y2="360" stroke="#1d4ed8" marker-end="url(#a)"/></g>
+<g font-size="15"><text x="410" y="168" text-anchor="middle" font-weight="700" fill="#1d4ed8">1. SYN  seq=1000</text><text x="410" y="188" text-anchor="middle" fill="#334155">«¿Hola, me oyes?»</text>
+<text x="410" y="248" text-anchor="middle" font-weight="700" fill="#15803d">2. SYN-ACK  seq=5000 ack=1001</text><text x="410" y="268" text-anchor="middle" fill="#334155">«Sí, te oigo. ¿Y tú a mí?»</text>
+<text x="410" y="328" text-anchor="middle" font-weight="700" fill="#1d4ed8">3. ACK  ack=5001</text><text x="410" y="348" text-anchor="middle" fill="#334155">«Perfectamente»</text></g>
+<rect x="250" y="385" width="320" height="38" rx="19" fill="#fde68a" stroke="#b45309"/><text x="410" y="410" text-anchor="middle" font-size="16" font-weight="700" fill="#78350f">✔ ESTABLISHED: ya hay conversación</text>
+</svg>
