@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Flujo de trabajo del SOC">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="980" height="420" rx="16" fill="#f8fafc"/>
+<text x="490" y="36" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">Flujo de trabajo de un SOC</text>
+<g text-anchor="middle" font-size="13">
+<rect x="20" y="70" width="150" height="120" rx="12" fill="#dbeafe"/><text x="95" y="98" font-weight="700" fill="#1d4ed8">Fuentes</text><text x="95" y="122">SIEM · EDR/XDR</text><text x="95" y="142">correo reportado</text><text x="95" y="162">CTI · usuarios</text>
+<rect x="205" y="70" width="150" height="120" rx="12" fill="#fef3c7"/><text x="280" y="98" font-weight="700" fill="#b45309">🤖 SOAR</text><text x="280" y="122">enriquecer</text><text x="280" y="142">deduplicar</text><text x="280" y="162">auto-cerrar lo trivial</text>
+<rect x="390" y="70" width="160" height="120" rx="12" fill="#0f766e"/><text x="470" y="98" font-weight="700" fill="#fff">N1 · Triaje</text><text x="470" y="122" fill="#ccfbf1">¿real? ¿alcance?</text><text x="470" y="142" fill="#ccfbf1">cerrar FP</text><text x="470" y="162" fill="#ccfbf1">contención básica</text>
+<rect x="585" y="70" width="160" height="120" rx="12" fill="#7c3aed"/><text x="665" y="98" font-weight="700" fill="#fff">N2 · Respuesta</text><text x="665" y="122" fill="#ede9fe">investigación</text><text x="665" y="142" fill="#ede9fe">contener · erradicar</text><text x="665" y="162" fill="#ede9fe">coordinar con TI</text>
+<rect x="780" y="70" width="180" height="120" rx="12" fill="#7f1d1d"/><text x="870" y="98" font-weight="700" fill="#fff">N3 · Expertos</text><text x="870" y="122" fill="#fecaca">forense · malware</text><text x="870" y="142" fill="#fecaca">hunting</text><text x="870" y="162" fill="#fecaca">incidentes P1</text>
+</g>
+<g stroke="#475569" stroke-width="3" fill="none" marker-end="url(#a)"><line x1="172" y1="130" x2="201" y2="130"/><line x1="357" y1="130" x2="386" y2="130"/><line x1="552" y1="130" x2="581" y2="130"/><line x1="747" y1="130" x2="776" y2="130"/></g>
+<g font-size="13"><rect x="390" y="220" width="355" height="58" rx="10" fill="#fff" stroke="#0f766e" stroke-width="2"/><text x="567" y="244" text-anchor="middle" font-weight="700" fill="#0f766e">📁 Gestión de casos (TheHive · IRIS · SIEM)</text><text x="567" y="264" text-anchor="middle">observables · tareas · línea temporal · evidencias</text></g>
+<g stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5"><line x1="470" y1="192" x2="470" y2="218"/><line x1="665" y1="192" x2="665" y2="218"/></g>
+<g font-size="13">
+<rect x="20" y="300" width="300" height="100" rx="12" fill="#fff" stroke="#b45309" stroke-width="2"/><text x="36" y="326" font-weight="700" fill="#b45309">🔁 Mejora continua</text><text x="36" y="348">lecciones aprendidas → nuevas reglas</text><text x="36" y="368">ajuste de falsos positivos</text><text x="36" y="388">nuevos playbooks SOAR</text>
+<rect x="340" y="300" width="300" height="100" rx="12" fill="#fff" stroke="#1d4ed8" stroke-width="2"/><text x="356" y="326" font-weight="700" fill="#1d4ed8">🎯 Ingeniería de detección y CTI</text><text x="356" y="348">reglas Sigma · cobertura ATT&amp;CK</text><text x="356" y="368">inteligencia del sector</text><text x="356" y="388">hipótesis de hunting</text>
+<rect x="660" y="300" width="300" height="100" rx="12" fill="#fff" stroke="#15803d" stroke-width="2"/><text x="676" y="326" font-weight="700" fill="#15803d">📊 Métricas</text><text x="676" y="348">MTTD · MTTA · MTTC · MTTR</text><text x="676" y="368">% verdaderos positivos por regla</text><text x="676" y="388">carga por analista y turno</text>
+</g>
+</svg>
