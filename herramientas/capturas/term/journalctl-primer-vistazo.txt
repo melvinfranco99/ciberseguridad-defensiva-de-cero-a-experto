@@ -1,0 +1,13 @@
+analista@lab-ubuntu: ~
+bash
+$ sudo journalctl _COMM=sshd --since today
+dic 07 09:12:44 lab-ubuntu sshd[1844]: Server listening on 0.0.0.0 port 22.
+dic 07 09:15:02 lab-ubuntu sshd[2051]: [[verde:Accepted publickey for analista from 10.10.0.25 port 51544 ssh2: ED25519 SHA256:k3Yd…]]
+dic 07 09:15:02 lab-ubuntu sshd[2051]: pam_unix(sshd:session): session opened for user analista(uid=1000)
+dic 07 10:41:17 lab-ubuntu sshd[2310]: [[rojo:Invalid user admin from 203.0.113.77 port 40112]]
+dic 07 10:41:19 lab-ubuntu sshd[2310]: [[rojo:Failed password for invalid user admin from 203.0.113.77 port 40112 ssh2]]
+dic 07 10:41:23 lab-ubuntu sshd[2312]: [[rojo:Failed password for root from 203.0.113.77 port 40118 ssh2]]
+dic 07 10:41:27 lab-ubuntu sshd[2314]: [[rojo:Failed password for root from 203.0.113.77 port 40124 ssh2]]
+dic 07 10:41:27 lab-ubuntu sshd[2314]: [[amarillo:Connection closed by authenticating user root 203.0.113.77 port 40124 [preauth]]]
+$ sudo journalctl _COMM=sshd --since today | grep -c "Failed password"
+[[amarillo:3]]

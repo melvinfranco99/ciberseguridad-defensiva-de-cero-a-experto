@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Embudo de alertas del SOC">
+<rect width="860" height="400" rx="16" fill="#f8fafc"/>
+<text x="430" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">El embudo del SOC: de millones de eventos a un puñado de incidentes</text>
+<g text-anchor="middle">
+<polygon points="60,70 800,70 740,140 120,140" fill="#cbd5e1"/><text x="430" y="102" font-size="18" font-weight="700" fill="#0f172a">Eventos: ~ 1.000.000.000 / día</text><text x="430" y="124" font-size="13" fill="#334155">logs de firewalls, servidores, EDR, nube, correo…</text>
+<polygon points="120,150 740,150 680,220 180,220" fill="#93c5fd"/><text x="430" y="182" font-size="18" font-weight="700" fill="#0f172a">Alertas: ~ 1.000 / día</text><text x="430" y="204" font-size="13" fill="#1e3a8a">reglas del SIEM y detecciones del EDR</text>
+<polygon points="180,230 680,230 620,300 240,300" fill="#a78bfa"/><text x="430" y="262" font-size="18" font-weight="700" fill="#fff">Casos investigados (N1→N2): ~ 30</text><text x="430" y="284" font-size="13" fill="#f5f3ff">triaje: ¿real o falso positivo?</text>
+<polygon points="240,310 620,310 560,380 300,380" fill="#dc2626"/><text x="430" y="342" font-size="18" font-weight="700" fill="#fff">Incidentes reales: 0–3</text><text x="430" y="364" font-size="13" fill="#fee2e2">respuesta N2/N3 · CSIRT</text>
+</g>
+</svg>

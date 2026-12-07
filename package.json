@@ -1,0 +1,20 @@
+{
+  "name": "90_libro_ciber_defensiva",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "highlight.js": "^11.12.0",
+    "marked": "^18.4.0",
+    "mermaid": "^12.4.1",
+    "puppeteer-core": "^26.0.0"
+  }
+}

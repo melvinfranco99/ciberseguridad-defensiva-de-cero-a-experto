@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Matriz de confusión de alertas">
+<rect width="720" height="420" rx="16" fill="#f8fafc"/>
+<text x="360" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">¿Acierta la alerta? Matriz de confusión</text>
+<text x="450" y="80" text-anchor="middle" font-size="16" font-weight="700" fill="#334155">¿Hubo ataque de verdad?</text>
+<text x="350" y="108" text-anchor="middle" font-size="15" fill="#334155">SÍ</text><text x="560" y="108" text-anchor="middle" font-size="15" fill="#334155">NO</text>
+<text x="70" y="250" text-anchor="middle" font-size="16" font-weight="700" fill="#334155" transform="rotate(-90 70 250)">¿Saltó la alerta?</text>
+<text x="160" y="185" text-anchor="middle" font-size="15" fill="#334155">SÍ</text><text x="160" y="325" text-anchor="middle" font-size="15" fill="#334155">NO</text>
+<g text-anchor="middle">
+<rect x="245" y="120" width="210" height="130" rx="10" fill="#16a34a"/><text x="350" y="175" fill="#fff" font-size="18" font-weight="700">Verdadero positivo</text><text x="350" y="200" fill="#dcfce7" font-size="14">Detectado ✔ ¡a responder!</text>
+<rect x="455" y="120" width="210" height="130" rx="10" fill="#f59e0b"/><text x="560" y="175" fill="#fff" font-size="18" font-weight="700">Falso positivo</text><text x="560" y="200" fill="#fff7ed" font-size="14">Ruido → fatiga de alertas</text>
+<rect x="245" y="250" width="210" height="130" rx="10" fill="#dc2626"/><text x="350" y="305" fill="#fff" font-size="18" font-weight="700">Falso negativo</text><text x="350" y="330" fill="#fee2e2" font-size="14">Ataque invisible ✘ (lo peor)</text>
+<rect x="455" y="250" width="210" height="130" rx="10" fill="#64748b"/><text x="560" y="305" fill="#fff" font-size="18" font-weight="700">Verdadero negativo</text><text x="560" y="330" fill="#f1f5f9" font-size="14">Normalidad, sin alerta</text>
+</g>
+</svg>
