@@ -1,0 +1,26 @@
+analista@lab-ubuntu: ~/devsecops
+bash
+$ trivy image --severity HIGH,CRITICAL --ignore-unfixed registry.empresa.local/web:1.4.2
+2026-12-07T11:02:14+01:00  INFO  [vuln] Vulnerability scanning is enabled
+2026-12-07T11:02:14+01:00  INFO  [secret] Secret scanning is enabled
+2026-12-07T11:02:19+01:00  INFO  Detected OS  family="debian" version="11.6"
+[[amarillo:2026-12-07T11:02:19+01:00  WARN  This OS version is no longer supported by the distribution]]
+
+registry.empresa.local/web:1.4.2 (debian 11.6)
+Total: 23 ([[amarillo:HIGH: 19]], [[rojo:CRITICAL: 4]])
+
+┌──────────────┬────────────────┬──────────┬───────────────────┬───────────────┐
+│   Library    │ Vulnerability  │ Severity │ Installed Version │ Fixed Version │
+├──────────────┼────────────────┼──────────┼───────────────────┼───────────────┤
+│ libssl1.1    │ CVE-2023-0286  │ [[amarillo:HIGH]]     │ 1.1.1n-0+deb11u4  │ 1.1.1n-0+deb11u5 │
+│ zlib1g       │ CVE-2022-37434 │ [[rojo:CRITICAL]] │ 1:1.2.11.dfsg-2   │ 1:1.2.11.dfsg-2+deb11u2 │
+│ ...          │                │          │                   │               │
+└──────────────┴────────────────┴──────────┴───────────────────┴───────────────┘
+
+app/package-lock.json (npm)
+Total: 2 ([[rojo:CRITICAL: 1]], [[amarillo:HIGH: 1]])
+│ lodash       │ CVE-2019-10744 │ [[rojo:CRITICAL]] │ 4.17.11           │ 4.17.12       │
+
+/app/.env (secrets)
+Total: 1 ([[rojo:CRITICAL: 1]])
+[[rojo:CRITICAL: AWS (aws-access-key-id)]]   →  /app/.env:3   [[rojo:← ¡clave en la imagen!]]

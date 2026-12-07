@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="801" height="526" viewBox="0 0 801 526" role="img" aria-label="Captura de terminal: analista@lab-ubuntu: ~/devsecops">
+<defs><filter id="s" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity="0.35"/></filter></defs>
+<rect x="4" y="4" width="793" height="518" rx="10" fill="#0d1117" filter="url(#s)"/>
+<path d="M4 14 a10 10 0 0 1 10 -10 h773 a10 10 0 0 1 10 10 v20 h-793 z" fill="#21262d"/>
+<circle cx="24" cy="19" r="6" fill="#ff5f57"/><circle cx="44" cy="19" r="6" fill="#febc2e"/><circle cx="64" cy="19" r="6" fill="#28c840"/>
+<text x="400.5" y="23" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">analista@lab-ubuntu: ~/devsecops</text>
+<g font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,monospace" font-size="14" fill="#c9d1d9">
+<text x="18" y="64" xml:space="preserve"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#ffffff">trivy image --severity HIGH,CRITICAL --ignore-unfixed registry.empresa.local/web:1.4.2</tspan></text>
+<text x="18" y="83" xml:space="preserve">2026-12-07T11:02:14+01:00  INFO  [vuln] Vulnerability scanning is enabled</text>
+<text x="18" y="102" xml:space="preserve">2026-12-07T11:02:14+01:00  INFO  [secret] Secret scanning is enabled</text>
+<text x="18" y="121" xml:space="preserve">2026-12-07T11:02:19+01:00  INFO  Detected OS  family="debian" version="11.6"</text>
+<text x="18" y="140" xml:space="preserve"><tspan fill="#e3b341">2026-12-07T11:02:19+01:00  WARN  This OS version is no longer supported by the distribution</tspan></text>
+<text x="18" y="159" xml:space="preserve"></text>
+<text x="18" y="178" xml:space="preserve">registry.empresa.local/web:1.4.2 (debian 11.6)</text>
+<text x="18" y="197" xml:space="preserve">Total: 23 (<tspan fill="#e3b341">HIGH: 19</tspan>, <tspan fill="#ff7b72">CRITICAL: 4</tspan>)</text>
+<text x="18" y="216" xml:space="preserve"></text>
+<text x="18" y="235" xml:space="preserve">┌──────────────┬────────────────┬──────────┬───────────────────┬───────────────┐</text>
+<text x="18" y="254" xml:space="preserve">│   Library    │ Vulnerability  │ Severity │ Installed Version │ Fixed Version │</text>
+<text x="18" y="273" xml:space="preserve">├──────────────┼────────────────┼──────────┼───────────────────┼───────────────┤</text>
+<text x="18" y="292" xml:space="preserve">│ libssl1.1    │ CVE-2023-0286  │ <tspan fill="#e3b341">HIGH</tspan>     │ 1.1.1n-0+deb11u4  │ 1.1.1n-0+deb11u5 │</text>
+<text x="18" y="311" xml:space="preserve">│ zlib1g       │ CVE-2022-37434 │ <tspan fill="#ff7b72">CRITICAL</tspan> │ 1:1.2.11.dfsg-2   │ 1:1.2.11.dfsg-2+deb11u2 │</text>
+<text x="18" y="330" xml:space="preserve">│ ...          │                │          │                   │               │</text>
+<text x="18" y="349" xml:space="preserve">└──────────────┴────────────────┴──────────┴───────────────────┴───────────────┘</text>
+<text x="18" y="368" xml:space="preserve"></text>
+<text x="18" y="387" xml:space="preserve">app/package-lock.json (npm)</text>
+<text x="18" y="406" xml:space="preserve">Total: 2 (<tspan fill="#ff7b72">CRITICAL: 1</tspan>, <tspan fill="#e3b341">HIGH: 1</tspan>)</text>
+<text x="18" y="425" xml:space="preserve">│ lodash       │ CVE-2019-10744 │ <tspan fill="#ff7b72">CRITICAL</tspan> │ 4.17.11           │ 4.17.12       │</text>
+<text x="18" y="444" xml:space="preserve"></text>
+<text x="18" y="463" xml:space="preserve">/app/.env (secrets)</text>
+<text x="18" y="482" xml:space="preserve">Total: 1 (<tspan fill="#ff7b72">CRITICAL: 1</tspan>)</text>
+<text x="18" y="501" xml:space="preserve"><tspan fill="#ff7b72">CRITICAL: AWS (aws-access-key-id)</tspan>   →  /app/.env:3   <tspan fill="#ff7b72">← ¡clave en la imagen!</tspan></text>
+</g>
+</svg>
