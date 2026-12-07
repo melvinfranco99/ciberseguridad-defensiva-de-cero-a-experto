@@ -1,0 +1,13 @@
+# Fuente: libro/12-active-directory-ataques-defensa.md
+# Sigma (simplificada): acceso a la memoria de LSASS
+title: Acceso sospechoso a LSASS
+logsource: { product: windows, category: process_access }
+detection:
+  selection:
+    TargetImage|endswith: '\lsass.exe'
+    GrantedAccess|contains: ['0x1010', '0x1410', '0x1438', '0x143a', '0x1fffff']
+  filter_legit:
+    SourceImage|endswith: ['\MsMpEng.exe', '\csrss.exe', '\wininit.exe', '\vmtoolsd.exe']
+  condition: selection and not filter_legit
+level: high
+tags: [attack.credential_access, attack.t1003.001]

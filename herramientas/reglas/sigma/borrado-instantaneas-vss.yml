@@ -1,0 +1,40 @@
+# Capítulo 34 — Inhibición de la recuperación (ransomware)
+title: Borrado de instantáneas de volumen o catálogo de copias
+id: 9b0e4d7a-5c3f-4e21-8d6b-2a1f0c7e9b02
+status: stable
+description: Detecta comandos habituales del ransomware para eliminar copias de sombra y deshabilitar la recuperación.
+references:
+  - https://attack.mitre.org/techniques/T1490/
+author: Libro Ciberseguridad Defensiva
+date: 2026-12-07
+tags:
+  - attack.impact
+  - attack.t1490
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  sel_vssadmin:
+    Image|endswith: '\vssadmin.exe'
+    CommandLine|contains|all:
+      - 'delete'
+      - 'shadows'
+  sel_wmic:
+    Image|endswith: '\wmic.exe'
+    CommandLine|contains|all:
+      - 'shadowcopy'
+      - 'delete'
+  sel_wbadmin:
+    Image|endswith: '\wbadmin.exe'
+    CommandLine|contains:
+      - 'delete catalog'
+      - 'delete systemstatebackup'
+  sel_bcdedit:
+    Image|endswith: '\bcdedit.exe'
+    CommandLine|contains:
+      - 'recoveryenabled no'
+      - 'bootstatuspolicy ignoreallfailures'
+  condition: 1 of sel_*
+falsepositives:
+  - Tareas de mantenimiento documentadas del equipo de sistemas
+level: high

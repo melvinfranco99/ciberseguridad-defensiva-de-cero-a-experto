@@ -1,0 +1,2 @@
+ID,Riesgo,Activo/proceso,Amenaza,Vulnerabilidad,Probabilidad (1-4),Impacto (1-4),Nivel inherente,Controles existentes,Tratamiento,Acciones,Propietario del riesgo,Fecha objetivo,Probabilidad residual,Impacto residual,Nivel residual,Última revisión
+R-01,Ransomware que paraliza la producción,Planta / ERP / AD,Grupo de ransomware,Accesos remotos sin MFA resistente; copias no inmutables,3,4,12,EDR; copias diarias,Mitigar,MFA FIDO2 en VPN; copias inmutables; segmentación OT,Dir. Operaciones,2027-06-30,2,3,6,2026-12-07

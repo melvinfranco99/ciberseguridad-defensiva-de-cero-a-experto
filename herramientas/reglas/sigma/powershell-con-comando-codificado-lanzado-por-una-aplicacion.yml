@@ -1,0 +1,45 @@
+# Fuente: libro/26-ingenieria-deteccion.md
+title: PowerShell con comando codificado lanzado por una aplicación de Office
+id: 6f7c1b2e-3a4d-4e5f-9a8b-1c2d3e4f5a6b
+status: experimental
+description: >
+  Detecta PowerShell iniciado por Word, Excel, PowerPoint u Outlook con parámetros de comando
+  codificado o descarga, patrón habitual de documentos maliciosos (macros, explotación).
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+author: Equipo de Detección - Laboratorio
+date: 2026-12-07
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - attack.initial-access
+  - attack.t1566.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  padre_office:
+    ParentImage|endswith:
+      - '\WINWORD.EXE'
+      - '\EXCEL.EXE'
+      - '\POWERPNT.EXE'
+      - '\OUTLOOK.EXE'
+  powershell:
+    - Image|endswith:
+        - '\powershell.exe'
+        - '\pwsh.exe'
+    - OriginalFileName:
+        - 'PowerShell.EXE'
+        - 'pwsh.dll'
+  argumentos_sospechosos:
+    CommandLine|contains|windash:
+      - ' -enc'
+      - ' -ec '
+      - ' -encodedcommand'
+      - 'DownloadString'
+      - 'Invoke-WebRequest'
+      - 'IEX'
+  condition: padre_office and powershell and argumentos_sospechosos
+falsepositives:
+  - Complementos de Office legítimos que invocan PowerShell (poco frecuente; documentar excepciones)
+level: high

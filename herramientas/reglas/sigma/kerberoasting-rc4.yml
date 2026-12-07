@@ -1,0 +1,28 @@
+# Capítulo 12 — Kerberoasting: solicitudes TGS con cifrado RC4
+title: Posible Kerberoasting (TGS con RC4)
+id: 6c2b8f3e-1d2a-4b6e-9a51-3f7a0c9d1e01
+status: experimental
+description: Detecta solicitudes de tickets de servicio Kerberos con cifrado RC4 (0x17) a cuentas que no son de equipo.
+references:
+  - https://attack.mitre.org/techniques/T1558/003/
+author: Libro Ciberseguridad Defensiva
+date: 2026-12-07
+tags:
+  - attack.credential-access
+  - attack.t1558.003
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4769
+    TicketEncryptionType: '0x17'
+    Status: '0x0'
+  filter_machine:
+    ServiceName|endswith: '$'
+  filter_krbtgt:
+    ServiceName: 'krbtgt'
+  condition: selection and not 1 of filter_*
+falsepositives:
+  - Aplicaciones heredadas que solo admiten RC4 (inventariarlas y migrarlas a AES)
+level: medium
