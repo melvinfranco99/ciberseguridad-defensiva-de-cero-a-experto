@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 11. Active Directory: fundamentos · Ciberseguridad defensiva: de cero a experto</title>
+<meta name="description" content="Ciberseguridad defensiva: de cero a experto: libro profesional y gratuito de ciberseguridad defensiva (Blue Team).">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+<script src="../assets/js/tema.js"></script>
+<link rel="stylesheet" href="../assets/estilo.css">
+
+</head>
+<body>
+<div class="progreso"></div>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="btn-menu" aria-label="Abrir índice" onclick="document.querySelector('.indice')?.classList.toggle('abierto')">☰</button>
+  <a class="marca" href="../index.html"><span class="escudo">🛡️</span><span class="nombre-largo">Ciberseguridad defensiva</span></a>
+  <nav aria-label="Principal">
+    <a href="../index.html">Inicio</a>
+    <a href="../libro/index.html" class="activo">Libro</a>
+    <a href="../videos.html">Vídeos</a>
+    <a href="../interactivos.html">Interactivos</a>
+    <a href="../practica.html">Ponte a prueba</a>
+  </nav>
+  <button class="btn-tema" type="button">🌙 Oscuro</button>
+</header>
+<div class="libro">
+  <aside class="indice" aria-label="Índice del libro"><h4>Introducción</h4><a href="00-prologo.html">Prólogo: cómo usar este libro</a><h4>Parte I — Fundamentos</h4><a href="01-ciberseguridad-defensiva.html">1. Qué es la ciberseguridad defensiva</a><a href="02-como-funciona-un-ordenador.html">2. Cómo funciona un ordenador (visto por un defensor)</a><a href="03-redes-desde-cero.html">3. Redes desde cero</a><a href="04-criptografia.html">4. Criptografía práctica</a><a href="05-amenazas-y-marcos.html">5. Amenazas, atacantes y marcos de referencia</a><a href="06-laboratorio.html">6. Tu laboratorio de prácticas</a><h4>Parte II — Sistemas</h4><a href="07-linux-para-defensores.html">7. Linux para defensores</a><a href="08-bastionado-linux.html">8. Bastionado y monitorización de Linux</a><a href="09-windows-para-defensores.html">9. Windows para defensores</a><a href="10-bastionado-windows.html">10. Bastionado de Windows</a><a href="11-active-directory-fundamentos.html" class="activo" aria-current="page">11. Active Directory: fundamentos</a><a href="12-active-directory-ataques-defensa.html">12. Active Directory: ataques y defensa</a><h4>Parte III — Redes y telecomunicaciones</h4><a href="13-arquitectura-red-segura.html">13. Arquitectura de red segura</a><a href="14-monitorizacion-red.html">14. Monitorización de red: tcpdump, Wireshark, Zeek y Suricata</a><a href="15-wifi-vpn-acceso-remoto.html">15. Wi-Fi, VPN y acceso remoto</a><a href="16-telecomunicaciones.html">16. Telecomunicaciones: operadores, VoIP, móvil, BGP, DNS y OT</a><a href="17-web-correo-phishing.html">17. Seguridad web, correo electrónico y phishing</a><h4>Parte IV — Cloud</h4><a href="18-fundamentos-cloud.html">18. Fundamentos de seguridad en la nube</a><a href="19-aws.html">19. Seguridad en AWS</a><a href="20-azure-entra-id.html">20. Azure y Microsoft Entra ID</a><a href="21-microsoft-365.html">21. Microsoft 365: Exchange Online, SharePoint, OneDrive y Teams</a><a href="22-gcp-kubernetes-devsecops.html">22. Google Cloud, contenedores, Kubernetes y DevSecOps</a><h4>Parte V — Inteligencia artificial</h4><a href="23-seguridad-ia-llm.html">23. Seguridad de la inteligencia artificial y los LLM</a><a href="24-ia-para-defensores.html">24. La IA al servicio del defensor: Claude, GPT y compañía</a><h4>Parte VI — Operaciones de seguridad</h4><a href="25-logs-siem.html">25. Logs y SIEM: recoger, normalizar, consultar</a><a href="26-ingenieria-deteccion.html">26. Ingeniería de detección: Sigma, detection-as-code y cobertura ATT&amp;CK</a><a href="27-edr-xdr.html">27. EDR, XDR y protección del endpoint</a><a href="28-respuesta-incidentes.html">28. Respuesta a incidentes y operación del SOC</a><a href="29-forense-digital.html">29. Análisis forense digital</a><a href="30-threat-hunting-cti.html">30. Threat hunting e inteligencia de amenazas (CTI)</a><a href="31-analisis-malware.html">31. Análisis de malware para defensores</a><a href="32-gestion-vulnerabilidades.html">32. Gestión de vulnerabilidades y exposición</a><h4>Parte VII — Gobierno y resiliencia</h4><a href="33-identidad-zero-trust-pam.html">33. Identidad, Zero Trust y gestión de accesos privilegiados (PAM)</a><a href="34-backup-ransomware-continuidad.html">34. Copias de seguridad, ransomware y continuidad de negocio</a><a href="35-grc-cumplimiento.html">35. Gobierno, riesgo y cumplimiento (GRC)</a><h4>Parte VIII — Carrera</h4><a href="36-carrera-certificaciones.html">36. Carrera profesional y certificaciones</a><a href="37-proyectos-integradores.html">37. Proyectos integradores: del laboratorio al mundo real</a><h4>Apéndices</h4><a href="A-chuleta-comandos.html">A. Chuleta de comandos del defensor</a><a href="B-event-ids.html">B. Event IDs y fuentes de registro clave</a><a href="C-puertos-protocolos.html">C. Puertos y protocolos</a><a href="D-glosario.html">D. Glosario</a><a href="E-recursos.html">E. Recursos y bibliografía</a></aside>
+  <main class="contenido" id="contenido">
+    <div class="chip">Parte II — Sistemas</div>
+    <h1 id="capitulo-11-active-directory-fundamentos">Capítulo 11. Active Directory: fundamentos</h1><div class="complemento">
+    <a class="btn secundario" href="../videos.html#active-directory">🎬 Vídeo: Active Directory, el reino y sus llaves</a>
+    <a class="btn secundario" href="../practica.html#11-active-directory-fundamentos">🧠 Tarjetas de repaso (7)</a>
+  </div>
+<p class="meta"><strong>Nivel:</strong> 🟡 Intermedio · <strong>Tiempo estimado:</strong> 10 horas · <strong>Certificaciones relacionadas:</strong> AZ-800, Security+, CySA+, SC-200, GCIH, CRTP/CARTP (enfoque ofensivo, útil para entender), CISSP</p>
+<h2 id="lo-que-aprenderas">Lo que aprenderás</h2>
+<ul>
+<li>Qué es <strong>Active Directory Domain Services (AD DS)</strong> y por qué es el «corazón» de la red corporativa (y el objetivo número uno de los atacantes).</li>
+<li>Bosques, dominios, árboles, <strong>OU</strong>, objetos, <strong>grupos</strong>, <strong>confianzas</strong>, <strong>sitios</strong> y <strong>replicación</strong>.</li>
+<li>Los <strong>controladores de dominio</strong>, el fichero <strong>NTDS.dit</strong> y los roles <strong>FSMO</strong>.</li>
+<li><strong>DNS</strong> y <strong>LDAP</strong> en AD.</li>
+<li>Cómo funciona la autenticación: <strong>NTLM</strong> y <strong>Kerberos</strong> paso a paso.</li>
+<li><strong>GPO</strong>: cómo se aplican y por qué son un arma de doble filo.</li>
+<li><strong>Permisos en AD (ACL)</strong>, delegaciones y cuentas privilegiadas.</li>
+<li>El <strong>modelo de niveles (tiering)</strong> y la <strong>Enterprise Access Model</strong> de Microsoft.</li>
+<li>Herramientas para administrar y auditar AD con PowerShell.</li>
+</ul>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía.</strong> Active Directory es el <strong>departamento de recursos humanos + el servicio de seguridad + la centralita</strong> de una empresa, todo en uno: sabe quién trabaja aquí (usuarios), en qué departamento (OU y grupos), qué llaves tiene cada uno (permisos), qué normas debe cumplir cada oficina (GPO) y emite los pases de acceso (Kerberos). Quien controla AD <strong>controla toda la empresa</strong>: por eso los atacantes van directos a por él.</p>
+</blockquote>
+<hr>
+<h2 id="111-conceptos-basicos">11.1 Conceptos básicos</h2>
+<h3 id="estructura-logica">Estructura lógica</h3>
+<pre class="mermaid">flowchart TB
+    subgraph BOSQUE["🌲 Bosque: empresa.local (límite de seguridad)"]
+      direction TB
+      subgraph D1["Dominio raíz: empresa.local"]
+        OU1[📁 OU=Usuarios] --&gt; U1[👤 agarcia]
+        OU2[📁 OU=Equipos] --&gt; C1[💻 WS01]
+        OU3[📁 OU=Servidores]
+        OU4[📁 OU=Grupos] --&gt; G1[👥 GRP_Contabilidad]
+      end
+      subgraph D2["Dominio hijo: emea.empresa.local"]
+        OU5[📁 OU=Usuarios]
+      end
+      D1 &lt;--&gt;|confianza bidireccional&lt;br/&gt;transitiva automática| D2
+    end
+    BOSQUE &lt;--&gt;|confianza de bosque| B2["🌲 Otro bosque:&lt;br/&gt;filial.com"]</pre>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Qué es</th>
+<th>Comentario de seguridad</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Bosque</strong> (<em>forest</em>)</td>
+<td>El contenedor superior: uno o varios dominios que comparten <strong>esquema</strong> y <strong>catálogo global</strong></td>
+<td><strong>El bosque es el límite de seguridad real</strong>, no el dominio. Un administrador de un dominio hijo puede llegar a comprometer todo el bosque</td>
+</tr>
+<tr>
+<td><strong>Dominio</strong></td>
+<td>Unidad administrativa y de replicación, con su propia base de datos de objetos</td>
+<td>Nombre DNS (<code>empresa.local</code>) y NetBIOS (<code>EMPRESA</code>)</td>
+</tr>
+<tr>
+<td><strong>Árbol</strong></td>
+<td>Dominios con espacio de nombres contiguo (<code>empresa.local</code>, <code>emea.empresa.local</code>)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Unidad organizativa (OU)</strong></td>
+<td>Carpeta para organizar objetos y <strong>aplicar GPO</strong> y <strong>delegar</strong> administración</td>
+<td>No es un límite de seguridad por sí misma</td>
+</tr>
+<tr>
+<td><strong>Objeto</strong></td>
+<td>Usuario, equipo, grupo, GPO, contacto, impresora…</td>
+<td>Cada uno con atributos y una <strong>ACL</strong></td>
+</tr>
+<tr>
+<td><strong>Esquema</strong></td>
+<td>Define qué tipos de objetos y atributos existen</td>
+<td>Cambiarlo es irreversible</td>
+</tr>
+<tr>
+<td><strong>Catálogo global (GC)</strong></td>
+<td>Copia parcial de todos los objetos del bosque para búsquedas</td>
+<td>Puertos 3268/3269</td>
+</tr>
+<tr>
+<td><strong>Confianza</strong> (<em>trust</em>)</td>
+<td>Relación que permite autenticar usuarios de un dominio en otro</td>
+<td>Dirección, transitividad, <strong>filtrado de SID</strong></td>
+</tr>
+<tr>
+<td><strong>Sitio</strong></td>
+<td>Agrupación por ubicación física (subredes) para optimizar la replicación y el inicio de sesión</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<h3 id="objetos-y-atributos-importantes">Objetos y atributos importantes</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Significado</th>
+<th>Interés de seguridad</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>sAMAccountName</code></td>
+<td>Nombre de inicio de sesión (<code>agarcia</code>)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>userPrincipalName</code></td>
+<td><code>agarcia@empresa.local</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>objectSid</code></td>
+<td>SID del objeto</td>
+<td></td>
+</tr>
+<tr>
+<td><code>memberOf</code> / <code>member</code></td>
+<td>Pertenencia a grupos</td>
+<td></td>
+</tr>
+<tr>
+<td><code>userAccountControl</code> (UAC)</td>
+<td>Banderas de la cuenta: deshabilitada, contraseña que no caduca, <strong>no requiere preautenticación Kerberos</strong>, <strong>de confianza para delegación</strong>…</td>
+<td>Configuraciones peligrosas (cap. 12)</td>
+</tr>
+<tr>
+<td><code>servicePrincipalName</code> (SPN)</td>
+<td>Servicios asociados a la cuenta</td>
+<td>Cuentas de usuario con SPN → <strong>Kerberoasting</strong></td>
+</tr>
+<tr>
+<td><code>adminCount</code></td>
+<td><code>1</code> si la cuenta es o fue miembro de grupos protegidos</td>
+<td>Cuentas privilegiadas (o que lo fueron)</td>
+</tr>
+<tr>
+<td><code>pwdLastSet</code>, <code>lastLogonTimestamp</code></td>
+<td>Último cambio de contraseña, último inicio de sesión (aprox.)</td>
+<td>Cuentas inactivas, contraseñas antiguas</td>
+</tr>
+<tr>
+<td><code>msDS-AllowedToDelegateTo</code>, <code>msDS-AllowedToActOnBehalfOfOtherIdentity</code></td>
+<td>Delegación restringida y RBCD</td>
+<td>Escaladas por delegación</td>
+</tr>
+<tr>
+<td><code>sIDHistory</code></td>
+<td>SID antiguos (migraciones)</td>
+<td>Puede usarse como puerta trasera</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>Texto libre</td>
+<td>¡A veces contiene <strong>contraseñas</strong>!</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="112-controladores-de-dominio-y-ntdsdit">11.2 Controladores de dominio y NTDS.dit</h2>
+<p>Un <strong>controlador de dominio (DC)</strong> es un servidor Windows con el rol AD DS que almacena una copia de la base de datos del dominio y atiende autenticaciones. Debe haber <strong>al menos dos</strong> por dominio (redundancia). Se replican entre sí (<strong>replicación multimaestro</strong>).</p>
+<p>La base de datos está en <strong><code>C:\Windows\NTDS\ntds.dit</code></strong> y contiene, entre otras cosas, los <strong>hashes de las contraseñas de todos los usuarios</strong> (cifrados con una clave que está en el registro <code>SYSTEM</code> del DC). Si un atacante obtiene <code>ntds.dit</code> + <code>SYSTEM</code>, tiene <strong>todas las credenciales del dominio</strong>.</p>
+<blockquote class="clave">
+<p>📌 <strong>Clave.</strong> Los DC son <strong>Tier 0</strong>: activos de máxima criticidad. Cualquier cosa que pueda controlar un DC (sus administradores, sus copias de seguridad, el hipervisor en el que corren, el software de gestión instalado en ellos) también es Tier 0.</p>
+</blockquote>
+<h3 id="roles-fsmo">Roles FSMO</h3>
+<p>Algunas operaciones solo puede hacerlas un DC concreto (<em>Flexible Single Master Operations</em>):</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Ámbito</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Maestro de esquema</td>
+<td>Bosque</td>
+<td>Cambios en el esquema</td>
+</tr>
+<tr>
+<td>Maestro de nombres de dominio</td>
+<td>Bosque</td>
+<td>Añadir/quitar dominios</td>
+</tr>
+<tr>
+<td><strong>Emulador de PDC</strong></td>
+<td>Dominio</td>
+<td>Hora de referencia del dominio, cambios de contraseña urgentes, bloqueos de cuenta, GPO por defecto</td>
+</tr>
+<tr>
+<td>Maestro RID</td>
+<td>Dominio</td>
+<td>Asigna bloques de RID para nuevos SID</td>
+</tr>
+<tr>
+<td>Maestro de infraestructura</td>
+<td>Dominio</td>
+<td>Referencias entre dominios</td>
+</tr>
+</tbody></table></div>
+<pre><code class="hljs lang-powershell"><span class="hljs-built_in">PS</span> C:\&gt; netdom query fsmo
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Get-ADDomainController</span> <span class="hljs-literal">-Filter</span> * | <span class="hljs-built_in">Select</span> Name, IPv4Address, Site, IsGlobalCatalog, OperatingSystem</code></pre>
+<blockquote class="aviso">
+<p>⚠️ <strong>La hora importa.</strong> Kerberos falla si hay más de <strong>5 minutos</strong> de diferencia entre cliente y DC. El emulador de PDC del dominio raíz debe sincronizar con una fuente NTP fiable; el resto siguen la jerarquía del dominio.</p>
+</blockquote>
+<hr>
+<h2 id="113-dns-y-ldap-en-active-directory">11.3 DNS y LDAP en Active Directory</h2>
+<p><strong>AD depende totalmente de DNS</strong>: los clientes encuentran los DC consultando registros <strong>SRV</strong>:</p>
+<pre><code class="hljs lang-powershell"><span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Resolve-DnsName</span> <span class="hljs-literal">-Type</span> SRV _ldap._tcp.dc._msdcs.empresa.local
+<span class="hljs-built_in">PS</span> C:\&gt; nltest /dsgetdc:empresa.local</code></pre>
+<p><strong>LDAP</strong> (<em>Lightweight Directory Access Protocol</em>, puertos 389/636, GC 3268/3269) es el protocolo para <strong>consultar y modificar</strong> el directorio. Los objetos se identifican por su <strong>DN</strong> (<em>Distinguished Name</em>): <code>CN=Ana Garcia,OU=Usuarios,DC=empresa,DC=local</code>.</p>
+<blockquote class="aviso">
+<p>⚠️ <strong>Por defecto, cualquier usuario autenticado del dominio puede leer casi todo el directorio</strong> vía LDAP: usuarios, grupos, equipos, SPN, ACL… Por eso, en cuanto un atacante obtiene <strong>una sola cuenta</strong> (aunque sea la de becario), puede mapear toda la empresa con herramientas como <strong>BloodHound</strong> o <strong>AdFind</strong>. La defensa no es ocultarlo (es difícil), sino que <strong>no haya caminos de ataque</strong> que descubrir y <strong>detectar la enumeración masiva</strong>.</p>
+</blockquote>
+<hr>
+<h2 id="114-grupos">11.4 Grupos</h2>
+<h3 id="tipos-y-ambitos">Tipos y ámbitos</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Ámbito</th>
+<th>Puede contener</th>
+<th>Se usa para dar permisos en</th>
+<th>Comentario</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Local de dominio</strong></td>
+<td>Usuarios/grupos de cualquier dominio del bosque y de confianzas</td>
+<td>Recursos de su dominio</td>
+<td>Para asignar permisos a recursos</td>
+</tr>
+<tr>
+<td><strong>Global</strong></td>
+<td>Usuarios/grupos del mismo dominio</td>
+<td>Cualquier dominio del bosque</td>
+<td>Para agrupar personas (por departamento)</td>
+</tr>
+<tr>
+<td><strong>Universal</strong></td>
+<td>Usuarios/grupos de cualquier dominio del bosque</td>
+<td>Cualquier dominio del bosque</td>
+<td>Se replican en el catálogo global</td>
+</tr>
+</tbody></table></div>
+<p>Estrategia clásica <strong>AGDLP</strong>: cuentas (<strong>A</strong>) → grupos <strong>G</strong>lobales (por función) → grupos <strong>D</strong>omain <strong>L</strong>ocal (por recurso) → <strong>P</strong>ermisos.</p>
+<h3 id="grupos-privilegiados-que-debes-vigilar-siempre">Grupos privilegiados que debes vigilar SIEMPRE</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th>RID / SID</th>
+<th>Poder</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Enterprise Admins</strong></td>
+<td><code>-519</code> (dominio raíz)</td>
+<td>Control de <strong>todo el bosque</strong></td>
+</tr>
+<tr>
+<td><strong>Domain Admins</strong></td>
+<td><code>-512</code></td>
+<td>Control total del dominio</td>
+</tr>
+<tr>
+<td><strong>Schema Admins</strong></td>
+<td><code>-518</code></td>
+<td>Modificar el esquema</td>
+</tr>
+<tr>
+<td><strong>Administrators</strong> (integrado del dominio)</td>
+<td><code>S-1-5-32-544</code></td>
+<td>Control total de los DC</td>
+</tr>
+<tr>
+<td><strong>Account Operators</strong></td>
+<td><code>S-1-5-32-548</code></td>
+<td>Crear/modificar la mayoría de cuentas → escalada</td>
+</tr>
+<tr>
+<td><strong>Server Operators</strong></td>
+<td><code>S-1-5-32-549</code></td>
+<td>Administrar DC (servicios, inicio de sesión) → escalada</td>
+</tr>
+<tr>
+<td><strong>Backup Operators</strong></td>
+<td><code>S-1-5-32-551</code></td>
+<td>Copiar cualquier fichero de los DC (incluido <code>ntds.dit</code>) → escalada</td>
+</tr>
+<tr>
+<td><strong>Print Operators</strong></td>
+<td><code>S-1-5-32-550</code></td>
+<td>Cargar drivers en DC → escalada</td>
+</tr>
+<tr>
+<td><strong>DnsAdmins</strong></td>
+<td>variable</td>
+<td>Cargar una DLL en el servicio DNS del DC (corregido parcialmente, pero sigue siendo sensible)</td>
+</tr>
+<tr>
+<td><strong>Group Policy Creator Owners</strong></td>
+<td><code>-520</code></td>
+<td>Crear GPO</td>
+</tr>
+<tr>
+<td><strong>Cert Publishers</strong>, administradores de <strong>AD CS</strong></td>
+<td></td>
+<td>Emisión de certificados → escalada</td>
+</tr>
+<tr>
+<td><strong>Key Admins / Enterprise Key Admins</strong></td>
+<td></td>
+<td>Gestionar <code>msDS-KeyCredentialLink</code> (<em>Shadow Credentials</em>)</td>
+</tr>
+<tr>
+<td><strong>Protected Users</strong></td>
+<td><code>-525</code></td>
+<td>(No otorga poder: <strong>protege</strong> a sus miembros)</td>
+</tr>
+</tbody></table></div>
+<blockquote class="clave">
+<p>📌 <strong>Clave — AdminSDHolder y SDProp.</strong> Los grupos protegidos y sus miembros reciben cada 60 minutos la ACL del objeto <code>CN=AdminSDHolder,CN=System,DC=…</code> (proceso <strong>SDProp</strong>), y se les marca <code>adminCount=1</code>. Si un atacante modifica la ACL de <strong>AdminSDHolder</strong>, su permiso se propagará automáticamente a todos los administradores: es una técnica de persistencia clásica. Vigila los cambios en ese objeto (evento 5136).</p>
+</blockquote>
+<pre><code class="hljs lang-powershell"><span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Get-ADGroupMember</span> <span class="hljs-string">&quot;Domain Admins&quot;</span> <span class="hljs-literal">-Recursive</span> | <span class="hljs-built_in">Select</span> Name, SamAccountName
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Get-ADUser</span> <span class="hljs-literal">-Filter</span> {adminCount <span class="hljs-operator">-eq</span> <span class="hljs-number">1</span>} <span class="hljs-literal">-Properties</span> adminCount, memberOf | <span class="hljs-built_in">Select</span> SamAccountName</code></pre>
+<hr>
+<h2 id="115-autenticacion-ntlm">11.5 Autenticación: NTLM</h2>
+<p><strong>NTLM</strong> es el protocolo de autenticación antiguo de Windows, basado en <strong>desafío-respuesta</strong>. Se sigue usando cuando no se puede usar Kerberos (acceso por IP en vez de por nombre, equipos fuera del dominio, aplicaciones antiguas).</p>
+<pre class="mermaid">sequenceDiagram
+    participant C as Cliente (agarcia)
+    participant S as Servidor (SRV-FILE)
+    participant DC as Controlador de dominio
+    C-&gt;&gt;S: 1. NEGOTIATE (quiero autenticarme)
+    S-&gt;&gt;C: 2. CHALLENGE (número aleatorio de 8 bytes)
+    Note over C: Calcula la respuesta usando&lt;br/&gt;el HASH NT de su contraseña
+    C-&gt;&gt;S: 3. AUTHENTICATE (usuario + respuesta NTLMv2)
+    S-&gt;&gt;DC: 4. ¿Es válida esta respuesta? (Netlogon)
+    DC--&gt;&gt;S: 5. Sí / No  (evento 4776 en el DC)
+    S--&gt;&gt;C: Acceso concedido (4624, paquete NTLM)</pre>
+<p>Problemas de NTLM:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Ataque</th>
+<th>Mitigación</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Basta el <strong>hash NT</strong> para autenticarse (no hace falta la contraseña)</td>
+<td><strong>Pass-the-Hash</strong> (T1550.002)</td>
+<td>LAPS, Credential Guard, Protected Users, tiering</td>
+</tr>
+<tr>
+<td>No autentica al servidor ni protege la sesión por defecto</td>
+<td><strong>NTLM Relay</strong> (reenviar la autenticación a otro servidor)</td>
+<td>Firma SMB/LDAP, EPA/channel binding, deshabilitar NTLM</td>
+</tr>
+<tr>
+<td>NTLMv1/LM débiles</td>
+<td>Crackeo trivial</td>
+<td>Nivel de autenticación LAN Manager = 5</td>
+</tr>
+<tr>
+<td>Respuestas NTLMv2 capturables (Responder)</td>
+<td>Crackeo offline</td>
+<td>Contraseñas largas, deshabilitar LLMNR/NBT-NS</td>
+</tr>
+</tbody></table></div>
+<blockquote class="clave">
+<p>📌 Microsoft anunció la <strong>retirada progresiva de NTLM</strong> en favor de Kerberos (con nuevas funciones como <em>IAKerb</em> y <em>Local KDC</em>). La tarea del defensor hoy: <strong>auditar el uso de NTLM</strong> (eventos 8001–8004 en <em>Microsoft-Windows-NTLM/Operational</em>, 4776 y 4624 con paquete NTLM) y reducirlo por fases.</p>
+</blockquote>
+<hr>
+<h2 id="116-autenticacion-kerberos-paso-a-paso">11.6 Autenticación: Kerberos paso a paso</h2>
+<p><strong>Kerberos</strong> (nombre del perro de tres cabezas que guarda el Hades) es el protocolo de autenticación por defecto en AD. Se basa en <strong>tickets</strong> emitidos por un tercero de confianza, el <strong>KDC</strong> (<em>Key Distribution Center</em>), que vive en cada DC.</p>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía del parque de atracciones.</strong></p>
+<ol>
+<li>En la <strong>taquilla</strong> (AS, <em>Authentication Service</em>) enseñas tu DNI y te dan una <strong>pulsera</strong> (el <strong>TGT</strong>, <em>Ticket Granting Ticket</em>) válida para todo el día (10 h por defecto).</li>
+<li>Para cada atracción, vas a una <strong>máquina expendedora</strong> (TGS, <em>Ticket Granting Service</em>) y, mostrando tu pulsera, obtienes una <strong>entrada concreta</strong> para esa atracción (el <strong>ticket de servicio</strong>, TGS/ST).</li>
+<li>En la <strong>atracción</strong> (el servidor) enseñas la entrada; el operario comprueba que es auténtica (está sellada con un sello que solo él y la taquilla conocen) y te deja pasar.</li>
+</ol>
+<p>Nunca vuelves a enseñar el DNI (tu contraseña) en cada atracción.</p>
+</blockquote>
+<figure><img src="img/kerberos-flujo.svg" alt="Kerberos paso a paso" loading="lazy"><figcaption class="pie">Kerberos paso a paso</figcaption></figure>
+<pre class="mermaid">sequenceDiagram
+    participant U as 👤 Usuario (WS01)
+    participant KDC as 🏛️ KDC en el DC&lt;br/&gt;(AS + TGS, cuenta krbtgt)
+    participant S as 🖥️ Servicio&lt;br/&gt;(cifs/srv-file01)
+    U-&gt;&gt;KDC: 1. AS-REQ: soy agarcia + marca de tiempo cifrada&lt;br/&gt;con MI clave (preautenticación)
+    KDC--&gt;&gt;U: 2. AS-REP: TGT (cifrado con la clave de krbtgt)&lt;br/&gt;+ clave de sesión     [evento 4768]
+    U-&gt;&gt;KDC: 3. TGS-REQ: presento el TGT, quiero cifs/srv-file01
+    KDC--&gt;&gt;U: 4. TGS-REP: ticket de servicio cifrado con la clave&lt;br/&gt;de la CUENTA DEL SERVICIO   [evento 4769]
+    U-&gt;&gt;S: 5. AP-REQ: presento el ticket de servicio
+    S--&gt;&gt;U: 6. (Opcional) AP-REP: autenticación mutua
+    Note over S: El servicio descifra el ticket con su propia clave,&lt;br/&gt;lee el PAC (grupos del usuario) y decide el acceso</pre>
+<p>Piezas clave:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Qué es</th>
+<th>Por qué importa para la seguridad</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>krbtgt</strong></td>
+<td>Cuenta especial cuyo hash cifra y firma <strong>todos los TGT</strong></td>
+<td>Si se roba su hash → <strong>Golden Ticket</strong>: TGT falsos para cualquier usuario durante años</td>
+</tr>
+<tr>
+<td><strong>TGT</strong></td>
+<td>«Pulsera» del usuario</td>
+<td>Robo de TGT de la memoria → <strong>Pass-the-Ticket</strong></td>
+</tr>
+<tr>
+<td><strong>Ticket de servicio (ST/TGS)</strong></td>
+<td>Cifrado con la clave de la <strong>cuenta que ejecuta el servicio</strong></td>
+<td>Si esa cuenta es de usuario con contraseña débil → <strong>Kerberoasting</strong> (crackeo offline). Si se roba el hash de la cuenta de servicio → <strong>Silver Ticket</strong></td>
+</tr>
+<tr>
+<td><strong>Preautenticación</strong></td>
+<td>El usuario demuestra conocer su clave antes de recibir el TGT</td>
+<td>Si se desactiva (<code>DONT_REQ_PREAUTH</code>) → <strong>AS-REP Roasting</strong></td>
+</tr>
+<tr>
+<td><strong>PAC</strong> (<em>Privilege Attribute Certificate</em>)</td>
+<td>Lista de grupos del usuario dentro del ticket, firmada</td>
+<td>Ataques de manipulación del PAC (MS14-068, noPac)</td>
+</tr>
+<tr>
+<td><strong>SPN</strong></td>
+<td>Identificador del servicio (<code>MSSQLSvc/srv-sql01:1433</code>)</td>
+<td>Permite localizar cuentas de servicio</td>
+</tr>
+<tr>
+<td><strong>Tipos de cifrado</strong></td>
+<td>AES256/AES128 (moderno), <strong>RC4-HMAC</strong> (antiguo, usa el hash NT), DES (obsoleto)</td>
+<td>RC4 facilita el crackeo y el <em>overpass-the-hash</em>; Microsoft está retirando RC4 por defecto. En el 4769, <code>Ticket Encryption Type 0x17</code> = RC4</td>
+</tr>
+<tr>
+<td><strong>Delegación</strong></td>
+<td>Permitir que un servicio actúe en nombre del usuario ante otro servicio</td>
+<td><strong>Sin restricciones</strong> = peligrosísima (cap. 12)</td>
+</tr>
+</tbody></table></div>
+<blockquote class="deteccion">
+<p>🔍 <strong>Detección.</strong> Kerberos deja huella en los DC: <strong>4768</strong> (TGT), <strong>4769</strong> (ticket de servicio), <strong>4771</strong> (preautenticación fallida), <strong>4770</strong> (renovación). La mayoría de los ataques de Kerberos del capítulo 12 se detectan analizando estos eventos (tipos de cifrado, volúmenes anómalos, cuentas sin preautenticación, tickets de cuentas inexistentes…).</p>
+</blockquote>
+<hr>
+<h2 id="117-directivas-de-grupo-gpo">11.7 Directivas de grupo (GPO)</h2>
+<p>Una <strong>GPO</strong> es un conjunto de configuraciones que se aplica a equipos y/o usuarios de las OU (o sitios, o dominio) a las que se <strong>vincula</strong>. Se guardan en dos sitios: en el directorio (objeto <code>groupPolicyContainer</code>) y en la carpeta compartida <strong>SYSVOL</strong> (<code>\\empresa.local\SYSVOL\empresa.local\Policies\{GUID}</code>), que se replica entre los DC.</p>
+<h3 id="orden-de-aplicacion-lsdou">Orden de aplicación: <strong>LSDOU</strong></h3>
+<ol>
+<li><strong>L</strong>ocal (política local del equipo)</li>
+<li><strong>S</strong>itio</li>
+<li><strong>D</strong>ominio</li>
+<li><strong>OU</strong> (de la más alta a la más profunda)</li>
+</ol>
+<p>La <strong>última en aplicarse gana</strong> en caso de conflicto, salvo que una GPO superior esté marcada como <strong>Exigida</strong> (<em>Enforced</em>) o una OU tenga <strong>Bloquear herencia</strong>. El <strong>filtrado de seguridad</strong> (quién tiene permiso de «Aplicar directiva») y los <strong>filtros WMI</strong> permiten afinar.</p>
+<pre><code class="hljs lang-powershell"><span class="hljs-built_in">PS</span> C:\&gt; gpupdate /force
+<span class="hljs-built_in">PS</span> C:\&gt; gpresult /<span class="hljs-built_in">r</span>                    <span class="hljs-comment"># resumen de GPO aplicadas</span>
+<span class="hljs-built_in">PS</span> C:\&gt; gpresult /<span class="hljs-built_in">h</span> C:\gp.html /f      <span class="hljs-comment"># informe completo</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Get-GPO</span> <span class="hljs-literal">-All</span> | <span class="hljs-built_in">Select</span> DisplayName, ModificationTime | <span class="hljs-built_in">Sort</span> ModificationTime <span class="hljs-literal">-Descending</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Get-GPOReport</span> <span class="hljs-literal">-Name</span> <span class="hljs-string">&quot;Bastionado - Estaciones&quot;</span> <span class="hljs-literal">-ReportType</span> Html <span class="hljs-literal">-Path</span> C:\gpo.html</code></pre>
+<h3 id="por-que-las-gpo-son-un-arma-de-doble-filo">Por qué las GPO son un arma de doble filo</h3>
+<ul>
+<li>Quien pueda <strong>editar una GPO</strong> vinculada a una OU con equipos puede <strong>ejecutar código en todos esos equipos</strong> (tareas programadas inmediatas, scripts de inicio, software). Es una técnica de despliegue de ransomware habitual (T1484.001).</li>
+<li>Las <strong>Preferencias de directiva de grupo</strong> antiguas permitían guardar contraseñas en SYSVOL cifradas con una clave <strong>pública</strong> de Microsoft (<code>cpassword</code>, MS14-025). Aún aparecen en auditorías:<pre><code class="hljs lang-powershell"><span class="hljs-built_in">PS</span> C:\&gt; findstr /S /I cpassword \\empresa.local\SYSVOL\*.xml</code></pre>
+</li>
+<li>Los scripts de inicio de sesión en SYSVOL a veces contienen <strong>credenciales en claro</strong>.</li>
+</ul>
+<blockquote class="deteccion">
+<p>🔍 <strong>Detección.</strong> Cambios en GPO: evento <strong>5136</strong> (modificación de objeto de directorio) sobre <code>groupPolicyContainer</code>, y monitorización de cambios de ficheros en SYSVOL. Revisa quién tiene permisos de edición sobre cada GPO.</p>
+</blockquote>
+<hr>
+<h2 id="118-permisos-en-ad-acl-y-delegacion-de-administracion">11.8 Permisos en AD (ACL) y delegación de administración</h2>
+<p>Cada objeto de AD tiene un <strong>descriptor de seguridad</strong> con una <strong>DACL</strong> (quién puede hacer qué) y una <strong>SACL</strong> (qué se audita). Permisos especialmente peligrosos si los tiene quien no debe:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Permiso</th>
+<th>Sobre</th>
+<th>Permite</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>GenericAll</strong></td>
+<td>Usuario / grupo / equipo / GPO / dominio</td>
+<td>Control total</td>
+</tr>
+<tr>
+<td><strong>GenericWrite / WriteProperty</strong></td>
+<td>Usuario</td>
+<td>Cambiar atributos: añadir un SPN (→ Kerberoasting dirigido), <code>msDS-KeyCredentialLink</code> (Shadow Credentials), script de inicio</td>
+</tr>
+<tr>
+<td><strong>WriteDacl</strong></td>
+<td>Cualquiera</td>
+<td>Modificar los permisos → darse control total</td>
+</tr>
+<tr>
+<td><strong>WriteOwner</strong></td>
+<td>Cualquiera</td>
+<td>Tomar posesión → modificar permisos</td>
+</tr>
+<tr>
+<td><strong>ForceChangePassword</strong> (<em>User-Force-Change-Password</em>)</td>
+<td>Usuario</td>
+<td>Cambiar su contraseña sin saber la actual</td>
+</tr>
+<tr>
+<td><strong>AddMember</strong> / <em>Self</em> (<em>Self-Membership</em>)</td>
+<td>Grupo</td>
+<td>Añadirse a un grupo</td>
+</tr>
+<tr>
+<td><strong>DS-Replication-Get-Changes</strong> + <strong>Get-Changes-All</strong></td>
+<td>Dominio</td>
+<td><strong>DCSync</strong>: pedir a un DC los hashes de cualquier cuenta</td>
+</tr>
+<tr>
+<td><strong>AllExtendedRights</strong></td>
+<td>Usuario / dominio</td>
+<td>Incluye cambiar contraseña, DCSync en el dominio…</td>
+</tr>
+<tr>
+<td>Leer <code>ms-Mcs-AdmPwd</code> / <code>msLAPS-Password</code></td>
+<td>Equipo</td>
+<td>Leer la contraseña LAPS</td>
+</tr>
+</tbody></table></div>
+<p>Estos permisos se encadenan en <strong>caminos de ataque</strong> (<em>attack paths</em>): «el usuario A es miembro del grupo B, que tiene GenericWrite sobre el usuario C, que es administrador local del servidor D, donde hay una sesión de un Domain Admin». <strong>BloodHound</strong> (versión Community Edition, de SpecterOps) los representa como un grafo y es usado tanto por atacantes como por <strong>defensores</strong> para <strong>eliminar esos caminos</strong> antes de que nadie los aproveche (cap. 12).</p>
+<h3 id="delegacion-de-la-administracion">Delegación de la administración</h3>
+<p>Lo correcto es <strong>delegar</strong> tareas concretas (p. ej., «el grupo Soporte puede resetear contraseñas de usuarios de la OU Usuarios») con el <em>Asistente para delegación de control</em>, en lugar de hacer a todo el mundo Domain Admin. Y <strong>revisar periódicamente</strong> las delegaciones.</p>
+<pre><code class="hljs lang-powershell"><span class="hljs-comment"># Quién tiene permisos sobre un objeto (ejemplo: la OU de usuarios)</span>
+<span class="hljs-built_in">PS</span> C:\&gt; (<span class="hljs-built_in">Get-Acl</span> <span class="hljs-string">&quot;AD:OU=Usuarios,DC=empresa,DC=local&quot;</span>).Access |
+          <span class="hljs-built_in">Where-Object</span> { <span class="hljs-variable">$_</span>.IdentityReference <span class="hljs-operator">-notmatch</span> <span class="hljs-string">&#x27;NT AUTHORITY|BUILTIN|Domain Admins|Enterprise Admins|SYSTEM&#x27;</span> } |
+          <span class="hljs-built_in">Select</span> IdentityReference, ActiveDirectoryRights, ObjectType, IsInherited</code></pre>
+<hr>
+<h2 id="119-el-modelo-de-niveles-tiering-y-el-acceso-privilegiado">11.9 El modelo de niveles (tiering) y el acceso privilegiado</h2>
+<p>Uno de los principios más importantes de la seguridad de AD: <strong>las credenciales de alto privilegio nunca deben exponerse en equipos de menor nivel de confianza</strong>.</p>
+<figure><img src="img/ad-tiering.svg" alt="Modelo de niveles de Active Directory" loading="lazy"><figcaption class="pie">Modelo de niveles de Active Directory</figcaption></figure>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Contiene</th>
+<th>Administrado desde</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Tier 0</strong></td>
+<td>Lo que controla la identidad: <strong>DC</strong>, AD CS, AD FS, Entra Connect, servidores de gestión de identidades, sus backups, sus hipervisores, cuentas Domain/Enterprise Admins</td>
+<td><strong>Solo</strong> desde estaciones de acceso privilegiado (<strong>PAW</strong>) Tier 0</td>
+</tr>
+<tr>
+<td><strong>Tier 1</strong></td>
+<td>Servidores y aplicaciones empresariales</td>
+<td>Desde PAW/servidores de salto Tier 1, con cuentas Tier 1</td>
+</tr>
+<tr>
+<td><strong>Tier 2</strong></td>
+<td>Estaciones de trabajo y dispositivos de usuario</td>
+<td>Con cuentas Tier 2 (soporte)</td>
+</tr>
+</tbody></table></div>
+<p>Reglas:</p>
+<ol>
+<li><strong>Una persona = varias cuentas</strong>: <code>agarcia</code> (correo, navegación), <code>adm-t2-agarcia</code> (soporte de PCs), <code>adm-t1-agarcia</code> (servidores), <code>adm-t0-agarcia</code> (solo si es imprescindible).</li>
+<li><strong>Nunca</strong> iniciar sesión con una cuenta de nivel superior en un equipo de nivel inferior (un Domain Admin <strong>jamás</strong> entra por RDP al PC de un usuario: su credencial quedaría en la memoria de ese PC).</li>
+<li>Se impone técnicamente con GPO de <strong>derechos de inicio de sesión denegados</strong>, <strong>Authentication Policies and Silos</strong>, y <strong>Protected Users</strong>.</li>
+<li>Las cuentas Tier 0 deberían ser <strong>pocas</strong> (idealmente &lt; 5), sin buzón de correo, con MFA y con acceso <em>just-in-time</em>.</li>
+</ol>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía.</strong> El director del banco no abre la cámara acorazada desde el cajero automático de la calle. Si el cajero está manipulado (PC comprometido), le roban la llave maestra. Por eso cada llave solo se usa en su sala.</p>
+</blockquote>
+<p>Microsoft ha evolucionado este modelo a la <strong>Enterprise Access Model</strong> (planos de control, gestión, datos/carga de trabajo, y acceso de usuarios y aplicaciones), que integra la nube (Entra ID) — lo veremos en los capítulos 20 y 33 — pero los principios son los mismos.</p>
+<hr>
+<h2 id="1110-administrar-y-auditar-ad-con-powershell">11.10 Administrar y auditar AD con PowerShell</h2>
+<pre><code class="hljs lang-powershell"><span class="hljs-built_in">Import-Module</span> ActiveDirectory
+
+<span class="hljs-comment"># Inventario</span>
+<span class="hljs-built_in">Get-ADDomain</span> | <span class="hljs-built_in">Select</span> DNSRoot, NetBIOSName, DomainMode, PDCEmulator
+<span class="hljs-built_in">Get-ADForest</span> | <span class="hljs-built_in">Select</span> Name, ForestMode, Domains, GlobalCatalogs
+(<span class="hljs-built_in">Get-ADUser</span> <span class="hljs-literal">-Filter</span> *).Count; (<span class="hljs-built_in">Get-ADComputer</span> <span class="hljs-literal">-Filter</span> *).Count
+
+<span class="hljs-comment"># Cuentas habilitadas que no inician sesión hace más de 90 días</span>
+<span class="hljs-variable">$limite</span> = (<span class="hljs-built_in">Get-Date</span>).AddDays(<span class="hljs-literal">-90</span>)
+<span class="hljs-built_in">Get-ADUser</span> <span class="hljs-literal">-Filter</span> {Enabled <span class="hljs-operator">-eq</span> <span class="hljs-variable">$true</span> <span class="hljs-operator">-and</span> LastLogonTimestamp <span class="hljs-operator">-lt</span> <span class="hljs-variable">$limite</span>} <span class="hljs-literal">-Properties</span> LastLogonTimestamp |
+  <span class="hljs-built_in">Select</span> SamAccountName, <span class="hljs-selector-tag">@</span>{n=<span class="hljs-string">&#x27;UltimoLogon&#x27;</span>;e={[<span class="hljs-built_in">DateTime</span>]::FromFileTime(<span class="hljs-variable">$_</span>.LastLogonTimestamp)}}
+
+<span class="hljs-comment"># Contraseñas que nunca caducan / no requeridas / sin preautenticación Kerberos</span>
+<span class="hljs-built_in">Get-ADUser</span> <span class="hljs-literal">-Filter</span> {PasswordNeverExpires <span class="hljs-operator">-eq</span> <span class="hljs-variable">$true</span> <span class="hljs-operator">-and</span> Enabled <span class="hljs-operator">-eq</span> <span class="hljs-variable">$true</span>} | <span class="hljs-built_in">Select</span> SamAccountName
+<span class="hljs-built_in">Get-ADUser</span> <span class="hljs-literal">-Filter</span> {PasswordNotRequired <span class="hljs-operator">-eq</span> <span class="hljs-variable">$true</span>} | <span class="hljs-built_in">Select</span> SamAccountName
+<span class="hljs-built_in">Get-ADUser</span> <span class="hljs-literal">-Filter</span> {DoesNotRequirePreAuth <span class="hljs-operator">-eq</span> <span class="hljs-variable">$true</span>} | <span class="hljs-built_in">Select</span> SamAccountName
+
+<span class="hljs-comment"># Cuentas de usuario con SPN (candidatas a Kerberoasting)</span>
+<span class="hljs-built_in">Get-ADUser</span> <span class="hljs-literal">-Filter</span> {ServicePrincipalName <span class="hljs-operator">-like</span> <span class="hljs-string">&quot;*&quot;</span>} <span class="hljs-literal">-Properties</span> ServicePrincipalName, PasswordLastSet |
+  <span class="hljs-built_in">Select</span> SamAccountName, PasswordLastSet, ServicePrincipalName
+
+<span class="hljs-comment"># Equipos y cuentas con delegación sin restricciones (excluidos los DC)</span>
+<span class="hljs-built_in">Get-ADComputer</span> <span class="hljs-literal">-Filter</span> {TrustedForDelegation <span class="hljs-operator">-eq</span> <span class="hljs-variable">$true</span> <span class="hljs-operator">-and</span> PrimaryGroupID <span class="hljs-operator">-ne</span> <span class="hljs-number">516</span>} | <span class="hljs-built_in">Select</span> Name
+<span class="hljs-built_in">Get-ADUser</span> <span class="hljs-literal">-Filter</span> {TrustedForDelegation <span class="hljs-operator">-eq</span> <span class="hljs-variable">$true</span>} | <span class="hljs-built_in">Select</span> SamAccountName
+
+<span class="hljs-comment"># Contraseñas en el campo descripción (¡ocurre!)</span>
+<span class="hljs-built_in">Get-ADUser</span> <span class="hljs-literal">-Filter</span> * <span class="hljs-literal">-Properties</span> Description | <span class="hljs-built_in">Where-Object</span> Description <span class="hljs-operator">-match</span> <span class="hljs-string">&#x27;pass|contrase|pwd|clave&#x27;</span> |
+  <span class="hljs-built_in">Select</span> SamAccountName, Description
+
+<span class="hljs-comment"># Sistemas operativos sin soporte</span>
+<span class="hljs-built_in">Get-ADComputer</span> <span class="hljs-literal">-Filter</span> * <span class="hljs-literal">-Properties</span> OperatingSystem |
+  <span class="hljs-built_in">Group-Object</span> OperatingSystem | <span class="hljs-built_in">Sort</span> Count <span class="hljs-literal">-Descending</span> | <span class="hljs-built_in">Select</span> Count, Name
+
+<span class="hljs-comment"># Confianzas</span>
+<span class="hljs-built_in">Get-ADTrust</span> <span class="hljs-literal">-Filter</span> * | <span class="hljs-built_in">Select</span> Name, Direction, TrustType, SIDFilteringQuarantined, SelectiveAuthentication
+
+<span class="hljs-comment"># Política de contraseñas del dominio y políticas granulares (PSO)</span>
+<span class="hljs-built_in">Get-ADDefaultDomainPasswordPolicy</span>
+<span class="hljs-built_in">Get-ADFineGrainedPasswordPolicy</span> <span class="hljs-literal">-Filter</span> *</code></pre>
+<figure><img src="capturas/ps-auditoria-ad.svg" alt="Auditoría rápida de AD con PowerShell" loading="lazy"><figcaption class="pie">Auditoría rápida de AD con PowerShell</figcaption></figure>
+<h3 id="herramientas-de-auditoria-de-ad-defensivas">Herramientas de auditoría de AD (defensivas)</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Qué hace</th>
+<th>Licencia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>PingCastle</strong></td>
+<td>Puntuación de riesgo del dominio con informe HTML muy didáctico</td>
+<td>Gratuita para uso interno (con condiciones)</td>
+</tr>
+<tr>
+<td><strong>Purple Knight</strong> (Semperis)</td>
+<td>Evaluación de indicadores de exposición y compromiso de AD y Entra ID</td>
+<td>Gratuita</td>
+</tr>
+<tr>
+<td><strong>BloodHound CE</strong></td>
+<td>Grafo de caminos de ataque</td>
+<td>Open source</td>
+</tr>
+<tr>
+<td><strong>Forest Druid</strong> (Semperis)</td>
+<td>Caminos hacia Tier 0 desde el punto de vista defensivo</td>
+<td>Gratuita</td>
+</tr>
+<tr>
+<td><strong>ADRecon</strong></td>
+<td>Informe Excel completo del dominio</td>
+<td>Open source</td>
+</tr>
+<tr>
+<td><strong>Microsoft Defender for Identity</strong> (MDI)</td>
+<td>Sensores en los DC que <strong>detectan ataques</strong> a AD en tiempo real y muestran posturas de seguridad</td>
+<td>Comercial (M365 E5)</td>
+</tr>
+</tbody></table></div>
+<h2 id="1111-practica-integrada">11.11 Práctica integrada</h2>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 11.1 — Radiografía de tu dominio.</strong></p>
+<ol>
+<li>En DC01, ejecuta todos los comandos de la sección 11.10 y anota los hallazgos (¿aparece <code>svc_sql</code> con SPN y contraseña antigua?).</li>
+<li>Descarga <strong>PingCastle</strong> y ejecuta <code>PingCastle.exe --healthcheck --server empresa.local</code>. Abre el informe HTML: ¿qué puntuación obtienes? ¿Cuáles son las 5 reglas con más puntos?</li>
+<li>Corrige al menos tres hallazgos y vuelve a ejecutarlo.</li>
+</ol>
+</blockquote>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 11.2 — Ver Kerberos en acción.</strong></p>
+<ol>
+<li>En WS01, como <code>agarcia</code>, ejecuta <code>klist purge</code> y luego accede a <code>\\DC01\SYSVOL</code>.</li>
+<li>Ejecuta <code>klist</code>: verás el <strong>TGT</strong> (<code>krbtgt/EMPRESA.LOCAL</code>) y un ticket de servicio <code>cifs/DC01.empresa.local</code>. Fíjate en el tipo de cifrado.</li>
+<li>En DC01, busca los eventos <strong>4768</strong> y <strong>4769</strong> de <code>agarcia</code> en ese minuto.</li>
+</ol>
+</blockquote>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>AD DS es el sistema de identidad de la red corporativa: quien lo controla, controla la empresa.</li>
+<li><strong>El bosque es el límite de seguridad</strong>; las OU sirven para organizar, aplicar GPO y delegar.</li>
+<li>Los <strong>DC</strong> y <code>ntds.dit</code> contienen todas las credenciales: son <strong>Tier 0</strong>.</li>
+<li><strong>NTLM</strong> (desafío-respuesta; pass-the-hash y relay) frente a <strong>Kerberos</strong> (TGT, ticket de servicio, krbtgt, SPN, PAC, preautenticación).</li>
+<li>Las <strong>GPO</strong> se aplican en orden LSDOU; quien edita una GPO puede ejecutar código en todos los equipos afectados.</li>
+<li>Los <strong>permisos de AD (ACL)</strong> forman caminos de ataque; <strong>BloodHound</strong> los visualiza, <strong>PingCastle</strong> puntúa el riesgo.</li>
+<li><strong>Tiering</strong>: las credenciales de nivel superior nunca se usan en equipos de nivel inferior.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Por qué se dice que el bosque, y no el dominio, es el límite de seguridad?</li>
+<li>¿Qué contiene <code>ntds.dit</code> y qué más necesita un atacante para extraer los hashes?</li>
+<li>Explica con la analogía del parque de atracciones qué es el TGT y el ticket de servicio.</li>
+<li>¿Con qué clave está cifrado un ticket de servicio? ¿Qué ataque se deriva de ello?</li>
+<li>¿Qué es AdminSDHolder y por qué hay que vigilarlo?</li>
+<li>¿Qué permisos de AD permiten un DCSync?</li>
+<li>¿Por qué un Domain Admin no debe iniciar sesión en el PC de un usuario?</li>
+</ol>
+<details>
+<summary><strong>Soluciones</strong></summary><ol>
+<li>Porque los dominios de un bosque confían entre sí de forma transitiva y comparten esquema, configuración y catálogo global; un administrador de un dominio puede escalar a todo el bosque (por ejemplo, abusando de SID History o de la partición de configuración).</li>
+<li>Los objetos del dominio, incluidos los hashes de contraseñas; se necesita además la clave de arranque del registro <strong>SYSTEM</strong> del DC para descifrarlos.</li>
+<li>El TGT es la pulsera que te da la taquilla tras enseñar el DNI y te permite pedir entradas; el ticket de servicio es la entrada concreta para una atracción.</li>
+<li>Con la clave de la <strong>cuenta que ejecuta el servicio</strong> (la del SPN). Si es una cuenta de usuario con contraseña débil, cualquier usuario puede pedir el ticket y crackearlo offline: <strong>Kerberoasting</strong>.</li>
+<li>Es el objeto cuya ACL se copia cada hora a todas las cuentas y grupos protegidos; si un atacante la modifica, obtiene persistencia sobre todos los administradores.</li>
+<li><em>Replicating Directory Changes</em> y <em>Replicating Directory Changes All</em> (y <em>In Filtered Set</em>) sobre el objeto del dominio.</li>
+<li>Porque su credencial (hash, tickets) queda en la memoria de ese PC; si está comprometido, el atacante la roba y obtiene el control del dominio.</li>
+</ol>
+</details><h2 id="referencias">Referencias</h2>
+<ul>
+<li>Microsoft Learn, <em>Active Directory Domain Services overview</em>; <em>Securing privileged access</em>; <em>Enterprise access model</em>.</li>
+<li>Sean Metcalf, <em>ADSecurity.org</em> (referencia esencial de seguridad de AD).</li>
+<li>SpecterOps, <em>BloodHound CE</em>; <em>An ACE Up the Sleeve</em> (Will Schroeder y Andy Robbins).</li>
+<li>PingCastle: <a href="https://www.pingcastle.com">https://www.pingcastle.com</a> · Purple Knight: <a href="https://www.semperis.com/purple-knight/">https://www.semperis.com/purple-knight/</a></li>
+<li>RFC 4120 (Kerberos v5); MS-KILE, MS-NLMP (especificaciones de Microsoft).</li>
+<li>CCN-STIC 570 y guías de seguridad para Active Directory.</li>
+</ul>
+
+    <nav class="anterior-siguiente" aria-label="Capítulos">
+      <a href="10-bastionado-windows.html"><small>← Anterior</small>Capítulo 10. Bastionado de Windows</a>
+      <a class="sig" href="12-active-directory-ataques-defensa.html"><small>Siguiente →</small>Capítulo 12. Active Directory: ataques y defensa</a>
+    </nav>
+  </main>
+  <aside class="en-pagina" aria-label="En esta página"><h4>En esta página</h4><a href="#lo-que-aprenderas">Lo que aprenderás</a><a href="#111-conceptos-basicos">11.1 Conceptos básicos</a><a href="#112-controladores-de-dominio-y-ntdsdit">11.2 Controladores de dominio y NTDS.dit</a><a href="#113-dns-y-ldap-en-active-directory">11.3 DNS y LDAP en Active Directory</a><a href="#114-grupos">11.4 Grupos</a><a href="#115-autenticacion-ntlm">11.5 Autenticación: NTLM</a><a href="#116-autenticacion-kerberos-paso-a-paso">11.6 Autenticación: Kerberos paso a paso</a><a href="#117-directivas-de-grupo-gpo">11.7 Directivas de grupo (GPO)</a><a href="#118-permisos-en-ad-acl-y-delegacion-de-administracion">11.8 Permisos en AD (ACL) y delegación de administración</a><a href="#119-el-modelo-de-niveles-tiering-y-el-acceso-privilegiado">11.9 El modelo de niveles (tiering) y el acceso privilegiado</a><a href="#1110-administrar-y-auditar-ad-con-powershell">11.10 Administrar y auditar AD con PowerShell</a><a href="#1111-practica-integrada">11.11 Práctica integrada</a><a href="#resumen">Resumen</a><a href="#autoevaluacion">Autoevaluación</a><a href="#referencias">Referencias</a></aside>
+</div>
+
+<div class="visor" onclick="this.classList.remove('abierto')"><img alt=""></div>
+<script src="../assets/vendor/mermaid.min.js"></script>
+<script src="../assets/js/libro.js"></script>
+</body></html>

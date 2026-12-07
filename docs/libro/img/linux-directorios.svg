@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Directorios clave de Linux">
+<rect width="900" height="470" rx="16" fill="#f8fafc"/>
+<text x="450" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">El árbol de Linux visto por un defensor</text>
+<rect x="405" y="56" width="90" height="44" rx="10" fill="#0f172a"/><text x="450" y="85" text-anchor="middle" fill="#fff" font-size="22" font-weight="800" font-family="monospace">/</text><path d="M450 100 C450 125 130 120 130 150" fill="none" stroke="#94a3b8" stroke-width="2"/><path d="M450 100 C450 125 345 120 345 150" fill="none" stroke="#94a3b8" stroke-width="2"/><path d="M450 100 C450 125 560 120 560 150" fill="none" stroke="#94a3b8" stroke-width="2"/><path d="M450 100 C450 125 775 120 775 150" fill="none" stroke="#94a3b8" stroke-width="2"/>
+
+<rect x="30" y="150" width="200" height="120" rx="12" fill="#fff" stroke="#1d4ed8" stroke-width="2.5"/><rect x="30" y="150" width="200" height="40" rx="12" fill="#1d4ed8"/><rect x="30" y="178" width="200" height="12" fill="#1d4ed8"/>
+<text x="130" y="177" text-anchor="middle" fill="#fff" font-weight="800" font-family="monospace" font-size="16">/etc</text><text x="130" y="218" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">configuración</text><text x="130" y="244" text-anchor="middle" font-size="12" fill="#475569">passwd · shadow · sudoers · ssh</text>
+
+<rect x="245" y="150" width="200" height="120" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2.5"/><rect x="245" y="150" width="200" height="40" rx="12" fill="#7c3aed"/><rect x="245" y="178" width="200" height="12" fill="#7c3aed"/>
+<text x="345" y="177" text-anchor="middle" fill="#fff" font-weight="800" font-family="monospace" font-size="16">/var/log</text><text x="345" y="218" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">logs</text><text x="345" y="244" text-anchor="middle" font-size="12" fill="#475569">auth.log · syslog · audit · nginx</text>
+
+<rect x="460" y="150" width="200" height="120" rx="12" fill="#fff" stroke="#0f766e" stroke-width="2.5"/><rect x="460" y="150" width="200" height="40" rx="12" fill="#0f766e"/><rect x="460" y="178" width="200" height="12" fill="#0f766e"/>
+<text x="560" y="177" text-anchor="middle" fill="#fff" font-weight="800" font-family="monospace" font-size="16">/home · /root</text><text x="560" y="218" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">usuarios</text><text x="560" y="244" text-anchor="middle" font-size="12" fill="#475569">.bash_history · .ssh · .bashrc</text>
+
+<rect x="675" y="150" width="200" height="120" rx="12" fill="#fff" stroke="#b91c1c" stroke-width="2.5"/><rect x="675" y="150" width="200" height="40" rx="12" fill="#b91c1c"/><rect x="675" y="178" width="200" height="12" fill="#b91c1c"/>
+<text x="775" y="177" text-anchor="middle" fill="#fff" font-weight="800" font-family="monospace" font-size="16">/tmp · /dev/shm</text><text x="775" y="218" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">temporales</text><text x="775" y="244" text-anchor="middle" font-size="12" fill="#475569">¡malware! escribible por todos</text>
+
+<rect x="30" y="300" width="200" height="120" rx="12" fill="#fff" stroke="#ea580c" stroke-width="2.5"/><rect x="30" y="300" width="200" height="40" rx="12" fill="#ea580c"/><rect x="30" y="328" width="200" height="12" fill="#ea580c"/>
+<text x="130" y="327" text-anchor="middle" fill="#fff" font-weight="800" font-family="monospace" font-size="16">/proc</text><text x="130" y="368" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">procesos (virtual)</text><text x="130" y="394" text-anchor="middle" font-size="12" fill="#475569">exe · cmdline · fd · environ</text>
+
+<rect x="245" y="300" width="200" height="120" rx="12" fill="#fff" stroke="#334155" stroke-width="2.5"/><rect x="245" y="300" width="200" height="40" rx="12" fill="#334155"/><rect x="245" y="328" width="200" height="12" fill="#334155"/>
+<text x="345" y="327" text-anchor="middle" fill="#fff" font-weight="800" font-family="monospace" font-size="16">/usr/bin · /bin</text><text x="345" y="368" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">programas</text><text x="345" y="394" text-anchor="middle" font-size="12" fill="#475569">SUID · binarios troyanizados</text>
+
+<rect x="460" y="300" width="200" height="120" rx="12" fill="#fff" stroke="#ca8a04" stroke-width="2.5"/><rect x="460" y="300" width="200" height="40" rx="12" fill="#ca8a04"/><rect x="460" y="328" width="200" height="12" fill="#ca8a04"/>
+<text x="560" y="327" text-anchor="middle" fill="#fff" font-weight="800" font-family="monospace" font-size="16">/var/www</text><text x="560" y="368" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">webs</text><text x="560" y="394" text-anchor="middle" font-size="12" fill="#475569">webshells</text>
+
+<rect x="675" y="300" width="200" height="120" rx="12" fill="#fff" stroke="#be185d" stroke-width="2.5"/><rect x="675" y="300" width="200" height="40" rx="12" fill="#be185d"/><rect x="675" y="328" width="200" height="12" fill="#be185d"/>
+<text x="775" y="327" text-anchor="middle" fill="#fff" font-weight="800" font-family="monospace" font-size="16">/etc/systemd</text><text x="775" y="368" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">servicios</text><text x="775" y="394" text-anchor="middle" font-size="12" fill="#475569">persistencia</text>
+</svg>

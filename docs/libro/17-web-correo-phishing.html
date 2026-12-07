@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 17. Seguridad web, correo electrónico y phishing · Ciberseguridad defensiva: de cero a experto</title>
+<meta name="description" content="Ciberseguridad defensiva: de cero a experto: libro profesional y gratuito de ciberseguridad defensiva (Blue Team).">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+<script src="../assets/js/tema.js"></script>
+<link rel="stylesheet" href="../assets/estilo.css">
+
+</head>
+<body>
+<div class="progreso"></div>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="btn-menu" aria-label="Abrir índice" onclick="document.querySelector('.indice')?.classList.toggle('abierto')">☰</button>
+  <a class="marca" href="../index.html"><span class="escudo">🛡️</span><span class="nombre-largo">Ciberseguridad defensiva</span></a>
+  <nav aria-label="Principal">
+    <a href="../index.html">Inicio</a>
+    <a href="../libro/index.html" class="activo">Libro</a>
+    <a href="../videos.html">Vídeos</a>
+    <a href="../interactivos.html">Interactivos</a>
+    <a href="../practica.html">Ponte a prueba</a>
+  </nav>
+  <button class="btn-tema" type="button">🌙 Oscuro</button>
+</header>
+<div class="libro">
+  <aside class="indice" aria-label="Índice del libro"><h4>Introducción</h4><a href="00-prologo.html">Prólogo: cómo usar este libro</a><h4>Parte I — Fundamentos</h4><a href="01-ciberseguridad-defensiva.html">1. Qué es la ciberseguridad defensiva</a><a href="02-como-funciona-un-ordenador.html">2. Cómo funciona un ordenador (visto por un defensor)</a><a href="03-redes-desde-cero.html">3. Redes desde cero</a><a href="04-criptografia.html">4. Criptografía práctica</a><a href="05-amenazas-y-marcos.html">5. Amenazas, atacantes y marcos de referencia</a><a href="06-laboratorio.html">6. Tu laboratorio de prácticas</a><h4>Parte II — Sistemas</h4><a href="07-linux-para-defensores.html">7. Linux para defensores</a><a href="08-bastionado-linux.html">8. Bastionado y monitorización de Linux</a><a href="09-windows-para-defensores.html">9. Windows para defensores</a><a href="10-bastionado-windows.html">10. Bastionado de Windows</a><a href="11-active-directory-fundamentos.html">11. Active Directory: fundamentos</a><a href="12-active-directory-ataques-defensa.html">12. Active Directory: ataques y defensa</a><h4>Parte III — Redes y telecomunicaciones</h4><a href="13-arquitectura-red-segura.html">13. Arquitectura de red segura</a><a href="14-monitorizacion-red.html">14. Monitorización de red: tcpdump, Wireshark, Zeek y Suricata</a><a href="15-wifi-vpn-acceso-remoto.html">15. Wi-Fi, VPN y acceso remoto</a><a href="16-telecomunicaciones.html">16. Telecomunicaciones: operadores, VoIP, móvil, BGP, DNS y OT</a><a href="17-web-correo-phishing.html" class="activo" aria-current="page">17. Seguridad web, correo electrónico y phishing</a><h4>Parte IV — Cloud</h4><a href="18-fundamentos-cloud.html">18. Fundamentos de seguridad en la nube</a><a href="19-aws.html">19. Seguridad en AWS</a><a href="20-azure-entra-id.html">20. Azure y Microsoft Entra ID</a><a href="21-microsoft-365.html">21. Microsoft 365: Exchange Online, SharePoint, OneDrive y Teams</a><a href="22-gcp-kubernetes-devsecops.html">22. Google Cloud, contenedores, Kubernetes y DevSecOps</a><h4>Parte V — Inteligencia artificial</h4><a href="23-seguridad-ia-llm.html">23. Seguridad de la inteligencia artificial y los LLM</a><a href="24-ia-para-defensores.html">24. La IA al servicio del defensor: Claude, GPT y compañía</a><h4>Parte VI — Operaciones de seguridad</h4><a href="25-logs-siem.html">25. Logs y SIEM: recoger, normalizar, consultar</a><a href="26-ingenieria-deteccion.html">26. Ingeniería de detección: Sigma, detection-as-code y cobertura ATT&amp;CK</a><a href="27-edr-xdr.html">27. EDR, XDR y protección del endpoint</a><a href="28-respuesta-incidentes.html">28. Respuesta a incidentes y operación del SOC</a><a href="29-forense-digital.html">29. Análisis forense digital</a><a href="30-threat-hunting-cti.html">30. Threat hunting e inteligencia de amenazas (CTI)</a><a href="31-analisis-malware.html">31. Análisis de malware para defensores</a><a href="32-gestion-vulnerabilidades.html">32. Gestión de vulnerabilidades y exposición</a><h4>Parte VII — Gobierno y resiliencia</h4><a href="33-identidad-zero-trust-pam.html">33. Identidad, Zero Trust y gestión de accesos privilegiados (PAM)</a><a href="34-backup-ransomware-continuidad.html">34. Copias de seguridad, ransomware y continuidad de negocio</a><a href="35-grc-cumplimiento.html">35. Gobierno, riesgo y cumplimiento (GRC)</a><h4>Parte VIII — Carrera</h4><a href="36-carrera-certificaciones.html">36. Carrera profesional y certificaciones</a><a href="37-proyectos-integradores.html">37. Proyectos integradores: del laboratorio al mundo real</a><h4>Apéndices</h4><a href="A-chuleta-comandos.html">A. Chuleta de comandos del defensor</a><a href="B-event-ids.html">B. Event IDs y fuentes de registro clave</a><a href="C-puertos-protocolos.html">C. Puertos y protocolos</a><a href="D-glosario.html">D. Glosario</a><a href="E-recursos.html">E. Recursos y bibliografía</a></aside>
+  <main class="contenido" id="contenido">
+    <div class="chip">Parte III — Redes y telecomunicaciones</div>
+    <h1 id="capitulo-17-seguridad-web-correo-electronico-y-phishing">Capítulo 17. Seguridad web, correo electrónico y phishing</h1><div class="complemento">
+    <a class="btn secundario" href="../videos.html#phishing">🎬 Vídeo: Anatomía de un phishing moderno</a>
+    <a class="btn secundario" href="../practica.html#17-web-correo-phishing">🧠 Tarjetas de repaso (7)</a>
+  </div>
+<p class="meta"><strong>Nivel:</strong> 🟡 Intermedio → 🟠 Avanzado · <strong>Tiempo estimado:</strong> 12 horas · <strong>Certificaciones relacionadas:</strong> Security+, CySA+, BTL1 (dominio de phishing), GWEB, CSSLP, SC-200 (Defender for Office 365)</p>
+<h2 id="lo-que-aprenderas">Lo que aprenderás</h2>
+<ul>
+<li>El <strong>OWASP Top 10</strong> desde el punto de vista del defensor: qué es cada riesgo, cómo se ve en los logs y cómo se mitiga.</li>
+<li><strong>WAF</strong>, cabeceras de seguridad, gestión de sesiones y APIs.</li>
+<li>Cómo <strong>detectar ataques web</strong> en los logs de Nginx/Apache/IIS.</li>
+<li>Cómo funciona el <strong>correo electrónico</strong> (SMTP, MX, cabeceras) y cómo se protege: <strong>SPF, DKIM, DMARC</strong>, MTA-STS, BIMI.</li>
+<li><strong>Analizar un correo de phishing</strong> paso a paso, como en un SOC.</li>
+<li>Proteger el correo corporativo: pasarelas, <em>sandboxing</em>, reescritura de URL, protección contra BEC y suplantación.</li>
+<li>Programas de <strong>concienciación</strong> que funcionan.</li>
+</ul>
+<hr>
+<h2 id="parte-a-seguridad-web">Parte A — Seguridad web</h2>
+<h2 id="171-owasp-top-10-visto-por-el-defensor">17.1 OWASP Top 10 visto por el defensor</h2>
+<p><strong>OWASP</strong> (<em>Open Worldwide Application Security Project</em>) publica el <strong>Top 10</strong> de riesgos de aplicaciones web. La edición vigente durante años ha sido la de <strong>2021</strong>, y en 2025 se publicó una actualización; las categorías esenciales son estables. Esta tabla usa la de 2021 como referencia y anota las novedades de 2025.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th># (2021)</th>
+<th>Riesgo</th>
+<th>Qué es (sencillo)</th>
+<th>Cómo se ve en los logs</th>
+<th>Mitigación</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>A01</strong></td>
+<td><strong>Control de acceso roto</strong></td>
+<td>El usuario puede hacer o ver lo que no debe (ver pedidos de otros cambiando un número en la URL: IDOR)</td>
+<td>Accesos secuenciales a <code>/pedido/1001</code>, <code>/1002</code>, <code>/1003</code>…; usuarios normales accediendo a <code>/admin</code></td>
+<td>Comprobar permisos <strong>en el servidor en cada petición</strong>; denegar por defecto</td>
+</tr>
+<tr>
+<td><strong>A02</strong></td>
+<td><strong>Fallos criptográficos</strong></td>
+<td>Datos sensibles sin cifrar o con cifrado débil</td>
+<td>Tráfico HTTP en claro, TLS antiguo</td>
+<td>TLS 1.2+/HSTS, cifrar datos en reposo, hash de contraseñas con Argon2/bcrypt (cap. 4)</td>
+</tr>
+<tr>
+<td><strong>A03</strong></td>
+<td><strong>Inyección</strong> (SQL, comandos, LDAP… y <strong>XSS</strong>)</td>
+<td>Datos del usuario se interpretan como código</td>
+<td><code>&#39; OR 1=1--</code>, <code>UNION SELECT</code>, <code>; cat /etc/passwd</code>, <code>&lt;script&gt;</code> en parámetros</td>
+<td><strong>Consultas parametrizadas</strong>, validación, codificación de salida, mínimo privilegio en la BBDD</td>
+</tr>
+<tr>
+<td><strong>A04</strong></td>
+<td><strong>Diseño inseguro</strong></td>
+<td>Fallos de lógica de negocio desde el diseño</td>
+<td>Abusos de flujos (cupones infinitos)</td>
+<td>Modelado de amenazas (cap. 5), requisitos de seguridad</td>
+</tr>
+<tr>
+<td><strong>A05</strong></td>
+<td><strong>Configuración de seguridad incorrecta</strong></td>
+<td>Paneles por defecto, listados de directorio, errores detallados, <em>buckets</em> abiertos</td>
+<td>Accesos a <code>/phpinfo.php</code>, <code>/.git/</code>, <code>/server-status</code></td>
+<td>Bastionado, despliegues automatizados, revisión</td>
+</tr>
+<tr>
+<td><strong>A06</strong></td>
+<td><strong>Componentes vulnerables y obsoletos</strong></td>
+<td>Librerías o frameworks con CVE conocidos (Log4Shell, Struts)</td>
+<td>Cadenas de explotación conocidas (<code>${jndi:ldap://</code>)</td>
+<td>Inventario (SBOM), <strong>SCA</strong>, parches (cap. 22, 32)</td>
+</tr>
+<tr>
+<td><strong>A07</strong></td>
+<td><strong>Fallos de identificación y autenticación</strong></td>
+<td>Fuerza bruta, sesiones que no caducan, contraseñas débiles</td>
+<td>Muchos <code>POST /login</code> fallidos</td>
+<td>MFA, limitación de intentos, gestión de sesiones segura</td>
+</tr>
+<tr>
+<td><strong>A08</strong></td>
+<td><strong>Fallos de integridad de software y datos</strong></td>
+<td>Actualizaciones o pipelines sin verificar; deserialización insegura</td>
+<td></td>
+<td>Firmas, CI/CD seguro (cap. 22)</td>
+</tr>
+<tr>
+<td><strong>A09</strong></td>
+<td><strong>Fallos de registro y monitorización</strong></td>
+<td>No registrar o no vigilar</td>
+<td>(¡La ausencia de logs!)</td>
+<td>Logs útiles, centralizados, con alertas</td>
+</tr>
+<tr>
+<td><strong>A10</strong></td>
+<td><strong>SSRF</strong> (<em>Server-Side Request Forgery</em>)</td>
+<td>Hacer que el servidor haga peticiones a donde el atacante quiere (p. ej., al servicio de metadatos de la nube)</td>
+<td>Parámetros con <code>http://169.254.169.254/</code> o <code>http://localhost</code></td>
+<td>Listas de destinos permitidos, IMDSv2 (cap. 19), segmentación de salida</td>
+</tr>
+</tbody></table></div>
+<blockquote class="clave">
+<p>📌 <strong>Novedades de OWASP Top 10:2025.</strong> Se refuerza el peso de la <strong>mala configuración</strong> y aparecen con más protagonismo los <strong>fallos en la cadena de suministro de software</strong> (<em>Software Supply Chain Failures</em>) y la <strong>gestión incorrecta de condiciones excepcionales</strong> (errores no controlados que dejan el sistema en estado inseguro); SSRF se integra dentro del control de acceso. Consulta la lista oficial vigente en <a href="https://owasp.org/Top10/">https://owasp.org/Top10/</a>.</p>
+</blockquote>
+<h3 id="inyeccion-sql-explicada-para-defensores">Inyección SQL explicada para defensores</h3>
+<pre><code class="hljs lang-php"><span class="hljs-comment">// ❌ Vulnerable: la entrada del usuario se pega dentro de la consulta</span>
+<span class="hljs-variable">$sql</span> = <span class="hljs-string">&quot;SELECT * FROM usuarios WHERE email = &#x27;&quot;</span> . <span class="hljs-variable">$_POST</span>[<span class="hljs-string">&#x27;email&#x27;</span>] . <span class="hljs-string">&quot;&#x27;&quot;</span>;
+<span class="hljs-comment">// Si el atacante escribe:  &#x27; OR &#x27;1&#x27;=&#x27;1&#x27; --</span>
+<span class="hljs-comment">// la consulta queda:  SELECT * FROM usuarios WHERE email = &#x27;&#x27; OR &#x27;1&#x27;=&#x27;1&#x27; --&#x27;</span>
+<span class="hljs-comment">// → devuelve TODOS los usuarios</span>
+
+<span class="hljs-comment">// ✅ Seguro: consulta parametrizada (la entrada nunca se interpreta como SQL)</span>
+<span class="hljs-variable">$stmt</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;SELECT * FROM usuarios WHERE email = ?&quot;</span>);
+<span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>([<span class="hljs-variable">$_POST</span>[<span class="hljs-string">&#x27;email&#x27;</span>]]);</code></pre>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía.</strong> La inyección es como un formulario en papel donde pone «Nombre: ____» y alguien escribe «Juan. Y además, dale a este señor la llave de la caja fuerte». Si el empleado ejecuta literalmente todo lo que lee, tienes un problema. La consulta parametrizada es un empleado que sabe que lo que hay en la casilla «Nombre» <strong>es solo un nombre</strong>, diga lo que diga.</p>
+</blockquote>
+<h3 id="xss-cross-site-scripting">XSS (<em>Cross-Site Scripting</em>)</h3>
+<p>El atacante consigue que la web muestre a otros usuarios <strong>un script suyo</strong>, que se ejecuta en sus navegadores (robo de sesión, acciones en su nombre). Tipos: <strong>reflejado</strong> (en un enlace), <strong>almacenado</strong> (en un comentario guardado), <strong>basado en DOM</strong>.</p>
+<p>Mitigación: <strong>codificar la salida</strong> según el contexto (HTML, atributo, JS, URL), frameworks que escapan por defecto (React, Angular), <strong>Content Security Policy (CSP)</strong>, cookies <code>HttpOnly</code>.</p>
+<hr>
+<h2 id="172-defensas-para-aplicaciones-web">17.2 Defensas para aplicaciones web</h2>
+<h3 id="cabeceras-de-seguridad-http">Cabeceras de seguridad HTTP</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Cabecera</th>
+<th>Ejemplo</th>
+<th>Protege de</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Strict-Transport-Security</code></td>
+<td><code>max-age=63072000; includeSubDomains; preload</code></td>
+<td>Degradación a HTTP, SSL stripping</td>
+</tr>
+<tr>
+<td><code>Content-Security-Policy</code></td>
+<td><code>default-src &#39;self&#39;; script-src &#39;self&#39;; object-src &#39;none&#39;; frame-ancestors &#39;none&#39;</code></td>
+<td>XSS, inyección de contenido, clickjacking</td>
+</tr>
+<tr>
+<td><code>X-Content-Type-Options</code></td>
+<td><code>nosniff</code></td>
+<td>Interpretación de ficheros como otro tipo</td>
+</tr>
+<tr>
+<td><code>Referrer-Policy</code></td>
+<td><code>strict-origin-when-cross-origin</code></td>
+<td>Fugas de URLs</td>
+</tr>
+<tr>
+<td><code>Permissions-Policy</code></td>
+<td><code>camera=(), microphone=(), geolocation=()</code></td>
+<td>Uso de APIs del navegador</td>
+</tr>
+<tr>
+<td><code>Cross-Origin-Opener-Policy</code> / <code>-Resource-Policy</code></td>
+<td><code>same-origin</code></td>
+<td>Ataques entre orígenes</td>
+</tr>
+<tr>
+<td>Cookies</td>
+<td><code>Set-Cookie: sid=…; Secure; HttpOnly; SameSite=Lax</code></td>
+<td>Robo de cookies, CSRF</td>
+</tr>
+</tbody></table></div>
+<pre><code class="hljs lang-nginx"><span class="hljs-comment"># Nginx: cabeceras de seguridad básicas</span>
+<span class="hljs-attribute">add_header</span> Strict-Transport-Security <span class="hljs-string">&quot;max-age=63072000; includeSubDomains&quot;</span> always;
+<span class="hljs-attribute">add_header</span> Content-Security-Policy <span class="hljs-string">&quot;default-src &#x27;self&#x27;; object-src &#x27;none&#x27;; frame-ancestors &#x27;none&#x27;&quot;</span> always;
+<span class="hljs-attribute">add_header</span> X-Content-Type-Options <span class="hljs-string">&quot;nosniff&quot;</span> always;
+<span class="hljs-attribute">add_header</span> Referrer-Policy <span class="hljs-string">&quot;strict-origin-when-cross-origin&quot;</span> always;
+<span class="hljs-attribute">server_tokens</span> <span class="hljs-literal">off</span>;                     <span class="hljs-comment"># no revelar la versión</span></code></pre>
+<pre><code class="hljs lang-bash">$ curl -sI https://www.ejemplo.com | grep -iE <span class="hljs-string">&quot;strict-transport|content-security|x-content-type|set-cookie&quot;</span></code></pre>
+<p>Herramientas: <strong>Mozilla Observatory</strong>, <strong>securityheaders.com</strong>.</p>
+<h3 id="waf-web-application-firewall">WAF (<em>Web Application Firewall</em>)</h3>
+<p>Un <strong>WAF</strong> inspecciona el tráfico HTTP(S) y bloquea patrones de ataque (inyección, XSS, <em>path traversal</em>, escáneres, bots). Opciones: <strong>ModSecurity/Coraza</strong> con el <strong>OWASP Core Rule Set (CRS)</strong> (open source), WAF en la nube (<strong>Cloudflare</strong>, <strong>AWS WAF</strong>, <strong>Azure WAF</strong>/Front Door, <strong>Akamai</strong>, <strong>Imperva</strong>, <strong>F5</strong>).</p>
+<blockquote class="aviso">
+<p>⚠️ Un WAF es una <strong>capa más</strong>, no sustituye a programar bien. Empieza en <strong>modo detección</strong>, ajusta los falsos positivos (el CRS tiene <em>paranoia levels</em> 1–4) y pasa a <strong>bloqueo</strong>. Sus logs son muy valiosos para el SOC.</p>
+</blockquote>
+<h3 id="apis">APIs</h3>
+<p>Hoy la mayoría de las aplicaciones son <strong>APIs</strong> (REST, GraphQL) consumidas por webs y móviles. Riesgos propios en el <strong>OWASP API Security Top 10 (2023)</strong>: autorización rota a nivel de objeto (<strong>BOLA</strong>), autenticación rota, exposición excesiva de propiedades, consumo de recursos sin límite, autorización a nivel de función, abuso de flujos de negocio, SSRF, mala configuración, inventario deficiente (APIs «zombi»), consumo inseguro de APIs de terceros.</p>
+<p>Defensas: <strong>pasarela de API</strong> (autenticación OAuth2/OIDC, limitación de tasa, validación de esquema), inventario de APIs, pruebas de autorización por objeto, logs detallados.</p>
+<hr>
+<h2 id="173-detectar-ataques-web-en-los-logs">17.3 Detectar ataques web en los logs</h2>
+<p>Formato típico (<em>combined</em>) de Nginx/Apache:</p>
+<pre><code class="hljs">203.0.113.77 - - [07/Dec/2026:12:44:03 +0100] "GET /productos.php?id=1%27%20UNION%20SELECT%20username,password%20FROM%20users--%20- HTTP/1.1" 200 4521 "-" "sqlmap/1.8.11#stable (https://sqlmap.org)"
+└ IP cliente         └ fecha                     └ método y URL (con la inyección codificada)                                      └ estado └ bytes  └ User-Agent</code></pre>
+<pre><code class="hljs lang-bash"><span class="hljs-comment"># Decodificar URLs para leerlas (python)</span>
+$ python3 -c <span class="hljs-string">&quot;import sys,urllib.parse; print(urllib.parse.unquote(sys.argv[1]))&quot;</span> <span class="hljs-string">&quot;id=1%27%20UNION%20SELECT%20username&quot;</span>
+<span class="hljs-built_in">id</span>=1<span class="hljs-string">&#x27; UNION SELECT username
+
+# Patrones de ataque más comunes
+$ grep -Eai &quot;union(%20|\+|\s)+select|sleep\(|benchmark\(|information_schema|&#x27;</span> or <span class="hljs-string">&#x27;1&#x27;</span>=<span class="hljs-string">&#x27;1&quot; access.log   # SQLi
+$ grep -Eai &quot;&lt;script|%3cscript|onerror=|javascript:&quot; access.log                                     # XSS
+$ grep -Eai &quot;\.\./|%2e%2e%2f|/etc/passwd|win\.ini|boot\.ini&quot; access.log                              # Path traversal / LFI
+$ grep -Eai &quot;\$\{jndi:|%24%7bjndi&quot; access.log                                                        # Log4Shell
+$ grep -Eai &quot;cmd=|exec=|;(id|whoami|uname)|\|\s*(sh|bash)|wget |curl &quot; access.log                    # Inyección de comandos
+$ grep -Eai &quot;/\.git/|/\.env|wp-config|/phpmyadmin|/server-status|/actuator&quot; access.log               # Búsqueda de ficheros sensibles
+# Escáneres por User-Agent
+$ awk -F&#x27;</span><span class="hljs-string">&quot;&#x27; &#x27;{print <span class="hljs-variable">$6</span>}&#x27; access.log | grep -Eai &quot;</span>sqlmap|nikto|nuclei|wpscan|dirbuster|gobuster|ffuf|zgrab|masscan<span class="hljs-string">&quot; | sort | uniq -c</span></code></pre>
+<figure><img src="capturas/web-logs-ataques.svg" alt="Buscando ataques en el access.log" loading="lazy"><figcaption class="pie">Buscando ataques en el access.log</figcaption></figure>
+<blockquote class="clave">
+<p>📌 <strong>Clave — ¿tuvo éxito?</strong> No basta con ver el intento; el analista debe determinar si <strong>funcionó</strong>. Pistas: código de estado (200 vs. 403/500), <strong>tamaño de respuesta</strong> anormalmente grande (volcado de datos), peticiones posteriores desde la misma IP a rutas nuevas (por ejemplo, a una <em>webshell</em> recién subida: <code>/uploads/img.php?cmd=…</code>), procesos hijos del servidor web en el EDR (cap. 8, regla Falco).</p>
+</blockquote>
+<h3 id="webshells">Webshells</h3>
+<p>Una <strong>webshell</strong> es un script (PHP, ASPX, JSP) que el atacante sube al servidor web para ejecutar comandos a través de peticiones HTTP (T1505.003). Detección:</p>
+<ul>
+<li>Ficheros nuevos o modificados en directorios web (FIM, cap. 8).</li>
+<li>Peticiones <code>POST</code> a ficheros que normalmente no reciben POST, o a ficheros en <code>/uploads/</code>.</li>
+<li>Procesos <code>cmd.exe</code>/<code>powershell.exe</code>/<code>sh</code> hijos de <code>w3wp.exe</code>/<code>httpd</code>/<code>php-fpm</code>/<code>java</code>.</li>
+<li>Funciones peligrosas en el código: <code>eval(</code>, <code>assert(</code>, <code>system(</code>, <code>passthru(</code>, <code>base64_decode(</code>, <code>Runtime.getRuntime().exec</code>.</li>
+<li>Reglas <strong>YARA</strong> de webshells (cap. 31).</li>
+</ul>
+<pre><code class="hljs lang-bash">$ find /var/www -<span class="hljs-built_in">type</span> f -name <span class="hljs-string">&quot;*.php&quot;</span> -newermt <span class="hljs-string">&quot;-3 days&quot;</span> -<span class="hljs-built_in">ls</span>
+$ grep -RlE <span class="hljs-string">&quot;eval\(|base64_decode\(|system\(|passthru\(|shell_exec\(|assert\(&quot;</span> /var/www/ --include=*.php</code></pre>
+<hr>
+<h2 id="parte-b-correo-electronico-y-phishing">Parte B — Correo electrónico y phishing</h2>
+<h2 id="174-como-viaja-un-correo">17.4 Cómo viaja un correo</h2>
+<pre class="mermaid">sequenceDiagram
+    participant A as ✍️ Ana (ana@origen.com)
+    participant MSA as Servidor de envío&lt;br/&gt;de origen.com
+    participant DNS as DNS
+    participant MX as Servidor MX de destino.es&lt;br/&gt;(pasarela de seguridad)
+    participant B as 📥 Buzón de Bruno
+    A-&gt;&gt;MSA: Envío autenticado (SMTP 587 + TLS)
+    MSA-&gt;&gt;DNS: ¿MX de destino.es?
+    DNS--&gt;&gt;MSA: mx1.destino.es
+    MSA-&gt;&gt;MX: SMTP 25 (STARTTLS): MAIL FROM / RCPT TO / DATA
+    MX-&gt;&gt;DNS: Comprueba SPF, DKIM, DMARC de origen.com
+    MX-&gt;&gt;MX: Antispam, antimalware, sandbox, reputación
+    MX-&gt;&gt;B: Entrega (o cuarentena)</pre>
+<p>Dos «remitentes» distintos (clave para entender la suplantación):</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Dónde</th>
+<th>Lo ve el usuario</th>
+<th>Lo valida</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Envelope From</strong> (<code>MAIL FROM</code>, <em>Return-Path</em>)</td>
+<td>Conversación SMTP</td>
+<td>No (normalmente)</td>
+<td><strong>SPF</strong></td>
+</tr>
+<tr>
+<td><strong>Header From</strong> (<code>From:</code>)</td>
+<td>Cabeceras del mensaje</td>
+<td><strong>Sí</strong></td>
+<td><strong>DMARC</strong> (exige alineación con SPF o DKIM)</td>
+</tr>
+</tbody></table></div>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía.</strong> El <em>Envelope From</em> es el <strong>remite del sobre</strong>; el <em>Header From</em> es la <strong>firma de la carta</strong> de dentro. Antes de DMARC, nadie comprobaba que la firma de la carta coincidiera con el remite del sobre: cualquiera podía meter una carta firmada «Tu banco» en un sobre suyo.</p>
+</blockquote>
+<hr>
+<h2 id="175-spf-dkim-y-dmarc">17.5 SPF, DKIM y DMARC</h2>
+<h3 id="spf-sender-policy-framework">SPF (<em>Sender Policy Framework</em>)</h3>
+<p>Un registro <strong>TXT</strong> en el DNS del dominio que dice <strong>qué servidores pueden enviar correo</strong> en su nombre.</p>
+<pre><code class="hljs">ejemplo.es.  TXT  "v=spf1 ip4:203.0.113.10 include:spf.protection.outlook.com include:_spf.google.com -all"</code></pre>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Mecanismo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ip4:</code>, <code>ip6:</code></td>
+<td>IPs autorizadas</td>
+</tr>
+<tr>
+<td><code>include:</code></td>
+<td>Autorizar los servidores de un proveedor (Microsoft 365, Google, Mailchimp…)</td>
+</tr>
+<tr>
+<td><code>a</code>, <code>mx</code></td>
+<td>Las IPs del registro A o MX del dominio</td>
+</tr>
+<tr>
+<td><code>-all</code></td>
+<td><strong>Fallo duro</strong>: el resto NO está autorizado (recomendado)</td>
+</tr>
+<tr>
+<td><code>~all</code></td>
+<td>Fallo suave (marcar, no rechazar)</td>
+</tr>
+<tr>
+<td><code>?all</code> / <code>+all</code></td>
+<td>Neutral / todo permitido (<strong>¡nunca <code>+all</code>!</strong>)</td>
+</tr>
+</tbody></table></div>
+<p>Límite: <strong>máximo 10 consultas DNS</strong> (<code>include</code>, <code>a</code>, <code>mx</code>…); superarlo produce <code>permerror</code>.</p>
+<h3 id="dkim-domainkeys-identified-mail">DKIM (<em>DomainKeys Identified Mail</em>)</h3>
+<p>El servidor emisor <strong>firma</strong> cada correo (algunas cabeceras y el cuerpo) con una clave privada; la clave pública se publica en el DNS bajo un <strong>selector</strong>:</p>
+<pre><code class="hljs">selector1._domainkey.ejemplo.es.  TXT  "v=DKIM1; k=rsa; p=MIIBIjANBgkqh..."</code></pre>
+<p>El receptor verifica la firma (cabecera <code>DKIM-Signature: … d=ejemplo.es; s=selector1; …</code>). Garantiza que el mensaje <strong>no se modificó</strong> y que lo autorizó el dominio <code>d=</code>.</p>
+<h3 id="dmarc">DMARC</h3>
+<p><strong>DMARC</strong> une SPF y DKIM con el dominio que ve el usuario (<strong>alineación</strong>) y dice al receptor <strong>qué hacer</strong> si falla, además de pedir <strong>informes</strong>.</p>
+<pre><code class="hljs">_dmarc.ejemplo.es.  TXT  "v=DMARC1; p=reject; rua=mailto:dmarc-informes@ejemplo.es; adkim=s; aspf=s; pct=100"</code></pre>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Etiqueta</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>p=none</code></td>
+<td>Solo monitorizar (fase inicial)</td>
+</tr>
+<tr>
+<td><code>p=quarantine</code></td>
+<td>Enviar a spam/cuarentena si falla</td>
+</tr>
+<tr>
+<td><code>p=reject</code></td>
+<td><strong>Rechazar</strong> (objetivo final)</td>
+</tr>
+<tr>
+<td><code>rua=</code></td>
+<td>Dirección para informes agregados (XML diarios)</td>
+</tr>
+<tr>
+<td><code>adkim</code>/<code>aspf</code></td>
+<td>Alineación estricta (<code>s</code>) o relajada (<code>r</code>)</td>
+</tr>
+<tr>
+<td><code>sp=</code></td>
+<td>Política para subdominios</td>
+</tr>
+</tbody></table></div>
+<pre class="mermaid">flowchart LR
+    M[📨 Correo con From: banco.es] --&gt; S{SPF pasa&lt;br/&gt;y alinea?}
+    M --&gt; D{DKIM pasa&lt;br/&gt;y alinea?}
+    S --&gt;|sí| OK[✅ DMARC pasa]
+    D --&gt;|sí| OK
+    S --&gt;|no| X{¿Y DKIM?}
+    D --&gt;|no| X
+    X --&gt;|ninguno| P[❌ DMARC falla →&lt;br/&gt;aplicar p=none / quarantine / reject]</pre>
+<blockquote class="clave">
+<p>📌 <strong>Clave.</strong> Desde 2024, <strong>Google y Yahoo exigen</strong> SPF, DKIM y DMARC a los remitentes masivos (y Microsoft lo exige desde 2025 para Outlook.com). El camino recomendado: <code>p=none</code> + análisis de informes (herramientas como DMARCian, Valimail, EasyDMARC, Postmark, o <em>parsedmarc</em> open source) → autorizar todos los emisores legítimos → <code>quarantine</code> → <strong><code>reject</code></strong>. No olvides los <strong>dominios que no envían correo</strong>: publica <code>v=spf1 -all</code> y <code>p=reject</code> para que nadie los suplante.</p>
+</blockquote>
+<h3 id="otras-protecciones">Otras protecciones</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Estándar</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>MTA-STS</strong> y <strong>TLS-RPT</strong></td>
+<td>Obligar a que el correo <strong>hacia</strong> tu dominio viaje cifrado con TLS válido, e informes de fallos</td>
+</tr>
+<tr>
+<td><strong>DANE</strong> (con DNSSEC)</td>
+<td>Alternativa a MTA-STS para fijar certificados vía DNS</td>
+</tr>
+<tr>
+<td><strong>BIMI</strong></td>
+<td>Mostrar el logotipo de la marca en clientes compatibles (requiere DMARC en <code>quarantine</code>/<code>reject</code>)</td>
+</tr>
+<tr>
+<td><strong>ARC</strong></td>
+<td>Conserva los resultados de autenticación a través de reenvíos y listas de correo</td>
+</tr>
+</tbody></table></div>
+<pre><code class="hljs lang-bash">$ dig +short TXT ejemplo.es | grep spf
+$ dig +short TXT _dmarc.ejemplo.es
+$ dig +short TXT selector1._domainkey.ejemplo.es
+$ dig +short TXT _mta-sts.ejemplo.es</code></pre>
+<hr>
+<h2 id="176-analizar-un-correo-de-phishing-paso-a-paso">17.6 Analizar un correo de phishing paso a paso</h2>
+<p>Es una de las tareas más frecuentes de un analista N1. Método:</p>
+<figure><img src="img/anatomia-phishing.svg" alt="Anatomía de un correo de phishing" loading="lazy"><figcaption class="pie">Anatomía de un correo de phishing</figcaption></figure>
+<h3 id="paso-1-obtener-el-original">Paso 1: obtener el original</h3>
+<p>Nunca analices solo lo que ves en Outlook: descarga el mensaje <strong>completo</strong> (<code>.eml</code> / «Ver original» / «Ver código fuente») con todas las cabeceras.</p>
+<h3 id="paso-2-leer-las-cabeceras-de-abajo-arriba">Paso 2: leer las cabeceras (de abajo arriba)</h3>
+<pre><code class="hljs">Return-Path: &lt;bounce@mail-secure-notify.top&gt;
+Received: from mail-secure-notify.top (unknown [198.51.100.23])
+        by mx1.empresa.es (Postfix) with ESMTPS id 4R7k2;
+        Mon, 7 Dec 2026 08:12:44 +0100
+Authentication-Results: mx1.empresa.es;
+        spf=pass smtp.mailfrom=mail-secure-notify.top;
+        dkim=none;
+        dmarc=fail (p=reject) header.from=banco-ejemplo.es
+From: "Banco Ejemplo - Seguridad" &lt;seguridad@banco-ejemplo.es&gt;
+Reply-To: soporte.banco.ejemplo@gmail.com
+Subject: URGENTE: Actividad sospechosa en su cuenta - verificación requerida
+Message-ID: &lt;20261207071244.3f1a@mail-secure-notify.top&gt;
+X-Mailer: PHPMailer 6.9.1</code></pre>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Señal</th>
+<th>Interpretación</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Received</code> desde <code>198.51.100.23</code> / <code>mail-secure-notify.top</code></td>
+<td>El servidor real de envío no tiene nada que ver con el banco</td>
+</tr>
+<tr>
+<td><code>spf=pass smtp.mailfrom=mail-secure-notify.top</code></td>
+<td>SPF pasa… <strong>para el dominio del atacante</strong> (no alinea con el <code>From</code>)</td>
+</tr>
+<tr>
+<td><code>dkim=none</code></td>
+<td>Sin firma</td>
+</tr>
+<tr>
+<td><code>dmarc=fail (p=reject) header.from=banco-ejemplo.es</code></td>
+<td><strong>Suplantación</strong>: el banco publica <code>reject</code>; este correo debió rechazarse (¿por qué llegó? revisa la configuración de tu pasarela)</td>
+</tr>
+<tr>
+<td><code>Reply-To</code> a Gmail</td>
+<td>Las respuestas irían al atacante</td>
+</tr>
+<tr>
+<td>Asunto con <strong>urgencia</strong></td>
+<td>Ingeniería social</td>
+</tr>
+<tr>
+<td><code>X-Mailer: PHPMailer</code></td>
+<td>Envío desde un script, no desde la infraestructura del banco</td>
+</tr>
+<tr>
+<td><code>Message-ID</code> del dominio del atacante</td>
+<td>Coherente con el origen real</td>
+</tr>
+</tbody></table></div>
+<p>Herramientas: <strong>Microsoft Message Header Analyzer</strong>, <strong>Google Admin Toolbox Messageheader</strong>, <strong>MXToolbox Header Analyzer</strong>.</p>
+<h3 id="paso-3-analizar-enlaces-sin-hacer-clic">Paso 3: analizar enlaces (sin hacer clic)</h3>
+<ul>
+<li>Extrae las URL reales (el texto visible puede mentir: <code>&lt;a href=&quot;https://banco-ejemplo.es.verificar-cuenta.top/login&quot;&gt;www.banco-ejemplo.es&lt;/a&gt;</code>).</li>
+<li>Fíjate en el <strong>dominio registrado real</strong> (lo que hay justo antes del TLD: <code>verificar-cuenta.top</code>), <strong>homógrafos</strong> (<code>bancо-ejemplo.es</code> con una «о» cirílica, <em>punycode</em> <code>xn--</code>), acortadores, redirecciones.</li>
+<li>Comprueba la <strong>reputación</strong> y la <strong>edad del dominio</strong> (<code>whois</code>), certificados en <strong>crt.sh</strong>.</li>
+<li>Abre la URL solo en <strong>entornos seguros</strong>: <strong>urlscan.io</strong>, <strong>any.run</strong>, <strong>Joe Sandbox</strong>, navegador aislado (sin introducir credenciales reales).</li>
+</ul>
+<blockquote class="aviso">
+<p>⚠️ Cuidado con la <strong>privacidad y la OPSEC</strong>: subir una URL o fichero a servicios públicos (VirusTotal, urlscan público) puede <strong>alertar al atacante</strong> o exponer datos de la empresa (por ejemplo, una URL con el correo de la víctima codificado). Usa modos privados o herramientas internas cuando proceda.</p>
+</blockquote>
+<h3 id="paso-4-analizar-adjuntos">Paso 4: analizar adjuntos</h3>
+<ul>
+<li>Calcula el <strong>hash</strong> y búscalo en VirusTotal (sin subir el fichero si es sensible).</li>
+<li>Identifica el <strong>tipo real</strong> (<code>file</code>, cap. 2): <code>.pdf.exe</code>, <code>.iso</code>, <code>.img</code>, <code>.lnk</code>, <code>.html</code> (<em>HTML smuggling</em>), <code>.one</code>, <code>.svg</code> con scripts, documentos con macros, <code>.zip</code> con contraseña.</li>
+<li>Herramientas: <strong>oletools</strong> (<code>olevba</code> para macros, <code>oleid</code>), <strong>pdfid/pdf-parser</strong>, ejecución en <strong>sandbox</strong> (cap. 31).</li>
+</ul>
+<pre><code class="hljs lang-bash">$ olevba factura.docm            <span class="hljs-comment"># extrae y analiza las macros VBA</span>
+$ oleid factura.docm             <span class="hljs-comment"># indicadores de riesgo</span>
+$ pdfid sospechoso.pdf           <span class="hljs-comment"># /JavaScript, /OpenAction, /Launch…</span></code></pre>
+<h3 id="paso-5-determinar-el-alcance-y-responder">Paso 5: determinar el alcance y responder</h3>
+<ol>
+<li><strong>¿Quién más lo recibió?</strong> Busca por remitente, asunto, URL o hash en la consola de correo (Microsoft Defender <em>Threat Explorer</em>, Google <em>Security investigation tool</em>) o en los logs de la pasarela.</li>
+<li><strong>¿Alguien hizo clic o abrió el adjunto?</strong> Logs del proxy/DNS (¿alguien resolvió el dominio?), telemetría del EDR, logs de <em>Safe Links</em>.</li>
+<li><strong>Contener:</strong> purgar el correo de todos los buzones (<em>soft/hard delete</em>), bloquear remitente/dominio/URL/hash, bloquear el dominio en proxy/DNS.</li>
+<li><strong>Si alguien introdujo credenciales:</strong> <strong>resetear contraseña</strong>, <strong>revocar sesiones y tokens</strong> (¡importante con phishing AiTM!), revisar MFA registrados, reglas de buzón creadas, accesos recientes.</li>
+<li><strong>Documentar</strong> y <strong>avisar</strong> a los usuarios (y agradecer a quien lo reportó).</li>
+</ol>
+<pre><code class="hljs lang-powershell"><span class="hljs-comment"># Microsoft 365 (Exchange Online / Purview): buscar y purgar un correo malicioso</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Connect-IPPSSession</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">New-ComplianceSearch</span> <span class="hljs-literal">-Name</span> <span class="hljs-string">&quot;Phish-INC-0412&quot;</span> <span class="hljs-literal">-ExchangeLocation</span> All `
+          <span class="hljs-literal">-ContentMatchQuery</span> <span class="hljs-string">&#x27;subject:&quot;Actividad sospechosa en su cuenta&quot; AND from:seguridad@banco-ejemplo.es&#x27;</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Start-ComplianceSearch</span> <span class="hljs-literal">-Identity</span> <span class="hljs-string">&quot;Phish-INC-0412&quot;</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">New-ComplianceSearchAction</span> <span class="hljs-literal">-SearchName</span> <span class="hljs-string">&quot;Phish-INC-0412&quot;</span> <span class="hljs-literal">-Purge</span> <span class="hljs-literal">-PurgeType</span> SoftDelete</code></pre>
+<hr>
+<h2 id="177-proteger-el-correo-corporativo">17.7 Proteger el correo corporativo</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Capa</th>
+<th>Medidas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Pasarela / filtrado</strong></td>
+<td>Antispam, reputación, antimalware, <strong>sandbox</strong> de adjuntos, <strong>reescritura y comprobación de URL en el clic</strong> (<em>Safe Links</em>), bloqueo de tipos de fichero peligrosos (<code>.exe</code>, <code>.js</code>, <code>.vbs</code>, <code>.hta</code>, <code>.iso</code>, <code>.img</code>, <code>.lnk</code>, <code>.one</code>…), análisis de QR</td>
+</tr>
+<tr>
+<td><strong>Autenticación</strong></td>
+<td>SPF/DKIM/DMARC propios en <code>reject</code>; <strong>respetar</strong> el DMARC de los demás; MTA-STS</td>
+</tr>
+<tr>
+<td><strong>Anti-suplantación</strong></td>
+<td>Protección de suplantación de <strong>usuarios VIP</strong> y <strong>dominios</strong> parecidos (<em>lookalike</em>); etiqueta <strong>[EXTERNO]</strong> en correos de fuera; avisos de «primer contacto»</td>
+</tr>
+<tr>
+<td><strong>Anti-BEC</strong></td>
+<td>Detección de cambios de cuenta bancaria, reglas de reenvío automático externo <strong>bloqueadas</strong> por defecto, alertas de reglas de buzón sospechosas</td>
+</tr>
+<tr>
+<td><strong>Identidad</strong></td>
+<td><strong>MFA resistente a phishing</strong> (FIDO2/passkeys), acceso condicional, protección de tokens (cap. 20)</td>
+</tr>
+<tr>
+<td><strong>Usuarios</strong></td>
+<td><strong>Botón «Reportar phishing»</strong> integrado, respuesta rápida, formación y simulaciones</td>
+</tr>
+<tr>
+<td><strong>Respuesta</strong></td>
+<td><em>Playbooks</em> de phishing automatizados (SOAR): extraer IOCs, buscar, purgar, bloquear (cap. 28)</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="178-concienciacion-que-funciona">17.8 Concienciación que funciona</h2>
+<blockquote class="clave">
+<p>📌 <strong>Clave.</strong> El objetivo de la concienciación no es que nadie haga clic nunca (imposible), sino aumentar la <strong>tasa de reporte</strong> y reducir el <strong>tiempo hasta el reporte</strong>. Un phishing reportado a los 3 minutos por el primer usuario permite purgarlo antes de que los demás lo abran.</p>
+</blockquote>
+<p>Buenas prácticas:</p>
+<ul>
+<li><strong>Micro-formaciones</strong> frecuentes y breves, mejor que un curso anual de dos horas.</li>
+<li><strong>Simulaciones</strong> realistas y variadas (enlace, adjunto, QR, MFA, BEC, <em>vishing</em>), adaptadas al puesto.</li>
+<li><strong>Sin castigos ni humillaciones</strong>: feedback inmediato y amable («esto es lo que deberías haber notado»).</li>
+<li>Métricas: tasa de clic, tasa de envío de credenciales, <strong>tasa de reporte</strong>, tiempo de reporte; por departamento.</li>
+<li>Contenido específico para <strong>finanzas</strong> (BEC), <strong>RR. HH.</strong> (currículos con malware), <strong>directivos</strong> (<em>whaling</em>, <em>deepfakes</em>), <strong>soporte técnico</strong> (verificación de identidad).</li>
+<li><strong>Reglas sencillas</strong>: «Si te mete prisa o te pide dinero, credenciales o cambiar un IBAN: verifica por otro canal».</li>
+</ul>
+<h2 id="179-practica-integrada">17.9 Práctica integrada</h2>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 17.1 — Ataque y defensa web.</strong> Despliega <strong>DVWA</strong> u <strong>OWASP Juice Shop</strong> en tu laboratorio (Docker) detrás de <strong>Nginx + ModSecurity con OWASP CRS</strong> en modo detección. Ejecuta algunos ataques básicos (inyección SQL de DVWA, XSS) y analiza: logs de acceso, <em>audit log</em> de ModSecurity, alertas en Wazuh. Pasa el WAF a modo bloqueo y repite.</p>
+</blockquote>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 17.2 — Configura tu dominio.</strong> Si tienes un dominio propio (o crea uno barato para el laboratorio), configura SPF, DKIM (con tu proveedor de correo) y DMARC en <code>p=none</code> con <code>rua</code>. Analiza los informes con <strong>parsedmarc</strong> al cabo de una semana y sube a <code>reject</code>.</p>
+</blockquote>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 17.3 — Analista de phishing.</strong> Usa los retos de phishing de <strong>Blue Team Labs Online</strong> o <strong>LetsDefend</strong>, o los correos de ejemplo de la web complementaria. Para cada uno, rellena esta plantilla:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Remitente visible / real</td>
+<td></td>
+</tr>
+<tr>
+<td>IP y servidor de origen</td>
+<td></td>
+</tr>
+<tr>
+<td>SPF / DKIM / DMARC</td>
+<td></td>
+</tr>
+<tr>
+<td>URLs (defanged: <code>hxxps://dominio[.]top</code>)</td>
+<td></td>
+</tr>
+<tr>
+<td>Adjuntos (nombre, tipo real, SHA-256)</td>
+<td></td>
+</tr>
+<tr>
+<td>Técnicas ATT&amp;CK</td>
+<td>T1566.001 / T1566.002 …</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td>Phishing / spam / legítimo</td>
+</tr>
+<tr>
+<td>Acciones</td>
+<td>Purgar, bloquear, resetear…</td>
+</tr>
+</tbody></table></div>
+</blockquote>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li><strong>OWASP Top 10</strong>: control de acceso, criptografía, <strong>inyección</strong>, diseño, configuración, componentes vulnerables, autenticación, integridad, registro, SSRF.</li>
+<li>Defensas web: código seguro (consultas parametrizadas, codificación de salida), <strong>cabeceras de seguridad</strong>, <strong>WAF</strong> con OWASP CRS, pasarela de API, logs útiles.</li>
+<li>En los logs, busca patrones de SQLi, XSS, traversal, Log4Shell, escáneres y <strong>determina si el ataque tuvo éxito</strong>; vigila <strong>webshells</strong>.</li>
+<li>Correo: <em>Envelope From</em> vs. <em>Header From</em>; <strong>SPF</strong> (quién envía), <strong>DKIM</strong> (firma), <strong>DMARC</strong> (alineación + política + informes) hasta <code>p=reject</code>; MTA-STS.</li>
+<li>Análisis de phishing: cabeceras → enlaces → adjuntos → alcance → respuesta (purgar, bloquear, <strong>revocar sesiones</strong>).</li>
+<li>Concienciación: medir y premiar el <strong>reporte</strong>.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué es un IDOR y en qué categoría del Top 10 encaja?</li>
+<li>¿Por qué las consultas parametrizadas evitan la inyección SQL?</li>
+<li>¿Qué cabecera mitiga el XSS de forma más amplia?</li>
+<li>Un correo tiene <code>spf=pass</code> pero <code>dmarc=fail</code>. ¿Cómo es posible?</li>
+<li>¿Qué hace la etiqueta <code>rua</code> de DMARC?</li>
+<li>Un usuario introdujo su contraseña en una web de phishing AiTM. ¿Basta con cambiar la contraseña?</li>
+<li>¿Qué métrica es más importante en un programa de concienciación?</li>
+</ol>
+<details>
+<summary><strong>Soluciones</strong></summary><ol>
+<li><em>Insecure Direct Object Reference</em>: acceder a objetos de otros cambiando un identificador; es <strong>A01 Control de acceso roto</strong>.</li>
+<li>Porque la consulta y los datos viajan por separado: la entrada del usuario nunca se interpreta como parte del código SQL.</li>
+<li><strong>Content-Security-Policy</strong>.</li>
+<li>Porque SPF pasa para el dominio del <em>Envelope From</em> (el del atacante), que <strong>no está alineado</strong> con el dominio del <code>From:</code> visible; y no hay DKIM válido alineado.</li>
+<li>Indica a dónde enviar los <strong>informes agregados</strong> de DMARC (quién envía en nombre del dominio y con qué resultados).</li>
+<li>No: el atacante robó la <strong>cookie/token de sesión</strong>. Hay que <strong>revocar las sesiones y tokens</strong>, revisar métodos MFA registrados, reglas de buzón y accesos, además de cambiar la contraseña.</li>
+<li>La <strong>tasa de reporte</strong> (y el tiempo hasta el primer reporte).</li>
+</ol>
+</details><h2 id="referencias">Referencias</h2>
+<ul>
+<li>OWASP Top 10: <a href="https://owasp.org/Top10/">https://owasp.org/Top10/</a> · OWASP API Security Top 10 (2023) · OWASP Cheat Sheet Series.</li>
+<li>OWASP Core Rule Set: <a href="https://coreruleset.org">https://coreruleset.org</a></li>
+<li>RFC 7208 (SPF), RFC 6376 (DKIM), RFC 7489 (DMARC), RFC 8461 (MTA-STS).</li>
+<li>M3AAWG, <em>Best Practices</em> de correo.</li>
+<li>INCIBE, guías de phishing y de correo para empresas; CCN-STIC 814 (correo electrónico).</li>
+<li>Microsoft Learn, <em>Defender for Office 365 – investigación y respuesta</em>.</li>
+</ul>
+
+    <nav class="anterior-siguiente" aria-label="Capítulos">
+      <a href="16-telecomunicaciones.html"><small>← Anterior</small>Capítulo 16. Telecomunicaciones: operadores, VoIP, móvil, BGP, DNS y OT</a>
+      <a class="sig" href="18-fundamentos-cloud.html"><small>Siguiente →</small>Capítulo 18. Fundamentos de seguridad en la nube</a>
+    </nav>
+  </main>
+  <aside class="en-pagina" aria-label="En esta página"><h4>En esta página</h4><a href="#lo-que-aprenderas">Lo que aprenderás</a><a href="#parte-a-seguridad-web">Parte A — Seguridad web</a><a href="#171-owasp-top-10-visto-por-el-defensor">17.1 OWASP Top 10 visto por el defensor</a><a href="#172-defensas-para-aplicaciones-web">17.2 Defensas para aplicaciones web</a><a href="#173-detectar-ataques-web-en-los-logs">17.3 Detectar ataques web en los logs</a><a href="#parte-b-correo-electronico-y-phishing">Parte B — Correo electrónico y phishing</a><a href="#174-como-viaja-un-correo">17.4 Cómo viaja un correo</a><a href="#175-spf-dkim-y-dmarc">17.5 SPF, DKIM y DMARC</a><a href="#176-analizar-un-correo-de-phishing-paso-a-paso">17.6 Analizar un correo de phishing paso a paso</a><a href="#177-proteger-el-correo-corporativo">17.7 Proteger el correo corporativo</a><a href="#178-concienciacion-que-funciona">17.8 Concienciación que funciona</a><a href="#179-practica-integrada">17.9 Práctica integrada</a><a href="#resumen">Resumen</a><a href="#autoevaluacion">Autoevaluación</a><a href="#referencias">Referencias</a></aside>
+</div>
+
+<div class="visor" onclick="this.classList.remove('abierto')"><img alt=""></div>
+<script src="../assets/vendor/mermaid.min.js"></script>
+<script src="../assets/js/libro.js"></script>
+</body></html>

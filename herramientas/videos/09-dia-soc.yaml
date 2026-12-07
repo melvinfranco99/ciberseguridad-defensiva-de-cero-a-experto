@@ -1,0 +1,100 @@
+id: dia-soc
+titulo: Un día en el SOC
+descripcion: Acompaña a Lucía, analista de nivel 1, durante un turno. Del ruido de las alertas a la decisión de escalar.
+capitulos: [25-logs-siem, 26-ingenieria-deteccion, 28-respuesta-incidentes]
+nivel: 🟡
+voz: es-ES-ElviraNeural
+escenas:
+  - tipo: portada
+    titulo: Un día en el SOC
+    subtitulo: El turno de Lucía, analista de nivel 1
+    icono: 🖥️
+    pasos:
+      - voz: "Lucía empieza su turno a las ocho. Trabaja en el centro de operaciones de seguridad, el SOC. Su trabajo es mirar lo que nadie más mira y decidir, una y otra vez, si algo es normal o es un ataque."
+  - tipo: flujo
+    titulo: De los registros a la alerta
+    pasos:
+      - voz: "Todo empieza con los registros: millones de eventos de servidores, puestos, cortafuegos y la nube."
+        icono: 📜
+        texto: Registros
+      - voz: "El SIEM los recoge y los normaliza, para que todos hablen el mismo idioma."
+        icono: 🧠
+        texto: SIEM
+      - voz: "Las reglas de detección buscan patrones de ataque,"
+        icono: 🎯
+        texto: Reglas
+      - voz: "y cuando uno coincide, nace una alerta en la cola de Lucía."
+        icono: 🚨
+        texto: Alerta
+  - tipo: cronologia
+    titulo: La cola de la mañana
+    pasos:
+      - voz: "Primera alerta: un usuario con cinco contraseñas fallidas. Lucía mira: después entró bien, desde su equipo de siempre. Se equivocó al teclear. Falso positivo."
+        hora: "08:12"
+        icono: 🟢
+        texto: 5 fallos de inicio de sesión · usuario despistado
+        color: verde
+      - voz: "Segunda: un escáner de vulnerabilidades. Es el escáner autorizado de la empresa, en su ventana habitual. Lucía lo documenta y propone una excepción."
+        hora: "09:40"
+        icono: 🟢
+        texto: Escaneo de puertos · escáner autorizado
+        color: verde
+      - voz: "Tercera: Word ha lanzado PowerShell con un comando codificado en Base64. Lucía se endereza en la silla. Esto no es normal."
+        hora: "10:05"
+        icono: 🔴
+        texto: WINWORD → powershell -enc
+        color: rojo
+  - tipo: puntos
+    titulo: El triaje, cinco preguntas
+    pasos:
+      - voz: "Lucía aplica su método. ¿Qué ha pasado exactamente? Decodifica el comando: descarga algo de una IP externa."
+        icono: ❓
+        texto: ¿Qué ha pasado?
+        detalle: El comando descarga un script de 203.0.113.77
+      - voz: "¿Dónde? En el equipo de Ana, de contabilidad."
+        icono: 💻
+        texto: ¿Dónde y a quién?
+        detalle: WS01 · agarcia
+      - voz: "¿Se ha extendido? Busca la misma IP en todo el SIEM: solo un equipo."
+        icono: 🔎
+        texto: ¿Hay más equipos?
+        detalle: Solo uno, por ahora
+      - voz: "¿Es grave? Ejecución de código desde un adjunto: sí."
+        icono: ⚖️
+        texto: ¿Qué severidad?
+        detalle: Alta, ejecución de código
+      - voz: "¿Qué dice el playbook? Aislar el equipo y escalar al nivel dos."
+        icono: 📘
+        texto: ¿Qué dice el playbook?
+        detalle: Aislar con el EDR y escalar
+  - tipo: secuencia
+    titulo: Escalar a tiempo
+    actores:
+      - icono: 👩‍💻
+        texto: Lucía (N1)
+      - icono: 🛡️
+        texto: EDR
+      - icono: 🧑‍🚒
+        texto: Respuesta (N2)
+    pasos:
+      - voz: "Con un clic, Lucía aísla el equipo desde la consola del EDR. Sigue encendido, para no perder la memoria, pero ya no puede hablar con nadie."
+        de: 0
+        a: 1
+        texto: Aislar WS01
+      - voz: "Y escala el caso al nivel dos con todo documentado: qué vio, qué hizo y a qué hora."
+        de: 0
+        a: 2
+        texto: Caso INC-0412 documentado
+      - voz: "Doce minutos desde la alerta hasta la contención. Ese número, el tiempo de respuesta, es lo que separa un susto de un desastre."
+        de: 2
+        a: 0
+        texto: ✅ Recibido, tomamos el control
+  - tipo: cierre
+    titulo: Lo que hace un buen analista
+    puntos:
+      - Contexto antes que conclusiones
+      - Un método de triaje repetible
+      - Documentar cada paso con la hora
+      - Escalar pronto, no tarde
+    pasos:
+      - voz: "La mayoría de alertas son ruido, y el arte del SOC es encontrar la que no lo es. Con método, contexto y documentación. El incidente de Ana continúa en el siguiente vídeo, y en los capítulos veinticinco a veintiocho del libro."

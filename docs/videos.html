@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vídeos explicativos · Ciberseguridad defensiva</title>
+<meta name="description" content="Vídeos animados y narrados que explican la ciberseguridad defensiva desde otra perspectiva.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+<script src="assets/js/tema.js"></script>
+<link rel="stylesheet" href="assets/estilo.css">
+<link rel="stylesheet" href="assets/videos.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="index.html"><span class="escudo">🛡️</span><span class="nombre-largo">Ciberseguridad defensiva</span></a>
+  <nav aria-label="Principal">
+    <a href="index.html">Inicio</a><a href="libro/index.html">Libro</a><a href="videos.html" class="activo">Vídeos</a><a href="interactivos.html">Interactivos</a><a href="practica.html">Ponte a prueba</a>
+  </nav>
+  <button class="btn-tema" type="button">🌙 Oscuro</button>
+</header>
+<main class="videos-pagina" id="contenido">
+  <section>
+    <div id="reproductor"></div>
+    <div class="video-info">
+      <h1 id="v-titulo"></h1>
+      <p id="v-desc"></p>
+      <div class="video-caps" id="v-caps"></div>
+    </div>
+    <details class="transcripcion tarjeta" open>
+      <summary>📝 Transcripción (haz clic en una frase para ir a ese momento)</summary>
+      <ol id="v-trans"></ol>
+    </details>
+  </section>
+  <aside class="lista-videos" aria-label="Lista de vídeos">
+    <h2>🎬 Todos los vídeos <span class="chip" id="v-total"></span></h2>
+    <div id="v-lista"></div>
+    <p style="font-size:13px;color:var(--texto3)">Atajos: <kbd>espacio</kbd> reproducir/pausar · <kbd>←</kbd> <kbd>→</kbd> 5 s · <kbd>C</kbd> subtítulos · <kbd>F</kbd> pantalla completa. Narración sintética (voces neuronales de Microsoft Edge).</p>
+  </aside>
+</main>
+<script src="assets/datos/libro.js"></script>
+<script src="assets/datos/videos.js"></script>
+<script src="assets/js/motor-video.js"></script>
+<script>
+(function () {
+  var V = window.VIDEOS, L = window.LIBRO, rep = null;
+  var fmt = function (s) { s = Math.round(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); };
+  var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+  var capTitulo = function (id) { var c = L && L.capitulos.find(function (x) { return x.id === id; }); return c ? c.titulo.replace(/^Capítulo (\d+)\.\s*/, '$1. ') : id; };
+  document.getElementById('v-total').textContent = V.length + ' · ' + Math.round(V.reduce(function (s, v) { return s + v.duracion; }, 0) / 60) + ' min';
+  document.getElementById('v-lista').innerHTML = V.map(function (v) {
+    return '<a class="item-video" href="#' + v.id + '" data-id="' + v.id + '"><div class="miniatura">' + esc(v.escenas[0].icono || '🎬') + '<small>' + fmt(v.duracion) + '</small></div><div><b>' + esc(v.titulo) + '</b><span>' + v.nivel + ' · ' + v.escenas.length + ' escenas</span></div></a>';
+  }).join('');
+  function cargar(id, auto) {
+    var v = V.find(function (x) { return x.id === id; }) || V[0];
+    if (rep) rep.destruir();
+    document.title = v.titulo + ' · Vídeos · Ciberseguridad defensiva';
+    document.getElementById('v-titulo').textContent = v.titulo;
+    document.getElementById('v-desc').textContent = v.descripcion;
+    document.getElementById('v-caps').innerHTML = v.capitulos.map(function (c) { return '<a class="btn secundario" href="libro/' + c + '.html">📘 ' + esc(capTitulo(c)) + '</a>'; }).join('');
+    var trans = document.getElementById('v-trans');
+    var frases = []; v.escenas.forEach(function (s) { s.pasos.forEach(function (p) { frases.push({ t: p.t, texto: p.voz }); }); });
+    trans.innerHTML = frases.map(function (f, i) { return '<li data-t="' + f.t + '" data-i="' + i + '"><time>' + fmt(f.t) + '</time><span>' + esc(f.texto) + '</span></li>'; }).join('');
+    var lis = trans.querySelectorAll('li'), actual = -1;
+    trans.onclick = function (e) { var li = e.target.closest('li'); if (li) { rep.buscar(+li.dataset.t); if (rep.audio.paused) rep.alternar(); } };
+    rep = new Reproductor(document.getElementById('reproductor'), v, {
+      alAvanzar: function (t) {
+        var k = -1; for (var i = 0; i < frases.length && frases[i].t <= t + 0.05; i++) k = i;
+        if (k !== actual) { if (lis[actual]) lis[actual].classList.remove('actual'); actual = k; if (lis[k]) { lis[k].classList.add('actual'); var ol = trans; var top = lis[k].offsetTop - ol.offsetTop; if (top < ol.scrollTop || top > ol.scrollTop + ol.clientHeight - 40) ol.scrollTop = top - 60; } }
+      }
+    });
+    document.querySelectorAll('.item-video').forEach(function (a) { a.classList.toggle('activo', a.dataset.id === v.id); });
+    if (auto) rep.alternar();
+  }
+  window.addEventListener('hashchange', function () { cargar(location.hash.slice(1), true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  cargar(location.hash.slice(1), false);
+  document.addEventListener('keydown', function (e) {
+    if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || !rep) return;
+    if (e.key === ' ' || e.key === 'k') { e.preventDefault(); rep.alternar(); }
+    else if (e.key === 'ArrowRight') rep.buscar(rep.t + 5);
+    else if (e.key === 'ArrowLeft') rep.buscar(rep.t - 5);
+    else if (e.key === 'c' || e.key === 'C') rep.marco.querySelector('[data-a=cc]').click();
+    else if (e.key === 'f' || e.key === 'F') rep.pantallaCompleta();
+  });
+  window.__reproductor = function () { return rep; };
+})();
+</script>
+</body>
+</html>

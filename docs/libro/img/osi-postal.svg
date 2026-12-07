@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Encapsulación de red comparada con un envío postal">
+<rect width="900" height="560" rx="16" fill="#f8fafc"/>
+<text x="450" y="38" text-anchor="middle" font-size="23" font-weight="700" fill="#0f172a">Encapsulación: los datos viajan como una carta dentro de sobres</text>
+<g font-size="15">
+<!-- capa 7 -->
+<rect x="40" y="70" width="380" height="70" rx="10" fill="#fef3c7" stroke="#b45309"/>
+<text x="56" y="98" font-weight="700" fill="#92400e">7–5 Aplicación · Datos</text><text x="56" y="122" fill="#334155">La carta: «GET /index.html»</text>
+<rect x="470" y="78" width="120" height="54" fill="#fff" stroke="#92400e"/><text x="530" y="110" text-anchor="middle" font-size="13">✉ carta</text>
+<!-- capa 4 -->
+<rect x="40" y="160" width="380" height="70" rx="10" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="56" y="188" font-weight="700" fill="#1e3a8a">4 Transporte · Segmento</text><text x="56" y="212" fill="#334155">Sobre con el departamento (puerto 443)</text>
+<rect x="470" y="168" width="70" height="54" fill="#93c5fd" stroke="#1d4ed8"/><text x="505" y="200" text-anchor="middle" font-size="12">TCP</text><rect x="540" y="168" width="120" height="54" fill="#fff" stroke="#92400e"/><text x="600" y="200" text-anchor="middle" font-size="13">✉ carta</text>
+<!-- capa 3 -->
+<rect x="40" y="250" width="380" height="70" rx="10" fill="#dcfce7" stroke="#15803d"/>
+<text x="56" y="278" font-weight="700" fill="#14532d">3 Red · Paquete</text><text x="56" y="302" fill="#334155">Saca con la dirección del edificio (IP)</text>
+<rect x="470" y="258" width="70" height="54" fill="#86efac" stroke="#15803d"/><text x="505" y="290" text-anchor="middle" font-size="12">IP</text><rect x="540" y="258" width="70" height="54" fill="#93c5fd" stroke="#1d4ed8"/><text x="575" y="290" text-anchor="middle" font-size="12">TCP</text><rect x="610" y="258" width="120" height="54" fill="#fff" stroke="#92400e"/><text x="670" y="290" text-anchor="middle" font-size="13">✉ carta</text>
+<!-- capa 2 -->
+<rect x="40" y="340" width="380" height="70" rx="10" fill="#ede9fe" stroke="#6d28d9"/>
+<text x="56" y="368" font-weight="700" fill="#4c1d95">2 Enlace · Trama</text><text x="56" y="392" fill="#334155">Etiqueta del cartero: siguiente parada (MAC)</text>
+<rect x="470" y="348" width="70" height="54" fill="#c4b5fd" stroke="#6d28d9"/><text x="505" y="380" text-anchor="middle" font-size="12">Eth</text><rect x="540" y="348" width="70" height="54" fill="#86efac" stroke="#15803d"/><text x="575" y="380" text-anchor="middle" font-size="12">IP</text><rect x="610" y="348" width="70" height="54" fill="#93c5fd" stroke="#1d4ed8"/><text x="645" y="380" text-anchor="middle" font-size="12">TCP</text><rect x="680" y="348" width="120" height="54" fill="#fff" stroke="#92400e"/><text x="740" y="380" text-anchor="middle" font-size="13">✉ carta</text><rect x="800" y="348" width="40" height="54" fill="#c4b5fd" stroke="#6d28d9"/><text x="820" y="380" text-anchor="middle" font-size="11">FCS</text>
+<!-- capa 1 -->
+<rect x="40" y="430" width="380" height="70" rx="10" fill="#e2e8f0" stroke="#334155"/>
+<text x="56" y="458" font-weight="700" fill="#0f172a">1 Física · Bits</text><text x="56" y="482" fill="#334155">El camión / avión: cable, fibra, radio</text>
+<text x="470" y="472" font-family="monospace" font-size="18" fill="#334155">0110100101110010010101101…</text>
+</g>
+<text x="450" y="535" text-anchor="middle" font-size="14" fill="#475569">Al enviar se añaden cabeceras (bajando); al recibir se quitan en orden inverso (subiendo).</text>
+</svg>

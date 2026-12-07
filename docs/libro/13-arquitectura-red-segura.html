@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 13. Arquitectura de red segura · Ciberseguridad defensiva: de cero a experto</title>
+<meta name="description" content="Ciberseguridad defensiva: de cero a experto: libro profesional y gratuito de ciberseguridad defensiva (Blue Team).">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+<script src="../assets/js/tema.js"></script>
+<link rel="stylesheet" href="../assets/estilo.css">
+
+</head>
+<body>
+<div class="progreso"></div>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="btn-menu" aria-label="Abrir índice" onclick="document.querySelector('.indice')?.classList.toggle('abierto')">☰</button>
+  <a class="marca" href="../index.html"><span class="escudo">🛡️</span><span class="nombre-largo">Ciberseguridad defensiva</span></a>
+  <nav aria-label="Principal">
+    <a href="../index.html">Inicio</a>
+    <a href="../libro/index.html" class="activo">Libro</a>
+    <a href="../videos.html">Vídeos</a>
+    <a href="../interactivos.html">Interactivos</a>
+    <a href="../practica.html">Ponte a prueba</a>
+  </nav>
+  <button class="btn-tema" type="button">🌙 Oscuro</button>
+</header>
+<div class="libro">
+  <aside class="indice" aria-label="Índice del libro"><h4>Introducción</h4><a href="00-prologo.html">Prólogo: cómo usar este libro</a><h4>Parte I — Fundamentos</h4><a href="01-ciberseguridad-defensiva.html">1. Qué es la ciberseguridad defensiva</a><a href="02-como-funciona-un-ordenador.html">2. Cómo funciona un ordenador (visto por un defensor)</a><a href="03-redes-desde-cero.html">3. Redes desde cero</a><a href="04-criptografia.html">4. Criptografía práctica</a><a href="05-amenazas-y-marcos.html">5. Amenazas, atacantes y marcos de referencia</a><a href="06-laboratorio.html">6. Tu laboratorio de prácticas</a><h4>Parte II — Sistemas</h4><a href="07-linux-para-defensores.html">7. Linux para defensores</a><a href="08-bastionado-linux.html">8. Bastionado y monitorización de Linux</a><a href="09-windows-para-defensores.html">9. Windows para defensores</a><a href="10-bastionado-windows.html">10. Bastionado de Windows</a><a href="11-active-directory-fundamentos.html">11. Active Directory: fundamentos</a><a href="12-active-directory-ataques-defensa.html">12. Active Directory: ataques y defensa</a><h4>Parte III — Redes y telecomunicaciones</h4><a href="13-arquitectura-red-segura.html" class="activo" aria-current="page">13. Arquitectura de red segura</a><a href="14-monitorizacion-red.html">14. Monitorización de red: tcpdump, Wireshark, Zeek y Suricata</a><a href="15-wifi-vpn-acceso-remoto.html">15. Wi-Fi, VPN y acceso remoto</a><a href="16-telecomunicaciones.html">16. Telecomunicaciones: operadores, VoIP, móvil, BGP, DNS y OT</a><a href="17-web-correo-phishing.html">17. Seguridad web, correo electrónico y phishing</a><h4>Parte IV — Cloud</h4><a href="18-fundamentos-cloud.html">18. Fundamentos de seguridad en la nube</a><a href="19-aws.html">19. Seguridad en AWS</a><a href="20-azure-entra-id.html">20. Azure y Microsoft Entra ID</a><a href="21-microsoft-365.html">21. Microsoft 365: Exchange Online, SharePoint, OneDrive y Teams</a><a href="22-gcp-kubernetes-devsecops.html">22. Google Cloud, contenedores, Kubernetes y DevSecOps</a><h4>Parte V — Inteligencia artificial</h4><a href="23-seguridad-ia-llm.html">23. Seguridad de la inteligencia artificial y los LLM</a><a href="24-ia-para-defensores.html">24. La IA al servicio del defensor: Claude, GPT y compañía</a><h4>Parte VI — Operaciones de seguridad</h4><a href="25-logs-siem.html">25. Logs y SIEM: recoger, normalizar, consultar</a><a href="26-ingenieria-deteccion.html">26. Ingeniería de detección: Sigma, detection-as-code y cobertura ATT&amp;CK</a><a href="27-edr-xdr.html">27. EDR, XDR y protección del endpoint</a><a href="28-respuesta-incidentes.html">28. Respuesta a incidentes y operación del SOC</a><a href="29-forense-digital.html">29. Análisis forense digital</a><a href="30-threat-hunting-cti.html">30. Threat hunting e inteligencia de amenazas (CTI)</a><a href="31-analisis-malware.html">31. Análisis de malware para defensores</a><a href="32-gestion-vulnerabilidades.html">32. Gestión de vulnerabilidades y exposición</a><h4>Parte VII — Gobierno y resiliencia</h4><a href="33-identidad-zero-trust-pam.html">33. Identidad, Zero Trust y gestión de accesos privilegiados (PAM)</a><a href="34-backup-ransomware-continuidad.html">34. Copias de seguridad, ransomware y continuidad de negocio</a><a href="35-grc-cumplimiento.html">35. Gobierno, riesgo y cumplimiento (GRC)</a><h4>Parte VIII — Carrera</h4><a href="36-carrera-certificaciones.html">36. Carrera profesional y certificaciones</a><a href="37-proyectos-integradores.html">37. Proyectos integradores: del laboratorio al mundo real</a><h4>Apéndices</h4><a href="A-chuleta-comandos.html">A. Chuleta de comandos del defensor</a><a href="B-event-ids.html">B. Event IDs y fuentes de registro clave</a><a href="C-puertos-protocolos.html">C. Puertos y protocolos</a><a href="D-glosario.html">D. Glosario</a><a href="E-recursos.html">E. Recursos y bibliografía</a></aside>
+  <main class="contenido" id="contenido">
+    <div class="chip">Parte III — Redes y telecomunicaciones</div>
+    <h1 id="capitulo-13-arquitectura-de-red-segura">Capítulo 13. Arquitectura de red segura</h1><div class="complemento">
+    <a class="btn secundario" href="../videos.html#zero-trust">🎬 Vídeo: Zero Trust en tres minutos</a>
+    <a class="btn secundario" href="../practica.html#13-arquitectura-red-segura">🧠 Tarjetas de repaso (6)</a>
+  </div>
+<p class="meta"><strong>Nivel:</strong> 🟡 Intermedio → 🟠 Avanzado · <strong>Tiempo estimado:</strong> 10 horas · <strong>Certificaciones relacionadas:</strong> Network+, Security+, CCNA/CCNP Security, PCNSA/PCNSE (Palo Alto), NSE 4 / FCP (Fortinet), CISSP (dominio 4), GSEC</p>
+<h2 id="lo-que-aprenderas">Lo que aprenderás</h2>
+<ul>
+<li>Cómo diseñar una red <strong>segmentada</strong> por zonas de confianza: DMZ, usuarios, servidores, gestión, OT, invitados.</li>
+<li><strong>Firewalls</strong>: con y sin estado, NGFW, reglas bien escritas, revisión de reglas.</li>
+<li><strong>VLAN, ACL, microsegmentación</strong> y <em>east-west</em>.</li>
+<li>Seguridad de switches: <strong>802.1X/NAC</strong>, <em>port security</em>, <strong>DHCP snooping</strong>, <strong>DAI</strong>, protección STP.</li>
+<li>Bastionado de <strong>routers y switches</strong>: plano de gestión, control y datos.</li>
+<li><strong>Proxies</strong>, filtrado web y DNS protector.</li>
+<li><strong>Zero Trust Network Access (ZTNA)</strong> y <strong>SASE</strong>.</li>
+<li>Cómo <strong>documentar</strong> y <strong>auditar</strong> una red.</li>
+</ul>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía.</strong> Una red plana (todos los equipos en la misma red sin barreras) es un <strong>edificio diáfano</strong>: si un ladrón entra por una ventana, puede llegar a cualquier mesa. Una red segmentada es un edificio con <strong>plantas, puertas con control de acceso y vigilantes en cada pasillo</strong>: el ladrón que entra por la ventana del almacén no puede llegar a la sala del servidor.</p>
+</blockquote>
+<hr>
+<h2 id="131-principios-de-diseno">13.1 Principios de diseño</h2>
+<ol>
+<li><strong>Segmentar por función y nivel de confianza</strong> (no por organigrama).</li>
+<li><strong>Denegar por defecto</strong> entre zonas; permitir solo los flujos necesarios y documentados.</li>
+<li><strong>Separar la gestión</strong> (administración de equipos) del tráfico de producción.</li>
+<li><strong>Controlar el tráfico este-oeste</strong> (entre servidores, entre estaciones), no solo el norte-sur (hacia/desde Internet).</li>
+<li><strong>Visibilidad</strong>: cada frontera debe registrar y poder ser monitorizada.</li>
+<li><strong>Asumir la brecha</strong>: diseña para que el compromiso de una zona no se propague.</li>
+</ol>
+<h3 id="zonas-tipicas">Zonas típicas</h3>
+<figure><img src="img/red-zonas.svg" alt="Arquitectura de red segmentada por zonas" loading="lazy"><figcaption class="pie">Arquitectura de red segmentada por zonas</figcaption></figure>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Zona</th>
+<th>Contiene</th>
+<th>Nivel de confianza</th>
+<th>Reglas típicas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Internet</strong></td>
+<td>Todo lo externo</td>
+<td>Ninguno</td>
+<td>Solo hacia la DMZ los servicios publicados</td>
+</tr>
+<tr>
+<td><strong>DMZ externa</strong></td>
+<td>Web pública, proxy inverso, pasarela de correo, VPN</td>
+<td>Bajo</td>
+<td>Desde Internet solo a puertos publicados; hacia interno <strong>solo</strong> a servicios concretos (p. ej., web → API en 443)</td>
+</tr>
+<tr>
+<td><strong>Usuarios</strong> (VLAN por planta/departamento)</td>
+<td>Estaciones de trabajo</td>
+<td>Bajo–medio</td>
+<td>Salida a Internet vía proxy; a servidores solo los puertos de las aplicaciones; <strong>no entre estaciones</strong></td>
+</tr>
+<tr>
+<td><strong>Servidores</strong> (subzonas: apps, bases de datos, ficheros)</td>
+<td>Aplicaciones internas</td>
+<td>Medio–alto</td>
+<td>Solo desde las zonas que los consumen; las BBDD solo desde sus servidores de aplicación</td>
+</tr>
+<tr>
+<td><strong>Tier 0 / identidad</strong></td>
+<td>DC, AD CS, PAM</td>
+<td>Máximo</td>
+<td>Solo los puertos de AD desde clientes; administración solo desde PAW</td>
+</tr>
+<tr>
+<td><strong>Gestión</strong> (<em>out-of-band</em>)</td>
+<td>Interfaces de administración (iLO/iDRAC, switches, firewalls, hipervisores)</td>
+<td>Máximo</td>
+<td>Solo desde la red de administración / bastión</td>
+</tr>
+<tr>
+<td><strong>Seguridad</strong></td>
+<td>SIEM, colectores, escáneres, backups</td>
+<td>Alto</td>
+<td>Entradas de logs; salidas controladas</td>
+</tr>
+<tr>
+<td><strong>Copias de seguridad</strong></td>
+<td>Servidores y repositorios de backup</td>
+<td>Máximo</td>
+<td>Aislados; credenciales separadas del dominio</td>
+</tr>
+<tr>
+<td><strong>Invitados / BYOD</strong></td>
+<td>Visitantes, móviles personales</td>
+<td>Ninguno</td>
+<td>Solo Internet, aislamiento de clientes</td>
+</tr>
+<tr>
+<td><strong>IoT / OT</strong></td>
+<td>Cámaras, impresoras, climatización, sistemas industriales</td>
+<td>Variable (a menudo vulnerables)</td>
+<td>Aislados; solo hacia sus controladores (cap. 16)</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="132-firewalls">13.2 Firewalls</h2>
+<h3 id="tipos">Tipos</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Capa</th>
+<th>Cómo decide</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Filtro de paquetes sin estado</strong></td>
+<td>3–4</td>
+<td>Cada paquete aislado por IP/puerto</td>
+<td>ACL de router</td>
+</tr>
+<tr>
+<td><strong>Con estado</strong> (<em>stateful</em>)</td>
+<td>3–4</td>
+<td>Recuerda las conexiones; permite el retorno automáticamente</td>
+<td>iptables/nftables, ASA clásico</td>
+</tr>
+<tr>
+<td><strong>Proxy / pasarela de aplicación</strong></td>
+<td>7</td>
+<td>Termina la conexión y la rehace, entendiendo el protocolo</td>
+<td>Proxy web, WAF</td>
+</tr>
+<tr>
+<td><strong>NGFW</strong></td>
+<td>3–7</td>
+<td>Con estado + <strong>identificación de aplicaciones</strong> (App-ID), <strong>usuarios</strong> (User-ID), IPS, filtrado URL, antimalware, inspección TLS, sandbox</td>
+<td>Palo Alto, Fortinet FortiGate, Check Point, Cisco Secure Firewall, Sophos…</td>
+</tr>
+<tr>
+<td><strong>Firewall de host</strong></td>
+<td>Host</td>
+<td>Por proceso/aplicación</td>
+<td>Windows Defender Firewall, nftables</td>
+</tr>
+<tr>
+<td><strong>Firewall en la nube</strong></td>
+<td>3–7</td>
+<td>Grupos de seguridad, firewalls gestionados</td>
+<td>AWS Security Groups/Network Firewall, Azure NSG/Azure Firewall</td>
+</tr>
+</tbody></table></div>
+<h3 id="anatomia-de-una-buena-regla">Anatomía de una buena regla</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Ejemplo bien hecho</th>
+<th>Mal hecho</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Origen</td>
+<td><code>VLAN_USUARIOS</code> (10.20.0.0/16)</td>
+<td><code>any</code></td>
+</tr>
+<tr>
+<td>Destino</td>
+<td><code>SRV-ERP01</code> (10.30.5.10)</td>
+<td><code>any</code></td>
+</tr>
+<tr>
+<td>Servicio / aplicación</td>
+<td><code>tcp/443</code> o App-ID <code>sap</code></td>
+<td><code>any</code></td>
+</tr>
+<tr>
+<td>Acción</td>
+<td>Permitir</td>
+<td></td>
+</tr>
+<tr>
+<td>Registro</td>
+<td>Activado</td>
+<td>Desactivado</td>
+</tr>
+<tr>
+<td>Descripción</td>
+<td>«ERP para usuarios – Ticket CHG-1234 – Dueño: J. Ruiz – Revisión: 2027-06»</td>
+<td>(vacío)</td>
+</tr>
+</tbody></table></div>
+<p>Reglas de oro:</p>
+<ul>
+<li><strong>Orden</strong>: los firewalls evalúan de arriba abajo y aplican <strong>la primera coincidencia</strong>. Lo específico arriba, lo general abajo, y al final una <strong>regla de denegación explícita con registro</strong> (<em>cleanup rule</em>).</li>
+<li><strong>Nada de <code>any any any</code></strong> salvo la regla final de denegación.</li>
+<li>Cada regla con <strong>dueño, justificación y fecha de revisión</strong>.</li>
+<li><strong>Revisión periódica</strong> (al menos anual): reglas sin coincidencias (<em>hit count</em> = 0), duplicadas, sombreadas (que nunca se alcanzan porque otra anterior las cubre), demasiado permisivas.</li>
+<li><strong>Filtrado de salida</strong>: los servidores no deben poder salir a Internet libremente; las estaciones, a través del proxy.</li>
+<li>Bloquear tráfico a/desde <strong>IPs y dominios maliciosos</strong> (listas de inteligencia) y países sin relación de negocio, si procede.</li>
+</ul>
+<blockquote class="deteccion">
+<p>🔍 <strong>Detección.</strong> Los logs del firewall son una fuente esencial para el SOC: escaneos internos (una estación tocando cientos de IPs en el puerto 445), conexiones a puertos inusuales, picos de tráfico saliente (exfiltración), conexiones a IPs de C2 conocidas, <strong>tráfico denegado</strong> desde servidores (a menudo, el primer síntoma de un servidor comprometido intentando hablar con su C2).</p>
+</blockquote>
+<hr>
+<h2 id="133-vlan-acl-y-microsegmentacion">13.3 VLAN, ACL y microsegmentación</h2>
+<h3 id="vlan-y-enrutamiento-entre-vlan">VLAN y enrutamiento entre VLAN</h3>
+<p>Las VLAN (cap. 3) separan dominios de difusión. Pero <strong>separar en VLAN no basta</strong>: si el switch de núcleo enruta entre todas las VLAN sin filtros, la separación es solo cosmética. El tráfico entre VLAN debe pasar por un <strong>firewall</strong> (o por ACL en el switch L3 como mínimo).</p>
+<pre class="mermaid">flowchart LR
+    U[VLAN 20 Usuarios] --&gt;|todo pasa por| FW{{Firewall interno}}
+    S[VLAN 30 Servidores] --&gt; FW
+    D[VLAN 40 Bases de datos] --&gt; FW
+    G[VLAN 99 Gestión] --&gt; FW
+    FW --&gt;|regla: 20 → 30 tcp/443 ✔| S
+    FW --&gt;|regla: 20 → 40 ✘| D</pre>
+<h3 id="microsegmentacion">Microsegmentación</h3>
+<p>Lleva la segmentación al nivel de <strong>cada carga de trabajo</strong>: cada servidor o contenedor tiene su propio «perímetro» y solo habla con quien debe, aunque estén en la misma VLAN. Se implementa con firewalls de host gestionados centralmente, <strong>agentes de microsegmentación</strong> (Illumio, Akamai Guardicore), <em>NSX</em> en VMware, <em>Security Groups</em> en la nube o <strong>Network Policies</strong> en Kubernetes.</p>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía.</strong> La segmentación por VLAN pone puertas entre <strong>plantas</strong>; la microsegmentación pone cerradura en <strong>cada despacho</strong>.</p>
+</blockquote>
+<h3 id="proceso-para-segmentar-una-red-existente-sin-romper-nada">Proceso para segmentar una red existente (sin romper nada)</h3>
+<ol>
+<li><strong>Inventariar</strong> activos y <strong>mapear flujos reales</strong> (NetFlow, logs del firewall, herramientas de dependencias).</li>
+<li>Agrupar en zonas y definir la <strong>matriz de flujos</strong> permitidos.</li>
+<li>Desplegar las reglas en <strong>modo «permitir y registrar»</strong> (o <em>monitor</em>) y comparar con la matriz.</li>
+<li>Activar la <strong>denegación</strong> por fases, empezando por lo más crítico (Tier 0, backups, gestión).</li>
+<li>Mantener: cada nuevo flujo requiere solicitud de cambio.</li>
+</ol>
+<hr>
+<h2 id="134-seguridad-de-la-capa-2-switches">13.4 Seguridad de la capa 2: switches</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Amenaza</th>
+<th>Ataque</th>
+<th>Contramedida en el switch</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Equipo no autorizado conectado a un punto de red</td>
+<td>Cualquier cosa</td>
+<td><strong>802.1X</strong> (NAC): el puerto no da acceso hasta autenticar el dispositivo (certificado o credenciales) contra un servidor <strong>RADIUS</strong> (Cisco ISE, Aruba ClearPass, FortiNAC, Microsoft NPS, FreeRADIUS). Para dispositivos sin 802.1X: <strong>MAB</strong> + perfilado y VLAN restringida</td>
+</tr>
+<tr>
+<td>Inundación de la tabla CAM</td>
+<td><em>MAC flooding</em> (el switch actúa como hub)</td>
+<td><strong>Port security</strong>: máximo de MAC por puerto</td>
+</tr>
+<tr>
+<td>Servidor DHCP falso</td>
+<td><em>Rogue DHCP</em></td>
+<td><strong>DHCP snooping</strong>: solo puertos de confianza responden DHCP</td>
+</tr>
+<tr>
+<td>Envenenamiento ARP</td>
+<td>MitM</td>
+<td><strong>Dynamic ARP Inspection (DAI)</strong> (usa la tabla de DHCP snooping)</td>
+</tr>
+<tr>
+<td>Suplantación de IP</td>
+<td><em>IP spoofing</em></td>
+<td><strong>IP Source Guard</strong></td>
+</tr>
+<tr>
+<td>Saltar de VLAN</td>
+<td><em>VLAN hopping</em> (doble etiquetado, <em>switch spoofing</em>)</td>
+<td>Desactivar DTP (<code>switchport nonegotiate</code>), puertos de acceso fijos, VLAN nativa sin uso</td>
+</tr>
+<tr>
+<td>Manipular el árbol de expansión</td>
+<td><em>STP attacks</em></td>
+<td><strong>BPDU Guard</strong>, <strong>Root Guard</strong></td>
+</tr>
+<tr>
+<td>Router IPv6 falso</td>
+<td><em>Rogue RA</em>, mitm6</td>
+<td><strong>RA Guard</strong>, DHCPv6 Guard</td>
+</tr>
+<tr>
+<td>Puertos sin uso</td>
+<td>Conexión física</td>
+<td><strong>Apagados</strong> y en una VLAN «aparcamiento»</td>
+</tr>
+</tbody></table></div>
+<p>Ejemplo de configuración de un puerto de acceso en un switch Cisco IOS:</p>
+<pre><code class="hljs">interface GigabitEthernet1/0/10
+ description PUESTO-PLANTA2-ROSETA-210
+ switchport mode access
+ switchport access vlan 20
+ switchport nonegotiate
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ ip arp inspection limit rate 15
+ authentication port-control auto
+ dot1x pae authenticator
+!
+ip dhcp snooping
+ip dhcp snooping vlan 20,30
+ip arp inspection vlan 20,30
+interface GigabitEthernet1/0/48
+ description UPLINK-NUCLEO
+ ip dhcp snooping trust
+ ip arp inspection trust</code></pre>
+<hr>
+<h2 id="135-bastionado-de-equipos-de-red">13.5 Bastionado de equipos de red</h2>
+<p>Los routers, switches, firewalls y concentradores VPN son objetivos prioritarios de grupos avanzados (Volt Typhoon, Salt Typhoon y campañas contra Cisco, Fortinet, Ivanti, Palo Alto, Citrix…): suelen <strong>no tener EDR</strong>, pocos lo monitorizan y dan acceso privilegiado a todo el tráfico.</p>
+<p>Se piensa en tres <strong>planos</strong>:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Plano</th>
+<th>Qué es</th>
+<th>Medidas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Gestión</strong></td>
+<td>Cómo se administra el equipo</td>
+<td>Solo <strong>SSH v2</strong>/HTTPS desde la <strong>red de gestión</strong>; nada de Telnet/HTTP/SNMPv1-2c; <strong>AAA</strong> centralizado (TACACS+/RADIUS) con MFA y <strong>registro de comandos</strong>; cuentas locales de emergencia con contraseña en caja fuerte; banners legales; tiempo de inactividad; <strong>NTP</strong> autenticado; <strong>syslog</strong> remoto; copias de configuración y control de cambios</td>
+</tr>
+<tr>
+<td><strong>Control</strong></td>
+<td>Protocolos que el equipo usa para funcionar (enrutamiento, STP…)</td>
+<td><strong>Autenticación de protocolos de enrutamiento</strong> (OSPF/BGP con claves), <em>Control Plane Policing</em> (CoPP), filtrar quién puede hablar con el plano de control</td>
+</tr>
+<tr>
+<td><strong>Datos</strong></td>
+<td>El tráfico que atraviesa el equipo</td>
+<td>ACL, anti-spoofing (uRPF), filtrado de bogons</td>
+</tr>
+</tbody></table></div>
+<p>Y además:</p>
+<ul>
+<li><strong>Firmware actualizado</strong>: suscríbete a los avisos de seguridad del fabricante y a <strong>CISA KEV</strong>. Los equipos perimetrales (VPN SSL, firewalls) se explotan <strong>días</strong> después de publicarse una vulnerabilidad.</li>
+<li><strong>Desactivar servicios</strong> no usados (HTTP server, CDP/LLDP hacia el exterior, Smart Install en Cisco, servicios de descubrimiento).</li>
+<li><strong>Integridad</strong>: verificar hashes del firmware, usar las herramientas de comprobación de integridad del fabricante tras avisos de compromiso.</li>
+<li><strong>Interfaces de administración</strong> de firewalls/VPN <strong>nunca expuestas a Internet</strong>.</li>
+<li>Guías: <strong>CIS Benchmarks</strong> para Cisco/Juniper/Palo Alto/Fortinet, <strong>NSA Network Infrastructure Security Guide</strong>, <strong>CCN-STIC</strong> de electrónica de red.</li>
+</ul>
+<pre><code class="hljs">! Cisco IOS: endurecimiento básico del plano de gestión
+no ip http server
+no ip http secure-server
+no service pad
+service password-encryption
+login block-for 120 attempts 5 within 60
+ip ssh version 2
+ip ssh time-out 60
+aaa new-model
+aaa authentication login default group tacacs+ local
+aaa accounting commands 15 default start-stop group tacacs+
+access-list 99 permit 10.10.99.0 0.0.0.255
+line vty 0 15
+ access-class 99 in
+ transport input ssh
+ exec-timeout 10 0
+logging host 10.10.0.50
+ntp server 10.10.0.1 key 1</code></pre>
+<hr>
+<h2 id="136-proxies-filtrado-web-y-dns-protector">13.6 Proxies, filtrado web y DNS protector</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Función</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Proxy web / SWG</strong> (<em>Secure Web Gateway</em>)</td>
+<td>Toda la navegación pasa por él: filtrado por categorías, reputación, antimalware, inspección TLS, DLP, <strong>logs de navegación</strong></td>
+<td>Squid, Zscaler, Netskope, Palo Alto Prisma Access, Cisco Umbrella SIG, Forcepoint</td>
+</tr>
+<tr>
+<td><strong>DNS protector</strong> (<em>Protective DNS</em>)</td>
+<td>Bloquea la resolución de dominios maliciosos, nuevos o de categorías peligrosas</td>
+<td>Cisco Umbrella, Cloudflare Gateway, Quad9, Infoblox, DNS de los NGFW; en España, servicios del CCN para el sector público</td>
+</tr>
+<tr>
+<td><strong>Sandboxing</strong></td>
+<td>Ejecuta descargas en un entorno aislado antes de entregarlas</td>
+<td>Integrado en NGFW/SWG</td>
+</tr>
+<tr>
+<td><strong>Aislamiento del navegador</strong> (<em>RBI</em>)</td>
+<td>La página se ejecuta en un contenedor remoto; al usuario solo le llega el «dibujo»</td>
+<td>Para categorías de riesgo</td>
+</tr>
+</tbody></table></div>
+<blockquote class="clave">
+<p>📌 <strong>Clave.</strong> Forzar que <strong>todo</strong> el DNS salga por tus resolvers (bloqueando el puerto 53 y DoH/DoT hacia resolvers externos desde los equipos) te da <strong>visibilidad y control</strong>: el malware que intenta usar su propio DNS se delata.</p>
+</blockquote>
+<hr>
+<h2 id="137-zero-trust-en-la-red-ztna-y-sase">13.7 Zero Trust en la red: ZTNA y SASE</h2>
+<p>El modelo de «castillo y foso» (perímetro fuerte, interior confiable) no encaja con usuarios teletrabajando, aplicaciones en la nube y proveedores conectados. <strong>Zero Trust</strong> (NIST SP 800-207) propone:</p>
+<ul>
+<li>Ningún acceso implícito por estar «dentro» de la red.</li>
+<li>Cada acceso se decide por <strong>identidad + estado del dispositivo + contexto</strong>, con el <strong>mínimo privilegio</strong>, y se reevalúa continuamente.</li>
+<li>Acceso <strong>a aplicaciones</strong>, no a redes.</li>
+</ul>
+<pre class="mermaid">flowchart LR
+    U[👤 Usuario + 💻 dispositivo] --&gt; PEP{"Punto de aplicación&lt;br/&gt;de políticas&lt;br/&gt;(conector ZTNA / proxy)"}
+    PEP &lt;--&gt; PDP[🧠 Motor de decisión&lt;br/&gt;identidad · MFA · postura del&lt;br/&gt;dispositivo · riesgo · ubicación]
+    PDP &lt;--&gt; SIG[Señales: IdP, EDR, MDM,&lt;br/&gt;CTI, UEBA]
+    PEP --&gt;|solo esta app| APP1[App ERP]
+    PEP -.✘ sin acceso a la red.-&gt; NET[(Resto de la red)]</pre>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>ZTNA</strong> (<em>Zero Trust Network Access</em>)</td>
+<td>Sustituye (o complementa) a la VPN: el usuario se conecta a <strong>aplicaciones concretas</strong> a través de un broker, sin acceso de red completo. Ejemplos: Zscaler Private Access, Cloudflare Access, Microsoft Entra Private Access, Netskope Private Access, Palo Alto Prisma Access</td>
+</tr>
+<tr>
+<td><strong>SASE</strong> (<em>Secure Access Service Edge</em>)</td>
+<td>Convergencia en la nube de red (SD-WAN) y seguridad (SWG, CASB, ZTNA, FWaaS)</td>
+</tr>
+<tr>
+<td><strong>SSE</strong> (<em>Security Service Edge</em>)</td>
+<td>La parte de seguridad de SASE (SWG + CASB + ZTNA)</td>
+</tr>
+<tr>
+<td><strong>CASB</strong></td>
+<td>Control del uso de aplicaciones SaaS (shadow IT, DLP en la nube)</td>
+</tr>
+</tbody></table></div>
+<blockquote class="aviso">
+<p>⚠️ <strong>Zero Trust no es un producto</strong> que se compra; es una estrategia que se implanta por fases (identidad → dispositivos → aplicaciones → datos → red). CISA publica un <em>Zero Trust Maturity Model</em> útil para medir el avance (cap. 33).</p>
+</blockquote>
+<hr>
+<h2 id="138-documentar-y-auditar-la-red">13.8 Documentar y auditar la red</h2>
+<p>Un defensor no puede proteger lo que no conoce. Documentación mínima:</p>
+<ul>
+<li><strong>Diagrama</strong> de red lógico (zonas, VLAN, subredes, firewalls) y físico.</li>
+<li><strong>Inventario</strong> de equipos de red con versión de firmware.</li>
+<li><strong>Matriz de flujos</strong> permitidos entre zonas.</li>
+<li><strong>Base de reglas</strong> de firewall con dueño y justificación.</li>
+<li><strong>Direccionamiento IP</strong> (IPAM).</li>
+<li>Configuraciones respaldadas y bajo <strong>control de versiones</strong> (Oxidized, RANCID, Git).</li>
+</ul>
+<p>Herramientas de auditoría:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>nmap</strong></td>
+<td>Verificar desde cada zona qué puede alcanzar realmente (prueba de segmentación)</td>
+</tr>
+<tr>
+<td><strong>Nipper</strong> (Titania), <strong>Batfish</strong> (open source)</td>
+<td>Análisis de configuraciones de red y reglas de firewall</td>
+</tr>
+<tr>
+<td><strong>Herramientas de gestión de políticas</strong> (Tufin, AlgoSec, FireMon)</td>
+<td>Optimización y cumplimiento de reglas</td>
+</tr>
+<tr>
+<td><strong>NetFlow/IPFIX + analizador</strong></td>
+<td>Ver los flujos reales</td>
+</tr>
+</tbody></table></div>
+<pre><code class="hljs lang-bash"><span class="hljs-comment"># Prueba de segmentación desde la VLAN de usuarios: ¿llego a la VLAN de gestión o a las BBDD?</span>
+$ <span class="hljs-built_in">sudo</span> nmap -sS -Pn -p 22,23,80,443,445,3389,1433,3306,5432,5985,8443 10.10.99.0/24 10.40.0.0/24 -oA seg_usuarios</code></pre>
+<figure><img src="capturas/nmap-segmentacion.svg" alt="Prueba de segmentación con nmap" loading="lazy"><figcaption class="pie">Prueba de segmentación con nmap</figcaption></figure>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 13.1 — Segmenta tu laboratorio.</strong> En OPNsense crea dos redes adicionales: <code>SERVIDORES</code> (10.10.1.0/24) y <code>GESTION</code> (10.10.99.0/24). Mueve SRV-LNX01 a SERVIDORES. Crea reglas para que desde la LAN de usuarios solo se alcance SRV-LNX01 en 443 y nada de GESTION. Verifica con <code>nmap</code> desde WS01 y desde ATK01, y revisa los <strong>logs del firewall</strong>. Después, desde ATK01 intenta un escaneo de la red de servidores y observa cómo se ve en los logs (y si Suricata de OPNsense lo alerta).</p>
+</blockquote>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 13.2 — Revisión de reglas.</strong> Exporta las reglas de tu OPNsense (o usa un conjunto de ejemplo) y clasifícalas: ¿cuáles son demasiado permisivas? ¿cuáles no tienen descripción? ¿cuáles no registran? Propón una versión corregida.</p>
+</blockquote>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>Segmenta por <strong>zonas de confianza</strong>, con <strong>denegación por defecto</strong> y flujos documentados.</li>
+<li>Controla el tráfico <strong>este-oeste</strong>, no solo el perimetral; la <strong>microsegmentación</strong> lleva el control a cada carga.</li>
+<li><strong>Reglas de firewall</strong> específicas, con registro, dueño y revisión; regla final de denegación con registro.</li>
+<li>En los switches: <strong>802.1X</strong>, port security, <strong>DHCP snooping</strong>, <strong>DAI</strong>, BPDU/RA Guard.</li>
+<li>Bastiona los <strong>equipos de red</strong> en sus tres planos (gestión, control, datos) y <strong>parchea el perímetro</strong> con urgencia.</li>
+<li><strong>Proxy + DNS protector</strong> dan control y visibilidad de la salida.</li>
+<li><strong>ZTNA/SASE</strong> materializan Zero Trust: acceso a aplicaciones según identidad, dispositivo y contexto.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Por qué no basta con separar en VLAN?</li>
+<li>Escribe una regla de firewall correcta para que los usuarios accedan a una web interna.</li>
+<li>¿Qué protege el DHCP snooping y qué otra función depende de él?</li>
+<li>Nombra tres medidas del plano de gestión de un router.</li>
+<li>¿Qué diferencia hay entre una VPN tradicional y ZTNA?</li>
+<li>¿Por qué es útil obligar a que todo el DNS pase por tus resolvers?</li>
+</ol>
+<details>
+<summary><strong>Soluciones</strong></summary><ol>
+<li>Porque si el enrutamiento entre VLAN no está filtrado (firewall o ACL), los equipos de distintas VLAN siguen pudiendo comunicarse libremente.</li>
+<li>Origen: red de usuarios; destino: IP del servidor web; servicio: tcp/443 (o la aplicación); acción: permitir; registro: sí; descripción con dueño, ticket y fecha de revisión.</li>
+<li>Impide servidores DHCP falsos (solo los puertos de confianza responden DHCP) y construye la tabla de asociaciones IP-MAC que usan <strong>Dynamic ARP Inspection</strong> e IP Source Guard.</li>
+<li>Acceso solo por SSH v2 desde la red de gestión (ACL en VTY), AAA centralizado con registro de comandos, syslog remoto y NTP, desactivar HTTP/Telnet/SNMPv1-2c, banners.</li>
+<li>La VPN tradicional da acceso a la red (o a amplias subredes); ZTNA da acceso solo a aplicaciones concretas, tras evaluar identidad, dispositivo y contexto, y sin exponer la red.</li>
+<li>Porque permite registrar y filtrar todas las resoluciones (bloqueando dominios maliciosos) y detectar el malware que intenta usar su propio DNS.</li>
+</ol>
+</details><h2 id="referencias">Referencias</h2>
+<ul>
+<li>NIST SP 800-207, <em>Zero Trust Architecture</em>; CISA, <em>Zero Trust Maturity Model v2</em>.</li>
+<li>NSA, <em>Network Infrastructure Security Guide</em>.</li>
+<li>CIS Benchmarks para Cisco IOS, Palo Alto, FortiGate, etc.</li>
+<li>CCN-STIC 6xx (configuración segura de electrónica de red y cortafuegos).</li>
+<li>PCI DSS v4.0 (requisitos de segmentación, aplicables como buena práctica general).</li>
+</ul>
+
+    <nav class="anterior-siguiente" aria-label="Capítulos">
+      <a href="12-active-directory-ataques-defensa.html"><small>← Anterior</small>Capítulo 12. Active Directory: ataques y defensa</a>
+      <a class="sig" href="14-monitorizacion-red.html"><small>Siguiente →</small>Capítulo 14. Monitorización de red: tcpdump, Wireshark, Zeek y Suricata</a>
+    </nav>
+  </main>
+  <aside class="en-pagina" aria-label="En esta página"><h4>En esta página</h4><a href="#lo-que-aprenderas">Lo que aprenderás</a><a href="#131-principios-de-diseno">13.1 Principios de diseño</a><a href="#132-firewalls">13.2 Firewalls</a><a href="#133-vlan-acl-y-microsegmentacion">13.3 VLAN, ACL y microsegmentación</a><a href="#134-seguridad-de-la-capa-2-switches">13.4 Seguridad de la capa 2: switches</a><a href="#135-bastionado-de-equipos-de-red">13.5 Bastionado de equipos de red</a><a href="#136-proxies-filtrado-web-y-dns-protector">13.6 Proxies, filtrado web y DNS protector</a><a href="#137-zero-trust-en-la-red-ztna-y-sase">13.7 Zero Trust en la red: ZTNA y SASE</a><a href="#138-documentar-y-auditar-la-red">13.8 Documentar y auditar la red</a><a href="#resumen">Resumen</a><a href="#autoevaluacion">Autoevaluación</a><a href="#referencias">Referencias</a></aside>
+</div>
+
+<div class="visor" onclick="this.classList.remove('abierto')"><img alt=""></div>
+<script src="../assets/vendor/mermaid.min.js"></script>
+<script src="../assets/js/libro.js"></script>
+</body></html>

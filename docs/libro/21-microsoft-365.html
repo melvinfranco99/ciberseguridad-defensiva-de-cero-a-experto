@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 21. Microsoft 365: Exchange Online, SharePoint, OneDrive y Teams · Ciberseguridad defensiva: de cero a experto</title>
+<meta name="description" content="Ciberseguridad defensiva: de cero a experto: libro profesional y gratuito de ciberseguridad defensiva (Blue Team).">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+<script src="../assets/js/tema.js"></script>
+<link rel="stylesheet" href="../assets/estilo.css">
+
+</head>
+<body>
+<div class="progreso"></div>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="btn-menu" aria-label="Abrir índice" onclick="document.querySelector('.indice')?.classList.toggle('abierto')">☰</button>
+  <a class="marca" href="../index.html"><span class="escudo">🛡️</span><span class="nombre-largo">Ciberseguridad defensiva</span></a>
+  <nav aria-label="Principal">
+    <a href="../index.html">Inicio</a>
+    <a href="../libro/index.html" class="activo">Libro</a>
+    <a href="../videos.html">Vídeos</a>
+    <a href="../interactivos.html">Interactivos</a>
+    <a href="../practica.html">Ponte a prueba</a>
+  </nav>
+  <button class="btn-tema" type="button">🌙 Oscuro</button>
+</header>
+<div class="libro">
+  <aside class="indice" aria-label="Índice del libro"><h4>Introducción</h4><a href="00-prologo.html">Prólogo: cómo usar este libro</a><h4>Parte I — Fundamentos</h4><a href="01-ciberseguridad-defensiva.html">1. Qué es la ciberseguridad defensiva</a><a href="02-como-funciona-un-ordenador.html">2. Cómo funciona un ordenador (visto por un defensor)</a><a href="03-redes-desde-cero.html">3. Redes desde cero</a><a href="04-criptografia.html">4. Criptografía práctica</a><a href="05-amenazas-y-marcos.html">5. Amenazas, atacantes y marcos de referencia</a><a href="06-laboratorio.html">6. Tu laboratorio de prácticas</a><h4>Parte II — Sistemas</h4><a href="07-linux-para-defensores.html">7. Linux para defensores</a><a href="08-bastionado-linux.html">8. Bastionado y monitorización de Linux</a><a href="09-windows-para-defensores.html">9. Windows para defensores</a><a href="10-bastionado-windows.html">10. Bastionado de Windows</a><a href="11-active-directory-fundamentos.html">11. Active Directory: fundamentos</a><a href="12-active-directory-ataques-defensa.html">12. Active Directory: ataques y defensa</a><h4>Parte III — Redes y telecomunicaciones</h4><a href="13-arquitectura-red-segura.html">13. Arquitectura de red segura</a><a href="14-monitorizacion-red.html">14. Monitorización de red: tcpdump, Wireshark, Zeek y Suricata</a><a href="15-wifi-vpn-acceso-remoto.html">15. Wi-Fi, VPN y acceso remoto</a><a href="16-telecomunicaciones.html">16. Telecomunicaciones: operadores, VoIP, móvil, BGP, DNS y OT</a><a href="17-web-correo-phishing.html">17. Seguridad web, correo electrónico y phishing</a><h4>Parte IV — Cloud</h4><a href="18-fundamentos-cloud.html">18. Fundamentos de seguridad en la nube</a><a href="19-aws.html">19. Seguridad en AWS</a><a href="20-azure-entra-id.html">20. Azure y Microsoft Entra ID</a><a href="21-microsoft-365.html" class="activo" aria-current="page">21. Microsoft 365: Exchange Online, SharePoint, OneDrive y Teams</a><a href="22-gcp-kubernetes-devsecops.html">22. Google Cloud, contenedores, Kubernetes y DevSecOps</a><h4>Parte V — Inteligencia artificial</h4><a href="23-seguridad-ia-llm.html">23. Seguridad de la inteligencia artificial y los LLM</a><a href="24-ia-para-defensores.html">24. La IA al servicio del defensor: Claude, GPT y compañía</a><h4>Parte VI — Operaciones de seguridad</h4><a href="25-logs-siem.html">25. Logs y SIEM: recoger, normalizar, consultar</a><a href="26-ingenieria-deteccion.html">26. Ingeniería de detección: Sigma, detection-as-code y cobertura ATT&amp;CK</a><a href="27-edr-xdr.html">27. EDR, XDR y protección del endpoint</a><a href="28-respuesta-incidentes.html">28. Respuesta a incidentes y operación del SOC</a><a href="29-forense-digital.html">29. Análisis forense digital</a><a href="30-threat-hunting-cti.html">30. Threat hunting e inteligencia de amenazas (CTI)</a><a href="31-analisis-malware.html">31. Análisis de malware para defensores</a><a href="32-gestion-vulnerabilidades.html">32. Gestión de vulnerabilidades y exposición</a><h4>Parte VII — Gobierno y resiliencia</h4><a href="33-identidad-zero-trust-pam.html">33. Identidad, Zero Trust y gestión de accesos privilegiados (PAM)</a><a href="34-backup-ransomware-continuidad.html">34. Copias de seguridad, ransomware y continuidad de negocio</a><a href="35-grc-cumplimiento.html">35. Gobierno, riesgo y cumplimiento (GRC)</a><h4>Parte VIII — Carrera</h4><a href="36-carrera-certificaciones.html">36. Carrera profesional y certificaciones</a><a href="37-proyectos-integradores.html">37. Proyectos integradores: del laboratorio al mundo real</a><h4>Apéndices</h4><a href="A-chuleta-comandos.html">A. Chuleta de comandos del defensor</a><a href="B-event-ids.html">B. Event IDs y fuentes de registro clave</a><a href="C-puertos-protocolos.html">C. Puertos y protocolos</a><a href="D-glosario.html">D. Glosario</a><a href="E-recursos.html">E. Recursos y bibliografía</a></aside>
+  <main class="contenido" id="contenido">
+    <div class="chip">Parte IV — Cloud</div>
+    <h1 id="capitulo-21-microsoft-365-exchange-online-sharepoint-onedrive-y-teams">Capítulo 21. Microsoft 365: Exchange Online, SharePoint, OneDrive y Teams</h1><div class="complemento">
+    <a class="btn secundario" href="../videos.html#phishing">🎬 Vídeo: Anatomía de un phishing moderno</a><a class="btn secundario" href="../videos.html#nube">🎬 Vídeo: La nube, un piso de alquiler</a>
+    <a class="btn secundario" href="../practica.html#21-microsoft-365">🧠 Tarjetas de repaso (6)</a>
+  </div>
+<p class="meta"><strong>Nivel:</strong> 🟡 Intermedio → 🟠 Avanzado · <strong>Tiempo estimado:</strong> 12 horas · <strong>Certificaciones relacionadas:</strong> MS-102 (Microsoft 365 Administrator), <strong>SC-200</strong>, <strong>SC-401</strong> (Information Security Administrator, sustituta de SC-400), MS-900</p>
+<h2 id="lo-que-aprenderas">Lo que aprenderás</h2>
+<ul>
+<li>Los servicios de Microsoft 365 y sus <strong>riesgos característicos</strong>.</li>
+<li><strong>Exchange Online</strong>: reglas de buzón, reenvíos, permisos de buzón, <strong>Defender for Office 365</strong>.</li>
+<li><strong>SharePoint Online y OneDrive</strong>: modelo de permisos, <strong>compartición externa</strong>, enlaces «Cualquiera», sobrecompartición y su impacto en <strong>Copilot</strong>.</li>
+<li><strong>Teams</strong>: acceso externo, invitados, phishing por Teams.</li>
+<li><strong>Microsoft Purview</strong>: etiquetas de confidencialidad, <strong>DLP</strong>, retención, auditoría.</li>
+<li>El <strong>Unified Audit Log</strong> (UAL) y cómo investigar un <strong>BEC</strong> (<em>Business Email Compromise</em>).</li>
+<li>Herramientas de evaluación: <strong>Secure Score</strong>, ScubaGear, Maester, CIS M365 Benchmark.</li>
+</ul>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía.</strong> Microsoft 365 es la <strong>oficina entera de la empresa en la nube</strong>: el correo es el buzón, SharePoint son los archivadores de cada departamento, OneDrive es el cajón personal de cada uno y Teams es la sala de reuniones y el pasillo. El problema típico no es que alguien rompa una cerradura: es que <strong>alguien dejó el archivador abierto con un cartel de «pase usted»</strong> (un enlace «Cualquiera con el enlace») o que el ladrón, con la pulsera de un empleado (token), se sienta en su mesa y <strong>lee su correo durante semanas</strong>.</p>
+</blockquote>
+<hr>
+<h2 id="211-panorama-de-servicios-y-riesgos">21.1 Panorama de servicios y riesgos</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Servicio</th>
+<th>Para qué</th>
+<th>Riesgos principales</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Exchange Online</strong></td>
+<td>Correo, calendario</td>
+<td>Phishing, <strong>BEC</strong>, reglas de reenvío, acceso de apps OAuth al correo, permisos <em>FullAccess</em></td>
+</tr>
+<tr>
+<td><strong>SharePoint Online</strong></td>
+<td>Sitios de equipo y comunicación, documentos</td>
+<td><strong>Sobrecompartición</strong>, enlaces anónimos, sitios sin propietario, permisos heredados rotos</td>
+</tr>
+<tr>
+<td><strong>OneDrive</strong></td>
+<td>Archivos personales</td>
+<td>Compartición externa, exfiltración al salir de la empresa, ransomware que cifra los ficheros sincronizados</td>
+</tr>
+<tr>
+<td><strong>Teams</strong></td>
+<td>Chat, reuniones, canales</td>
+<td>Phishing desde inquilinos externos, invitados olvidados, apps de terceros, datos sensibles en chats</td>
+</tr>
+<tr>
+<td><strong>Power Platform</strong> (Power Automate, Power Apps, Copilot Studio)</td>
+<td>Automatizaciones <em>low-code</em></td>
+<td><strong>Exfiltración</strong> mediante flujos hacia servicios externos, conectores sin control, agentes de IA expuestos</td>
+</tr>
+<tr>
+<td><strong>Microsoft 365 Copilot</strong></td>
+<td>Asistente de IA sobre los datos del usuario</td>
+<td>Muestra <strong>todo lo que el usuario ya puede ver</strong>: amplifica la sobrecompartición (cap. 23)</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="212-exchange-online">21.2 Exchange Online</h2>
+<h3 id="reglas-de-buzon-y-reenvio-la-firma-del-bec">Reglas de buzón y reenvío: la firma del BEC</h3>
+<p>En un BEC, tras robar una cuenta, el atacante suele:</p>
+<ol>
+<li>Crear una <strong>regla de buzón</strong> que mueve o borra correos con palabras como «factura», «pago», «transferencia», «IBAN», «hackeo», «phishing», o del proveedor objetivo, a carpetas poco visibles (<em>RSS Feeds</em>, <em>Conversation History</em>, <em>Archive</em>) para que la víctima no vea las respuestas.</li>
+<li>Configurar un <strong>reenvío</strong> externo (por regla o con <code>ForwardingSmtpAddress</code>) para seguir leyendo aunque cambien la contraseña.</li>
+<li>Leer la conversación con un proveedor y, en el momento justo, <strong>pedir el cambio del número de cuenta</strong> para un pago.</li>
+</ol>
+<pre><code class="hljs lang-powershell"><span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Connect-ExchangeOnline</span>
+<span class="hljs-comment"># Reglas de bandeja de entrada de un usuario (busca reenvíos, borrados, movimientos a carpetas raras)</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Get-InboxRule</span> <span class="hljs-literal">-Mailbox</span> agarcia@empresa.es | <span class="hljs-built_in">Format-List</span> Name, Enabled, From, SubjectOrBodyContainsWords, MoveToFolder, DeleteMessage, ForwardTo, RedirectTo, ForwardAsAttachmentTo
+<span class="hljs-comment"># Reenvíos configurados a nivel de buzón en toda la organización</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Get-Mailbox</span> <span class="hljs-literal">-ResultSize</span> Unlimited | <span class="hljs-built_in">Where-Object</span> { <span class="hljs-variable">$_</span>.ForwardingSmtpAddress <span class="hljs-operator">-or</span> <span class="hljs-variable">$_</span>.ForwardingAddress } |
+          <span class="hljs-built_in">Select-Object</span> UserPrincipalName, ForwardingSmtpAddress, DeliverToMailboxAndForward
+<span class="hljs-comment"># Permisos de acceso completo concedidos a otros</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Get-Mailbox</span> <span class="hljs-literal">-ResultSize</span> Unlimited | <span class="hljs-built_in">Get-MailboxPermission</span> | <span class="hljs-built_in">Where-Object</span> { <span class="hljs-variable">$_</span>.AccessRights <span class="hljs-operator">-match</span> <span class="hljs-string">&quot;FullAccess&quot;</span> <span class="hljs-operator">-and</span> <span class="hljs-operator">-not</span> <span class="hljs-variable">$_</span>.IsInherited <span class="hljs-operator">-and</span> <span class="hljs-variable">$_</span>.User <span class="hljs-operator">-notlike</span> <span class="hljs-string">&quot;NT AUTHORITY*&quot;</span> }</code></pre>
+<figure><img src="capturas/exo-reglas-buzon.svg" alt="Regla de buzón maliciosa detectada con PowerShell" loading="lazy"><figcaption class="pie">Regla de buzón maliciosa detectada con PowerShell</figcaption></figure>
+<blockquote class="defensa">
+<p>🛡️ <strong>Prevención.</strong> Bloquea el <strong>reenvío automático externo</strong> en la política antispam de salida (valor por defecto «Automático – controlado por el sistema», que lo bloquea; asegúrate de que no se ha relajado) y permite excepciones solo a buzones concretos; alerta de reglas nuevas con palabras de pago o reenvíos; procedimientos de verificación por teléfono para cambios de IBAN.</p>
+</blockquote>
+<h3 id="microsoft-defender-for-office-365">Microsoft Defender for Office 365</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Safe Attachments</strong></td>
+<td>Detona adjuntos en un <em>sandbox</em> antes de entregarlos</td>
+</tr>
+<tr>
+<td><strong>Safe Links</strong></td>
+<td>Reescribe y comprueba las URL en el momento del clic (correo, Teams, Office)</td>
+</tr>
+<tr>
+<td><strong>Anti-phishing</strong></td>
+<td>Protección de suplantación de usuarios y dominios, inteligencia de buzón, <em>spoof intelligence</em></td>
+</tr>
+<tr>
+<td><strong>ZAP</strong> (<em>Zero-hour Auto Purge</em>)</td>
+<td>Retira correos ya entregados que después se descubren maliciosos</td>
+</tr>
+<tr>
+<td><strong>Threat Explorer / Real-time detections</strong></td>
+<td>Buscar y actuar sobre correos (purgar)</td>
+</tr>
+<tr>
+<td><strong>Simulación de ataques</strong> (P2)</td>
+<td>Campañas de phishing simulado y formación</td>
+</tr>
+<tr>
+<td><strong>AIR</strong> (investigación y respuesta automatizadas)</td>
+<td><em>Playbooks</em> automáticos tras un reporte de usuario</td>
+</tr>
+<tr>
+<td><strong>Políticas predefinidas Estándar/Estricta</strong></td>
+<td>Configuración recomendada por Microsoft: <strong>úsalas</strong></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="213-sharepoint-online-y-onedrive">21.3 SharePoint Online y OneDrive</h2>
+<h3 id="modelo-de-permisos">Modelo de permisos</h3>
+<pre class="mermaid">flowchart TB
+    T[Tenant: política de compartición&lt;br/&gt;la más restrictiva manda] --&gt; S[Sitio: grupos Propietarios / Miembros / Visitantes&lt;br/&gt;+ grupo de Microsoft 365 o equipo de Teams]
+    S --&gt; B[Biblioteca de documentos]
+    B --&gt; C[Carpeta]
+    C --&gt; F[Fichero]
+    F -.-&gt; L1[🔗 Enlace: Cualquiera&lt;br/&gt;sin iniciar sesión]
+    F -.-&gt; L2[🔗 Enlace: Personas de la organización]
+    F -.-&gt; L3[🔗 Enlace: Personas específicas]</pre>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Nivel de compartición externa</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Cualquiera</strong> (<em>Anyone</em>)</td>
+<td>Enlaces anónimos: quien tenga el enlace accede <strong>sin identificarse</strong></td>
+</tr>
+<tr>
+<td><strong>Invitados nuevos y existentes</strong></td>
+<td>Hay que autenticarse (cuenta Microsoft o código de un solo uso)</td>
+</tr>
+<tr>
+<td><strong>Solo invitados existentes</strong></td>
+<td>Solo quien ya está en el directorio</td>
+</tr>
+<tr>
+<td><strong>Solo personas de la organización</strong></td>
+<td>Sin compartición externa</td>
+</tr>
+</tbody></table></div>
+<blockquote class="clave">
+<p>📌 <strong>Clave — configuración recomendada.</strong></p>
+<ul>
+<li>Tenant: como máximo <strong>«Invitados nuevos y existentes»</strong>; si se permiten enlaces «Cualquiera», que <strong>caduquen</strong> (p. ej., 7–30 días) y sean de <strong>solo lectura</strong>.</li>
+<li><strong>Tipo de enlace por defecto: «Personas específicas»</strong> (no «Cualquiera» ni «Toda la organización»).</li>
+<li>Restringir la compartición externa a <strong>dominios permitidos</strong> cuando sea posible.</li>
+<li>Sitios sensibles (RR. HH., Dirección, I+D): <strong>sin compartición externa</strong> (configuración por sitio) y <strong>etiqueta de confidencialidad de contenedor</strong>.</li>
+<li><strong>Caducidad del acceso de invitados</strong> y revisiones de acceso.</li>
+<li>Acceso condicional: en dispositivos no gestionados, <strong>acceso solo web</strong> (sin descarga) mediante <strong>control de sesión</strong>.</li>
+</ul>
+</blockquote>
+<h3 id="la-sobrecomparticion-y-copilot">La sobrecompartición y Copilot</h3>
+<p><strong>Copilot y los buscadores internos no saltan permisos</strong>: muestran lo que <strong>cada usuario ya puede ver</strong>. Pero muchas organizaciones tienen años de <strong>sobrecompartición</strong> (sitios con «Todos excepto usuarios externos», enlaces «Toda la organización» a carpetas de nóminas…). Antes, nadie encontraba esos ficheros; con Copilot, basta preguntar «¿cuánto cobra mi jefe?».</p>
+<p>Herramientas para reducirlo:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SharePoint Advanced Management</strong> (informes de gobierno de acceso a datos, revisiones de acceso del propietario del sitio, <strong>Restricted Content Discovery</strong>, <strong>Restricted Access Control</strong>)</td>
+<td>Detectar sitios sobrecompartidos y limitarlos</td>
+</tr>
+<tr>
+<td><strong>Etiquetas de confidencialidad</strong> con cifrado</td>
+<td>El contenido etiquetado como «Altamente confidencial» solo lo abren los autorizados (Copilot respeta los derechos de uso)</td>
+</tr>
+<tr>
+<td><strong>DSPM for AI</strong> (Purview)</td>
+<td>Visibilidad del uso de IA y datos sensibles en <em>prompts</em></td>
+</tr>
+<tr>
+<td>Informes de uso compartido (PowerShell, PnP)</td>
+<td>Inventario de enlaces y permisos</td>
+</tr>
+</tbody></table></div>
+<pre><code class="hljs lang-powershell"><span class="hljs-comment"># PnP PowerShell: sitios con compartición externa permitida</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Connect-SPOService</span> <span class="hljs-literal">-Url</span> https://empresa<span class="hljs-literal">-admin</span>.sharepoint.com
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Get-SPOSite</span> <span class="hljs-literal">-Limit</span> All | <span class="hljs-built_in">Where-Object</span> { <span class="hljs-variable">$_</span>.SharingCapability <span class="hljs-operator">-ne</span> <span class="hljs-string">&quot;Disabled&quot;</span> } |
+          <span class="hljs-built_in">Select-Object</span> Url, SharingCapability, Owner | <span class="hljs-built_in">Sort-Object</span> SharingCapability
+<span class="hljs-comment"># Ajustes del tenant</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Get-SPOTenant</span> | <span class="hljs-built_in">Select-Object</span> SharingCapability, DefaultSharingLinkType, RequireAnonymousLinksExpireInDays, ExternalUserExpirationRequired
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Set-SPOTenant</span> <span class="hljs-literal">-DefaultSharingLinkType</span> Direct <span class="hljs-literal">-RequireAnonymousLinksExpireInDays</span> <span class="hljs-number">14</span> <span class="hljs-literal">-FileAnonymousLinkType</span> View</code></pre>
+<figure><img src="capturas/gui-sharepoint-comparticion.png" alt="Centro de administración de SharePoint: compartición externa" loading="lazy"><figcaption class="pie">Centro de administración de SharePoint: compartición externa</figcaption></figure>
+<h3 id="ransomware-y-onedrive">Ransomware y OneDrive</h3>
+<p>Si un equipo se cifra y OneDrive sincroniza, los ficheros cifrados <strong>suben a la nube</strong>. Defensas: <strong>historial de versiones</strong> (restaurar versiones anteriores) y <strong>Restaurar OneDrive/biblioteca</strong> a una fecha (hasta 30 días), papelera de reciclaje (93 días), detección de ransomware de Microsoft 365, <strong>copias de seguridad de terceros o Microsoft 365 Backup</strong> (la retención no es una copia de seguridad, cap. 34).</p>
+<hr>
+<h2 id="214-teams">21.4 Teams</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Riesgo</th>
+<th>Medida</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Phishing por Teams</strong> desde inquilinos externos (campañas que se hacen pasar por «Soporte técnico» tras inundar de spam el buzón de la víctima, para que instale Quick Assist/AnyDesk)</td>
+<td><strong>Acceso externo</strong> limitado a <strong>dominios permitidos</strong>; bloquear chats de cuentas Teams no gestionadas; formación específica: «soporte técnico nunca te escribirá por Teams desde fuera»</td>
+</tr>
+<tr>
+<td>Invitados con acceso a equipos sensibles</td>
+<td>Etiquetas de contenedor (privacidad, acceso de invitados), revisiones de acceso, caducidad</td>
+</tr>
+<tr>
+<td>Apps de terceros en Teams</td>
+<td>Políticas de permisos de apps; aprobación</td>
+</tr>
+<tr>
+<td>Reuniones con datos sensibles</td>
+<td>Etiquetas de reunión (sin grabación, marca de agua, sala de espera)</td>
+</tr>
+<tr>
+<td>Exfiltración por chat</td>
+<td>DLP en Teams</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="215-microsoft-purview-proteccion-de-la-informacion">21.5 Microsoft Purview: protección de la información</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Qué hace</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Tipos de información confidencial</strong> (SIT)</td>
+<td>Detectan patrones: DNI/NIE español, IBAN, tarjetas, pasaportes, números de la Seguridad Social…</td>
+<td>Clasificador «Spain DNI»</td>
+</tr>
+<tr>
+<td><strong>Clasificadores entrenables</strong></td>
+<td>IA que reconoce tipos de documento (contratos, currículos, código fuente…)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Etiquetas de confidencialidad</strong></td>
+<td>Clasifican y protegen (cifrado, marcas, restricciones) documentos, correos, sitios, equipos y reuniones; viajan con el fichero</td>
+<td>«Público», «Uso interno», «Confidencial», «Altamente confidencial – RR. HH.»</td>
+</tr>
+<tr>
+<td><strong>DLP</strong></td>
+<td>Detecta y bloquea el envío/compartición de datos sensibles en Exchange, SharePoint/OneDrive, Teams, <strong>endpoints</strong>, navegadores y aplicaciones de IA</td>
+<td>Bloquear un correo externo con más de 10 DNI</td>
+</tr>
+<tr>
+<td><strong>Retención y eliminación</strong></td>
+<td>Conservar (cumplimiento legal) o borrar</td>
+<td>Conservar correos 6 años</td>
+</tr>
+<tr>
+<td><strong>eDiscovery</strong></td>
+<td>Búsqueda y conservación para investigaciones y litigios</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Insider Risk Management</strong></td>
+<td>Detecta comportamientos de riesgo de empleados (por ejemplo, descargas masivas antes de marcharse)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Auditoría (Standard/Premium)</strong></td>
+<td>Registro unificado de actividades</td>
+<td>Ver 21.6</td>
+</tr>
+</tbody></table></div>
+<blockquote class="analogia">
+<p>💡 <strong>Consejo de implantación.</strong> Empieza con <strong>pocas etiquetas</strong> (4–5) que la gente entienda, aplica etiquetado <strong>por defecto</strong> y <strong>automático</strong> para lo más sensible, y la DLP en <strong>modo simulación</strong> antes de bloquear. Un sistema de clasificación que nadie entiende no se usa.</p>
+</blockquote>
+<hr>
+<h2 id="216-el-unified-audit-log-ual">21.6 El Unified Audit Log (UAL)</h2>
+<p>El <strong>registro de auditoría unificado</strong> recoge actividades de Exchange, SharePoint, OneDrive, Teams, Entra ID, Power Platform, Copilot… Es la <strong>fuente principal</strong> para investigar incidentes en M365. Retención: 180 días en Audit Standard (desde 2023–2024) y hasta 1 año o más con Audit Premium/complementos.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>MailItemsAccessed</code></td>
+<td>Acceso a elementos del buzón (sincronización o enlace): <strong>clave para saber qué correos leyó el atacante</strong>. Disponible para todas las licencias desde 2024 tras el incidente de Storm-0558</td>
+</tr>
+<tr>
+<td><code>New-InboxRule</code>, <code>Set-InboxRule</code>, <code>UpdateInboxRules</code></td>
+<td>Creación/modificación de reglas de buzón</td>
+</tr>
+<tr>
+<td><code>Set-Mailbox</code> (con <code>ForwardingSmtpAddress</code>)</td>
+<td>Reenvío</td>
+</tr>
+<tr>
+<td><code>Add-MailboxPermission</code></td>
+<td>Delegaciones</td>
+</tr>
+<tr>
+<td><code>Send</code>, <code>SendAs</code>, <code>SendOnBehalf</code></td>
+<td>Envío de correos</td>
+</tr>
+<tr>
+<td><code>FileDownloaded</code>, <code>FileSyncDownloadedFull</code>, <code>FileAccessed</code></td>
+<td>Descargas/accesos en SharePoint/OneDrive</td>
+</tr>
+<tr>
+<td><code>AnonymousLinkCreated</code>, <code>SharingInvitationCreated</code>, <code>AddedToSecureLink</code></td>
+<td>Compartición</td>
+</tr>
+<tr>
+<td><code>FileDeleted</code>, <code>FileRecycled</code> masivos</td>
+<td>Destrucción</td>
+</tr>
+<tr>
+<td><code>UserLoggedIn</code>, <code>UserLoginFailed</code></td>
+<td>Inicios de sesión (más detalle en Entra ID)</td>
+</tr>
+<tr>
+<td><code>Consent to application.</code></td>
+<td>Consentimiento OAuth</td>
+</tr>
+<tr>
+<td><code>CopilotInteraction</code></td>
+<td>Interacciones con Copilot</td>
+</tr>
+</tbody></table></div>
+<pre><code class="hljs lang-powershell"><span class="hljs-comment"># Buscar en el UAL (Exchange Online PowerShell); para volúmenes grandes, usa la búsqueda de Purview o la Graph Audit Search API</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Search-UnifiedAuditLog</span> <span class="hljs-literal">-StartDate</span> <span class="hljs-number">2026</span><span class="hljs-literal">-12-07</span> <span class="hljs-literal">-EndDate</span> <span class="hljs-number">2026</span><span class="hljs-literal">-12-08</span> <span class="hljs-literal">-UserIds</span> agarcia@empresa.es `
+          <span class="hljs-literal">-Operations</span> <span class="hljs-built_in">New-InboxRule</span>,<span class="hljs-built_in">Set-InboxRule</span>,UpdateInboxRules,<span class="hljs-built_in">Set-Mailbox</span> <span class="hljs-literal">-ResultSize</span> <span class="hljs-number">5000</span> |
+        <span class="hljs-built_in">Select-Object</span> CreationDate, Operations, <span class="hljs-selector-tag">@</span>{n=<span class="hljs-string">&#x27;Detalle&#x27;</span>;e={(<span class="hljs-variable">$_</span>.AuditData | <span class="hljs-built_in">ConvertFrom-Json</span>).Parameters | <span class="hljs-built_in">ConvertTo-Json</span> <span class="hljs-literal">-Compress</span>}}</code></pre>
+<p>En Sentinel/Defender XDR, el UAL llega como <code>OfficeActivity</code> y <code>CloudAppEvents</code>:</p>
+<pre><code class="hljs lang-kql"><span class="hljs-operator">/</span><span class="hljs-operator">/</span> Reglas de buzón sospechosas: mover a carpetas ocultas, borrar o reenviar
+OfficeActivity
+<span class="hljs-operator">|</span> <span class="hljs-keyword">where</span> TimeGenerated <span class="hljs-operator">&gt;</span> ago(<span class="hljs-number">7</span>d)
+<span class="hljs-operator">|</span> <span class="hljs-keyword">where</span> Operation <span class="hljs-keyword">in</span> (&quot;New-InboxRule&quot;, &quot;Set-InboxRule&quot;, &quot;UpdateInboxRules&quot;)
+<span class="hljs-operator">|</span> extend P <span class="hljs-operator">=</span> tostring(Parameters)
+<span class="hljs-operator">|</span> <span class="hljs-keyword">where</span> P has_any (&quot;RSS&quot;, &quot;Conversation History&quot;, &quot;Archive&quot;, &quot;DeleteMessage&quot;, &quot;ForwardTo&quot;, &quot;RedirectTo&quot;)
+     <span class="hljs-keyword">or</span> P has_any (&quot;factura&quot;, &quot;invoice&quot;, &quot;pago&quot;, &quot;payment&quot;, &quot;IBAN&quot;, &quot;transferencia&quot;, &quot;phish&quot;, &quot;hack&quot;)
+<span class="hljs-operator">|</span> project TimeGenerated, UserId, ClientIP, Operation, P</code></pre>
+<pre><code class="hljs lang-kql"><span class="hljs-operator">/</span><span class="hljs-operator">/</span> Descarga masiva de SharePoint<span class="hljs-operator">/</span>OneDrive por un usuario en una hora
+OfficeActivity
+<span class="hljs-operator">|</span> <span class="hljs-keyword">where</span> TimeGenerated <span class="hljs-operator">&gt;</span> ago(<span class="hljs-number">1</span>d)
+<span class="hljs-operator">|</span> <span class="hljs-keyword">where</span> Operation <span class="hljs-keyword">in</span> (&quot;FileDownloaded&quot;, &quot;FileSyncDownloadedFull&quot;)
+<span class="hljs-operator">|</span> summarize Ficheros <span class="hljs-operator">=</span> dcount(OfficeObjectId), Sitios <span class="hljs-operator">=</span> dcount(Site_Url) <span class="hljs-keyword">by</span> UserId, ClientIP, bin(TimeGenerated, <span class="hljs-number">1</span>h)
+<span class="hljs-operator">|</span> <span class="hljs-keyword">where</span> Ficheros <span class="hljs-operator">&gt;</span> <span class="hljs-number">300</span></code></pre>
+<hr>
+<h2 id="217-investigar-un-bec-paso-a-paso">21.7 Investigar un BEC paso a paso</h2>
+<pre class="mermaid">flowchart LR
+    A[Aviso: un proveedor&lt;br/&gt;no recibió el pago] --&gt; B[Identificar el buzón&lt;br/&gt;y la ventana temporal]
+    B --&gt; C[Entra ID: inicios de sesión&lt;br/&gt;IPs, países, dispositivos,&lt;br/&gt;no interactivos]
+    C --&gt; D[UAL: reglas, reenvíos,&lt;br/&gt;MailItemsAccessed, envíos]
+    D --&gt; E[Alcance: ¿otros buzones?&lt;br/&gt;¿correos enviados a clientes?&lt;br/&gt;¿apps OAuth?]
+    E --&gt; F[Contener: revocar sesiones,&lt;br/&gt;contraseña, MFA, quitar reglas&lt;br/&gt;y reenvíos, bloquear IPs]
+    F --&gt; G[Recuperar: contactar al banco&lt;br/&gt;de inmediato, avisar a afectados,&lt;br/&gt;notificar si procede]</pre>
+<ol>
+<li><strong>Tiempo</strong>: en un fraude de transferencia, <strong>llamar al banco en las primeras horas</strong> puede permitir retener el dinero. Implica a Finanzas y Legal desde el minuto uno.</li>
+<li><strong>Inicios de sesión</strong>: busca IPs y ubicaciones nuevas, <em>user agents</em> raros (como <code>axios/1.x</code> o <code>python-requests</code>, frecuentes en kits de AiTM y herramientas de automatización), inicios <strong>no interactivos</strong> desde IPs del atacante (uso del token robado).</li>
+<li><strong>UAL</strong>: reglas, reenvíos, <code>MailItemsAccessed</code> (qué leyó), <code>Send</code> (qué envió y a quién), accesos a SharePoint/OneDrive.</li>
+<li><strong>Alcance</strong>: ¿el atacante envió phishing interno a otros empleados desde la cuenta? ¿Hay más cuentas con inicios desde las mismas IPs? ¿Consintió alguna aplicación?</li>
+<li><strong>Contener y erradicar</strong> (cap. 20.7) y <strong>notificar</strong>: si hay datos personales afectados, RGPD (72 h a la AEPD); si aplica, NIS2 (24 h alerta temprana).</li>
+<li><strong>Herramientas útiles</strong>: <strong>Microsoft-Extractor-Suite</strong> (Invictus IR) y <strong>Microsoft-Analyzer-Suite</strong> para extraer y analizar UAL, sign-ins y reglas de forma masiva; <strong>Hawk</strong>; los <em>playbooks</em> de Microsoft.</li>
+</ol>
+<hr>
+<h2 id="218-evaluar-la-postura-de-m365">21.8 Evaluar la postura de M365</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Microsoft Secure Score</strong></td>
+<td>Puntuación y recomendaciones priorizadas en el portal de Defender</td>
+</tr>
+<tr>
+<td><strong>CIS Microsoft 365 Foundations Benchmark</strong></td>
+<td>Comprobaciones detalladas</td>
+</tr>
+<tr>
+<td><strong>CISA ScubaGear</strong></td>
+<td>Evalúa Entra ID, Exchange, Defender, SharePoint, Teams y Power Platform frente a las líneas base SCuBA de CISA; informe HTML</td>
+</tr>
+<tr>
+<td><strong>Maester</strong></td>
+<td>Pruebas automatizadas (Pester) para Entra/M365, ejecutables en CI</td>
+</tr>
+<tr>
+<td><strong>Monkey365</strong>, <strong>Prowler (M365)</strong></td>
+<td>Evaluaciones open source multiservicio</td>
+</tr>
+</tbody></table></div>
+<pre><code class="hljs lang-powershell"><span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Install-Module</span> ScubaGear <span class="hljs-literal">-Scope</span> CurrentUser
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Initialize-SCuBA</span>        <span class="hljs-comment"># instala dependencias</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Invoke-SCuBA</span> <span class="hljs-literal">-ProductNames</span> aad,exo,defender,sharepoint,teams <span class="hljs-literal">-OutPath</span> C:\Informes\Scuba</code></pre>
+<h2 id="219-practica-integrada">21.9 Práctica integrada</h2>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 21.1 — BEC simulado.</strong> En tu tenant de laboratorio:</p>
+<ol>
+<li>Con un usuario de prueba, crea una regla de buzón «maliciosa» (mover correos con «factura» a <em>RSS Feeds</em>) y un reenvío a una dirección externa tuya.</li>
+<li>Desde otra sesión, crea un enlace «Cualquiera» a una carpeta y descarga 50 ficheros.</li>
+<li>Investiga como si no supieras nada: encuentra todo en el UAL (Purview → Auditoría) y con las consultas KQL anteriores.</li>
+<li>Escribe el informe del incidente con la línea temporal.</li>
+</ol>
+</blockquote>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 21.2 — Endurecer el tenant.</strong> Ejecuta ScubaGear o Maester, aplica las políticas predefinidas <strong>Estándar</strong> de Defender for Office 365, ajusta la compartición de SharePoint (tipo de enlace por defecto, caducidad), bloquea el reenvío externo, limita el acceso externo de Teams y crea tres etiquetas de confidencialidad con una política DLP de DNI/IBAN en modo simulación. Vuelve a ejecutar la evaluación y compara.</p>
+</blockquote>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>M365 = Exchange, SharePoint, OneDrive, Teams, Power Platform, Copilot; la mayoría de los incidentes vienen de <strong>identidades comprometidas</strong> y <strong>sobrecompartición</strong>.</li>
+<li><strong>BEC</strong>: reglas de buzón ocultando respuestas, <strong>reenvíos</strong>, cambios de IBAN → bloquear reenvío externo, alertar de reglas, verificar pagos por otro canal.</li>
+<li><strong>Defender for Office 365</strong>: Safe Links/Attachments, anti-phishing, ZAP, AIR; usa las políticas predefinidas.</li>
+<li><strong>SharePoint/OneDrive</strong>: compartición externa limitada, enlace por defecto «Personas específicas», enlaces anónimos con caducidad; la <strong>sobrecompartición es el mayor riesgo de Copilot</strong>.</li>
+<li><strong>Teams</strong>: acceso externo con lista de permitidos; cuidado con el falso soporte técnico.</li>
+<li><strong>Purview</strong>: etiquetas, DLP, retención, auditoría. <strong>UAL</strong> (<code>MailItemsAccessed</code>, reglas, descargas) es la clave de la investigación.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>Nombra tres acciones típicas de un atacante tras comprometer un buzón para un BEC.</li>
+<li>¿Por qué el tipo de enlace por defecto en SharePoint es tan importante?</li>
+<li>¿Copilot puede mostrar a un usuario documentos que no tiene permiso para ver?</li>
+<li>¿Qué operación del UAL indica qué correos leyó el atacante?</li>
+<li>¿Qué es ZAP?</li>
+<li>¿Por qué la retención de Microsoft 365 no sustituye a una copia de seguridad?</li>
+</ol>
+<details>
+<summary><strong>Soluciones</strong></summary><ol>
+<li>Crear reglas que ocultan o borran respuestas, configurar reenvíos externos, leer conversaciones con proveedores y enviar correos solicitando cambios de cuenta bancaria (también registrar MFA o consentir apps para persistir).</li>
+<li>Porque la mayoría de los usuarios acepta el valor por defecto: si es «Cualquiera», se generan enlaces anónimos sin querer.</li>
+<li>No: Copilot respeta los permisos, pero <strong>muestra todo lo que el usuario ya puede ver</strong>, incluidos ficheros sobrecompartidos que nunca habría encontrado.</li>
+<li><code>MailItemsAccessed</code>.</li>
+<li><em>Zero-hour Auto Purge</em>: retira de los buzones correos ya entregados cuando posteriormente se determina que son maliciosos.</li>
+<li>Porque protege frente al borrado según políticas, pero no ofrece una copia aislada e independiente para recuperar a un punto en el tiempo ante cifrado, borrados masivos maliciosos o errores de configuración; además, la recuperación granular y masiva es limitada.</li>
+</ol>
+</details><h2 id="referencias">Referencias</h2>
+<ul>
+<li>Microsoft Learn: <em>Microsoft 365 security documentation</em>, <em>Defender for Office 365</em>, <em>Microsoft Purview</em>.</li>
+<li>Microsoft, <em>Responding to a compromised email account</em> y playbooks de respuesta.</li>
+<li>CISA SCuBA (<em>Secure Cloud Business Applications</em>) y ScubaGear.</li>
+<li>CIS Microsoft 365 Foundations Benchmark.</li>
+<li>Invictus IR, <em>Microsoft-Extractor-Suite</em>.</li>
+<li>INCIBE, <em>Fraude del CEO y BEC: guía para empresas</em>.</li>
+</ul>
+
+    <nav class="anterior-siguiente" aria-label="Capítulos">
+      <a href="20-azure-entra-id.html"><small>← Anterior</small>Capítulo 20. Azure y Microsoft Entra ID</a>
+      <a class="sig" href="22-gcp-kubernetes-devsecops.html"><small>Siguiente →</small>Capítulo 22. Google Cloud, contenedores, Kubernetes y DevSecOps</a>
+    </nav>
+  </main>
+  <aside class="en-pagina" aria-label="En esta página"><h4>En esta página</h4><a href="#lo-que-aprenderas">Lo que aprenderás</a><a href="#211-panorama-de-servicios-y-riesgos">21.1 Panorama de servicios y riesgos</a><a href="#212-exchange-online">21.2 Exchange Online</a><a href="#213-sharepoint-online-y-onedrive">21.3 SharePoint Online y OneDrive</a><a href="#214-teams">21.4 Teams</a><a href="#215-microsoft-purview-proteccion-de-la-informacion">21.5 Microsoft Purview: protección de la información</a><a href="#216-el-unified-audit-log-ual">21.6 El Unified Audit Log (UAL)</a><a href="#217-investigar-un-bec-paso-a-paso">21.7 Investigar un BEC paso a paso</a><a href="#218-evaluar-la-postura-de-m365">21.8 Evaluar la postura de M365</a><a href="#219-practica-integrada">21.9 Práctica integrada</a><a href="#resumen">Resumen</a><a href="#autoevaluacion">Autoevaluación</a><a href="#referencias">Referencias</a></aside>
+</div>
+
+<div class="visor" onclick="this.classList.remove('abierto')"><img alt=""></div>
+<script src="../assets/vendor/mermaid.min.js"></script>
+<script src="../assets/js/libro.js"></script>
+</body></html>

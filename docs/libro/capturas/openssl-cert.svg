@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="994" height="298" viewBox="0 0 994 298" role="img" aria-label="Captura de terminal: analista@lab-ubuntu: ~">
+<defs><filter id="s" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity="0.35"/></filter></defs>
+<rect x="4" y="4" width="986" height="290" rx="10" fill="#0d1117" filter="url(#s)"/>
+<path d="M4 14 a10 10 0 0 1 10 -10 h966 a10 10 0 0 1 10 10 v20 h-986 z" fill="#21262d"/>
+<circle cx="24" cy="19" r="6" fill="#ff5f57"/><circle cx="44" cy="19" r="6" fill="#febc2e"/><circle cx="64" cy="19" r="6" fill="#28c840"/>
+<text x="497" y="23" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">analista@lab-ubuntu: ~</text>
+<g font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,monospace" font-size="14" fill="#c9d1d9">
+<text x="18" y="64" xml:space="preserve"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#ffffff">openssl s_client -connect www.ejemplo.com:443 -servername www.ejemplo.com &lt;/dev/null 2&gt;/dev/null \</tspan></text>
+<text x="18" y="83" xml:space="preserve">    | openssl x509 -noout -subject -issuer -dates -ext subjectAltName -fingerprint -sha256</text>
+<text x="18" y="102" xml:space="preserve">subject=<tspan fill="#3fb950">CN = www.ejemplo.com</tspan></text>
+<text x="18" y="121" xml:space="preserve">issuer=C = US, O = Let's Encrypt, CN = R11</text>
+<text x="18" y="140" xml:space="preserve">notBefore=Nov  2 08:14:51 2026 GMT</text>
+<text x="18" y="159" xml:space="preserve">notAfter=<tspan fill="#e3b341">Jan 31 08:14:50 2027 GMT</tspan></text>
+<text x="18" y="178" xml:space="preserve">X509v3 Subject Alternative Name:</text>
+<text x="18" y="197" xml:space="preserve">    <tspan fill="#3fb950">DNS:ejemplo.com, DNS:www.ejemplo.com</tspan></text>
+<text x="18" y="216" xml:space="preserve">sha256 Fingerprint=4A:9C:1E:77:0B:D2:58:6F:A3:91:2C:E8:15:6B:F0:3D:92:7A:C4:11:5E:8B:02:DA:6C:39:F7:A0:84:2E:BB:13</text>
+<text x="18" y="235" xml:space="preserve"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#ffffff">echo | openssl s_client -connect www.ejemplo.com:443 2&gt;/dev/null | grep -E "Protocol|Cipher"</tspan></text>
+<text x="18" y="254" xml:space="preserve">    Protocol  : <tspan fill="#3fb950">TLSv1.3</tspan></text>
+<text x="18" y="273" xml:space="preserve">    Cipher    : <tspan fill="#3fb950">TLS_AES_256_GCM_SHA384</tspan></text>
+</g>
+</svg>

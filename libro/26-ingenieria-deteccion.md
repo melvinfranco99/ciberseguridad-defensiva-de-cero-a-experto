@@ -23,7 +23,7 @@ flowchart LR
     A[1 · Requisito<br/>amenaza, CTI, incidente,<br/>hueco de cobertura] --> B[2 · Investigación<br/>cómo funciona la técnica,<br/>qué telemetría deja]
     B --> C[3 · Desarrollo<br/>regla + pruebas<br/>+ documentación]
     C --> D[4 · Validación<br/>emulación del ataque,<br/>datos históricos]
-    D --> E[5 · Despliegue<br/>a producción<br/>(detection-as-code)]
+    D --> E["5 · Despliegue<br/>a producción<br/>(detection-as-code)"]
     E --> F[6 · Monitorización<br/>volumen, FP, eficacia]
     F --> G[7 · Ajuste o<br/>retirada]
     G --> B

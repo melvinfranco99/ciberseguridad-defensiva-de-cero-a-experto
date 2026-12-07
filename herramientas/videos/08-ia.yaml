@@ -1,0 +1,88 @@
+id: ia
+titulo: La IA, nueva aliada y nuevo riesgo
+descripcion: La inyección de instrucciones, la tríada letal de los agentes y cómo usar modelos como Claude o GPT en el SOC sin perder el control.
+capitulos: [23-seguridad-ia-llm, 24-ia-para-defensores]
+nivel: 🟠
+voz: es-ES-AlvaroNeural
+escenas:
+  - tipo: portada
+    titulo: La IA, nueva aliada y nuevo riesgo
+    subtitulo: Modelos de lenguaje desde los dos lados
+    icono: 🤖
+    pasos:
+      - voz: "Los modelos de lenguaje, como Claude o GPT, ya están en todas partes: en el correo, en los documentos, en el código. Para un defensor son dos cosas a la vez: un sistema nuevo que proteger, y una herramienta que puede multiplicar su trabajo."
+  - tipo: idea
+    titulo: El becario muy obediente
+    pasos:
+      - voz: "Un modelo de lenguaje es como un becario brillante y muy obediente, que lee todo lo que le pones delante."
+        icono: 🧑‍🎓
+        texto: Un becario brillante y obediente
+        detalle: Lee y sigue instrucciones, vengan de donde vengan
+      - voz: "El problema: no distingue bien entre tus instrucciones y las que vienen escondidas en un documento, un correo o una web. Eso es la inyección de instrucciones, el riesgo número uno de la IA."
+        icono: 💉
+        texto: Inyección de instrucciones
+        detalle: Órdenes ocultas en los datos que lee
+  - tipo: tarjetas
+    titulo: La tríada letal
+    pasos:
+      - voz: "El peligro real aparece cuando un agente de IA reúne tres cosas. Primera: acceso a datos privados, como tu correo o tus documentos."
+        icono: 🗄️
+        texto: Datos privados
+        detalle: Correo, documentos, bases de datos
+        color: azul
+      - voz: "Segunda: exposición a contenido no confiable, como correos que llegan de fuera o webs."
+        icono: 🌐
+        texto: Contenido no confiable
+        detalle: Correos externos, webs, ficheros
+        color: naranja
+      - voz: "Y tercera: capacidad de comunicarse hacia fuera, como enviar correos o abrir enlaces."
+        icono: 📤
+        texto: Comunicación externa
+        detalle: Enviar, publicar, llamar a APIs
+        color: rojo
+      - voz: "Con las tres juntas, un simple correo malicioso puede ordenar al agente que envíe tus datos al atacante. La regla es romper la tríada: nunca las tres a la vez sin control humano."
+  - tipo: flujo
+    titulo: La IA en el SOC, con control
+    pasos:
+      - voz: "Del otro lado, la IA es una gran aliada. Llega una alerta,"
+        icono: 🚨
+        texto: Alerta
+      - voz: "la IA la enriquece y la resume en lenguaje claro,"
+        icono: 🤖
+        texto: Resumen y contexto
+      - voz: "propone una clasificación y los siguientes pasos,"
+        icono: 📝
+        texto: Propuesta
+      - voz: "y una analista humana revisa y decide. La IA sugiere; las acciones con impacto las aprueba una persona."
+        icono: 👩‍💻
+        texto: Decisión humana
+  - tipo: comparar
+    titulo: Buenas prácticas
+    izquierda:
+      titulo: ✅ Sí
+      color: verde
+    derecha:
+      titulo: ❌ No
+      color: rojo
+    pasos:
+      - voz: "Úsala para resumir, explicar código ofuscado, redactar informes o traducir consultas."
+        lado: izq
+        texto: Resumir, explicar, redactar, consultar
+      - voz: "No le pegues secretos ni datos personales en servicios no aprobados por tu empresa."
+        lado: der
+        texto: Pegar secretos o datos personales sin aprobación
+      - voz: "Verifica siempre lo que afirma, con las fuentes."
+        lado: izq
+        texto: Verificar con las fuentes
+      - voz: "Y no le des permisos para actuar sin supervisión en sistemas críticos."
+        lado: der
+        texto: Acciones críticas sin supervisión
+  - tipo: cierre
+    titulo: IA segura
+    puntos:
+      - La inyección de instrucciones es el riesgo número uno
+      - Rompe la tríada letal
+      - La IA sugiere, la persona decide
+      - Verifica siempre sus respuestas
+    pasos:
+      - voz: "La IA no sustituye al defensor: lo hace más rápido, si se usa con cabeza. En los capítulos veintitrés y veinticuatro tienes las amenazas, los controles y un asistente de triaje de alertas que puedes construir tú mismo."

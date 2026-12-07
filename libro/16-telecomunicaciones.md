@@ -42,10 +42,10 @@
 ```mermaid
 flowchart LR
     UE[📱 Terminal<br/>UE + SIM/eSIM] -- radio --> RAN[📡 Red de acceso<br/>eNodeB 4G / gNodeB 5G]
-    RAN --> CORE[🏢 Núcleo<br/>4G: EPC (MME, SGW, PGW, HSS)<br/>5G: 5GC (AMF, SMF, UPF, AUSF, UDM)]
+    RAN --> CORE["🏢 Núcleo<br/>4G: EPC (MME, SGW, PGW, HSS)<br/>5G: 5GC (AMF, SMF, UPF, AUSF, UDM)"]
     CORE --> INET((Internet))
     CORE --> IMS[☎️ IMS<br/>VoLTE / VoNR]
-    CORE <-->|señalización de<br/>roaming e interconexión<br/>SS7 · Diameter · GTP · HTTP/2 (SEPP)| OTROS[🌍 Otros operadores]
+    CORE <-->|"señalización de<br/>roaming e interconexión<br/>SS7 · Diameter · GTP · HTTP/2 (SEPP)"| OTROS[🌍 Otros operadores]
 ```
 
 ### Debilidades por generación

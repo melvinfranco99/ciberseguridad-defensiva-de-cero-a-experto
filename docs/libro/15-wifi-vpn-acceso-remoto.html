@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 15. Wi-Fi, VPN y acceso remoto · Ciberseguridad defensiva: de cero a experto</title>
+<meta name="description" content="Ciberseguridad defensiva: de cero a experto: libro profesional y gratuito de ciberseguridad defensiva (Blue Team).">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+<script src="../assets/js/tema.js"></script>
+<link rel="stylesheet" href="../assets/estilo.css">
+
+</head>
+<body>
+<div class="progreso"></div>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="btn-menu" aria-label="Abrir índice" onclick="document.querySelector('.indice')?.classList.toggle('abierto')">☰</button>
+  <a class="marca" href="../index.html"><span class="escudo">🛡️</span><span class="nombre-largo">Ciberseguridad defensiva</span></a>
+  <nav aria-label="Principal">
+    <a href="../index.html">Inicio</a>
+    <a href="../libro/index.html" class="activo">Libro</a>
+    <a href="../videos.html">Vídeos</a>
+    <a href="../interactivos.html">Interactivos</a>
+    <a href="../practica.html">Ponte a prueba</a>
+  </nav>
+  <button class="btn-tema" type="button">🌙 Oscuro</button>
+</header>
+<div class="libro">
+  <aside class="indice" aria-label="Índice del libro"><h4>Introducción</h4><a href="00-prologo.html">Prólogo: cómo usar este libro</a><h4>Parte I — Fundamentos</h4><a href="01-ciberseguridad-defensiva.html">1. Qué es la ciberseguridad defensiva</a><a href="02-como-funciona-un-ordenador.html">2. Cómo funciona un ordenador (visto por un defensor)</a><a href="03-redes-desde-cero.html">3. Redes desde cero</a><a href="04-criptografia.html">4. Criptografía práctica</a><a href="05-amenazas-y-marcos.html">5. Amenazas, atacantes y marcos de referencia</a><a href="06-laboratorio.html">6. Tu laboratorio de prácticas</a><h4>Parte II — Sistemas</h4><a href="07-linux-para-defensores.html">7. Linux para defensores</a><a href="08-bastionado-linux.html">8. Bastionado y monitorización de Linux</a><a href="09-windows-para-defensores.html">9. Windows para defensores</a><a href="10-bastionado-windows.html">10. Bastionado de Windows</a><a href="11-active-directory-fundamentos.html">11. Active Directory: fundamentos</a><a href="12-active-directory-ataques-defensa.html">12. Active Directory: ataques y defensa</a><h4>Parte III — Redes y telecomunicaciones</h4><a href="13-arquitectura-red-segura.html">13. Arquitectura de red segura</a><a href="14-monitorizacion-red.html">14. Monitorización de red: tcpdump, Wireshark, Zeek y Suricata</a><a href="15-wifi-vpn-acceso-remoto.html" class="activo" aria-current="page">15. Wi-Fi, VPN y acceso remoto</a><a href="16-telecomunicaciones.html">16. Telecomunicaciones: operadores, VoIP, móvil, BGP, DNS y OT</a><a href="17-web-correo-phishing.html">17. Seguridad web, correo electrónico y phishing</a><h4>Parte IV — Cloud</h4><a href="18-fundamentos-cloud.html">18. Fundamentos de seguridad en la nube</a><a href="19-aws.html">19. Seguridad en AWS</a><a href="20-azure-entra-id.html">20. Azure y Microsoft Entra ID</a><a href="21-microsoft-365.html">21. Microsoft 365: Exchange Online, SharePoint, OneDrive y Teams</a><a href="22-gcp-kubernetes-devsecops.html">22. Google Cloud, contenedores, Kubernetes y DevSecOps</a><h4>Parte V — Inteligencia artificial</h4><a href="23-seguridad-ia-llm.html">23. Seguridad de la inteligencia artificial y los LLM</a><a href="24-ia-para-defensores.html">24. La IA al servicio del defensor: Claude, GPT y compañía</a><h4>Parte VI — Operaciones de seguridad</h4><a href="25-logs-siem.html">25. Logs y SIEM: recoger, normalizar, consultar</a><a href="26-ingenieria-deteccion.html">26. Ingeniería de detección: Sigma, detection-as-code y cobertura ATT&amp;CK</a><a href="27-edr-xdr.html">27. EDR, XDR y protección del endpoint</a><a href="28-respuesta-incidentes.html">28. Respuesta a incidentes y operación del SOC</a><a href="29-forense-digital.html">29. Análisis forense digital</a><a href="30-threat-hunting-cti.html">30. Threat hunting e inteligencia de amenazas (CTI)</a><a href="31-analisis-malware.html">31. Análisis de malware para defensores</a><a href="32-gestion-vulnerabilidades.html">32. Gestión de vulnerabilidades y exposición</a><h4>Parte VII — Gobierno y resiliencia</h4><a href="33-identidad-zero-trust-pam.html">33. Identidad, Zero Trust y gestión de accesos privilegiados (PAM)</a><a href="34-backup-ransomware-continuidad.html">34. Copias de seguridad, ransomware y continuidad de negocio</a><a href="35-grc-cumplimiento.html">35. Gobierno, riesgo y cumplimiento (GRC)</a><h4>Parte VIII — Carrera</h4><a href="36-carrera-certificaciones.html">36. Carrera profesional y certificaciones</a><a href="37-proyectos-integradores.html">37. Proyectos integradores: del laboratorio al mundo real</a><h4>Apéndices</h4><a href="A-chuleta-comandos.html">A. Chuleta de comandos del defensor</a><a href="B-event-ids.html">B. Event IDs y fuentes de registro clave</a><a href="C-puertos-protocolos.html">C. Puertos y protocolos</a><a href="D-glosario.html">D. Glosario</a><a href="E-recursos.html">E. Recursos y bibliografía</a></aside>
+  <main class="contenido" id="contenido">
+    <div class="chip">Parte III — Redes y telecomunicaciones</div>
+    <h1 id="capitulo-15-wi-fi-vpn-y-acceso-remoto">Capítulo 15. Wi-Fi, VPN y acceso remoto</h1><div class="complemento">
+    
+    <a class="btn secundario" href="../practica.html#15-wifi-vpn-acceso-remoto">🧠 Tarjetas de repaso (6)</a>
+  </div>
+<p class="meta"><strong>Nivel:</strong> 🟡 Intermedio · <strong>Tiempo estimado:</strong> 8 horas · <strong>Certificaciones relacionadas:</strong> Network+, Security+, CWSP (Certified Wireless Security Professional), CCNP Security, CISSP (dominio 4)</p>
+<h2 id="lo-que-aprenderas">Lo que aprenderás</h2>
+<ul>
+<li>Cómo funciona el <strong>Wi-Fi</strong> (802.11) y su evolución de seguridad: WEP → WPA → <strong>WPA2</strong> → <strong>WPA3</strong>.</li>
+<li><strong>WPA2/3-Personal</strong> frente a <strong>WPA2/3-Enterprise (802.1X/EAP)</strong>, y por qué la empresa debe usar Enterprise con <strong>EAP-TLS</strong>.</li>
+<li>Ataques Wi-Fi: <strong>Evil Twin</strong>, captura de <em>handshakes</em>, desautenticación, KRACK, WPS… y sus defensas (WIDS/WIPS).</li>
+<li><strong>VPN</strong>: IPsec/IKEv2, SSL/TLS VPN, <strong>WireGuard</strong>; <em>split tunneling</em>; por qué los concentradores VPN son el objetivo favorito de los atacantes.</li>
+<li><strong>Acceso remoto seguro</strong>: RDP, SSH, pasarelas, bastiones, herramientas de acceso remoto (RMM) y <strong>ZTNA</strong>.</li>
+<li>Seguridad de <strong>Bluetooth</strong> y redes de invitados.</li>
+</ul>
+<hr>
+<h2 id="151-wi-fi-en-cinco-minutos">15.1 Wi-Fi en cinco minutos</h2>
+<p>El Wi-Fi (estándares <strong>IEEE 802.11</strong>) transmite por radio en las bandas de <strong>2,4 GHz</strong>, <strong>5 GHz</strong> y <strong>6 GHz</strong> (Wi-Fi 6E/7). Conceptos:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Término</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SSID</strong></td>
+<td>Nombre de la red</td>
+</tr>
+<tr>
+<td><strong>BSSID</strong></td>
+<td>MAC del punto de acceso (AP)</td>
+</tr>
+<tr>
+<td><strong>Beacon</strong></td>
+<td>Anuncio periódico del AP («aquí estoy, soy la red X»)</td>
+</tr>
+<tr>
+<td><strong>Probe request</strong></td>
+<td>El cliente pregunta «¿está la red X?» (revela redes conocidas del dispositivo)</td>
+</tr>
+<tr>
+<td><strong>Asociación / autenticación</strong></td>
+<td>Unirse a la red</td>
+</tr>
+<tr>
+<td><strong>4-way handshake</strong></td>
+<td>Intercambio de 4 mensajes que deriva las claves de cifrado de la sesión (WPA2/3)</td>
+</tr>
+<tr>
+<td><strong>Controladora WLAN</strong></td>
+<td>Gestiona de forma centralizada muchos AP</td>
+</tr>
+</tbody></table></div>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía.</strong> El Wi-Fi es como hablar a gritos en una plaza: <strong>todo el mundo puede oírte</strong>. La seguridad Wi-Fi consiste en hablar en un idioma que solo entiendan los autorizados (cifrado) y en asegurarse de que hablas con quien crees (autenticación).</p>
+</blockquote>
+<hr>
+<h2 id="152-evolucion-de-la-seguridad-wi-fi">15.2 Evolución de la seguridad Wi-Fi</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Protocolo</th>
+<th>Año</th>
+<th>Cifrado</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Red abierta</td>
+<td>—</td>
+<td>Ninguno</td>
+<td>❌ Todo en claro (salvo <strong>OWE / Enhanced Open</strong>, ver abajo)</td>
+</tr>
+<tr>
+<td><strong>WEP</strong></td>
+<td>1997</td>
+<td>RC4 con IV de 24 bits</td>
+<td>❌ Roto en minutos</td>
+</tr>
+<tr>
+<td><strong>WPA</strong> (TKIP)</td>
+<td>2003</td>
+<td>RC4 + TKIP</td>
+<td>❌ Obsoleto</td>
+</tr>
+<tr>
+<td><strong>WPA2</strong></td>
+<td>2004</td>
+<td><strong>AES-CCMP</strong></td>
+<td>✅ Aceptable (Personal: depende de la contraseña)</td>
+</tr>
+<tr>
+<td><strong>WPA3</strong></td>
+<td>2018</td>
+<td>AES-CCMP/GCMP, <strong>SAE</strong>, PMF obligatorio</td>
+<td>✅ Recomendado</td>
+</tr>
+</tbody></table></div>
+<h3 id="wpa2wpa3-personal-vs-enterprise">WPA2/WPA3 Personal vs. Enterprise</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Personal</strong> (PSK / SAE)</th>
+<th><strong>Enterprise</strong> (802.1X / EAP)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Autenticación</td>
+<td>Una <strong>contraseña compartida</strong> para todos</td>
+<td><strong>Credenciales individuales</strong> (certificado o usuario) contra un servidor <strong>RADIUS</strong></td>
+</tr>
+<tr>
+<td>Revocar a una persona</td>
+<td>Cambiar la contraseña a todos</td>
+<td>Deshabilitar su cuenta/certificado</td>
+</tr>
+<tr>
+<td>Riesgo con WPA2-PSK</td>
+<td>Captura del <em>handshake</em> → <strong>crackeo offline</strong> de la contraseña</td>
+<td>No aplica de la misma forma</td>
+</tr>
+<tr>
+<td>WPA3</td>
+<td><strong>SAE</strong> (<em>Dragonfly</em>): resiste el crackeo offline y da <em>forward secrecy</em></td>
+<td>Modo <strong>WPA3-Enterprise 192-bit</strong> para entornos muy sensibles</td>
+</tr>
+<tr>
+<td>Uso</td>
+<td>Hogar, pequeñas oficinas</td>
+<td><strong>Empresas</strong></td>
+</tr>
+</tbody></table></div>
+<h3 id="metodos-eap-en-wpa-enterprise">Métodos EAP en WPA-Enterprise</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Cómo se autentica el cliente</th>
+<th>Seguridad</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>EAP-TLS</strong></td>
+<td><strong>Certificado</strong> de cliente (y del servidor)</td>
+<td>✅ <strong>El más seguro</strong>: sin contraseñas que robar; ideal con PKI e Intune/GPO</td>
+</tr>
+<tr>
+<td><strong>PEAP-MSCHAPv2</strong></td>
+<td>Usuario y contraseña dentro de un túnel TLS</td>
+<td>⚠️ Vulnerable si el cliente <strong>no valida el certificado del servidor</strong> RADIUS (Evil Twin roba el hash MSCHAPv2, crackeable)</td>
+</tr>
+<tr>
+<td><strong>EAP-TTLS</strong></td>
+<td>Similar a PEAP</td>
+<td>⚠️ Igual: validar el servidor</td>
+</tr>
+<tr>
+<td><strong>EAP-FAST</strong>, <strong>TEAP</strong></td>
+<td>Túneles con credenciales</td>
+<td>TEAP permite encadenar máquina + usuario</td>
+</tr>
+</tbody></table></div>
+<blockquote class="clave">
+<p>📌 <strong>Clave.</strong> Si usas PEAP, <strong>configura por GPO/Intune</strong> que los clientes <strong>validen el certificado del servidor RADIUS</strong> (CA concreta y nombre del servidor) y no permitan al usuario aceptar certificados nuevos. Mejor aún: <strong>migra a EAP-TLS</strong>.</p>
+</blockquote>
+<h3 id="otras-funciones-importantes">Otras funciones importantes</h3>
+<ul>
+<li><strong>PMF / 802.11w</strong> (<em>Protected Management Frames</em>): protege las tramas de gestión y evita los ataques de <strong>desautenticación</strong>. Obligatorio en WPA3.</li>
+<li><strong>OWE</strong> (<em>Opportunistic Wireless Encryption</em>, «Wi-Fi Enhanced Open»): cifrado en redes abiertas (cafeterías, invitados) sin contraseña.</li>
+<li><strong>WPS</strong> (<em>Wi-Fi Protected Setup</em>): el método del PIN es vulnerable a fuerza bruta (Reaver/Pixie Dust). <strong>Desactivar.</strong></li>
+</ul>
+<hr>
+<h2 id="153-ataques-wi-fi-y-defensas">15.3 Ataques Wi-Fi y defensas</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Ataque</th>
+<th>Cómo funciona</th>
+<th>Defensa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Captura del handshake / PMKID</strong> (WPA2-PSK)</td>
+<td>El atacante captura el saludo de 4 vías (o el PMKID del AP) y prueba contraseñas offline</td>
+<td>Contraseñas de 20+ caracteres aleatorias; <strong>WPA3-SAE</strong>; mejor aún, Enterprise</td>
+</tr>
+<tr>
+<td><strong>Desautenticación</strong></td>
+<td>Envía tramas de «desconexión» falsas para expulsar clientes (y capturar el handshake al reconectar, o forzarles a un Evil Twin)</td>
+<td><strong>PMF (802.11w)</strong>, WPA3</td>
+</tr>
+<tr>
+<td><strong>Evil Twin / Rogue AP</strong></td>
+<td>Un AP falso con el mismo SSID (más potencia) para que los clientes se conecten a él; portales cautivos falsos para robar credenciales</td>
+<td><strong>WIDS/WIPS</strong>, EAP-TLS con validación de servidor, formación, VPN/ZTNA siempre activa</td>
+</tr>
+<tr>
+<td><strong>AP no autorizado</strong> (<em>rogue</em>) conectado a la red cableada</td>
+<td>Un empleado conecta un router doméstico → puerta trasera</td>
+<td><strong>802.1X en los switches</strong>, WIPS, inventario</td>
+</tr>
+<tr>
+<td><strong>KRACK</strong> (2017)</td>
+<td>Reinstalación de claves en el 4-way handshake</td>
+<td>Parches en clientes y AP</td>
+</tr>
+<tr>
+<td><strong>FragAttacks</strong> (2021)</td>
+<td>Fallos de diseño e implementación en la fragmentación/agregación</td>
+<td>Parches</td>
+</tr>
+<tr>
+<td><strong>Ataque a WPS</strong></td>
+<td>Fuerza bruta del PIN</td>
+<td>Desactivar WPS</td>
+</tr>
+<tr>
+<td><strong>Karma / MANA</strong></td>
+<td>El AP falso responde «sí» a cualquier <em>probe request</em></td>
+<td>Que los dispositivos no se conecten automáticamente a redes abiertas; WIPS</td>
+</tr>
+<tr>
+<td><strong>Interferencia (jamming)</strong></td>
+<td>Saturar la radio</td>
+<td>Detección por WIPS; redundancia cableada para lo crítico</td>
+</tr>
+</tbody></table></div>
+<blockquote class="deteccion">
+<p>🔍 <strong>Detección — WIDS/WIPS.</strong> Los sistemas de detección/prevención de intrusiones inalámbricas (integrados en controladoras de Cisco, Aruba, Juniper Mist, Fortinet, Ubiquiti…) detectan <strong>AP no autorizados</strong>, <strong>Evil Twins</strong> (mismo SSID, BSSID desconocido), <strong>inundaciones de desautenticación</strong> y clientes conectándose a redes no corporativas. En tu laboratorio, puedes observar estos ataques con <strong>Kismet</strong> o <strong>Wireshark</strong> en modo monitor con un adaptador USB compatible.</p>
+</blockquote>
+<h3 id="diseno-de-wi-fi-corporativo-seguro">Diseño de Wi-Fi corporativo seguro</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>SSID</th>
+<th>Seguridad</th>
+<th>Red</th>
+<th>Acceso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>EMPRESA</code></td>
+<td>WPA3-Enterprise (o WPA2/3 transición), <strong>EAP-TLS</strong> con certificados de máquina/usuario</td>
+<td>VLAN corporativa (con NAC asignando VLAN según el rol)</td>
+<td>Recursos internos según el rol</td>
+</tr>
+<tr>
+<td><code>EMPRESA-IoT</code></td>
+<td>WPA3-Personal/WPA2-PSK con <strong>iPSK</strong> o <strong>DPSK</strong> (clave por dispositivo)</td>
+<td>VLAN IoT aislada</td>
+<td>Solo sus servidores</td>
+</tr>
+<tr>
+<td><code>EMPRESA-INVITADOS</code></td>
+<td>OWE o portal cautivo con registro</td>
+<td>VLAN de invitados</td>
+<td><strong>Solo Internet</strong>, <strong>aislamiento de clientes</strong>, limitación de ancho de banda</td>
+</tr>
+</tbody></table></div>
+<p>Además: AP gestionados con firmware actualizado, interfaces de gestión en la red de gestión, potencia ajustada para no «regalar» cobertura al parking, y logs de la controladora y del RADIUS hacia el SIEM.</p>
+<hr>
+<h2 id="154-vpn">15.4 VPN</h2>
+<p>Una <strong>VPN</strong> (<em>Virtual Private Network</em>) crea un <strong>túnel cifrado</strong> sobre una red insegura (Internet). Dos usos principales:</p>
+<ul>
+<li><strong>Sitio a sitio</strong>: une redes de oficinas o la red local con la nube.</li>
+<li><strong>Acceso remoto</strong>: conecta a un usuario (teletrabajo) con la red corporativa.</li>
+</ul>
+<pre class="mermaid">flowchart LR
+    subgraph Casa["🏠 Teletrabajo"]
+      P[💻 Portátil + cliente VPN]
+    end
+    subgraph INET["Internet"]
+      T{{Túnel cifrado}}
+    end
+    subgraph Empresa["🏢 Empresa"]
+      C[🧱 Concentrador VPN&lt;br/&gt;+ MFA] --&gt; FW[Firewall interno] --&gt; R[(Recursos&lt;br/&gt;según el perfil)]
+    end
+    P == IPsec / TLS / WireGuard ==&gt; T ==&gt; C</pre>
+<h3 id="tecnologias">Tecnologías</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tecnología</th>
+<th>Capa</th>
+<th>Características</th>
+<th>Uso típico</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>IPsec</strong> (IKEv2, ESP)</td>
+<td>3</td>
+<td>Estándar, robusto, complejo de configurar; usa UDP 500/4500</td>
+<td>Sitio a sitio; acceso remoto nativo (Windows/macOS/iOS)</td>
+</tr>
+<tr>
+<td><strong>SSL/TLS VPN</strong></td>
+<td>4–7</td>
+<td>Funciona sobre HTTPS (443), atraviesa casi cualquier firewall; portal web</td>
+<td>Acceso remoto (FortiClient, GlobalProtect, AnyConnect/Secure Client, Ivanti, Citrix)</td>
+</tr>
+<tr>
+<td><strong>WireGuard</strong></td>
+<td>3</td>
+<td>Moderno, minimalista (~4.000 líneas), criptografía actual fija (Curve25519, ChaCha20-Poly1305), muy rápido</td>
+<td>Acceso remoto, sitio a sitio, soluciones <em>mesh</em> (Tailscale, Netbird)</td>
+</tr>
+<tr>
+<td><strong>OpenVPN</strong></td>
+<td>4</td>
+<td>Open source, flexible, basado en TLS</td>
+<td>Acceso remoto</td>
+</tr>
+</tbody></table></div>
+<p>Ejemplo de WireGuard (laboratorio):</p>
+<pre><code class="hljs lang-ini"><span class="hljs-comment"># /etc/wireguard/wg0.conf  (servidor)</span>
+<span class="hljs-section">[Interface]</span>
+<span class="hljs-attr">Address</span> = <span class="hljs-number">10.200</span>.<span class="hljs-number">0.1</span>/<span class="hljs-number">24</span>
+<span class="hljs-attr">ListenPort</span> = <span class="hljs-number">51820</span>
+<span class="hljs-attr">PrivateKey</span> = &lt;clave_privada_servidor&gt;
+
+<span class="hljs-section">[Peer]</span>   <span class="hljs-comment"># portátil de agarcia</span>
+<span class="hljs-attr">PublicKey</span> = &lt;clave_publica_cliente&gt;
+<span class="hljs-attr">AllowedIPs</span> = <span class="hljs-number">10.200</span>.<span class="hljs-number">0.2</span>/<span class="hljs-number">32</span></code></pre>
+<pre><code class="hljs lang-bash">$ wg genkey | <span class="hljs-built_in">tee</span> privada.key | wg pubkey &gt; publica.key
+$ <span class="hljs-built_in">sudo</span> wg-quick up wg0 &amp;&amp; <span class="hljs-built_in">sudo</span> wg show</code></pre>
+<h3 id="split-tunneling">Split tunneling</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Modo</th>
+<th>Qué pasa</th>
+<th>Seguridad</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Túnel completo</strong> (<em>full tunnel</em>)</td>
+<td>Todo el tráfico del portátil pasa por la empresa</td>
+<td>Más control (el tráfico a Internet pasa por el proxy corporativo) pero más carga</td>
+</tr>
+<tr>
+<td><strong>Split tunnel</strong></td>
+<td>Solo el tráfico corporativo va por la VPN; Internet sale directo</td>
+<td>Menos carga; requiere protección en el propio endpoint (EDR, SWG en la nube, DNS protector)</td>
+</tr>
+</tbody></table></div>
+<h3 id="por-que-las-vpn-son-el-objetivo-numero-uno">Por qué las VPN son el objetivo número uno</h3>
+<p>Los concentradores VPN y firewalls perimetrales están <strong>expuestos a Internet</strong>, dan acceso a la red interna y suelen <strong>no tener EDR</strong>. En los últimos años se han explotado masivamente vulnerabilidades críticas en productos de Fortinet, Ivanti (Connect Secure/Pulse), Citrix (NetScaler, <em>Citrix Bleed</em>), Palo Alto (GlobalProtect), Cisco (ASA/FTD), SonicWall, Check Point… muchas veces como <strong>0-day</strong> por grupos estatales y de ransomware.</p>
+<blockquote class="defensa">
+<p>🛡️ <strong>Defensa de la VPN.</strong></p>
+<ul>
+<li><strong>MFA obligatorio</strong>, idealmente resistente a phishing (certificado de dispositivo + FIDO2/passkey o aplicación con <em>number matching</em>).</li>
+<li><strong>Parchear en horas/días</strong> las vulnerabilidades críticas (seguir <strong>CISA KEV</strong> y avisos del fabricante); tener un procedimiento de emergencia.</li>
+<li><strong>Certificado de máquina</strong> además del usuario: solo dispositivos corporativos.</li>
+<li><strong>Sin cuentas locales</strong> genéricas; integración con el IdP; desactivar cuentas de ex-empleados de inmediato.</li>
+<li><strong>Perfiles de acceso mínimos</strong> (no acceso a toda la red); segmentar al usuario VPN.</li>
+<li><strong>Interfaz de administración</strong> no expuesta a Internet.</li>
+<li><strong>Logs al SIEM</strong>: inicios de sesión (país, hora, dispositivo), fallos, cambios de configuración; alertas de «viaje imposible» y de acceso desde VPS/hosting/anonimizadores.</li>
+<li>Tras una vulnerabilidad explotada: aplicar las <strong>herramientas de comprobación de integridad</strong> del fabricante, revisar persistencia y <strong>rotar credenciales</strong> (los atacantes suelen robar sesiones y configuraciones).</li>
+<li>Valorar <strong>ZTNA</strong> como sustituto o complemento (cap. 13).</li>
+</ul>
+</blockquote>
+<hr>
+<h2 id="155-acceso-remoto-a-servidores-y-equipos">15.5 Acceso remoto a servidores y equipos</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Riesgos</th>
+<th>Buenas prácticas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>RDP</strong></td>
+<td>Fuerza bruta, explotación (BlueKeep), robo de credenciales en el destino</td>
+<td><strong>Nunca expuesto a Internet</strong>; detrás de VPN/ZTNA o <strong>RD Gateway</strong> con MFA; NLA; <em>Restricted Admin</em>/<em>Remote Credential Guard</em>; restringir por firewall a la red de administración</td>
+</tr>
+<tr>
+<td><strong>SSH</strong></td>
+<td>Fuerza bruta, claves robadas</td>
+<td>Solo claves (FIDO2), <strong>bastión</strong> (<em>jump host</em>) con MFA y registro de sesiones, certificados SSH</td>
+</tr>
+<tr>
+<td><strong>Herramientas RMM / acceso remoto</strong> (TeamViewer, AnyDesk, ScreenConnect, Splashtop, Atera…)</td>
+<td>Muy usadas por atacantes para persistencia (T1219) y en estafas de soporte técnico</td>
+<td><strong>Inventario y lista de permitidas</strong>: una sola herramienta corporativa, con SSO+MFA; <strong>bloquear</strong> el resto (App Control, DNS, firewall); alertar ante su instalación</td>
+</tr>
+<tr>
+<td><strong>Acceso de proveedores</strong></td>
+<td>Proveedores con acceso permanente comprometidos (cadena de suministro)</td>
+<td>Acceso <strong>temporal</strong> y aprobado, a través de <strong>PAM</strong> con grabación de sesión (cap. 33)</td>
+</tr>
+<tr>
+<td><strong>Consolas fuera de banda</strong> (iLO, iDRAC, IPMI)</td>
+<td>Vulnerabilidades graves, credenciales por defecto</td>
+<td>Red de gestión aislada, firmware actualizado, nunca a Internet</td>
+</tr>
+</tbody></table></div>
+<h3 id="bastion-servidor-de-salto-con-grabacion">Bastión / servidor de salto con grabación</h3>
+<pre class="mermaid">flowchart LR
+    A[👩‍💻 Administrador&lt;br/&gt;desde PAW] --&gt;|SSO + MFA| B[🛡️ Bastión / PAM&lt;br/&gt;Apache Guacamole, Teleport,&lt;br/&gt;CyberArk PSM, Azure Bastion]
+    B --&gt;|graba la sesión&lt;br/&gt;credencial inyectada| S1[🖥️ Servidor 1]
+    B --&gt; S2[🖥️ Servidor 2]
+    B --&gt; S3[🗄️ Router / switch]
+    B --&gt;|logs + vídeo| SIEM[(SIEM)]</pre>
+<blockquote class="deteccion">
+<p>🔍 <strong>Detección — acceso remoto.</strong></p>
+<ul>
+<li>Instalación de herramientas RMM no autorizadas (nombres de servicio/ejecutable, dominios <code>*.anydesk.com</code>, <code>*.screenconnect.com</code>, etc.).</li>
+<li>RDP (4624 tipo 10, eventos 1149 de <em>TerminalServices-RemoteConnectionManager</em>) desde IPs no esperadas o fuera de horario.</li>
+<li>Conexiones SSH desde fuera del bastión.</li>
+<li>Accesos VPN desde ASN de <em>hosting</em>/VPS o anonimizadores, «viaje imposible», o el mismo usuario con dos sesiones desde países distintos.</li>
+</ul>
+</blockquote>
+<hr>
+<h2 id="156-bluetooth-y-otras-tecnologias-inalambricas">15.6 Bluetooth y otras tecnologías inalámbricas</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tecnología</th>
+<th>Riesgos</th>
+<th>Medidas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Bluetooth / BLE</strong></td>
+<td>BlueBorne (2017), BLUFFS, rastreo de dispositivos, emparejamientos no autorizados</td>
+<td>Actualizar, desactivar cuando no se use, no aceptar emparejamientos desconocidos, desactivar en servidores</td>
+</tr>
+<tr>
+<td><strong>NFC / RFID</strong> (tarjetas de acceso)</td>
+<td>Clonado de tarjetas de baja frecuencia (125 kHz)</td>
+<td>Tarjetas con criptografía (MIFARE DESFire EV2/EV3, iCLASS SE/Seos)</td>
+</tr>
+<tr>
+<td><strong>Redes móviles</strong></td>
+<td>Ver capítulo 16</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Zigbee / LoRaWAN / IoT</strong></td>
+<td>Claves por defecto, cifrado débil</td>
+<td>Segmentación, gestión de claves</td>
+</tr>
+</tbody></table></div>
+<h2 id="157-practica-integrada">15.7 Práctica integrada</h2>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 15.1 — Wi-Fi Enterprise en el laboratorio.</strong> Si tienes un AP compatible con WPA2/3-Enterprise:</p>
+<ol>
+<li>Instala <strong>FreeRADIUS</strong> (o el rol <strong>NPS</strong> en Windows Server) y una CA (AD CS en DC01).</li>
+<li>Configura <strong>EAP-TLS</strong>: emite certificados de usuario/equipo por <em>autoenrollment</em> (GPO).</li>
+<li>Crea la política de red Wi-Fi por GPO: validar el certificado del servidor y la CA.</li>
+<li>Conecta WS01, revisa los logs del RADIUS y del AP, y envíalos a Wazuh.</li>
+</ol>
+</blockquote>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 15.2 — VPN con WireGuard y detección.</strong> Monta WireGuard en OPNsense o en SRV-LNX01, conecta un cliente y:</p>
+<ul>
+<li>Verifica con <code>wg show</code> el último <em>handshake</em> y los bytes transferidos.</li>
+<li>Envía los logs de conexión al SIEM.</li>
+<li>Escribe una alerta para conexiones VPN fuera del horario de 7:00 a 21:00.</li>
+</ul>
+</blockquote>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>Wi-Fi: usa <strong>WPA3</strong> (o WPA2-AES como mínimo), <strong>PMF</strong>, sin WPS. En empresa, <strong>WPA2/3-Enterprise con EAP-TLS</strong> y validación estricta del servidor RADIUS.</li>
+<li>Ataques: captura de handshake, desautenticación, <strong>Evil Twin</strong>, AP no autorizados; defensas: WPA3/SAE, PMF, 802.1X, <strong>WIPS</strong>.</li>
+<li>VPN: <strong>IPsec/IKEv2</strong>, <strong>SSL VPN</strong>, <strong>WireGuard</strong>; los concentradores VPN son objetivo prioritario → <strong>MFA, parcheo urgente, mínimo acceso, monitorización</strong>.</li>
+<li>Acceso remoto: RDP/SSH nunca expuestos, <strong>bastiones con grabación</strong>, una sola herramienta RMM autorizada, proveedores vía PAM.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Por qué WPA2-PSK es vulnerable aunque el cifrado AES sea fuerte?</li>
+<li>¿Qué aporta SAE en WPA3?</li>
+<li>¿Qué configuración en el cliente evita que un Evil Twin robe credenciales con PEAP?</li>
+<li>¿Qué ventaja tiene EAP-TLS sobre PEAP-MSCHAPv2?</li>
+<li>Nombra cinco medidas para proteger un concentrador VPN.</li>
+<li>¿Por qué hay que controlar las herramientas de acceso remoto como AnyDesk?</li>
+</ol>
+<details>
+<summary><strong>Soluciones</strong></summary><ol>
+<li>Porque la contraseña compartida puede crackearse offline tras capturar el handshake o el PMKID; la fortaleza depende de la contraseña.</li>
+<li>Un intercambio de claves (Dragonfly) resistente a ataques de diccionario offline y con <em>forward secrecy</em>.</li>
+<li>Validar el certificado del servidor RADIUS (CA de confianza y nombre del servidor concretos) sin permitir que el usuario acepte certificados desconocidos.</li>
+<li>No hay contraseñas que robar ni crackear: la autenticación usa certificados, y además identifica dispositivos gestionados.</li>
+<li>MFA, parcheo urgente, certificados de máquina, acceso mínimo segmentado, interfaz de gestión no expuesta, logs al SIEM con alertas, comprobaciones de integridad tras avisos.</li>
+<li>Porque los atacantes las usan para persistencia y control remoto (T1219) y en estafas; si no están autorizadas, su presencia es un indicador de compromiso.</li>
+</ol>
+</details><h2 id="referencias">Referencias</h2>
+<ul>
+<li>Wi-Fi Alliance, <em>WPA3 Specification</em> y <em>Wi-Fi CERTIFIED Enhanced Open</em>.</li>
+<li>NIST SP 800-153 (WLAN), SP 800-77r1 (IPsec VPN), SP 800-46r2 (teletrabajo y acceso remoto).</li>
+<li>CISA/NSA, <em>Selecting and Hardening Remote Access VPN Solutions</em>.</li>
+<li>CISA, <em>Guide to Securing Remote Access Software</em>.</li>
+<li>WireGuard: <a href="https://www.wireguard.com/papers/wireguard.pdf">https://www.wireguard.com/papers/wireguard.pdf</a></li>
+</ul>
+
+    <nav class="anterior-siguiente" aria-label="Capítulos">
+      <a href="14-monitorizacion-red.html"><small>← Anterior</small>Capítulo 14. Monitorización de red: tcpdump, Wireshark, Zeek y Suricata</a>
+      <a class="sig" href="16-telecomunicaciones.html"><small>Siguiente →</small>Capítulo 16. Telecomunicaciones: operadores, VoIP, móvil, BGP, DNS y OT</a>
+    </nav>
+  </main>
+  <aside class="en-pagina" aria-label="En esta página"><h4>En esta página</h4><a href="#lo-que-aprenderas">Lo que aprenderás</a><a href="#151-wi-fi-en-cinco-minutos">15.1 Wi-Fi en cinco minutos</a><a href="#152-evolucion-de-la-seguridad-wi-fi">15.2 Evolución de la seguridad Wi-Fi</a><a href="#153-ataques-wi-fi-y-defensas">15.3 Ataques Wi-Fi y defensas</a><a href="#154-vpn">15.4 VPN</a><a href="#155-acceso-remoto-a-servidores-y-equipos">15.5 Acceso remoto a servidores y equipos</a><a href="#156-bluetooth-y-otras-tecnologias-inalambricas">15.6 Bluetooth y otras tecnologías inalámbricas</a><a href="#157-practica-integrada">15.7 Práctica integrada</a><a href="#resumen">Resumen</a><a href="#autoevaluacion">Autoevaluación</a><a href="#referencias">Referencias</a></aside>
+</div>
+
+<div class="visor" onclick="this.classList.remove('abierto')"><img alt=""></div>
+<script src="../assets/vendor/mermaid.min.js"></script>
+<script src="../assets/js/libro.js"></script>
+</body></html>

@@ -1,0 +1,110 @@
+id: que-es-defensa
+titulo: ¿Qué es la ciberseguridad defensiva?
+descripcion: El oficio del defensor contado como la vigilancia de una ciudad. Tríada CIA, defensa en profundidad y la ventaja del defensor.
+capitulos: [01-ciberseguridad-defensiva, 05-amenazas-y-marcos]
+nivel: 🟢
+voz: es-ES-ElviraNeural
+escenas:
+  - tipo: portada
+    titulo: ¿Qué es la ciberseguridad defensiva?
+    subtitulo: El oficio de proteger, detectar y responder
+    icono: 🛡️
+    pasos:
+      - voz: "Son las tres de la madrugada. En una oficina vacía, un ordenador empieza a hacer algo que nunca había hecho: conectarse a un servidor desconocido, en otro país."
+      - voz: "Nadie está mirando la pantalla. Pero alguien está mirando los datos. Esa persona es una defensora. Y este vídeo va de su oficio."
+  - tipo: idea
+    titulo: La analogía
+    pasos:
+      - voz: "Piensa en la seguridad de una ciudad. Hay cerraduras en las puertas, que es la prevención."
+        icono: 🔐
+        texto: Prevenir
+        detalle: Cerraduras, murallas, normas
+      - voz: "Hay cámaras y patrullas, que es la detección: asumir que alguien acabará entrando y verlo a tiempo."
+        icono: 📹
+        texto: Detectar
+        detalle: Cámaras, patrullas, alarmas
+      - voz: "Y hay bomberos y policía, que es la respuesta: actuar rápido para que el daño sea el mínimo."
+        icono: 🚒
+        texto: Responder
+        detalle: Contener, erradicar, recuperar
+  - tipo: tarjetas
+    titulo: La tríada CIA
+    pasos:
+      - voz: "¿Y qué protegemos exactamente? Tres propiedades de la información. La primera es la confidencialidad: que solo la vea quien debe."
+        icono: 🙈
+        texto: Confidencialidad
+        detalle: Solo quien debe, ve
+        color: azul
+      - voz: "La segunda es la integridad: que nadie la altere sin que lo sepamos. Un número de cuenta cambiado en una factura es un ataque a la integridad."
+        icono: ✍️
+        texto: Integridad
+        detalle: Nadie la altera sin permiso
+        color: verde
+      - voz: "Y la tercera, la disponibilidad: que esté ahí cuando se necesita. El ransomware ataca precisamente esto."
+        icono: ⏱️
+        texto: Disponibilidad
+        detalle: Accesible cuando se necesita
+        color: naranja
+  - tipo: capas
+    titulo: Defensa en profundidad
+    pasos:
+      - voz: "Ningún control es perfecto. Por eso los defensores apilamos capas, como las lonchas de un queso suizo: cada una tiene agujeros, pero no en el mismo sitio."
+        texto: Personas y procesos
+        detalle: Concienciación, procedimientos
+        color: morado
+      - voz: "Formamos a las personas,"
+        texto: Perímetro y red
+        detalle: Cortafuegos, segmentación
+        color: azul
+      - voz: "segmentamos la red,"
+        texto: Identidad
+        detalle: MFA, mínimo privilegio
+        color: verde
+      - voz: "protegemos las identidades con doble factor,"
+        texto: Endpoint
+        detalle: Bastionado, EDR
+        color: naranja
+      - voz: "vigilamos cada equipo,"
+        texto: Datos
+        detalle: Cifrado, copias inmutables
+        color: rojo
+      - voz: "y guardamos copias que ningún atacante pueda borrar. Si una capa falla, la siguiente lo frena."
+  - tipo: flujo
+    titulo: Lo que hace un atacante
+    pasos:
+      - voz: "Ahora ponte en el lugar del atacante. Para tener éxito necesita completar una cadena de pasos."
+        icono: 📧
+        texto: Acceso inicial
+      - voz: "Entrar, normalmente con un correo de phishing."
+        icono: ⚙️
+        texto: Ejecución
+      - voz: "Ejecutar su código."
+        icono: 🔑
+        texto: Credenciales
+      - voz: "Robar credenciales."
+        icono: ↔️
+        texto: Movimiento lateral
+      - voz: "Moverse por la red."
+        icono: 💥
+        texto: Impacto
+      - voz: "Y por fin, cifrar o robar los datos."
+  - tipo: idea
+    titulo: La ventaja del defensor
+    pasos:
+      - voz: "Se suele decir que el atacante solo tiene que acertar una vez y el defensor siempre. Pero mira la cadena otra vez: el atacante tiene que acertar en todos los pasos."
+        icono: 🔗
+        texto: El atacante necesita toda la cadena
+        detalle: Cada paso deja huellas
+      - voz: "Y tú solo necesitas detectarlo en uno. Esa es la ventaja del defensor, y aprender a usarla es de lo que trata este curso."
+        icono: 🎯
+        texto: Tú solo necesitas detectarlo una vez
+        detalle: Esa es la ventaja del defensor
+  - tipo: cierre
+    titulo: Recuerda
+    puntos:
+      - Prevenir, detectar y responder
+      - Confidencialidad, integridad y disponibilidad
+      - Capas que se cubren unas a otras
+      - El atacante debe acertar en cada paso
+    pasos:
+      - voz: "Recuerda: prevenir, detectar y responder. Proteger la confidencialidad, la integridad y la disponibilidad. Y construir capas. En el capítulo uno del libro tienes todo esto con más detalle y tus primeros ejercicios."

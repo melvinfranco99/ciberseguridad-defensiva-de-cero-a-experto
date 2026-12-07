@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="RPO y RTO">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+<rect width="960" height="330" rx="16" fill="#f8fafc"/>
+<text x="480" y="36" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">RPO y RTO: datos perdidos y tiempo sin servicio</text>
+<line x1="40" y1="170" x2="920" y2="170" stroke="#334155" stroke-width="3" marker-end="url(#a)"/>
+<text x="912" y="196" text-anchor="end" font-size="13" fill="#475569">tiempo</text>
+<g><circle cx="250" cy="170" r="10" fill="#1d4ed8"/><text x="250" y="140" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d4ed8">💾 Última copia buena</text></g>
+<g><circle cx="430" cy="170" r="12" fill="#b91c1c"/><text x="430" y="140" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b91c1c">💥 Incidente</text></g>
+<g><circle cx="780" cy="170" r="10" fill="#15803d"/><text x="780" y="140" text-anchor="middle" font-size="13.5" font-weight="700" fill="#15803d">✅ Servicio restaurado</text></g>
+<rect x="250" y="190" width="180" height="40" rx="8" fill="#dbeafe" stroke="#1d4ed8"/><text x="340" y="216" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">RPO</text>
+<rect x="430" y="190" width="350" height="40" rx="8" fill="#dcfce7" stroke="#15803d"/><text x="605" y="216" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">RTO</text>
+<rect x="430" y="240" width="480" height="34" rx="8" fill="#fee2e2" stroke="#b91c1c"/><text x="670" y="263" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">MTD: interrupción máxima tolerable (el RTO debe quedar dentro)</text>
+<text x="340" y="298" text-anchor="middle" font-size="12.5" fill="#334155">datos que se pierden</text>
+<text x="605" y="298" text-anchor="middle" font-size="12.5" fill="#334155">tiempo hasta volver a funcionar (RTO + verificación ≤ MTD)</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2313" height="241" viewBox="0 0 2313 241" role="img" aria-label="Captura de terminal: analista@srv-lnx01: ~ (velociraptor query)">
+<defs><filter id="s" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity="0.35"/></filter></defs>
+<rect x="4" y="4" width="2305" height="233" rx="10" fill="#0d1117" filter="url(#s)"/>
+<path d="M4 14 a10 10 0 0 1 10 -10 h2285 a10 10 0 0 1 10 10 v20 h-2305 z" fill="#21262d"/>
+<circle cx="24" cy="19" r="6" fill="#ff5f57"/><circle cx="44" cy="19" r="6" fill="#febc2e"/><circle cx="64" cy="19" r="6" fill="#28c840"/>
+<text x="1156.5" y="23" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">analista@srv-lnx01: ~ (velociraptor query)</text>
+<g font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,monospace" font-size="14" fill="#c9d1d9">
+<text x="18" y="64" xml:space="preserve"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#ffffff">velociraptor --config server.config.yaml query "SELECT Fqdn, Name, Command, Arguments FROM hunt_results(hunt_id='H.CT3QK8', artifact='Windows.System.TaskScheduler') WHERE Command =~ '(?i)powershell|mshta|rundll32' OR Arguments =~ '(?i)-enc|http|appdata'" --format table</tspan></text>
+<text x="18" y="83" xml:space="preserve">+---------+------------------------+--------------------------------------------+---------------------------------------------+</text>
+<text x="18" y="102" xml:space="preserve">| Fqdn    | Name                   | Command                                    | Arguments                                   |</text>
+<text x="18" y="121" xml:space="preserve">+---------+------------------------+--------------------------------------------+---------------------------------------------+</text>
+<text x="18" y="140" xml:space="preserve">| <tspan fill="#ff7b72">WS01</tspan>    | <tspan fill="#ff7b72">\AtomicTask</tspan>            | C:\Windows\System32\WindowsPowerShell\...  | <tspan fill="#ff7b72">-nop -w hidden -enc SQBFAFgAIAAoAE4A...</tspan>     |</text>
+<text x="18" y="159" xml:space="preserve">| <tspan fill="#ff7b72">WS02</tspan>    | <tspan fill="#ff7b72">\Microsoft\OneDriveSync</tspan> | <tspan fill="#ff7b72">C:\Users\Public\svchost.exe</tspan>             | -k netsvcs                                  |</text>
+<text x="18" y="178" xml:space="preserve">| DC01    | \Mantenimiento\Backup  | C:\Scripts\backup.cmd                      | <tspan fill="#8b949e">(legítimo: documentado en CMDB)</tspan>             |</text>
+<text x="18" y="197" xml:space="preserve">+---------+------------------------+--------------------------------------------+---------------------------------------------+</text>
+<text x="18" y="216" xml:space="preserve"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#ffffff"><tspan fill="#8b949e"># 2 hallazgos sospechosos en 3 equipos · «svchost.exe» en C:\Users\Public nunca es legítimo</tspan></tspan></text>
+</g>
+</svg>

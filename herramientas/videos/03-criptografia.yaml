@@ -1,0 +1,97 @@
+id: criptografia
+titulo: Criptografía sin fórmulas
+descripcion: Candados, llaves, huellas y sellos. Cifrado simétrico y asimétrico, hashes, firmas y TLS, sin una sola ecuación.
+capitulos: [04-criptografia]
+nivel: 🟢
+voz: es-ES-ElviraNeural
+escenas:
+  - tipo: portada
+    titulo: Criptografía sin fórmulas
+    subtitulo: Candados, llaves, huellas y sellos
+    icono: 🔐
+    pasos:
+      - voz: "La criptografía suena a matemáticas imposibles. Pero sus ideas se entienden con cuatro objetos cotidianos: un candado, una llave, una huella dactilar y un sello de lacre."
+  - tipo: idea
+    titulo: Cifrado simétrico
+    pasos:
+      - voz: "Empecemos por el cifrado simétrico. Es una caja fuerte con una sola llave, y la misma llave sirve para cerrar y para abrir."
+        icono: 🗝️
+        texto: Una sola llave compartida
+        detalle: AES · rápido · cifra discos y conexiones
+      - voz: "Es muy rápido, por eso cifra discos enteros y conexiones. Su problema: ¿cómo le haces llegar la llave a la otra persona sin que nadie la copie por el camino?"
+        icono: 🤔
+        texto: ¿Cómo compartir la llave?
+        detalle: El gran problema del cifrado simétrico
+  - tipo: comparar
+    titulo: Cifrado asimétrico
+    izquierda:
+      titulo: 🔓 Clave pública
+      color: verde
+    derecha:
+      titulo: 🔑 Clave privada
+      color: rojo
+    pasos:
+      - voz: "La solución es el cifrado asimétrico. Imagina que repartes candados abiertos por todo el mundo. Esa es tu clave pública: cualquiera puede tenerla."
+        lado: izq
+        texto: Se reparte a todo el mundo
+      - voz: "Cualquiera puede meter un mensaje en una caja y cerrarla con tu candado."
+        lado: izq
+        texto: Sirve para cifrar mensajes para ti
+      - voz: "Pero solo tú tienes la llave que lo abre: tu clave privada. Nunca sale de tu poder."
+        lado: der
+        texto: Solo la tienes tú
+      - voz: "Con ella abres lo que te envían, y también firmas."
+        lado: der
+        texto: Sirve para descifrar y firmar
+  - tipo: idea
+    titulo: Hash, la huella dactilar
+    pasos:
+      - voz: "Ahora la huella dactilar. Una función hash convierte cualquier fichero, sea una foto o un disco entero, en una huella corta y única."
+        icono: 🫆
+        texto: SHA-256
+        detalle: Mismo fichero → misma huella
+      - voz: "Si cambias una sola coma, la huella cambia por completo. Por eso los defensores identificamos el malware por su hash, y los forenses demostramos que una evidencia no se ha tocado."
+        icono: 🔎
+        texto: Un cambio mínimo, huella distinta
+        detalle: Integridad · identificar malware · evidencias
+  - tipo: flujo
+    titulo: La firma digital, el sello de lacre
+    pasos:
+      - voz: "La firma digital combina las dos ideas. El autor calcula la huella de su documento,"
+        icono: 📄
+        texto: Documento
+      - voz: "la sella con su clave privada,"
+        icono: 🔏
+        texto: Hash + clave privada
+      - voz: "y cualquiera puede comprobar el sello con su clave pública. Si encaja, sabes quién lo firmó y que nadie lo ha alterado."
+        icono: ✅
+        texto: Verificación pública
+  - tipo: secuencia
+    titulo: Todo junto, el candado del navegador
+    actores:
+      - icono: 💻
+        texto: Navegador
+      - icono: 🖥️
+        texto: Servidor
+    pasos:
+      - voz: "Y todo esto ocurre cada vez que ves el candado del navegador. El servidor presenta su certificado, firmado por una autoridad de confianza."
+        de: 1
+        a: 0
+        texto: Certificado firmado por una CA
+      - voz: "Con criptografía asimétrica, ambos acuerdan una llave secreta nueva sin que nadie en el camino pueda deducirla."
+        de: 0
+        a: 1
+        texto: Intercambio de claves
+      - voz: "Y a partir de ahí, toda la conversación viaja con cifrado simétrico, rápido y seguro."
+        de: 1
+        a: 0
+        texto: 🔒 Datos cifrados con AES
+  - tipo: cierre
+    titulo: Recuerda
+    puntos:
+      - Simétrico, una llave, rápido
+      - Asimétrico, pública para todos y privada para ti
+      - Hash, la huella que detecta cualquier cambio
+      - La firma demuestra autoría e integridad
+    pasos:
+      - voz: "Cuatro objetos, cuatro ideas. Con ellas entenderás TLS, las VPN, BitLocker, las firmas de código y por qué robar una clave privada es tan grave. El capítulo cuatro tiene los comandos para practicarlo."

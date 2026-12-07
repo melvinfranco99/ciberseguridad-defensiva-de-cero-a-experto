@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Pirámide del Dolor">
+<rect width="900" height="470" rx="16" fill="#f8fafc"/>
+<text x="450" y="38" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">La Pirámide del Dolor (David J. Bianco)</text>
+<polygon points="269.9,70.0 330.1,70.0 354.5,126.0 245.5,126.0" fill="#7f1d1d"/>
+<text x="300.0" y="103.0" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">TTP</text>
+<text x="371.7" y="103.0" font-size="15" font-weight="700" fill="#7f1d1d">¡Duro!</text>
+<polygon points="245.5,130.0 354.5,130.0 391.7,186.0 208.3,186.0" fill="#b91c1c"/>
+<text x="300.0" y="163.0" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">Herramientas</text>
+<text x="408.9" y="163.0" font-size="15" font-weight="700" fill="#b91c1c">Desafiante</text>
+<polygon points="208.3,190.0 391.7,190.0 429.0,246.0 171.0,246.0" fill="#ea580c"/>
+<text x="300.0" y="223.0" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">Artefactos de red / host</text>
+<text x="446.2" y="223.0" font-size="15" font-weight="700" fill="#ea580c">Molesto</text>
+<polygon points="171.0,250.0 429.0,250.0 466.3,306.0 133.7,306.0" fill="#d97706"/>
+<text x="300.0" y="283.0" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">Nombres de dominio</text>
+<text x="483.5" y="283.0" font-size="15" font-weight="700" fill="#d97706">Sencillo</text>
+<polygon points="133.7,310.0 466.3,310.0 503.5,366.0 96.5,366.0" fill="#65a30d"/>
+<text x="300.0" y="343.0" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">Direcciones IP</text>
+<text x="520.7" y="343.0" font-size="15" font-weight="700" fill="#65a30d">Fácil</text>
+<polygon points="96.5,370.0 503.5,370.0 540.8,426.0 59.2,426.0" fill="#15803d"/>
+<text x="300.0" y="403.0" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">Hashes</text>
+<text x="558.0" y="403.0" font-size="15" font-weight="700" fill="#15803d">Trivial</text>
+<g font-size="13.5"><rect x="660" y="80" width="220" height="150" rx="10" fill="#fff" stroke="#7f1d1d"/><text x="674" y="104" font-weight="700" fill="#7f1d1d">⬆ Detectar arriba</text><text x="674" y="128">comportamientos que el</text><text x="674" y="148">atacante no puede cambiar</text><text x="674" y="168">sin cambiar su forma de</text><text x="674" y="188">operar → detección duradera</text></g>
+<g font-size="13.5"><rect x="660" y="260" width="220" height="150" rx="10" fill="#fff" stroke="#15803d"/><text x="674" y="284" font-weight="700" fill="#15803d">⬇ IOC de abajo</text><text x="674" y="308">baratos y útiles para</text><text x="674" y="328">bloquear y buscar, pero</text><text x="674" y="348">caducan en horas o días</text></g>
+<text x="300" y="454" text-anchor="middle" font-size="13" fill="#475569">Columna derecha: lo que le cuesta al atacante cambiar ese indicador para evadirte</text>
+</svg>

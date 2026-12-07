@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1019" height="317" viewBox="0 0 1019 317" role="img" aria-label="Captura de terminal: Microsoft Sentinel · Logs · law-soc-prod">
+<defs><filter id="s" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity="0.35"/></filter></defs>
+<rect x="4" y="4" width="1011" height="309" rx="10" fill="#0d1117" filter="url(#s)"/>
+<path d="M4 14 a10 10 0 0 1 10 -10 h991 a10 10 0 0 1 10 10 v20 h-1011 z" fill="#21262d"/>
+<circle cx="24" cy="19" r="6" fill="#ff5f57"/><circle cx="44" cy="19" r="6" fill="#febc2e"/><circle cx="64" cy="19" r="6" fill="#28c840"/>
+<text x="509.5" y="23" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">Microsoft Sentinel · Logs · law-soc-prod</text>
+<g font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,monospace" font-size="14" fill="#c9d1d9">
+<text x="18" y="64" xml:space="preserve"><tspan fill="#3fb950" font-weight="bold"># </tspan><tspan fill="#ffffff"><tspan fill="#8b949e">// Fallos de inicio de sesión por IP (últimas 24 h)</tspan></tspan></text>
+<text x="18" y="83" xml:space="preserve"><tspan fill="#3fb950" font-weight="bold"># </tspan><tspan fill="#ffffff">SecurityEvent</tspan></text>
+<text x="18" y="102" xml:space="preserve"><tspan fill="#3fb950" font-weight="bold"># </tspan><tspan fill="#ffffff">| where TimeGenerated &gt; ago(24h) and EventID == 4625</tspan></text>
+<text x="18" y="121" xml:space="preserve"><tspan fill="#3fb950" font-weight="bold"># </tspan><tspan fill="#ffffff">| summarize Fallos = count(), Cuentas = dcount(TargetUserName), Ejemplos = make_set(TargetUserName, 3) by IpAddress</tspan></text>
+<text x="18" y="140" xml:space="preserve"><tspan fill="#3fb950" font-weight="bold"># </tspan><tspan fill="#ffffff">| where Fallos &gt; 20 | order by Fallos desc</tspan></text>
+<text x="18" y="159" xml:space="preserve"></text>
+<text x="18" y="178" xml:space="preserve">IpAddress        Fallos   Cuentas   Ejemplos</text>
+<text x="18" y="197" xml:space="preserve">───────────────  ───────  ────────  ─────────────────────────────────────────</text>
+<text x="18" y="216" xml:space="preserve"><tspan fill="#ff7b72">203.0.113.77</tspan>     <tspan fill="#ff7b72">1.482</tspan>    <tspan fill="#ff7b72">311</tspan>       ["administrador","agarcia","backup"]</text>
+<text x="18" y="235" xml:space="preserve">10.10.0.66        214      <tspan fill="#e3b341">58</tspan>        ["svc_sql","blopez","test"]</text>
+<text x="18" y="254" xml:space="preserve">198.51.100.23      41       1         ["cperez"]</text>
+<text x="18" y="273" xml:space="preserve">10.10.0.21         23       1         ["agarcia"]</text>
+<text x="18" y="292" xml:space="preserve"><tspan fill="#8b949e">4 registros · 0,84 s · rango: últimas 24 horas</tspan></text>
+</g>
+</svg>

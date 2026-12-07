@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Flujo de Kerberos">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<rect width="960" height="600" rx="16" fill="#f8fafc"/>
+<text x="480" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Kerberos: la taquilla, la pulsera y la entrada</text>
+<g text-anchor="middle">
+<rect x="60" y="56" width="200" height="70" rx="12" fill="#1d4ed8"/><text x="160" y="86" fill="#fff" font-weight="700" font-size="17">👤 Usuario</text><text x="160" y="108" fill="#dbeafe" font-size="13">agarcia en WS01</text>
+<rect x="380" y="56" width="200" height="70" rx="12" fill="#7c3aed"/><text x="480" y="86" fill="#fff" font-weight="700" font-size="17">🏛️ KDC (en el DC)</text><text x="480" y="108" fill="#ede9fe" font-size="13">taquilla + expendedora</text>
+<rect x="700" y="56" width="200" height="70" rx="12" fill="#15803d"/><text x="800" y="86" fill="#fff" font-weight="700" font-size="17">🖥️ Servicio</text><text x="800" y="108" fill="#dcfce7" font-size="13">cifs/srv-file01</text>
+</g>
+<g stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 6"><line x1="160" y1="126" x2="160" y2="400"/><line x1="480" y1="126" x2="480" y2="400"/><line x1="800" y1="126" x2="800" y2="400"/></g>
+<g stroke-width="4" fill="none">
+<line x1="165" y1="160" x2="472" y2="160" stroke="#1d4ed8" marker-end="url(#a)"/>
+<line x1="475" y1="210" x2="168" y2="210" stroke="#7c3aed" marker-end="url(#a)"/>
+<line x1="165" y1="260" x2="472" y2="260" stroke="#1d4ed8" marker-end="url(#a)"/>
+<line x1="475" y1="310" x2="168" y2="310" stroke="#7c3aed" marker-end="url(#a)"/>
+<line x1="165" y1="365" x2="792" y2="365" stroke="#0f766e" marker-end="url(#a)"/>
+</g>
+<g font-size="14" text-anchor="middle" paint-order="stroke" stroke="#f8fafc" stroke-width="7" stroke-linejoin="round">
+<text x="320" y="150" font-weight="700" fill="#1d4ed8">1 · AS-REQ «Soy agarcia» (DNI)</text>
+<text x="320" y="200" font-weight="700" fill="#7c3aed">2 · AS-REP → 🎫 TGT (pulsera) · evento 4768</text>
+<text x="320" y="250" font-weight="700" fill="#1d4ed8">3 · TGS-REQ «Con mi pulsera, quiero cifs/srv-file01»</text>
+<text x="320" y="300" font-weight="700" fill="#7c3aed">4 · TGS-REP → 🎟️ entrada · evento 4769</text>
+<text x="640" y="355" font-weight="700" fill="#0f766e">5 · AP-REQ: presenta la entrada → acceso</text>
+</g>
+<g font-size="13.5">
+<rect x="40" y="420" width="430" height="150" rx="12" fill="#fff" stroke="#b91c1c" stroke-width="2"/><text x="56" y="448" font-weight="700" fill="#b91c1c">🔐 ¿Con qué se cifra cada cosa?</text>
+<text x="56" y="476">TGT → clave de la cuenta krbtgt</text><text x="72" y="496" fill="#b91c1c">(si la roban: Golden Ticket)</text><text x="56" y="520">Entrada → clave de la cuenta del servicio</text><text x="72" y="540" fill="#b91c1c">(si es débil: Kerberoasting)</text>
+<rect x="490" y="420" width="430" height="150" rx="12" fill="#fff" stroke="#0f766e" stroke-width="2"/><text x="506" y="448" font-weight="700" fill="#0f766e">🔎 Qué ve el defensor en el DC</text>
+<text x="506" y="476">4768 = se pidió un TGT</text><text x="506" y="498">4771 = preautenticación fallida</text><text x="506" y="520">4769 = se pidió una entrada (0x17 = RC4)</text><text x="506" y="542">Volúmenes y cifrados anómalos = ataque</text>
+</g>
+</svg>

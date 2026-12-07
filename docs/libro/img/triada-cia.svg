@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Tríada CIA">
+<rect width="800" height="520" rx="16" fill="#f8fafc"/>
+<text x="400" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">La tríada CIA (CID)</text>
+<polygon points="400,90 640,460 160,460" fill="#e0f2fe" stroke="#0369a1" stroke-width="4"/>
+<circle cx="400" cy="330" r="62" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+<text x="400" y="325" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Información</text>
+<text x="400" y="347" text-anchor="middle" font-size="13" fill="#334155">y sistemas</text>
+<!-- C -->
+<g transform="translate(400,110)"><circle r="52" fill="#1d4ed8"/><rect x="-14" y="-6" width="28" height="22" rx="3" fill="#fff"/><path d="M-8 -6v-8a8 8 0 0 1 16 0v8" fill="none" stroke="#fff" stroke-width="4"/></g>
+<text x="470" y="96" font-size="18" font-weight="700" fill="#1d4ed8">Confidencialidad</text>
+<text x="470" y="118" font-size="14" fill="#334155">Solo lo ve quien debe</text>
+<text x="470" y="138" font-size="13" fill="#64748b">cifrado · permisos · MFA</text>
+<!-- I -->
+<g transform="translate(160,450)"><circle r="52" fill="#15803d"/><path d="M-18 0 l12 12 l24 -26" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="30" y="255" font-size="18" font-weight="700" fill="#15803d">Integridad</text>
+<text x="30" y="277" font-size="14" fill="#334155">Nadie la altera sin permiso</text>
+<text x="30" y="297" font-size="13" fill="#64748b">hashes · firmas · auditoría</text>
+<!-- A -->
+<g transform="translate(640,450)"><circle r="52" fill="#b45309"/><circle r="22" fill="none" stroke="#fff" stroke-width="5"/><path d="M0 -12 v12 l9 6" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<text x="560" y="255" font-size="18" font-weight="700" fill="#b45309">Disponibilidad</text>
+<text x="560" y="277" font-size="14" fill="#334155">Accesible cuando hace falta</text>
+<text x="560" y="297" font-size="13" fill="#64748b">backups · redundancia · anti-DDoS</text>
+</svg>

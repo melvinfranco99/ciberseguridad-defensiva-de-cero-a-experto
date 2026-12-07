@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 5. Amenazas, atacantes y marcos de referencia · Ciberseguridad defensiva: de cero a experto</title>
+<meta name="description" content="Ciberseguridad defensiva: de cero a experto: libro profesional y gratuito de ciberseguridad defensiva (Blue Team).">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+<script src="../assets/js/tema.js"></script>
+<link rel="stylesheet" href="../assets/estilo.css">
+
+</head>
+<body>
+<div class="progreso"></div>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="btn-menu" aria-label="Abrir índice" onclick="document.querySelector('.indice')?.classList.toggle('abierto')">☰</button>
+  <a class="marca" href="../index.html"><span class="escudo">🛡️</span><span class="nombre-largo">Ciberseguridad defensiva</span></a>
+  <nav aria-label="Principal">
+    <a href="../index.html">Inicio</a>
+    <a href="../libro/index.html" class="activo">Libro</a>
+    <a href="../videos.html">Vídeos</a>
+    <a href="../interactivos.html">Interactivos</a>
+    <a href="../practica.html">Ponte a prueba</a>
+  </nav>
+  <button class="btn-tema" type="button">🌙 Oscuro</button>
+</header>
+<div class="libro">
+  <aside class="indice" aria-label="Índice del libro"><h4>Introducción</h4><a href="00-prologo.html">Prólogo: cómo usar este libro</a><h4>Parte I — Fundamentos</h4><a href="01-ciberseguridad-defensiva.html">1. Qué es la ciberseguridad defensiva</a><a href="02-como-funciona-un-ordenador.html">2. Cómo funciona un ordenador (visto por un defensor)</a><a href="03-redes-desde-cero.html">3. Redes desde cero</a><a href="04-criptografia.html">4. Criptografía práctica</a><a href="05-amenazas-y-marcos.html" class="activo" aria-current="page">5. Amenazas, atacantes y marcos de referencia</a><a href="06-laboratorio.html">6. Tu laboratorio de prácticas</a><h4>Parte II — Sistemas</h4><a href="07-linux-para-defensores.html">7. Linux para defensores</a><a href="08-bastionado-linux.html">8. Bastionado y monitorización de Linux</a><a href="09-windows-para-defensores.html">9. Windows para defensores</a><a href="10-bastionado-windows.html">10. Bastionado de Windows</a><a href="11-active-directory-fundamentos.html">11. Active Directory: fundamentos</a><a href="12-active-directory-ataques-defensa.html">12. Active Directory: ataques y defensa</a><h4>Parte III — Redes y telecomunicaciones</h4><a href="13-arquitectura-red-segura.html">13. Arquitectura de red segura</a><a href="14-monitorizacion-red.html">14. Monitorización de red: tcpdump, Wireshark, Zeek y Suricata</a><a href="15-wifi-vpn-acceso-remoto.html">15. Wi-Fi, VPN y acceso remoto</a><a href="16-telecomunicaciones.html">16. Telecomunicaciones: operadores, VoIP, móvil, BGP, DNS y OT</a><a href="17-web-correo-phishing.html">17. Seguridad web, correo electrónico y phishing</a><h4>Parte IV — Cloud</h4><a href="18-fundamentos-cloud.html">18. Fundamentos de seguridad en la nube</a><a href="19-aws.html">19. Seguridad en AWS</a><a href="20-azure-entra-id.html">20. Azure y Microsoft Entra ID</a><a href="21-microsoft-365.html">21. Microsoft 365: Exchange Online, SharePoint, OneDrive y Teams</a><a href="22-gcp-kubernetes-devsecops.html">22. Google Cloud, contenedores, Kubernetes y DevSecOps</a><h4>Parte V — Inteligencia artificial</h4><a href="23-seguridad-ia-llm.html">23. Seguridad de la inteligencia artificial y los LLM</a><a href="24-ia-para-defensores.html">24. La IA al servicio del defensor: Claude, GPT y compañía</a><h4>Parte VI — Operaciones de seguridad</h4><a href="25-logs-siem.html">25. Logs y SIEM: recoger, normalizar, consultar</a><a href="26-ingenieria-deteccion.html">26. Ingeniería de detección: Sigma, detection-as-code y cobertura ATT&amp;CK</a><a href="27-edr-xdr.html">27. EDR, XDR y protección del endpoint</a><a href="28-respuesta-incidentes.html">28. Respuesta a incidentes y operación del SOC</a><a href="29-forense-digital.html">29. Análisis forense digital</a><a href="30-threat-hunting-cti.html">30. Threat hunting e inteligencia de amenazas (CTI)</a><a href="31-analisis-malware.html">31. Análisis de malware para defensores</a><a href="32-gestion-vulnerabilidades.html">32. Gestión de vulnerabilidades y exposición</a><h4>Parte VII — Gobierno y resiliencia</h4><a href="33-identidad-zero-trust-pam.html">33. Identidad, Zero Trust y gestión de accesos privilegiados (PAM)</a><a href="34-backup-ransomware-continuidad.html">34. Copias de seguridad, ransomware y continuidad de negocio</a><a href="35-grc-cumplimiento.html">35. Gobierno, riesgo y cumplimiento (GRC)</a><h4>Parte VIII — Carrera</h4><a href="36-carrera-certificaciones.html">36. Carrera profesional y certificaciones</a><a href="37-proyectos-integradores.html">37. Proyectos integradores: del laboratorio al mundo real</a><h4>Apéndices</h4><a href="A-chuleta-comandos.html">A. Chuleta de comandos del defensor</a><a href="B-event-ids.html">B. Event IDs y fuentes de registro clave</a><a href="C-puertos-protocolos.html">C. Puertos y protocolos</a><a href="D-glosario.html">D. Glosario</a><a href="E-recursos.html">E. Recursos y bibliografía</a></aside>
+  <main class="contenido" id="contenido">
+    <div class="chip">Parte I — Fundamentos</div>
+    <h1 id="capitulo-5-amenazas-atacantes-y-marcos-de-referencia">Capítulo 5. Amenazas, atacantes y marcos de referencia</h1><div class="complemento">
+    <a class="btn secundario" href="../videos.html#que-es-defensa">🎬 Vídeo: ¿Qué es la ciberseguridad defensiva?</a>
+    <a class="btn secundario" href="../practica.html#05-amenazas-y-marcos">🧠 Tarjetas de repaso (8)</a>
+  </div>
+<p class="meta"><strong>Nivel:</strong> 🟢 Principiante → 🟡 Intermedio · <strong>Tiempo estimado:</strong> 6 horas · <strong>Certificaciones relacionadas:</strong> Security+ (dominio 2), CySA+, BTL1, CISSP (dominio 1), GCIH</p>
+<h2 id="lo-que-aprenderas">Lo que aprenderás</h2>
+<ul>
+<li>Los <strong>tipos de amenazas</strong> actuales: ransomware, phishing, BEC, cadena de suministro, APT, insiders, DDoS…</li>
+<li>La <strong>taxonomía del malware</strong>: virus, gusanos, troyanos, RAT, <em>stealers</em>, <em>loaders</em>, rootkits…</li>
+<li><strong>Ingeniería social</strong>: por qué funciona y cómo se combate.</li>
+<li>Los modelos que describen <strong>cómo ataca un adversario</strong>: <em>Cyber Kill Chain</em>, <strong>MITRE ATT&amp;CK</strong>, <em>Unified Kill Chain</em>, Modelo Diamante.</li>
+<li>Los marcos que organizan <strong>la defensa</strong>: <strong>NIST CSF 2.0</strong>, <strong>CIS Controls v8.1</strong>, <strong>ISO/IEC 27001:2022</strong>, <strong>MITRE D3FEND</strong>, y la normativa europea y española (<strong>NIS2, DORA, ENS, RGPD</strong>).</li>
+<li>Casos reales que cambiaron el sector y las lecciones que dejaron.</li>
+</ul>
+<hr>
+<h2 id="51-el-panorama-de-amenazas">5.1 El panorama de amenazas</h2>
+<p>Cada año, organismos como <strong>ENISA</strong> (<em>Threat Landscape</em>), <strong>INCIBE</strong>, <strong>CCN-CERT</strong> (<em>Ciberamenazas y Tendencias</em>), <strong>Verizon</strong> (<em>Data Breach Investigations Report</em>, DBIR), <strong>Mandiant</strong> (<em>M-Trends</em>), <strong>CrowdStrike</strong> (<em>Global Threat Report</em>) o <strong>Microsoft</strong> (<em>Digital Defense Report</em>) publican informes. Aunque cambian las cifras, las conclusiones se repiten:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tendencia</th>
+<th>Qué significa para el defensor</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>El <strong>robo y abuso de credenciales</strong> y la <strong>explotación de vulnerabilidades</strong> en sistemas expuestos (VPN, firewalls, gestores de ficheros) son las principales vías de entrada</td>
+<td>MFA resistente al phishing, gestión de parches de lo expuesto a Internet, inventario de superficie externa</td>
+</tr>
+<tr>
+<td>El <strong>ransomware</strong> sigue siendo la amenaza con más impacto, cada vez más con <strong>doble extorsión</strong> (cifran + roban y amenazan con publicar)</td>
+<td>Backups inmutables, detección temprana del movimiento lateral, prevención de exfiltración</td>
+</tr>
+<tr>
+<td>El <strong>factor humano</strong> (phishing, errores, uso indebido) aparece en la mayoría de las brechas</td>
+<td>Concienciación continua, controles técnicos que no dependan solo del usuario</td>
+</tr>
+<tr>
+<td>Los atacantes <strong>«viven del terreno»</strong> (<em>living off the land</em>): usan herramientas legítimas (PowerShell, RDP, herramientas de acceso remoto comerciales)</td>
+<td>Detección por comportamiento, no solo por firmas</td>
+</tr>
+<tr>
+<td>La <strong>identidad</strong> es el nuevo perímetro: ataques a Entra ID/Okta, robo de <em>tokens</em> de sesión, fatiga de MFA</td>
+<td>Protección de identidades, acceso condicional, ITDR (cap. 33)</td>
+</tr>
+<tr>
+<td>La <strong>cadena de suministro</strong> (proveedores, software, librerías open source) es un vector creciente</td>
+<td>Gestión de terceros, SBOM, control de dependencias</td>
+</tr>
+<tr>
+<td>La <strong>IA generativa</strong> abarata el phishing creíble, los <em>deepfakes</em> de voz y vídeo y acelera a los atacantes</td>
+<td>Procedimientos de verificación fuera de banda, formación actualizada (cap. 23–24)</td>
+</tr>
+<tr>
+<td>El tiempo desde la publicación de una vulnerabilidad hasta su explotación masiva se ha reducido a <strong>días</strong></td>
+<td>Priorización por explotación real (CISA KEV, EPSS), cap. 32</td>
+</tr>
+</tbody></table></div>
+<h3 id="las-amenazas-principales-una-por-una">Las amenazas principales, una por una</h3>
+<h4 id="ransomware">Ransomware</h4>
+<p>Malware que <strong>cifra</strong> los ficheros y pide un rescate. Hoy funciona como una industria: <strong>RaaS</strong> (<em>Ransomware-as-a-Service</em>), donde unos desarrollan el ransomware, otros (<strong>afiliados</strong>) atacan, y otros (<strong>IABs</strong>, <em>Initial Access Brokers</em>) venden accesos a empresas ya comprometidas.</p>
+<pre class="mermaid">flowchart LR
+    IAB[🕵️ Broker de acceso&lt;br/&gt;vende VPN/RDP comprometidos] --&gt; AF[👤 Afiliado]
+    DEV[👨‍💻 Operador RaaS&lt;br/&gt;desarrolla el ransomware,&lt;br/&gt;web de filtraciones, negociación] --&gt; AF
+    AF --&gt; V[🏢 Víctima]
+    V --&gt;|rescate| AF
+    AF --&gt;|20–30 %| DEV</pre>
+<p>Fases típicas de un ataque de ransomware moderno (verás que encajan con la <em>kill chain</em>):</p>
+<ol>
+<li><strong>Acceso inicial:</strong> credenciales robadas de VPN/RDP, phishing, explotación de un dispositivo perimetral.</li>
+<li><strong>Reconocimiento interno</strong> con herramientas como AdFind, BloodHound, escáneres de red.</li>
+<li><strong>Robo de credenciales</strong> (volcado de LSASS, Kerberoasting) y <strong>escalada</strong> a administrador de dominio.</li>
+<li><strong>Movimiento lateral</strong> (RDP, PsExec, WMI) y despliegue de herramientas de acceso remoto (AnyDesk, ScreenConnect…).</li>
+<li><strong>Desactivación de defensas</strong> (EDR, antivirus, a veces con drivers vulnerables) y <strong>borrado de copias</strong> (instantáneas de volumen, consolas de backup).</li>
+<li><strong>Exfiltración</strong> de datos (rclone, MEGA, FTP).</li>
+<li><strong>Cifrado</strong> masivo, a menudo un viernes por la noche o en vacaciones.</li>
+</ol>
+<blockquote class="clave">
+<p>📌 <strong>Clave.</strong> Entre el acceso inicial y el cifrado suelen pasar <strong>días</strong> (a veces horas). Es la <strong>ventana del defensor</strong>: todo lo que ocurre antes del cifrado es detectable si tienes visibilidad.</p>
+</blockquote>
+<h4 id="phishing-y-sus-variantes">Phishing y sus variantes</h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Variante</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Phishing</strong></td>
+<td>Correo masivo que suplanta a una entidad para robar credenciales o instalar malware</td>
+</tr>
+<tr>
+<td><strong>Spear phishing</strong></td>
+<td>Dirigido a una persona concreta, muy personalizado</td>
+</tr>
+<tr>
+<td><strong>Whaling</strong></td>
+<td>Dirigido a directivos</td>
+</tr>
+<tr>
+<td><strong>Smishing</strong></td>
+<td>Por SMS («su paquete está retenido»)</td>
+</tr>
+<tr>
+<td><strong>Vishing</strong></td>
+<td>Por voz (falso técnico de soporte, falso banco), cada vez más con <strong>voz clonada por IA</strong></td>
+</tr>
+<tr>
+<td><strong>Quishing</strong></td>
+<td>Con <strong>códigos QR</strong> (el enlace no lo ve el filtro de correo)</td>
+</tr>
+<tr>
+<td><strong>AiTM phishing</strong> (<em>Adversary-in-the-Middle</em>)</td>
+<td>Páginas proxy (Evilginx, kits como Tycoon 2FA) que roban la <strong>cookie de sesión</strong> y <strong>saltan el MFA</strong> tradicional</td>
+</tr>
+<tr>
+<td><strong>Consent phishing</strong></td>
+<td>Engaña al usuario para que autorice una aplicación OAuth maliciosa con acceso a su correo</td>
+</tr>
+<tr>
+<td><strong>Callback phishing</strong></td>
+<td>El correo no tiene enlaces ni adjuntos: pide llamar a un teléfono, donde convencen a la víctima de instalar software remoto</td>
+</tr>
+</tbody></table></div>
+<h4 id="bec-business-email-compromise-o-fraude-del-ceo">BEC (<em>Business Email Compromise</em>) o fraude del CEO</h4>
+<p>El atacante compromete o suplanta el correo de un directivo o proveedor y pide una <strong>transferencia urgente</strong> o un <strong>cambio de cuenta bancaria</strong>. No hay malware: solo engaño. Es de los fraudes con <strong>más pérdidas económicas</strong> según el FBI (IC3).</p>
+<blockquote class="defensa">
+<p>🛡️ <strong>Defensa.</strong> Procedimiento obligatorio de <strong>verificación por otro canal</strong> (llamar al número conocido, no al del correo) para cualquier cambio de datos bancarios; DMARC; alertas por reglas de reenvío de buzón; formación específica para finanzas.</p>
+</blockquote>
+<h4 id="ataques-a-la-cadena-de-suministro">Ataques a la cadena de suministro</h4>
+<p>En lugar de atacarte a ti, atacan a <strong>alguien en quien confías</strong>: tu proveedor de software, tu MSP (proveedor de servicios gestionados), una librería open source.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Año</th>
+<th>Qué pasó</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SolarWinds (SUNBURST)</strong></td>
+<td>2020</td>
+<td>Actualización troyanizada del software Orion llegó a ~18.000 clientes, incluidas agencias de EE. UU.</td>
+</tr>
+<tr>
+<td><strong>Kaseya VSA</strong></td>
+<td>2021</td>
+<td>Ransomware REvil distribuido a través de la herramienta de gestión de MSP a ~1.500 empresas</td>
+</tr>
+<tr>
+<td><strong>3CX</strong></td>
+<td>2023</td>
+<td>Aplicación de telefonía firmada y troyanizada (a su vez, por otro ataque de cadena de suministro)</td>
+</tr>
+<tr>
+<td><strong>MOVEit Transfer</strong></td>
+<td>2023</td>
+<td>Vulnerabilidad 0-day explotada masivamente por Cl0p para robar datos de miles de organizaciones</td>
+</tr>
+<tr>
+<td><strong>xz utils</strong></td>
+<td>2024</td>
+<td>Puerta trasera insertada durante años en una librería de compresión de Linux por un «colaborador» paciente; descubierta casualmente por un ingeniero que notó 500 ms de retraso en SSH</td>
+</tr>
+</tbody></table></div>
+<h4 id="amenazas-internas-insiders">Amenazas internas (<em>insiders</em>)</h4>
+<p>Pueden ser <strong>maliciosas</strong> (robo de datos antes de irse a la competencia, sabotaje) o <strong>accidentales</strong> (enviar un Excel con datos de clientes a quien no debe, dejar un <em>bucket</em> público). Defensa: mínimo privilegio, DLP, monitorización de comportamiento (UEBA), procesos de baja inmediata de accesos.</p>
+<h4 id="ddos">DDoS</h4>
+<p><strong>Denegación de servicio distribuida</strong>: saturar un servicio con tráfico desde miles de equipos (botnets de IoT como Mirai). Tipos: <strong>volumétricos</strong> (amplificación DNS/NTP/memcached), de <strong>protocolo</strong> (SYN flood) y de <strong>aplicación</strong> (capa 7, peticiones HTTP costosas). Defensa: proveedores anti-DDoS (Cloudflare, Akamai, AWS Shield, Azure DDoS Protection), CDN, limitación de tasa.</p>
+<h4 id="apt-amenazas-persistentes-avanzadas">APT (amenazas persistentes avanzadas)</h4>
+<p>Grupos con recursos (a menudo vinculados a estados) que buscan <strong>espionaje</strong> o <strong>sabotaje</strong> a largo plazo. Se nombran de distintas maneras según el fabricante: <strong>APT28</strong> (Fancy Bear / Forest Blizzard), <strong>APT29</strong> (Cozy Bear / Midnight Blizzard), <strong>Lazarus</strong> (Corea del Norte), <strong>Volt Typhoon</strong> y <strong>Salt Typhoon</strong> (China, este último infiltrado en operadores de telecomunicaciones, cap. 16), <strong>Sandworm</strong> (sabotaje en Ucrania)… MITRE ATT&amp;CK mantiene fichas de cada grupo con sus técnicas.</p>
+<hr>
+<h2 id="52-taxonomia-del-malware">5.2 Taxonomía del malware</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Qué hace</th>
+<th>Cómo se propaga</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Virus</strong></td>
+<td>Infecta otros ficheros/programas</td>
+<td>Necesita que el usuario ejecute el fichero infectado</td>
+<td>Clásicos de los 90</td>
+</tr>
+<tr>
+<td><strong>Gusano</strong> (<em>worm</em>)</td>
+<td>Se propaga <strong>solo</strong> por la red explotando vulnerabilidades</td>
+<td>Automático</td>
+<td>WannaCry (2017), Conficker</td>
+</tr>
+<tr>
+<td><strong>Troyano</strong></td>
+<td>Se disfraza de programa legítimo</td>
+<td>Engaño al usuario</td>
+<td>Falsos instaladores, cracks</td>
+</tr>
+<tr>
+<td><strong>RAT</strong> (<em>Remote Access Trojan</em>)</td>
+<td>Control remoto total del equipo</td>
+<td>Troyano</td>
+<td>AsyncRAT, Remcos</td>
+</tr>
+<tr>
+<td><strong>Backdoor</strong></td>
+<td>Puerta trasera para volver a entrar</td>
+<td>Tras un compromiso</td>
+<td>Webshells, xz utils</td>
+</tr>
+<tr>
+<td><strong>Infostealer</strong></td>
+<td>Roba contraseñas guardadas, cookies, carteras cripto</td>
+<td>Cracks, anuncios maliciosos, phishing</td>
+<td>RedLine, Lumma, Vidar</td>
+</tr>
+<tr>
+<td><strong>Loader / Downloader / Dropper</strong></td>
+<td>Primera fase: descarga e instala otro malware</td>
+<td>Adjuntos, enlaces</td>
+<td>Emotet, QakBot, SocGholish</td>
+</tr>
+<tr>
+<td><strong>Ransomware</strong></td>
+<td>Cifra y extorsiona</td>
+<td>Fase final de una intrusión</td>
+<td>LockBit, BlackCat/ALPHV, Akira, Play</td>
+</tr>
+<tr>
+<td><strong>Wiper</strong></td>
+<td><strong>Borra</strong> o destruye datos (a menudo disfrazado de ransomware)</td>
+<td>Sabotaje</td>
+<td>NotPetya (2017), HermeticWiper (2022)</td>
+</tr>
+<tr>
+<td><strong>Rootkit / Bootkit</strong></td>
+<td>Se oculta en el kernel o el arranque</td>
+<td>Tras obtener privilegios</td>
+<td>BlackLotus</td>
+</tr>
+<tr>
+<td><strong>Botnet</strong></td>
+<td>Red de equipos zombis controlados</td>
+<td>Gusanos, IoT con contraseñas por defecto</td>
+<td>Mirai</td>
+</tr>
+<tr>
+<td><strong>Cryptominer</strong></td>
+<td>Usa tus recursos para minar criptomonedas</td>
+<td>Servidores expuestos, contenedores</td>
+<td>XMRig malicioso</td>
+</tr>
+<tr>
+<td><strong>Spyware / Stalkerware</strong></td>
+<td>Espía al usuario</td>
+<td>Apps, exploits</td>
+<td>Pegasus (nivel estatal)</td>
+</tr>
+<tr>
+<td><strong>Adware / PUP</strong></td>
+<td>Publicidad invasiva, software no deseado</td>
+<td>Instaladores de «gratis»</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Fileless</strong></td>
+<td>Vive en memoria o usa herramientas del sistema</td>
+<td>Scripts, macros</td>
+<td>PowerShell en memoria</td>
+</tr>
+</tbody></table></div>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía.</strong> Un <em>loader</em> es el <strong>cerrajero</strong> que abre la puerta y se va; luego entra el <strong>ladrón</strong> (el <em>infostealer</em> o la RAT), y semanas después puede llegar el <strong>pirómano</strong> (el ransomware). Si detectas al cerrajero, te ahorras todo lo demás.</p>
+</blockquote>
+<hr>
+<h2 id="53-ingenieria-social-hackear-personas">5.3 Ingeniería social: hackear personas</h2>
+<p>La <strong>ingeniería social</strong> manipula a las personas para que hagan algo que no deberían. Funciona porque explota <strong>sesgos humanos universales</strong>. Robert Cialdini describió los principios de la persuasión que los atacantes usan:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Principio</th>
+<th>Cómo lo usa el atacante</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Autoridad</strong></td>
+<td>Se hace pasar por un jefe, policía, Hacienda, soporte técnico</td>
+<td>«Soy el director financiero, necesito esta transferencia hoy»</td>
+</tr>
+<tr>
+<td><strong>Urgencia / escasez</strong></td>
+<td>No te deja tiempo para pensar</td>
+<td>«Su cuenta se bloqueará en 2 horas»</td>
+</tr>
+<tr>
+<td><strong>Miedo</strong></td>
+<td>Amenaza con consecuencias</td>
+<td>«Hemos detectado actividad ilegal en su equipo»</td>
+</tr>
+<tr>
+<td><strong>Reciprocidad</strong></td>
+<td>Te hace un favor para pedirte algo</td>
+<td>«Te he solucionado la incidencia, ¿me confirmas tu código?»</td>
+</tr>
+<tr>
+<td><strong>Prueba social</strong></td>
+<td>«Todos lo han hecho ya»</td>
+<td>«Ya han actualizado sus datos el 90 % de los empleados»</td>
+</tr>
+<tr>
+<td><strong>Simpatía / confianza</strong></td>
+<td>Se gana tu confianza</td>
+<td>Perfiles falsos en LinkedIn, conversaciones largas</td>
+</tr>
+<tr>
+<td><strong>Curiosidad / codicia</strong></td>
+<td>Te tienta</td>
+<td>«Nóminas 2027 de toda la plantilla.xlsx», USB tirado en el parking</td>
+</tr>
+</tbody></table></div>
+<p>Técnicas físicas: <em><strong>tailgating</strong></em> (colarse detrás de alguien con tarjeta), <em><strong>pretexting</strong></em> (montar una historia creíble), <em><strong>dumpster diving</strong></em> (buscar en la basura), <em><strong>shoulder surfing</strong></em> (mirar por encima del hombro).</p>
+<blockquote class="defensa">
+<p>🛡️ <strong>Defensa contra la ingeniería social.</strong></p>
+<ul>
+<li><strong>Formación continua</strong> con simulaciones realistas, sin culpabilizar: el objetivo es que la gente <strong>reporte</strong>, no que nunca falle.</li>
+<li>Un <strong>botón de «reportar phishing»</strong> sencillo y respuesta rápida del SOC.</li>
+<li><strong>Procedimientos</strong> que no dependan de la buena fe: verificación fuera de banda, doble aprobación de pagos.</li>
+<li><strong>Controles técnicos</strong> que limiten el daño si alguien cae: MFA resistente a phishing (FIDO2/passkeys), mínimo privilegio, EDR.</li>
+</ul>
+</blockquote>
+<hr>
+<h2 id="54-como-ataca-un-adversario-la-cyber-kill-chain">5.4 Cómo ataca un adversario: la Cyber Kill Chain</h2>
+<p>En 2011, Lockheed Martin publicó la <strong>Cyber Kill Chain</strong>, un modelo de 7 fases inspirado en el ámbito militar. Su idea clave: <strong>si rompes cualquier eslabón, detienes el ataque</strong>.</p>
+<figure><img src="img/kill-chain.svg" alt="La Cyber Kill Chain con controles defensivos" loading="lazy"><figcaption class="pie">La Cyber Kill Chain con controles defensivos</figcaption></figure>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Fase</th>
+<th>Qué hace el atacante</th>
+<th>Qué puede hacer el defensor</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>Reconocimiento</strong></td>
+<td>Recopila información: empleados en LinkedIn, subdominios, tecnologías, correos</td>
+<td>Reducir la exposición pública, vigilar escaneos, inteligencia de amenazas</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Armamento</strong> (<em>weaponization</em>)</td>
+<td>Prepara el arma: documento con macro, exploit, payload</td>
+<td>(Fuera de tu alcance) CTI sobre herramientas en uso</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Entrega</strong> (<em>delivery</em>)</td>
+<td>Envía el arma: correo, web, USB</td>
+<td>Filtrado de correo y web, bloqueo de adjuntos peligrosos</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Explotación</strong></td>
+<td>Se ejecuta el código aprovechando un fallo o al usuario</td>
+<td>Parches, bloqueo de macros, ASR, EDR</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Instalación</strong></td>
+<td>Instala malware y persistencia</td>
+<td>Control de aplicaciones, EDR, monitorizar autoarranques</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Mando y control (C2)</strong></td>
+<td>El malware contacta con su servidor</td>
+<td>Filtrado DNS/proxy, IDS, detección de <em>beaconing</em></td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Acciones sobre objetivos</strong></td>
+<td>Roba datos, cifra, sabotea</td>
+<td>DLP, segmentación, backups, detección de exfiltración</td>
+</tr>
+</tbody></table></div>
+<blockquote class="aviso">
+<p>⚠️ <strong>Limitaciones.</strong> La Kill Chain está muy centrada en el <strong>perímetro</strong> y en el malware. No describe bien lo que pasa <strong>dentro</strong> de la red (movimiento lateral, escalada) ni ataques sin malware (abuso de credenciales en la nube). Para eso existe ATT&amp;CK.</p>
+</blockquote>
+<hr>
+<h2 id="55-mitre-attck-el-idioma-comun-de-la-seguridad">5.5 MITRE ATT&amp;CK: el «idioma común» de la seguridad</h2>
+<p><strong>MITRE ATT&amp;CK®</strong> (<em>Adversarial Tactics, Techniques, and Common Knowledge</em>) es una base de conocimiento <strong>gratuita</strong> de las tácticas y técnicas que usan los atacantes reales, basada en incidentes observados. Es, con diferencia, <strong>el marco más usado por los equipos azules</strong> en el día a día.</p>
+<h3 id="estructura">Estructura</h3>
+<ul>
+<li><strong>Tácticas</strong> = el <strong>porqué</strong>: el objetivo del atacante en ese momento (las columnas).</li>
+<li><strong>Técnicas</strong> y <strong>subtécnicas</strong> = el <strong>cómo</strong> (las celdas). Cada una tiene un identificador: <code>T1059.001</code> = <em>Command and Scripting Interpreter: PowerShell</em>.</li>
+<li><strong>Procedimientos</strong> = el uso concreto por un grupo o malware.</li>
+<li>Además: <strong>grupos</strong> (G0016 = APT29), <strong>software</strong> (S0154 = Cobalt Strike), <strong>mitigaciones</strong> (M1032 = MFA), <strong>fuentes de datos</strong> y <strong>detecciones</strong>.</li>
+</ul>
+<p>Existen matrices para <strong>Enterprise</strong> (Windows, Linux, macOS, nube, red, contenedores), <strong>Mobile</strong> e <strong>ICS</strong> (sistemas industriales).</p>
+<h3 id="las-14-tacticas-de-attck-enterprise">Las 14 tácticas de ATT&amp;CK Enterprise</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Táctica</th>
+<th>El atacante quiere…</th>
+<th>Ejemplo de técnica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>TA0043</td>
+<td><strong>Reconnaissance</strong> (Reconocimiento)</td>
+<td>Recopilar información para planificar</td>
+<td>T1593 Buscar en webs/redes sociales</td>
+</tr>
+<tr>
+<td>TA0042</td>
+<td><strong>Resource Development</strong> (Desarrollo de recursos)</td>
+<td>Preparar infraestructura y herramientas</td>
+<td>T1583 Adquirir infraestructura (dominios, VPS)</td>
+</tr>
+<tr>
+<td>TA0001</td>
+<td><strong>Initial Access</strong> (Acceso inicial)</td>
+<td>Entrar</td>
+<td>T1566 Phishing · T1190 Explotar aplicación expuesta · T1078 Cuentas válidas</td>
+</tr>
+<tr>
+<td>TA0002</td>
+<td><strong>Execution</strong> (Ejecución)</td>
+<td>Ejecutar código</td>
+<td>T1059.001 PowerShell · T1204 Ejecución por el usuario</td>
+</tr>
+<tr>
+<td>TA0003</td>
+<td><strong>Persistence</strong> (Persistencia)</td>
+<td>Mantenerse tras reinicios</td>
+<td>T1547.001 Claves Run · T1053.005 Tareas programadas · T1098 Manipular cuentas</td>
+</tr>
+<tr>
+<td>TA0004</td>
+<td><strong>Privilege Escalation</strong> (Escalada)</td>
+<td>Obtener más permisos</td>
+<td>T1068 Explotar vulnerabilidad local · T1548.002 Saltar UAC</td>
+</tr>
+<tr>
+<td>TA0005</td>
+<td><strong>Defense Evasion</strong> (Evasión de defensas)</td>
+<td>No ser detectado</td>
+<td>T1562.001 Desactivar herramientas de seguridad · T1070.001 Borrar logs de eventos</td>
+</tr>
+<tr>
+<td>TA0006</td>
+<td><strong>Credential Access</strong> (Acceso a credenciales)</td>
+<td>Robar credenciales</td>
+<td>T1003.001 Volcado de LSASS · T1558.003 Kerberoasting · T1110 Fuerza bruta</td>
+</tr>
+<tr>
+<td>TA0007</td>
+<td><strong>Discovery</strong> (Descubrimiento)</td>
+<td>Entender el entorno</td>
+<td>T1087 Enumerar cuentas · T1482 Confianzas de dominio · T1046 Escaneo de red</td>
+</tr>
+<tr>
+<td>TA0008</td>
+<td><strong>Lateral Movement</strong> (Movimiento lateral)</td>
+<td>Saltar a otros equipos</td>
+<td>T1021.001 RDP · T1021.002 SMB/Admin shares · T1550.002 Pass-the-Hash</td>
+</tr>
+<tr>
+<td>TA0009</td>
+<td><strong>Collection</strong> (Recolección)</td>
+<td>Reunir los datos de interés</td>
+<td>T1560 Comprimir datos · T1114 Recolectar correo</td>
+</tr>
+<tr>
+<td>TA0011</td>
+<td><strong>Command and Control</strong></td>
+<td>Comunicarse con lo comprometido</td>
+<td>T1071.001 C2 por HTTP(S) · T1219 Software de acceso remoto</td>
+</tr>
+<tr>
+<td>TA0010</td>
+<td><strong>Exfiltration</strong> (Exfiltración)</td>
+<td>Sacar los datos</td>
+<td>T1567.002 Exfiltración a almacenamiento en la nube</td>
+</tr>
+<tr>
+<td>TA0040</td>
+<td><strong>Impact</strong> (Impacto)</td>
+<td>Destruir, cifrar, manipular</td>
+<td>T1486 Datos cifrados (ransomware) · T1490 Inhibir recuperación (borrar copias)</td>
+</tr>
+</tbody></table></div>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía.</strong> ATT&amp;CK es como el <strong>catálogo de jugadas</strong> de un deporte: «contraataque por banda», «presión alta»… Si los entrenadores (defensores) de todo el mundo usan los mismos nombres, pueden compartir análisis, comparar equipos y entrenar contra jugadas concretas.</p>
+</blockquote>
+<h3 id="como-usa-attck-un-equipo-azul">Cómo usa ATT&amp;CK un equipo azul</h3>
+<ol>
+<li><strong>Mapear las detecciones:</strong> etiquetar cada regla del SIEM/EDR con la técnica que detecta (cap. 26).</li>
+<li><strong>Medir la cobertura:</strong> colorear la matriz con lo que detectas → ver <strong>huecos</strong>. La herramienta oficial es <strong>ATT&amp;CK Navigator</strong>.</li>
+<li><strong>Priorizar:</strong> cruzar con las técnicas que usan los grupos que atacan a tu sector.</li>
+<li><strong>Comunicar incidentes:</strong> «el atacante usó T1566.001 → T1059.001 → T1003.001 → T1021.002 → T1486».</li>
+<li><strong>Planificar ejercicios Purple Team</strong> con herramientas como <strong>Atomic Red Team</strong> (pruebas atómicas por técnica) o <strong>MITRE Caldera</strong>.</li>
+<li><strong>Evaluar productos:</strong> las <strong>MITRE ATT&amp;CK Evaluations</strong> comparan EDR frente a emulaciones de grupos reales.</li>
+</ol>
+<pre class="mermaid">flowchart LR
+    A[T1566.001&lt;br/&gt;Phishing con adjunto] --&gt; B[T1204.002&lt;br/&gt;Usuario abre fichero]
+    B --&gt; C[T1059.001&lt;br/&gt;PowerShell]
+    C --&gt; D[T1105&lt;br/&gt;Descarga de herramientas]
+    D --&gt; E[T1003.001&lt;br/&gt;Volcado LSASS]
+    E --&gt; F[T1021.002&lt;br/&gt;SMB a otros equipos]
+    F --&gt; G[T1490&lt;br/&gt;Borrado de instantáneas]
+    G --&gt; H[T1486&lt;br/&gt;Cifrado ransomware]</pre>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 5.1.</strong> Entra en <a href="https://attack.mitre.org">https://attack.mitre.org</a>, busca la técnica <strong>T1003.001 (LSASS Memory)</strong> y lee: descripción, procedimientos de ejemplo, mitigaciones y <strong>detección</strong>. Después abre <strong>ATT&amp;CK Navigator</strong> (<a href="https://mitre-attack.github.io/attack-navigator/">https://mitre-attack.github.io/attack-navigator/</a>), crea una capa y colorea en verde las técnicas que crees que tu organización (o tu laboratorio) puede detectar hoy.</p>
+</blockquote>
+<h3 id="mitre-d3fend-el-reverso-defensivo">MITRE D3FEND: el reverso defensivo</h3>
+<p><strong>D3FEND</strong> (<a href="https://d3fend.mitre.org">https://d3fend.mitre.org</a>) es la contraparte defensiva: un catálogo de <strong>técnicas defensivas</strong> (<em>Harden</em>, <em>Detect</em>, <em>Isolate</em>, <em>Deceive</em>, <em>Evict</em>, <em>Restore</em>…) enlazadas con las técnicas de ATT&amp;CK que contrarrestan. Útil para justificar inversiones: «esta técnica de ataque se contrarresta con estas defensas».</p>
+<h3 id="otros-modelos-de-ataque">Otros modelos de ataque</h3>
+<ul>
+<li><strong>Unified Kill Chain</strong> (Paul Pols, 2017): 18 fases que unen Kill Chain y ATT&amp;CK en tres grandes bloques: <em>In</em> (entrar), <em>Through</em> (moverse dentro), <em>Out</em> (lograr el objetivo).</li>
+<li><strong>Modelo Diamante</strong> (<em>Diamond Model</em>): describe cada evento de intrusión con cuatro vértices — <strong>Adversario</strong>, <strong>Capacidad</strong> (malware/herramientas), <strong>Infraestructura</strong> (IPs, dominios) y <strong>Víctima</strong> — para pivotar en inteligencia de amenazas (cap. 30).</li>
+</ul>
+<pre class="mermaid">flowchart TB
+    A((Adversario)) --- C((Capacidad))
+    A --- I((Infraestructura))
+    C --- V((Víctima))
+    I --- V
+    C --- I</pre>
+<hr>
+<h2 id="56-marcos-para-organizar-la-defensa">5.6 Marcos para organizar la defensa</h2>
+<h3 id="nist-cybersecurity-framework-20">NIST Cybersecurity Framework 2.0</h3>
+<p>Publicado en febrero de 2024. Es voluntario, aplicable a cualquier organización y sector. Estructura: <strong>6 funciones</strong> → <strong>22 categorías</strong> → <strong>106 subcategorías</strong> (resultados deseados).</p>
+<figure><img src="img/nist-csf.svg" alt="Las seis funciones del NIST CSF 2.0" loading="lazy"><figcaption class="pie">Las seis funciones del NIST CSF 2.0</figcaption></figure>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Categorías (código)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Govern (GV)</strong></td>
+<td>Contexto organizativo (GV.OC), Estrategia de gestión de riesgos (GV.RM), Roles y responsabilidades (GV.RR), Política (GV.PO), Supervisión (GV.OV), Gestión de riesgos de la cadena de suministro (GV.SC)</td>
+</tr>
+<tr>
+<td><strong>Identify (ID)</strong></td>
+<td>Gestión de activos (ID.AM), Evaluación de riesgos (ID.RA), Mejora (ID.IM)</td>
+</tr>
+<tr>
+<td><strong>Protect (PR)</strong></td>
+<td>Gestión de identidades, autenticación y control de acceso (PR.AA), Concienciación y formación (PR.AT), Seguridad de los datos (PR.DS), Seguridad de plataformas (PR.PS), Resiliencia de la infraestructura tecnológica (PR.IR)</td>
+</tr>
+<tr>
+<td><strong>Detect (DE)</strong></td>
+<td>Monitorización continua (DE.CM), Análisis de eventos adversos (DE.AE)</td>
+</tr>
+<tr>
+<td><strong>Respond (RS)</strong></td>
+<td>Gestión de incidentes (RS.MA), Análisis (RS.AN), Comunicación (RS.CO), Mitigación (RS.MI)</td>
+</tr>
+<tr>
+<td><strong>Recover (RC)</strong></td>
+<td>Ejecución del plan de recuperación (RC.RP), Comunicación (RC.CO)</td>
+</tr>
+</tbody></table></div>
+<p>Se usa con <strong>perfiles</strong>: el <strong>perfil actual</strong> (dónde estás) y el <strong>perfil objetivo</strong> (dónde quieres estar), y los <strong>niveles</strong> (<em>tiers</em>) de madurez del 1 (parcial) al 4 (adaptativo).</p>
+<h3 id="cis-critical-security-controls-v81">CIS Critical Security Controls v8.1</h3>
+<p>El <strong>Center for Internet Security</strong> publica 18 controles <strong>priorizados y muy prácticos</strong>, divididos en tres <strong>Grupos de Implementación</strong> (IG1 = «higiene básica» para cualquier organización, 56 salvaguardas; IG2; IG3 para organizaciones maduras).</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control CIS v8.1</th>
+<th>Capítulos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Inventario y control de activos empresariales</td>
+<td>32</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Inventario y control de activos de software</td>
+<td>10, 32</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Protección de datos</td>
+<td>4, 21</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Configuración segura de activos y software</td>
+<td>8, 10</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Gestión de cuentas</td>
+<td>11, 33</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Gestión del control de acceso</td>
+<td>33</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Gestión continua de vulnerabilidades</td>
+<td>32</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Gestión de registros de auditoría</td>
+<td>25</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Protección de correo y navegador</td>
+<td>17</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Defensas contra malware</td>
+<td>27</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Recuperación de datos</td>
+<td>34</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Gestión de la infraestructura de red</td>
+<td>13</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Monitorización y defensa de la red</td>
+<td>14</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Concienciación y formación en seguridad</td>
+<td>5, 17</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Gestión de proveedores de servicios</td>
+<td>35</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Seguridad del software de aplicación</td>
+<td>17, 22</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Gestión de la respuesta a incidentes</td>
+<td>28</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Pruebas de penetración</td>
+<td>37</td>
+</tr>
+</tbody></table></div>
+<blockquote class="clave">
+<p>📌 <strong>Clave.</strong> Si una pyme te pregunta «¿por dónde empiezo?», la respuesta corta es: <strong>CIS IG1</strong> (o, en España, las <strong>medidas del ENS de categoría BÁSICA</strong> o la guía de INCIBE para pymes). Los CIS Benchmarks, además, son guías de bastionado detalladas para cada sistema operativo y servicio (cap. 8 y 10).</p>
+</blockquote>
+<h3 id="isoiec-270012022-y-270022022">ISO/IEC 27001:2022 y 27002:2022</h3>
+<p><strong>ISO/IEC 27001</strong> es la norma internacional <strong>certificable</strong> para un <strong>Sistema de Gestión de Seguridad de la Información (SGSI)</strong>: define cómo gestionar la seguridad como un proceso continuo (ciclo <strong>PDCA</strong>: Planificar, Hacer, Verificar, Actuar). Su <strong>Anexo A</strong> incluye <strong>93 controles</strong> en 4 temas: <strong>Organizacionales</strong> (37), <strong>de Personas</strong> (8), <strong>Físicos</strong> (14) y <strong>Tecnológicos</strong> (34). La <strong>ISO/IEC 27002</strong> explica cada control en detalle. Las organizaciones certificadas con la versión 2013 tuvieron que migrar a la de 2022 antes de octubre de 2025. Lo veremos en el capítulo 35.</p>
+<h3 id="normativa-europea-y-espanola">Normativa europea y española</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Norma</th>
+<th>Ámbito</th>
+<th>Puntos clave para el defensor</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>RGPD</strong> (Reglamento General de Protección de Datos) + <strong>LOPDGDD</strong></td>
+<td>Cualquier tratamiento de datos personales</td>
+<td>Seguridad adecuada al riesgo (art. 32); <strong>notificación de brechas a la AEPD en 72 h</strong> (art. 33)</td>
+</tr>
+<tr>
+<td><strong>NIS2</strong> (Directiva UE 2022/2555)</td>
+<td>Entidades <strong>esenciales e importantes</strong> de 18 sectores (energía, transporte, banca, salud, agua, infraestructura digital, administración, telecomunicaciones, proveedores de servicios gestionados, fabricación…)</td>
+<td>Gestión de riesgos, medidas mínimas (art. 21), <strong>responsabilidad de la dirección</strong>, notificación: alerta temprana <strong>24 h</strong>, notificación <strong>72 h</strong>, informe final <strong>1 mes</strong>; multas de hasta 10 M€ o 2 % de la facturación</td>
+</tr>
+<tr>
+<td><strong>DORA</strong> (Reglamento UE 2022/2554)</td>
+<td>Sector <strong>financiero</strong> (aplica desde enero de 2025)</td>
+<td>Gestión de riesgos TIC, notificación de incidentes graves, <strong>pruebas de resiliencia</strong> (TLPT/TIBER-EU), riesgo de <strong>proveedores TIC</strong></td>
+</tr>
+<tr>
+<td><strong>ENS</strong> (Esquema Nacional de Seguridad, Real Decreto 311/2022)</td>
+<td><strong>Sector público español</strong> y sus proveedores</td>
+<td>Categorías BÁSICA/MEDIA/ALTA; medidas organizativas, operacionales y de protección; guías <strong>CCN-STIC</strong>; certificación de conformidad</td>
+</tr>
+<tr>
+<td><strong>Cyber Resilience Act (CRA)</strong></td>
+<td>Fabricantes de <strong>productos con elementos digitales</strong> vendidos en la UE</td>
+<td>Seguridad por diseño, gestión de vulnerabilidades, notificación de vulnerabilidades explotadas (obligaciones escalonadas hasta 2027)</td>
+</tr>
+<tr>
+<td><strong>AI Act</strong> (Reglamento de IA)</td>
+<td>Sistemas de IA</td>
+<td>Obligaciones por nivel de riesgo, incluida la ciberseguridad de sistemas de alto riesgo (cap. 23)</td>
+</tr>
+</tbody></table></div>
+<blockquote class="clave">
+<p>📌 <strong>Clave — España y NIS2.</strong> La transposición de NIS2 en España se ha tramitado mediante una nueva Ley de Coordinación y Gobernanza de la Ciberseguridad. Consulta siempre la versión vigente en el BOE y las guías de INCIBE y CCN: en normativa, <strong>la fuente oficial manda</strong>.</p>
+</blockquote>
+<hr>
+<h2 id="57-casos-reales-y-sus-lecciones">5.7 Casos reales y sus lecciones</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Año</th>
+<th>Qué pasó</th>
+<th>Lección para el defensor</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>WannaCry</strong></td>
+<td>2017</td>
+<td>Gusano-ransomware que usó <strong>EternalBlue</strong> (SMBv1). Afectó a &gt;200.000 equipos en 150 países (NHS británico, Telefónica…). El parche MS17-010 existía desde hacía 2 meses</td>
+<td><strong>Parchear</strong> lo crítico rápido; desactivar SMBv1; no exponer 445; segmentar</td>
+</tr>
+<tr>
+<td><strong>NotPetya</strong></td>
+<td>2017</td>
+<td><em>Wiper</em> disfrazado de ransomware distribuido mediante la actualización de un software contable ucraniano. Maersk tuvo que reinstalar ~45.000 PCs y 4.000 servidores; se salvó gracias a un controlador de dominio que estaba <strong>desconectado por un apagón</strong> en Ghana</td>
+<td>Cadena de suministro; <strong>backups offline</strong> de AD; plan de recuperación del dominio</td>
+</tr>
+<tr>
+<td><strong>Equifax</strong></td>
+<td>2017</td>
+<td>Robo de datos de ~147 millones de personas por una vulnerabilidad de Apache Struts <strong>sin parchear</strong> durante meses; un certificado caducado impidió ver el tráfico exfiltrado</td>
+<td>Inventario de activos, gestión de vulnerabilidades, <strong>monitorizar la monitorización</strong></td>
+</tr>
+<tr>
+<td><strong>SolarWinds</strong></td>
+<td>2020</td>
+<td>Ver arriba. Los atacantes después pivotaron a Microsoft 365 y Azure AD falsificando tokens SAML (<em>Golden SAML</em>)</td>
+<td>Supervisar identidades en la nube; proteger los servidores de federación como «Tier 0»</td>
+</tr>
+<tr>
+<td><strong>Colonial Pipeline</strong></td>
+<td>2021</td>
+<td>Ransomware DarkSide entró por una <strong>cuenta VPN antigua sin MFA</strong>. Se paró el oleoducto que abastece la costa este de EE. UU.</td>
+<td><strong>MFA en todo acceso remoto</strong>; desactivar cuentas inactivas; separar IT de OT</td>
+</tr>
+<tr>
+<td><strong>Log4Shell</strong> (CVE-2021-44228)</td>
+<td>2021</td>
+<td>Vulnerabilidad crítica en una librería Java omnipresente</td>
+<td><strong>Inventario de software (SBOM)</strong>; capacidad de respuesta rápida ante vulnerabilidades masivas</td>
+</tr>
+<tr>
+<td><strong>Uber</strong></td>
+<td>2022</td>
+<td>Atacante consiguió acceso por <strong>fatiga de MFA</strong> (bombardeo de notificaciones + mensaje por WhatsApp haciéndose pasar por soporte) y encontró credenciales de administrador en un script</td>
+<td>MFA con <em>number matching</em> o FIDO2; gestión de secretos</td>
+</tr>
+<tr>
+<td><strong>MGM Resorts</strong></td>
+<td>2023</td>
+<td>Scattered Spider llamó al <strong>servicio de soporte</strong> suplantando a un empleado para resetear su MFA</td>
+<td>Procedimientos robustos de verificación de identidad en el <em>help desk</em></td>
+</tr>
+<tr>
+<td><strong>Change Healthcare</strong></td>
+<td>2024</td>
+<td>Ransomware tras acceso por un portal remoto <strong>sin MFA</strong>; afectó a gran parte del sistema sanitario de EE. UU.; rescate pagado de 22 M$</td>
+<td>MFA en todo; resiliencia de proveedores críticos</td>
+</tr>
+<tr>
+<td><strong>Interrupción de CrowdStrike</strong></td>
+<td>2024</td>
+<td>No fue un ataque: una actualización de contenido defectuosa del EDR provocó pantallas azules en ~8,5 millones de equipos Windows</td>
+<td>La <strong>disponibilidad</strong> también es seguridad; despliegues escalonados; planes de recuperación ante fallos de proveedores</td>
+</tr>
+<tr>
+<td><strong>Salt Typhoon</strong></td>
+<td>2024</td>
+<td>Grupo estatal chino comprometió <strong>varios operadores de telecomunicaciones</strong> de EE. UU. y otros países, accediendo incluso a sistemas de interceptación legal</td>
+<td>Las telecos son infraestructura crítica; bastionado de equipos de red, monitorización del plano de gestión (cap. 16)</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="58-modelado-de-amenazas">5.8 Modelado de amenazas</h2>
+<p>El <strong>modelado de amenazas</strong> responde a cuatro preguntas (Adam Shostack):</p>
+<ol>
+<li>¿En qué estamos trabajando? (diagrama del sistema)</li>
+<li>¿Qué puede salir mal? (amenazas)</li>
+<li>¿Qué vamos a hacer al respecto? (controles)</li>
+<li>¿Lo hemos hecho bien? (validación)</li>
+</ol>
+<p>Para la pregunta 2, el método más conocido es <strong>STRIDE</strong> (Microsoft):</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Letra</th>
+<th>Amenaza</th>
+<th>Propiedad violada</th>
+<th>Ejemplo</th>
+<th>Control</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>S</strong></td>
+<td><em>Spoofing</em> (suplantación)</td>
+<td>Autenticidad</td>
+<td>Login con credenciales robadas</td>
+<td>MFA</td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td><em>Tampering</em> (manipulación)</td>
+<td>Integridad</td>
+<td>Modificar un precio en la petición web</td>
+<td>Validación en servidor, firmas</td>
+</tr>
+<tr>
+<td><strong>R</strong></td>
+<td><em>Repudiation</em> (repudio)</td>
+<td>No repudio</td>
+<td>«Yo no hice esa transferencia»</td>
+<td>Logs de auditoría fiables</td>
+</tr>
+<tr>
+<td><strong>I</strong></td>
+<td><em>Information disclosure</em> (revelación)</td>
+<td>Confidencialidad</td>
+<td>Error que muestra la pila de la base de datos</td>
+<td>Cifrado, gestión de errores</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td><em>Denial of service</em> (denegación)</td>
+<td>Disponibilidad</td>
+<td>Saturar la API</td>
+<td>Limitación de tasa, anti-DDoS</td>
+</tr>
+<tr>
+<td><strong>E</strong></td>
+<td><em>Elevation of privilege</em> (elevación)</td>
+<td>Autorización</td>
+<td>Usuario normal accede al panel de administración</td>
+<td>Control de acceso en cada petición</td>
+</tr>
+</tbody></table></div>
+<p>Otros métodos: <strong>PASTA</strong> (orientado a riesgo de negocio), <strong>LINDDUN</strong> (privacidad), <strong>árboles de ataque</strong>. Herramientas: <strong>Microsoft Threat Modeling Tool</strong>, <strong>OWASP Threat Dragon</strong>.</p>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 5.2.</strong> Dibuja (en papel o con draw.io) una aplicación sencilla: usuario → web → API → base de datos, con un administrador que entra por VPN. Aplica STRIDE a cada flecha y a cada caja. Propón al menos un control por amenaza.</p>
+</blockquote>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>Las amenazas dominantes: <strong>robo de credenciales</strong>, <strong>explotación de sistemas expuestos</strong>, <strong>ransomware con doble extorsión</strong>, <strong>phishing</strong> (incluido AiTM), <strong>BEC</strong>, <strong>cadena de suministro</strong>, <strong>insiders</strong> y <strong>APT</strong>.</li>
+<li>El malware se clasifica por su forma de propagarse y su objetivo (gusano, troyano, <em>loader</em>, <em>stealer</em>, ransomware, <em>wiper</em>, rootkit…).</li>
+<li>La <strong>ingeniería social</strong> explota principios psicológicos; se combate con formación, procedimientos y controles técnicos.</li>
+<li><strong>Cyber Kill Chain</strong> (7 fases) y, sobre todo, <strong>MITRE ATT&amp;CK</strong> (14 tácticas, cientos de técnicas) describen cómo atacan; <strong>D3FEND</strong> cómo defenderse.</li>
+<li>Marcos de defensa: <strong>NIST CSF 2.0</strong> (6 funciones), <strong>CIS Controls v8.1</strong> (18 controles, IG1–IG3), <strong>ISO 27001:2022</strong> (93 controles).</li>
+<li>Normativa: <strong>RGPD</strong>, <strong>NIS2</strong>, <strong>DORA</strong>, <strong>ENS</strong>, <strong>CRA</strong>, <strong>AI Act</strong>.</li>
+<li><strong>STRIDE</strong> sirve para modelar amenazas de cualquier sistema.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué diferencia hay entre un gusano y un troyano?</li>
+<li>¿Por qué el <em>loader</em> es un buen punto para cortar un ataque de ransomware?</li>
+<li>Clasifica en tácticas de ATT&amp;CK: borrar las instantáneas de volumen; volcar LSASS; usar PsExec contra otro servidor; crear una tarea programada.</li>
+<li>¿Qué aporta ATT&amp;CK que no aporte la Cyber Kill Chain?</li>
+<li>¿Qué función del NIST CSF 2.0 es nueva respecto a la versión 1.1?</li>
+<li>¿En cuánto tiempo debe enviarse la alerta temprana de un incidente significativo según NIS2?</li>
+<li>¿Qué lección de Colonial Pipeline aplicarías mañana en cualquier empresa?</li>
+<li>Aplica STRIDE: un atacante modifica el campo <code>precio</code> de una petición al carrito de compra. ¿Qué letra es?</li>
+</ol>
+<details>
+<summary><strong>Soluciones</strong></summary><ol>
+<li>El gusano se propaga solo por la red; el troyano necesita engañar al usuario para que lo ejecute.</li>
+<li>Porque es la primera fase: si lo detectas, impides la llegada de las cargas posteriores (robo de credenciales, movimiento lateral, ransomware).</li>
+<li>Impact (T1490); Credential Access (T1003.001); Lateral Movement (T1021.002 / T1569.002); Persistence (T1053.005, también Execution).</li>
+<li>Detalle de lo que ocurre dentro de la red (escalada, credenciales, movimiento lateral), técnicas concretas con identificadores, grupos, software, mitigaciones y detecciones.</li>
+<li><strong>Govern</strong> (Gobernar).</li>
+<li>En <strong>24 horas</strong> (notificación completa en 72 h e informe final en un mes).</li>
+<li>MFA en todos los accesos remotos y revisión/desactivación de cuentas inactivas.</li>
+<li><strong>T</strong> — <em>Tampering</em> (manipulación de datos).</li>
+</ol>
+</details><h2 id="referencias">Referencias</h2>
+<ul>
+<li>MITRE ATT&amp;CK: <a href="https://attack.mitre.org">https://attack.mitre.org</a> · D3FEND: <a href="https://d3fend.mitre.org">https://d3fend.mitre.org</a></li>
+<li>Lockheed Martin, <em>Cyber Kill Chain</em>.</li>
+<li>NIST CSF 2.0 (NIST CSWP 29).</li>
+<li>CIS Critical Security Controls v8.1: <a href="https://www.cisecurity.org/controls">https://www.cisecurity.org/controls</a></li>
+<li>ENISA <em>Threat Landscape</em> (anual) · Verizon <em>DBIR</em> (anual) · Mandiant <em>M-Trends</em> (anual).</li>
+<li>CCN-CERT, <em>Ciberamenazas y Tendencias</em> (anual) · INCIBE, <em>Balance de ciberseguridad</em>.</li>
+<li>Adam Shostack, <em>Threat Modeling: Designing for Security</em>.</li>
+<li>Directiva (UE) 2022/2555 (NIS2); Reglamento (UE) 2022/2554 (DORA); Real Decreto 311/2022 (ENS).</li>
+</ul>
+
+    <nav class="anterior-siguiente" aria-label="Capítulos">
+      <a href="04-criptografia.html"><small>← Anterior</small>Capítulo 4. Criptografía práctica</a>
+      <a class="sig" href="06-laboratorio.html"><small>Siguiente →</small>Capítulo 6. Tu laboratorio de prácticas</a>
+    </nav>
+  </main>
+  <aside class="en-pagina" aria-label="En esta página"><h4>En esta página</h4><a href="#lo-que-aprenderas">Lo que aprenderás</a><a href="#51-el-panorama-de-amenazas">5.1 El panorama de amenazas</a><a href="#52-taxonomia-del-malware">5.2 Taxonomía del malware</a><a href="#53-ingenieria-social-hackear-personas">5.3 Ingeniería social: hackear personas</a><a href="#54-como-ataca-un-adversario-la-cyber-kill-chain">5.4 Cómo ataca un adversario: la Cyber Kill Chain</a><a href="#55-mitre-attck-el-idioma-comun-de-la-seguridad">5.5 MITRE ATT&amp;CK: el «idioma común» de la seguridad</a><a href="#56-marcos-para-organizar-la-defensa">5.6 Marcos para organizar la defensa</a><a href="#57-casos-reales-y-sus-lecciones">5.7 Casos reales y sus lecciones</a><a href="#58-modelado-de-amenazas">5.8 Modelado de amenazas</a><a href="#resumen">Resumen</a><a href="#autoevaluacion">Autoevaluación</a><a href="#referencias">Referencias</a></aside>
+</div>
+
+<div class="visor" onclick="this.classList.remove('abierto')"><img alt=""></div>
+<script src="../assets/vendor/mermaid.min.js"></script>
+<script src="../assets/js/libro.js"></script>
+</body></html>

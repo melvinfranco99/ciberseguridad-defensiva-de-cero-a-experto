@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 26. Ingeniería de detección: Sigma, detection-as-code y cobertura ATT&amp;CK · Ciberseguridad defensiva: de cero a experto</title>
+<meta name="description" content="Ciberseguridad defensiva: de cero a experto: libro profesional y gratuito de ciberseguridad defensiva (Blue Team).">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+<script src="../assets/js/tema.js"></script>
+<link rel="stylesheet" href="../assets/estilo.css">
+
+</head>
+<body>
+<div class="progreso"></div>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="btn-menu" aria-label="Abrir índice" onclick="document.querySelector('.indice')?.classList.toggle('abierto')">☰</button>
+  <a class="marca" href="../index.html"><span class="escudo">🛡️</span><span class="nombre-largo">Ciberseguridad defensiva</span></a>
+  <nav aria-label="Principal">
+    <a href="../index.html">Inicio</a>
+    <a href="../libro/index.html" class="activo">Libro</a>
+    <a href="../videos.html">Vídeos</a>
+    <a href="../interactivos.html">Interactivos</a>
+    <a href="../practica.html">Ponte a prueba</a>
+  </nav>
+  <button class="btn-tema" type="button">🌙 Oscuro</button>
+</header>
+<div class="libro">
+  <aside class="indice" aria-label="Índice del libro"><h4>Introducción</h4><a href="00-prologo.html">Prólogo: cómo usar este libro</a><h4>Parte I — Fundamentos</h4><a href="01-ciberseguridad-defensiva.html">1. Qué es la ciberseguridad defensiva</a><a href="02-como-funciona-un-ordenador.html">2. Cómo funciona un ordenador (visto por un defensor)</a><a href="03-redes-desde-cero.html">3. Redes desde cero</a><a href="04-criptografia.html">4. Criptografía práctica</a><a href="05-amenazas-y-marcos.html">5. Amenazas, atacantes y marcos de referencia</a><a href="06-laboratorio.html">6. Tu laboratorio de prácticas</a><h4>Parte II — Sistemas</h4><a href="07-linux-para-defensores.html">7. Linux para defensores</a><a href="08-bastionado-linux.html">8. Bastionado y monitorización de Linux</a><a href="09-windows-para-defensores.html">9. Windows para defensores</a><a href="10-bastionado-windows.html">10. Bastionado de Windows</a><a href="11-active-directory-fundamentos.html">11. Active Directory: fundamentos</a><a href="12-active-directory-ataques-defensa.html">12. Active Directory: ataques y defensa</a><h4>Parte III — Redes y telecomunicaciones</h4><a href="13-arquitectura-red-segura.html">13. Arquitectura de red segura</a><a href="14-monitorizacion-red.html">14. Monitorización de red: tcpdump, Wireshark, Zeek y Suricata</a><a href="15-wifi-vpn-acceso-remoto.html">15. Wi-Fi, VPN y acceso remoto</a><a href="16-telecomunicaciones.html">16. Telecomunicaciones: operadores, VoIP, móvil, BGP, DNS y OT</a><a href="17-web-correo-phishing.html">17. Seguridad web, correo electrónico y phishing</a><h4>Parte IV — Cloud</h4><a href="18-fundamentos-cloud.html">18. Fundamentos de seguridad en la nube</a><a href="19-aws.html">19. Seguridad en AWS</a><a href="20-azure-entra-id.html">20. Azure y Microsoft Entra ID</a><a href="21-microsoft-365.html">21. Microsoft 365: Exchange Online, SharePoint, OneDrive y Teams</a><a href="22-gcp-kubernetes-devsecops.html">22. Google Cloud, contenedores, Kubernetes y DevSecOps</a><h4>Parte V — Inteligencia artificial</h4><a href="23-seguridad-ia-llm.html">23. Seguridad de la inteligencia artificial y los LLM</a><a href="24-ia-para-defensores.html">24. La IA al servicio del defensor: Claude, GPT y compañía</a><h4>Parte VI — Operaciones de seguridad</h4><a href="25-logs-siem.html">25. Logs y SIEM: recoger, normalizar, consultar</a><a href="26-ingenieria-deteccion.html" class="activo" aria-current="page">26. Ingeniería de detección: Sigma, detection-as-code y cobertura ATT&amp;CK</a><a href="27-edr-xdr.html">27. EDR, XDR y protección del endpoint</a><a href="28-respuesta-incidentes.html">28. Respuesta a incidentes y operación del SOC</a><a href="29-forense-digital.html">29. Análisis forense digital</a><a href="30-threat-hunting-cti.html">30. Threat hunting e inteligencia de amenazas (CTI)</a><a href="31-analisis-malware.html">31. Análisis de malware para defensores</a><a href="32-gestion-vulnerabilidades.html">32. Gestión de vulnerabilidades y exposición</a><h4>Parte VII — Gobierno y resiliencia</h4><a href="33-identidad-zero-trust-pam.html">33. Identidad, Zero Trust y gestión de accesos privilegiados (PAM)</a><a href="34-backup-ransomware-continuidad.html">34. Copias de seguridad, ransomware y continuidad de negocio</a><a href="35-grc-cumplimiento.html">35. Gobierno, riesgo y cumplimiento (GRC)</a><h4>Parte VIII — Carrera</h4><a href="36-carrera-certificaciones.html">36. Carrera profesional y certificaciones</a><a href="37-proyectos-integradores.html">37. Proyectos integradores: del laboratorio al mundo real</a><h4>Apéndices</h4><a href="A-chuleta-comandos.html">A. Chuleta de comandos del defensor</a><a href="B-event-ids.html">B. Event IDs y fuentes de registro clave</a><a href="C-puertos-protocolos.html">C. Puertos y protocolos</a><a href="D-glosario.html">D. Glosario</a><a href="E-recursos.html">E. Recursos y bibliografía</a></aside>
+  <main class="contenido" id="contenido">
+    <div class="chip">Parte VI — Operaciones de seguridad</div>
+    <h1 id="capitulo-26-ingenieria-de-deteccion-sigma-detection-as-code-y-cobertura-attck">Capítulo 26. Ingeniería de detección: Sigma, detection-as-code y cobertura ATT&amp;CK</h1><div class="complemento">
+    <a class="btn secundario" href="../videos.html#dia-soc">🎬 Vídeo: Un día en el SOC</a>
+    <a class="btn secundario" href="../practica.html#26-ingenieria-deteccion">🧠 Tarjetas de repaso (6)</a>
+  </div>
+<p class="meta"><strong>Nivel:</strong> 🟠 Avanzado → 🔴 Experto · <strong>Tiempo estimado:</strong> 16 horas · <strong>Certificaciones relacionadas:</strong> GCDA, GCTD (Cloud Threat Detection), <strong>SC-200</strong>, Splunk ES Admin, CDP de <em>Detection Engineering</em> (varios proveedores), certificación <strong>MAD20</strong> (MITRE ATT&amp;CK Defender)</p>
+<h2 id="lo-que-aprenderas">Lo que aprenderás</h2>
+<ul>
+<li>Qué es la <strong>ingeniería de detección</strong> y su ciclo de vida.</li>
+<li>Calidad de una detección: <strong>precisión, cobertura, robustez</strong>, y la <strong>Pirámide del Dolor</strong>.</li>
+<li>Escribir reglas <strong>Sigma</strong> y convertirlas a cualquier SIEM.</li>
+<li><strong>Detection-as-code</strong>: repositorio, revisiones, pruebas automáticas, despliegue continuo.</li>
+<li>Validar detecciones con <strong>emulación de adversarios</strong> (Atomic Red Team, Caldera) y medir <strong>cobertura ATT&amp;CK</strong>.</li>
+<li>Gestionar falsos positivos con método: <strong>ajuste</strong>, excepciones, documentación.</li>
+<li>Escribir buenas alertas: contexto, severidad, <em>runbook</em>.</li>
+</ul>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía.</strong> Un ingeniero de detección es como el <strong>diseñador de las alarmas de un museo</strong>. No basta con poner un sensor que pita si alguien pasa por un pasillo (saltaría cada vez que pasa el vigilante). Hay que decidir <strong>qué comportamiento es realmente sospechoso</strong> (alguien que se acerca a un cuadro a las 3 de la madrugada), <strong>probar</strong> que la alarma salta cuando un actor simula el robo, <strong>ajustar</strong> para que no salte con la limpieza, y dejar <strong>instrucciones claras</strong> a quien la reciba.</p>
+</blockquote>
+<hr>
+<h2 id="261-el-ciclo-de-vida-de-una-deteccion">26.1 El ciclo de vida de una detección</h2>
+<pre class="mermaid">flowchart LR
+    A[1 · Requisito&lt;br/&gt;amenaza, CTI, incidente,&lt;br/&gt;hueco de cobertura] --&gt; B[2 · Investigación&lt;br/&gt;cómo funciona la técnica,&lt;br/&gt;qué telemetría deja]
+    B --&gt; C[3 · Desarrollo&lt;br/&gt;regla + pruebas&lt;br/&gt;+ documentación]
+    C --&gt; D[4 · Validación&lt;br/&gt;emulación del ataque,&lt;br/&gt;datos históricos]
+    D --&gt; E["5 · Despliegue&lt;br/&gt;a producción&lt;br/&gt;(detection-as-code)"]
+    E --&gt; F[6 · Monitorización&lt;br/&gt;volumen, FP, eficacia]
+    F --&gt; G[7 · Ajuste o&lt;br/&gt;retirada]
+    G --&gt; B</pre>
+<h3 id="de-donde-salen-las-ideas-de-deteccion">¿De dónde salen las ideas de detección?</h3>
+<ul>
+<li><strong>Inteligencia de amenazas</strong>: informes sobre grupos que atacan tu sector (cap. 30).</li>
+<li><strong>Incidentes propios</strong> y <em>lecciones aprendidas</em>: «¿por qué no lo detectamos antes?».</li>
+<li><strong>Huecos de cobertura</strong> en ATT&amp;CK frente a las técnicas más usadas (informes anuales de Red Canary, Mandiant M-Trends, Picus Red Report, CrowdStrike…).</li>
+<li><strong>Ejercicios de Red Team / Purple Team</strong>.</li>
+<li><strong>Repositorios públicos</strong>: SigmaHQ, Elastic detection-rules, Splunk Security Content, Microsoft Sentinel (GitHub), reglas de Chronicle, KQL de la comunidad.</li>
+</ul>
+<hr>
+<h2 id="262-calidad-de-una-deteccion">26.2 Calidad de una detección</h2>
+<h3 id="la-piramide-del-dolor">La Pirámide del Dolor</h3>
+<figure><img src="img/piramide-dolor.svg" alt="Pirámide del Dolor de David Bianco" loading="lazy"><figcaption class="pie">Pirámide del Dolor de David Bianco</figcaption></figure>
+<p>Cuanto más arriba detectes, <strong>más le cuesta al atacante evitarte</strong>:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Ejemplo</th>
+<th>Coste para el atacante de cambiarlo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Hashes</strong></td>
+<td>SHA-256 de un ejecutable</td>
+<td>Trivial (cambiar un byte)</td>
+</tr>
+<tr>
+<td><strong>Direcciones IP</strong></td>
+<td>203.0.113.77</td>
+<td>Fácil</td>
+</tr>
+<tr>
+<td><strong>Nombres de dominio</strong></td>
+<td>update-cdn-check.com</td>
+<td>Sencillo</td>
+</tr>
+<tr>
+<td><strong>Artefactos de red/host</strong></td>
+<td>User-Agent concreto, nombre de named pipe, clave de registro</td>
+<td>Molesto</td>
+</tr>
+<tr>
+<td><strong>Herramientas</strong></td>
+<td>Mimikatz, Cobalt Strike, Rubeus</td>
+<td>Difícil (cambiar de herramienta)</td>
+</tr>
+<tr>
+<td><strong>TTP</strong> (tácticas, técnicas, procedimientos)</td>
+<td>«Leer la memoria de LSASS», «Kerberoasting»</td>
+<td><strong>Muy difícil</strong>: tendría que cambiar su forma de operar</td>
+</tr>
+</tbody></table></div>
+<blockquote class="clave">
+<p>📌 <strong>Clave.</strong> Los IOC (hash, IP, dominio) son útiles y baratos, pero <strong>caducan rápido</strong>. Las detecciones de valor duradero se basan en <strong>comportamientos (TTP)</strong>: «un proceso que no es de sistema abre LSASS con permisos de lectura de memoria», no «se ejecutó mimikatz.exe».</p>
+</blockquote>
+<h3 id="propiedades-de-una-buena-deteccion">Propiedades de una buena detección</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Pregunta</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Precisión</strong></td>
+<td>¿Cuántas de sus alertas son verdaderos positivos?</td>
+</tr>
+<tr>
+<td><strong>Sensibilidad / cobertura</strong></td>
+<td>¿Detecta las variantes de la técnica (otras herramientas, otros parámetros)?</td>
+</tr>
+<tr>
+<td><strong>Robustez</strong></td>
+<td>¿Es fácil de evadir (renombrar un binario, cambiar mayúsculas, ofuscar argumentos)?</td>
+</tr>
+<tr>
+<td><strong>Rendimiento</strong></td>
+<td>¿Cuesta mucho ejecutarla en el SIEM?</td>
+</tr>
+<tr>
+<td><strong>Accionabilidad</strong></td>
+<td>¿El analista sabe qué hacer cuando salta?</td>
+</tr>
+<tr>
+<td><strong>Mantenibilidad</strong></td>
+<td>¿Está documentada, versionada y probada?</td>
+</tr>
+</tbody></table></div>
+<blockquote class="aviso">
+<p>⚠️ <strong>Evasiones típicas</strong> que tu regla debe tener en cuenta: binarios <strong>renombrados</strong> (usa <code>OriginalFileName</code> del PE en lugar del nombre del fichero), argumentos con <strong>otras grafías</strong> (<code>-enc</code>, <code>-EncodedCommand</code>, <code>-e</code>, <code>/e</code>, <code>-ec</code>, <code>^</code>, comillas, guiones Unicode), rutas alternativas, ejecución a través de <strong>LOLBins</strong> (<code>rundll32</code>, <code>regsvr32</code>, <code>mshta</code>, <code>msbuild</code>…), y uso de APIs en lugar de herramientas.</p>
+</blockquote>
+<hr>
+<h2 id="263-sigma-el-lenguaje-comun-de-las-detecciones">26.3 Sigma: el lenguaje común de las detecciones</h2>
+<p><strong>Sigma</strong> es un formato <strong>genérico y abierto</strong> (YAML) para describir detecciones sobre logs, que se <strong>convierte</strong> al lenguaje de cada SIEM. Es a los logs lo que <strong>YARA</strong> es a los ficheros y <strong>Snort/Suricata</strong> a la red.</p>
+<pre><code class="hljs lang-yaml"><span class="hljs-attr">title:</span> <span class="hljs-string">PowerShell</span> <span class="hljs-string">con</span> <span class="hljs-string">comando</span> <span class="hljs-string">codificado</span> <span class="hljs-string">lanzado</span> <span class="hljs-string">por</span> <span class="hljs-string">una</span> <span class="hljs-string">aplicación</span> <span class="hljs-string">de</span> <span class="hljs-string">Office</span>
+<span class="hljs-attr">id:</span> <span class="hljs-string">6f7c1b2e-3a4d-4e5f-9a8b-1c2d3e4f5a6b</span>
+<span class="hljs-attr">status:</span> <span class="hljs-string">experimental</span>
+<span class="hljs-attr">description:</span> <span class="hljs-string">&gt;
+  Detecta PowerShell iniciado por Word, Excel, PowerPoint u Outlook con parámetros de comando
+  codificado o descarga, patrón habitual de documentos maliciosos (macros, explotación).
+</span><span class="hljs-attr">references:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-string">https://attack.mitre.org/techniques/T1059/001/</span>
+<span class="hljs-attr">author:</span> <span class="hljs-string">Equipo</span> <span class="hljs-string">de</span> <span class="hljs-string">Detección</span> <span class="hljs-bullet">-</span> <span class="hljs-string">Laboratorio</span>
+<span class="hljs-attr">date:</span> <span class="hljs-number">2026-12-07</span>
+<span class="hljs-attr">tags:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-string">attack.execution</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-string">attack.t1059.001</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-string">attack.initial-access</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-string">attack.t1566.001</span>
+<span class="hljs-attr">logsource:</span>
+  <span class="hljs-attr">category:</span> <span class="hljs-string">process_creation</span>
+  <span class="hljs-attr">product:</span> <span class="hljs-string">windows</span>
+<span class="hljs-attr">detection:</span>
+  <span class="hljs-attr">padre_office:</span>
+    <span class="hljs-string">ParentImage|endswith:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">&#x27;\WINWORD.EXE&#x27;</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">&#x27;\EXCEL.EXE&#x27;</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">&#x27;\POWERPNT.EXE&#x27;</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">&#x27;\OUTLOOK.EXE&#x27;</span>
+  <span class="hljs-attr">powershell:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-string">Image|endswith:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">&#x27;\powershell.exe&#x27;</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">&#x27;\pwsh.exe&#x27;</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">OriginalFileName:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">&#x27;PowerShell.EXE&#x27;</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">&#x27;pwsh.dll&#x27;</span>
+  <span class="hljs-attr">argumentos_sospechosos:</span>
+    <span class="hljs-string">CommandLine|contains|windash:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">&#x27; -enc&#x27;</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">&#x27; -ec &#x27;</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">&#x27; -encodedcommand&#x27;</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">&#x27;DownloadString&#x27;</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">&#x27;Invoke-WebRequest&#x27;</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">&#x27;IEX&#x27;</span>
+  <span class="hljs-attr">condition:</span> <span class="hljs-string">padre_office</span> <span class="hljs-string">and</span> <span class="hljs-string">powershell</span> <span class="hljs-string">and</span> <span class="hljs-string">argumentos_sospechosos</span>
+<span class="hljs-attr">falsepositives:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-string">Complementos</span> <span class="hljs-string">de</span> <span class="hljs-string">Office</span> <span class="hljs-string">legítimos</span> <span class="hljs-string">que</span> <span class="hljs-string">invocan</span> <span class="hljs-string">PowerShell</span> <span class="hljs-string">(poco</span> <span class="hljs-string">frecuente;</span> <span class="hljs-string">documentar</span> <span class="hljs-string">excepciones)</span>
+<span class="hljs-attr">level:</span> <span class="hljs-string">high</span></code></pre>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Sección</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>logsource</code></td>
+<td>Tipo de log (categoría <code>process_creation</code>, <code>network_connection</code>, <code>registry_set</code>…; producto <code>windows</code>, <code>linux</code>, <code>aws</code>, <code>azure</code>…)</td>
+</tr>
+<tr>
+<td><code>detection</code></td>
+<td><strong>Selecciones</strong> (mapas de campo → valores) con <strong>modificadores</strong> (<code>contains</code>, <code>startswith</code>, <code>endswith</code>, <code>re</code>, <code>base64offset</code>, <code>windash</code>, <code>all</code>, <code>cidr</code>…) y una <strong>condición</strong> lógica</td>
+</tr>
+<tr>
+<td><code>falsepositives</code>, <code>level</code>, <code>tags</code></td>
+<td>Contexto, severidad y mapeo ATT&amp;CK</td>
+</tr>
+</tbody></table></div>
+<h3 id="convertir-sigma-con-sigma-cli-pysigma">Convertir Sigma con <code>sigma-cli</code> (pySigma)</h3>
+<pre><code class="hljs lang-bash">$ pipx install sigma-cli
+$ sigma plugin install splunk microsoft365defender kusto elasticsearch
+$ sigma check reglas/                                    <span class="hljs-comment"># valida sintaxis y buenas prácticas</span>
+$ sigma convert -t kusto -p microsoft_xdr reglas/office_powershell.yml          <span class="hljs-comment"># KQL para Defender XDR</span>
+$ sigma convert -t splunk -p splunk_windows reglas/office_powershell.yml        <span class="hljs-comment"># SPL</span>
+$ sigma convert -t esql reglas/office_powershell.yml                            <span class="hljs-comment"># ES|QL (Elastic)</span></code></pre>
+<figure><img src="capturas/sigma-convert.svg" alt="Conversión de una regla Sigma a KQL y SPL" loading="lazy"><figcaption class="pie">Conversión de una regla Sigma a KQL y SPL</figcaption></figure>
+<blockquote class="analogia">
+<p>💡 <strong>SigmaHQ</strong> (<a href="https://github.com/SigmaHQ/sigma">https://github.com/SigmaHQ/sigma</a>) contiene <strong>más de 3.000 reglas</strong> mantenidas por la comunidad. No reinventes la rueda: parte de ellas, <strong>adáptalas a tu entorno</strong> y pruébalas.</p>
+</blockquote>
+<hr>
+<h2 id="264-detection-as-code">26.4 Detection-as-code</h2>
+<p>Tratar las detecciones <strong>como software</strong>: en un <strong>repositorio Git</strong>, con <strong>revisión por pares</strong>, <strong>pruebas automáticas</strong> y <strong>despliegue continuo</strong> (CI/CD) al SIEM.</p>
+<pre><code class="hljs lang-text">detecciones/
+├── reglas/
+│   ├── windows/
+│   │   └── office_powershell.yml          # regla Sigma
+│   └── cloud/
+│       └── aws_cloudtrail_stoplogging.yml
+├── pruebas/
+│   ├── office_powershell/
+│   │   ├── positivo_01.json               # evento que DEBE disparar la regla
+│   │   └── negativo_01.json               # evento legítimo que NO debe dispararla
+├── runbooks/
+│   └── office_powershell.md               # qué hacer cuando salta
+├── excepciones/
+│   └── office_powershell.yml              # FP conocidos, con justificación y caducidad
+└── .github/workflows/ci.yml               # validar, probar, convertir, desplegar</code></pre>
+<pre><code class="hljs lang-yaml"><span class="hljs-comment"># .github/workflows/ci.yml (simplificado)</span>
+<span class="hljs-attr">name:</span> <span class="hljs-string">detecciones</span>
+<span class="hljs-attr">on:</span> [<span class="hljs-string">pull_request</span>, <span class="hljs-string">push</span>]
+<span class="hljs-attr">permissions:</span> { <span class="hljs-attr">contents:</span> <span class="hljs-string">read</span> }
+<span class="hljs-attr">jobs:</span>
+  <span class="hljs-attr">validar:</span>
+    <span class="hljs-attr">runs-on:</span> <span class="hljs-string">ubuntu-latest</span>
+    <span class="hljs-attr">steps:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">uses:</span> <span class="hljs-string">actions/checkout@&lt;sha&gt;</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">run:</span> <span class="hljs-string">pipx</span> <span class="hljs-string">install</span> <span class="hljs-string">sigma-cli</span> <span class="hljs-string">&amp;&amp;</span> <span class="hljs-string">sigma</span> <span class="hljs-string">plugin</span> <span class="hljs-string">install</span> <span class="hljs-string">kusto</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">run:</span> <span class="hljs-string">sigma</span> <span class="hljs-string">check</span> <span class="hljs-string">reglas/</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">run:</span> <span class="hljs-string">python</span> <span class="hljs-string">pruebas/ejecutar_pruebas.py</span>      <span class="hljs-comment"># comprueba positivos y negativos</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">run:</span> <span class="hljs-string">sigma</span> <span class="hljs-string">convert</span> <span class="hljs-string">-t</span> <span class="hljs-string">kusto</span> <span class="hljs-string">-p</span> <span class="hljs-string">microsoft_xdr</span> <span class="hljs-string">reglas/</span> <span class="hljs-string">-o</span> <span class="hljs-string">build/kql/</span>
+  <span class="hljs-attr">desplegar:</span>
+    <span class="hljs-attr">needs:</span> <span class="hljs-string">validar</span>
+    <span class="hljs-attr">if:</span> <span class="hljs-string">github.ref</span> <span class="hljs-string">==</span> <span class="hljs-string">&#x27;refs/heads/main&#x27;</span>
+    <span class="hljs-attr">runs-on:</span> <span class="hljs-string">ubuntu-latest</span>
+    <span class="hljs-attr">environment:</span> <span class="hljs-string">produccion</span>                          <span class="hljs-comment"># requiere aprobación</span>
+    <span class="hljs-attr">steps:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">run:</span> <span class="hljs-string">echo</span> <span class="hljs-string">&quot;Desplegar build/kql a Sentinel con la API o Terraform/Bicep&quot;</span></code></pre>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Beneficio</th>
+<th>Por qué importa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Historial</strong></td>
+<td>Quién cambió qué regla, cuándo y por qué</td>
+</tr>
+<tr>
+<td><strong>Revisión</strong></td>
+<td>Cuatro ojos antes de producción</td>
+</tr>
+<tr>
+<td><strong>Pruebas</strong></td>
+<td>Una regla rota no llega a producción; las regresiones se detectan</td>
+</tr>
+<tr>
+<td><strong>Reproducibilidad</strong></td>
+<td>El SIEM se puede reconstruir desde el repositorio</td>
+</tr>
+<tr>
+<td><strong>Colaboración</strong></td>
+<td>Analistas e ingenieros trabajan con el mismo flujo que los desarrolladores</td>
+</tr>
+</tbody></table></div>
+<p>Herramientas que ayudan: proyectos de Sentinel <em>repositories</em>, <strong>Terraform</strong> (proveedores de Sentinel, Splunk, Elastic), <strong>Elastic detection-rules CLI</strong>, <strong>Splunk contentctl</strong>, <em>Panther</em>, <em>Detection Studio</em>…</p>
+<hr>
+<h2 id="265-validar-emulacion-de-adversarios">26.5 Validar: emulación de adversarios</h2>
+<p>Una regla que no se ha visto saltar <strong>no se sabe si funciona</strong>. Valídala reproduciendo la técnica en el laboratorio:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Atomic Red Team</strong> (Red Canary)</td>
+<td>Biblioteca de <strong>pruebas pequeñas</strong> por técnica ATT&amp;CK, ejecutables con <code>Invoke-AtomicRedTeam</code></td>
+</tr>
+<tr>
+<td><strong>MITRE Caldera</strong></td>
+<td>Plataforma de emulación automatizada de adversarios, con agentes y perfiles</td>
+</tr>
+<tr>
+<td><strong>Stratus Red Team</strong></td>
+<td>Técnicas para AWS, Azure, GCP y Kubernetes (cap. 19)</td>
+</tr>
+<tr>
+<td><strong>Plataformas BAS</strong> (<em>Breach and Attack Simulation</em>)</td>
+<td>Comerciales: SafeBreach, Picus, AttackIQ, Cymulate</td>
+</tr>
+<tr>
+<td><strong>Planes de emulación</strong> del <strong>Center for Threat-Informed Defense</strong></td>
+<td>Emulan grupos concretos (FIN6, APT29, menuPass…)</td>
+</tr>
+</tbody></table></div>
+<pre><code class="hljs lang-powershell"><span class="hljs-comment"># Atomic Red Team en WS01 (laboratorio)</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">IEX</span> (<span class="hljs-built_in">IWR</span> <span class="hljs-string">&#x27;https://raw.githubusercontent.com/redcanaryco/invoke-atomicredteam/master/install-atomicredteam.ps1&#x27;</span> <span class="hljs-literal">-UseBasicParsing</span>)
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Install-AtomicRedTeam</span> <span class="hljs-literal">-getAtomics</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Invoke-AtomicTest</span> T1059.<span class="hljs-number">001</span> <span class="hljs-literal">-ShowDetailsBrief</span>           <span class="hljs-comment"># listar pruebas de la técnica</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Invoke-AtomicTest</span> T1059.<span class="hljs-number">001</span> <span class="hljs-literal">-TestNumbers</span> <span class="hljs-number">1</span>,<span class="hljs-number">2</span> <span class="hljs-literal">-CheckPrereqs</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Invoke-AtomicTest</span> T1059.<span class="hljs-number">001</span> <span class="hljs-literal">-TestNumbers</span> <span class="hljs-number">1</span>,<span class="hljs-number">2</span>            <span class="hljs-comment"># ejecutar</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Invoke-AtomicTest</span> T1059.<span class="hljs-number">001</span> <span class="hljs-literal">-TestNumbers</span> <span class="hljs-number">1</span>,<span class="hljs-number">2</span> <span class="hljs-literal">-Cleanup</span>   <span class="hljs-comment"># limpiar</span></code></pre>
+<blockquote class="aviso">
+<p>⚠️ Ejecuta estas pruebas <strong>solo en tu laboratorio</strong> o con <strong>autorización explícita</strong> en producción (en ejercicios Purple Team planificados), porque algunas modifican el sistema, desactivan protecciones o descargan herramientas.</p>
+</blockquote>
+<h3 id="purple-team">Purple Team</h3>
+<p>Ejercicio colaborativo en el que el <strong>Red Team</strong> ejecuta técnicas <strong>una a una</strong> y el <strong>Blue Team</strong> observa en tiempo real: ¿se registró? ¿Se alertó? ¿Con qué contexto? Cada técnica termina en <strong>detectada / registrada pero no alertada / no visible</strong>, y genera tareas de mejora. Herramientas como <strong>VECTR</strong> ayudan a registrar los resultados.</p>
+<hr>
+<h2 id="266-medir-la-cobertura-con-attck">26.6 Medir la cobertura con ATT&amp;CK</h2>
+<p><strong>ATT&amp;CK Navigator</strong> permite colorear la matriz con tus detecciones (y compararla con las técnicas de los grupos que te preocupan). <strong>DeTT&amp;CT</strong> (<em>Detect Tactics, Techniques &amp; Combat Threats</em>) ayuda a puntuar la <strong>visibilidad</strong> (¿tengo los logs?) y la <strong>detección</strong> (¿tengo reglas?) por técnica.</p>
+<figure><img src="img/cobertura-attack.svg" alt="Cobertura de detecciones sobre la matriz ATT&amp;CK" loading="lazy"><figcaption class="pie">Cobertura de detecciones sobre la matriz ATT&amp;CK</figcaption></figure>
+<blockquote class="aviso">
+<p>⚠️ <strong>Cuidado con las métricas de cobertura</strong>: «tengo una regla para T1059» no significa que detectes <strong>todas</strong> las formas de ejecutar comandos. Mide la cobertura por <strong>procedimientos</strong> probados (cuántas variantes atómicas detectas), no solo por técnicas marcadas.</p>
+</blockquote>
+<hr>
+<h2 id="267-gestionar-falsos-positivos">26.7 Gestionar falsos positivos</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Acción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>Medir</strong>: volumen de alertas y porcentaje de FP por regla (cada cierre de alerta debe registrar el motivo)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Entender</strong>: ¿por qué es un FP? ¿Software legítimo, un administrador, un proceso de negocio?</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Ajustar con precisión</strong>: excluir por la combinación más específica posible (ruta + firma + usuario + equipo), <strong>nunca</strong> por algo que el atacante pueda imitar fácilmente (solo el nombre del proceso o una ruta escribible)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Documentar</strong> la excepción: motivo, quién la aprobó, <strong>fecha de caducidad</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Revisar</strong> periódicamente las excepciones</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Si la regla sigue siendo ruidosa: bajar su severidad, convertirla en <strong>señal de riesgo</strong> (RBA, cap. 25) en lugar de alerta, o usarla para <em>hunting</em></td>
+</tr>
+</tbody></table></div>
+<blockquote class="clave">
+<p>📌 <strong>Clave.</strong> El objetivo <strong>no</strong> es «cero falsos positivos» (implicaría perder verdaderos positivos), sino que <strong>cada alerta merezca el tiempo</strong> de un analista. Si una regla genera 200 alertas al día y nadie las mira, es peor que no tenerla: entrena al equipo a ignorar.</p>
+</blockquote>
+<h3 id="anatomia-de-una-buena-alerta">Anatomía de una buena alerta</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Título claro</strong></td>
+<td>«PowerShell codificado lanzado por Word en WS01 (agarcia)»</td>
+</tr>
+<tr>
+<td><strong>Severidad</strong> justificada</td>
+<td>Alta: patrón de acceso inicial con ejecución</td>
+</tr>
+<tr>
+<td><strong>Entidades</strong></td>
+<td>Usuario, equipo, proceso, hash, IP/dominio</td>
+</tr>
+<tr>
+<td><strong>Contexto</strong></td>
+<td>¿Es admin? ¿Equipo crítico? ¿Alertas previas?</td>
+</tr>
+<tr>
+<td><strong>Evidencia</strong></td>
+<td>Línea de comandos completa (y decodificada), árbol de procesos</td>
+</tr>
+<tr>
+<td><strong>Técnicas ATT&amp;CK</strong></td>
+<td>T1566.001, T1059.001</td>
+</tr>
+<tr>
+<td><strong>Runbook</strong></td>
+<td>Pasos de triaje: decodificar, revisar conexiones del proceso, revisar el correo origen, aislar si se confirma</td>
+</tr>
+</tbody></table></div>
+<h2 id="268-practica-integrada">26.8 Práctica integrada</h2>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 26.1 — Tu primera regla de principio a fin.</strong></p>
+<ol>
+<li>Elige la técnica <strong>T1053.005</strong> (tarea programada).</li>
+<li>Ejecuta los <em>atomics</em> en WS01 y observa los eventos que generan (Sysmon 1, Security 4698, TaskScheduler 106).</li>
+<li>Escribe una regla <strong>Sigma</strong> que detecte tareas creadas con <code>schtasks.exe /create</code> que ejecuten desde rutas de usuario (<code>\AppData\</code>, <code>\Temp\</code>, <code>\Users\Public\</code>) o con PowerShell.</li>
+<li>Conviértela a tu SIEM y despliégala.</li>
+<li>Crea un evento positivo y uno negativo como pruebas.</li>
+<li>Escribe el <em>runbook</em>.</li>
+</ol>
+</blockquote>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 26.2 — Detection-as-code.</strong> Crea un repositorio con la estructura de 26.4, tres reglas Sigma y un workflow de CI que valide con <code>sigma check</code>, ejecute pruebas y convierta a tu SIEM. Haz un <em>pull request</em> que rompa una regla y verifica que el CI lo bloquea.</p>
+</blockquote>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 26.3 — Mapa de cobertura.</strong> Exporta tus reglas a una capa de <strong>ATT&amp;CK Navigator</strong> (pySigma tiene un <em>backend</em> para ello, o con un script que lea los <code>tags</code>). Compárala con las técnicas de un grupo que ataque a tu sector y prioriza tres huecos.</p>
+</blockquote>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>Ingeniería de detección = <strong>ciclo de vida</strong>: requisito → investigación → desarrollo → validación → despliegue → monitorización → ajuste.</li>
+<li><strong>Pirámide del Dolor</strong>: prioriza <strong>TTP</strong> frente a IOC; usa <code>OriginalFileName</code>, considera variantes y evasiones.</li>
+<li><strong>Sigma</strong>: formato abierto convertible a KQL, SPL, ES|QL…; parte de <strong>SigmaHQ</strong>.</li>
+<li><strong>Detection-as-code</strong>: Git, revisión, pruebas, CI/CD.</li>
+<li><strong>Valida</strong> con Atomic Red Team, Caldera, Stratus; <strong>Purple Team</strong>; mide cobertura con ATT&amp;CK Navigator/DeTT&amp;CT por procedimientos.</li>
+<li>Falsos positivos: medir, entender, excluir con precisión, documentar con caducidad, convertir en señales de riesgo.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Por qué una detección basada en un hash está en lo más bajo de la Pirámide del Dolor?</li>
+<li>¿Qué campo de Sysmon ayuda a detectar binarios renombrados?</li>
+<li>¿Qué hace el modificador <code>windash</code> en Sigma?</li>
+<li>Nombra tres ventajas de <em>detection-as-code</em>.</li>
+<li>¿Qué es un ejercicio Purple Team?</li>
+<li>¿Por qué no hay que excluir un falso positivo solo por el nombre del proceso?</li>
+</ol>
+<details>
+<summary><strong>Soluciones</strong></summary><ol>
+<li>Porque el atacante puede cambiar el hash con un cambio mínimo en el fichero; el coste de evadirla es casi nulo.</li>
+<li><code>OriginalFileName</code> (nombre original en los metadatos del PE), que no cambia al renombrar el fichero.</li>
+<li>Genera variantes del parámetro con distintos tipos de guion (<code>-</code>, <code>/</code>, guiones Unicode), que Windows acepta indistintamente.</li>
+<li>Historial de cambios, revisión por pares, pruebas automáticas, despliegue reproducible y colaboración.</li>
+<li>Un ejercicio colaborativo donde el equipo ofensivo ejecuta técnicas y el defensivo comprueba en tiempo real la visibilidad y detección, generando mejoras.</li>
+<li>Porque el atacante puede nombrar su binario igual que el proceso excluido y pasar desapercibido; hay que combinar ruta, firma, hash, usuario o equipo.</li>
+</ol>
+</details><h2 id="referencias">Referencias</h2>
+<ul>
+<li>Florian Roth y comunidad, <em>Sigma specification</em> y SigmaHQ.</li>
+<li>David J. Bianco, <em>The Pyramid of Pain</em> (2013).</li>
+<li>Red Canary, <em>Threat Detection Report</em> (anual) y Atomic Red Team.</li>
+<li>MITRE ATT&amp;CK, ATT&amp;CK Navigator, <em>Center for Threat-Informed Defense</em> (planes de emulación, <em>Summiting the Pyramid</em>).</li>
+<li>Palantir, <em>Alerting and Detection Strategy (ADS) Framework</em>.</li>
+<li>Splunk Security Content, Elastic detection-rules, Microsoft Sentinel GitHub.</li>
+</ul>
+
+    <nav class="anterior-siguiente" aria-label="Capítulos">
+      <a href="25-logs-siem.html"><small>← Anterior</small>Capítulo 25. Logs y SIEM: recoger, normalizar, consultar</a>
+      <a class="sig" href="27-edr-xdr.html"><small>Siguiente →</small>Capítulo 27. EDR, XDR y protección del endpoint</a>
+    </nav>
+  </main>
+  <aside class="en-pagina" aria-label="En esta página"><h4>En esta página</h4><a href="#lo-que-aprenderas">Lo que aprenderás</a><a href="#261-el-ciclo-de-vida-de-una-deteccion">26.1 El ciclo de vida de una detección</a><a href="#262-calidad-de-una-deteccion">26.2 Calidad de una detección</a><a href="#263-sigma-el-lenguaje-comun-de-las-detecciones">26.3 Sigma: el lenguaje común de las detecciones</a><a href="#264-detection-as-code">26.4 Detection-as-code</a><a href="#265-validar-emulacion-de-adversarios">26.5 Validar: emulación de adversarios</a><a href="#266-medir-la-cobertura-con-attck">26.6 Medir la cobertura con ATT&amp;CK</a><a href="#267-gestionar-falsos-positivos">26.7 Gestionar falsos positivos</a><a href="#268-practica-integrada">26.8 Práctica integrada</a><a href="#resumen">Resumen</a><a href="#autoevaluacion">Autoevaluación</a><a href="#referencias">Referencias</a></aside>
+</div>
+
+<div class="visor" onclick="this.classList.remove('abierto')"><img alt=""></div>
+<script src="../assets/vendor/mermaid.min.js"></script>
+<script src="../assets/js/libro.js"></script>
+</body></html>

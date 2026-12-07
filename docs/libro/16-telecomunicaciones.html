@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 16. Telecomunicaciones: operadores, VoIP, móvil, BGP, DNS y OT · Ciberseguridad defensiva: de cero a experto</title>
+<meta name="description" content="Ciberseguridad defensiva: de cero a experto: libro profesional y gratuito de ciberseguridad defensiva (Blue Team).">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+<script src="../assets/js/tema.js"></script>
+<link rel="stylesheet" href="../assets/estilo.css">
+
+</head>
+<body>
+<div class="progreso"></div>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="btn-menu" aria-label="Abrir índice" onclick="document.querySelector('.indice')?.classList.toggle('abierto')">☰</button>
+  <a class="marca" href="../index.html"><span class="escudo">🛡️</span><span class="nombre-largo">Ciberseguridad defensiva</span></a>
+  <nav aria-label="Principal">
+    <a href="../index.html">Inicio</a>
+    <a href="../libro/index.html" class="activo">Libro</a>
+    <a href="../videos.html">Vídeos</a>
+    <a href="../interactivos.html">Interactivos</a>
+    <a href="../practica.html">Ponte a prueba</a>
+  </nav>
+  <button class="btn-tema" type="button">🌙 Oscuro</button>
+</header>
+<div class="libro">
+  <aside class="indice" aria-label="Índice del libro"><h4>Introducción</h4><a href="00-prologo.html">Prólogo: cómo usar este libro</a><h4>Parte I — Fundamentos</h4><a href="01-ciberseguridad-defensiva.html">1. Qué es la ciberseguridad defensiva</a><a href="02-como-funciona-un-ordenador.html">2. Cómo funciona un ordenador (visto por un defensor)</a><a href="03-redes-desde-cero.html">3. Redes desde cero</a><a href="04-criptografia.html">4. Criptografía práctica</a><a href="05-amenazas-y-marcos.html">5. Amenazas, atacantes y marcos de referencia</a><a href="06-laboratorio.html">6. Tu laboratorio de prácticas</a><h4>Parte II — Sistemas</h4><a href="07-linux-para-defensores.html">7. Linux para defensores</a><a href="08-bastionado-linux.html">8. Bastionado y monitorización de Linux</a><a href="09-windows-para-defensores.html">9. Windows para defensores</a><a href="10-bastionado-windows.html">10. Bastionado de Windows</a><a href="11-active-directory-fundamentos.html">11. Active Directory: fundamentos</a><a href="12-active-directory-ataques-defensa.html">12. Active Directory: ataques y defensa</a><h4>Parte III — Redes y telecomunicaciones</h4><a href="13-arquitectura-red-segura.html">13. Arquitectura de red segura</a><a href="14-monitorizacion-red.html">14. Monitorización de red: tcpdump, Wireshark, Zeek y Suricata</a><a href="15-wifi-vpn-acceso-remoto.html">15. Wi-Fi, VPN y acceso remoto</a><a href="16-telecomunicaciones.html" class="activo" aria-current="page">16. Telecomunicaciones: operadores, VoIP, móvil, BGP, DNS y OT</a><a href="17-web-correo-phishing.html">17. Seguridad web, correo electrónico y phishing</a><h4>Parte IV — Cloud</h4><a href="18-fundamentos-cloud.html">18. Fundamentos de seguridad en la nube</a><a href="19-aws.html">19. Seguridad en AWS</a><a href="20-azure-entra-id.html">20. Azure y Microsoft Entra ID</a><a href="21-microsoft-365.html">21. Microsoft 365: Exchange Online, SharePoint, OneDrive y Teams</a><a href="22-gcp-kubernetes-devsecops.html">22. Google Cloud, contenedores, Kubernetes y DevSecOps</a><h4>Parte V — Inteligencia artificial</h4><a href="23-seguridad-ia-llm.html">23. Seguridad de la inteligencia artificial y los LLM</a><a href="24-ia-para-defensores.html">24. La IA al servicio del defensor: Claude, GPT y compañía</a><h4>Parte VI — Operaciones de seguridad</h4><a href="25-logs-siem.html">25. Logs y SIEM: recoger, normalizar, consultar</a><a href="26-ingenieria-deteccion.html">26. Ingeniería de detección: Sigma, detection-as-code y cobertura ATT&amp;CK</a><a href="27-edr-xdr.html">27. EDR, XDR y protección del endpoint</a><a href="28-respuesta-incidentes.html">28. Respuesta a incidentes y operación del SOC</a><a href="29-forense-digital.html">29. Análisis forense digital</a><a href="30-threat-hunting-cti.html">30. Threat hunting e inteligencia de amenazas (CTI)</a><a href="31-analisis-malware.html">31. Análisis de malware para defensores</a><a href="32-gestion-vulnerabilidades.html">32. Gestión de vulnerabilidades y exposición</a><h4>Parte VII — Gobierno y resiliencia</h4><a href="33-identidad-zero-trust-pam.html">33. Identidad, Zero Trust y gestión de accesos privilegiados (PAM)</a><a href="34-backup-ransomware-continuidad.html">34. Copias de seguridad, ransomware y continuidad de negocio</a><a href="35-grc-cumplimiento.html">35. Gobierno, riesgo y cumplimiento (GRC)</a><h4>Parte VIII — Carrera</h4><a href="36-carrera-certificaciones.html">36. Carrera profesional y certificaciones</a><a href="37-proyectos-integradores.html">37. Proyectos integradores: del laboratorio al mundo real</a><h4>Apéndices</h4><a href="A-chuleta-comandos.html">A. Chuleta de comandos del defensor</a><a href="B-event-ids.html">B. Event IDs y fuentes de registro clave</a><a href="C-puertos-protocolos.html">C. Puertos y protocolos</a><a href="D-glosario.html">D. Glosario</a><a href="E-recursos.html">E. Recursos y bibliografía</a></aside>
+  <main class="contenido" id="contenido">
+    <div class="chip">Parte III — Redes y telecomunicaciones</div>
+    <h1 id="capitulo-16-telecomunicaciones-operadores-voip-movil-bgp-dns-y-ot">Capítulo 16. Telecomunicaciones: operadores, VoIP, móvil, BGP, DNS y OT</h1><div class="complemento">
+    
+    <a class="btn secundario" href="../practica.html#16-telecomunicaciones">🧠 Tarjetas de repaso (7)</a>
+  </div>
+<p class="meta"><strong>Nivel:</strong> 🟠 Avanzado · <strong>Tiempo estimado:</strong> 12 horas · <strong>Certificaciones relacionadas:</strong> GSMA/3GPP (formación de seguridad móvil), CCNP/CCIE Security, GICSP y GRID (OT), ISA/IEC 62443 Cybersecurity Specialist, CISSP</p>
+<h2 id="lo-que-aprenderas">Lo que aprenderás</h2>
+<ul>
+<li>Cómo está construida la red de un <strong>operador de telecomunicaciones</strong> y qué la hace especial en seguridad.</li>
+<li><strong>Redes móviles</strong> de 2G a 5G: arquitectura, debilidades históricas (IMSI catchers, <strong>SS7</strong>, <strong>Diameter</strong>, <strong>GTP</strong>) y mejoras de <strong>5G</strong> (SUCI, SBA, <em>network slicing</em>).</li>
+<li><strong>SIM swapping</strong> y por qué el SMS no es un buen segundo factor.</li>
+<li><strong>VoIP/SIP</strong>: fraude de llamadas, escuchas, <em>vishing</em> y su defensa (SBC, TLS/SRTP, STIR/SHAKEN).</li>
+<li><strong>BGP</strong>: cómo funciona Internet entre operadores, <strong>secuestros de rutas</strong> y su defensa (<strong>RPKI</strong>, filtrado, MANRS).</li>
+<li><strong>DNS</strong> a nivel de Internet: envenenamiento, secuestro de dominios, <strong>DNSSEC</strong>, DoH/DoT.</li>
+<li><strong>DDoS</strong> a gran escala.</li>
+<li><strong>Tecnología operacional (OT/ICS)</strong>: modelo Purdue, protocolos industriales, IEC 62443.</li>
+<li>Normativa específica del sector en Europa y España.</li>
+</ul>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía.</strong> Si la red de una empresa es un edificio, la red de un operador es <strong>el sistema de carreteras, autopistas, aeropuertos y servicio postal de un país</strong>. Si alguien manipula las señales de una autopista (BGP), desvía el tráfico de millones de personas; si controla una oficina de correos central (núcleo móvil, sistemas de interceptación legal), puede leer o redirigir correspondencia de cualquiera.</p>
+</blockquote>
+<hr>
+<h2 id="161-la-red-de-un-operador">16.1 La red de un operador</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Dominio</th>
+<th>Qué incluye</th>
+<th>Riesgos característicos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Acceso</strong></td>
+<td>Fibra (FTTH, GPON), cobre (xDSL), cable (DOCSIS), radio (estaciones base 4G/5G), satélite</td>
+<td>Acceso físico a armarios y antenas, routers de cliente (CPE) vulnerables</td>
+</tr>
+<tr>
+<td><strong>Transporte / backbone</strong></td>
+<td>Enlaces de fibra, MPLS, routers de núcleo</td>
+<td>Manipulación de enrutamiento, escuchas en fibra</td>
+</tr>
+<tr>
+<td><strong>Núcleo móvil</strong></td>
+<td>EPC (4G), 5GC (5G), HLR/HSS/UDM (bases de abonados)</td>
+<td>Abusos de señalización (SS7/Diameter/GTP), acceso a datos de abonados</td>
+</tr>
+<tr>
+<td><strong>Interconexión</strong></td>
+<td>Peering, tránsito IP (BGP), interconexión de voz (SS7/SIP), roaming (IPX/GRX)</td>
+<td>Confianza implícita entre operadores: secuestros BGP, ataques de señalización</td>
+</tr>
+<tr>
+<td><strong>Servicios</strong></td>
+<td>Voz (IMS/VoLTE), SMS, DNS, correo, TV, nube, IoT</td>
+<td>Fraude, <em>spoofing</em>, DDoS</td>
+</tr>
+<tr>
+<td><strong>OSS/BSS</strong></td>
+<td>Sistemas de operación y negocio (provisión, facturación, CRM)</td>
+<td>Robo de datos de clientes, SIM swapping, fraude</td>
+</tr>
+<tr>
+<td><strong>Interceptación legal (LI)</strong></td>
+<td>Sistemas para cumplir órdenes judiciales de escucha</td>
+<td>Objetivo de espionaje estatal (Salt Typhoon, 2024)</td>
+</tr>
+<tr>
+<td><strong>Gestión</strong></td>
+<td>Plataformas de gestión de red (NMS), acceso de proveedores</td>
+<td>Acceso privilegiado a toda la red</td>
+</tr>
+</tbody></table></div>
+<blockquote class="clave">
+<p>📌 <strong>Clave.</strong> El caso <strong>Salt Typhoon</strong> (revelado en 2024) mostró a un grupo estatal con acceso prolongado a <strong>varios grandes operadores</strong> de EE. UU. y otros países, incluidos los sistemas de interceptación legal. Vectores: equipos de red sin parchear, credenciales robadas, configuraciones débiles. Las recomendaciones de CISA/NSA/FBI (<em>Enhanced Visibility and Hardening Guidance for Communications Infrastructure</em>) se centran en lo que viste en el capítulo 13: <strong>bastionado del plano de gestión, parches, registro centralizado de equipos de red, segmentación y MFA</strong>.</p>
+</blockquote>
+<hr>
+<h2 id="162-redes-moviles-de-2g-a-5g">16.2 Redes móviles: de 2G a 5G</h2>
+<figure><img src="img/red-movil.svg" alt="Arquitectura simplificada de una red móvil 4G/5G" loading="lazy"><figcaption class="pie">Arquitectura simplificada de una red móvil 4G/5G</figcaption></figure>
+<pre class="mermaid">flowchart LR
+    UE[📱 Terminal&lt;br/&gt;UE + SIM/eSIM] -- radio --&gt; RAN[📡 Red de acceso&lt;br/&gt;eNodeB 4G / gNodeB 5G]
+    RAN --&gt; CORE["🏢 Núcleo&lt;br/&gt;4G: EPC (MME, SGW, PGW, HSS)&lt;br/&gt;5G: 5GC (AMF, SMF, UPF, AUSF, UDM)"]
+    CORE --&gt; INET((Internet))
+    CORE --&gt; IMS[☎️ IMS&lt;br/&gt;VoLTE / VoNR]
+    CORE &lt;--&gt;|"señalización de&lt;br/&gt;roaming e interconexión&lt;br/&gt;SS7 · Diameter · GTP · HTTP/2 (SEPP)"| OTROS[🌍 Otros operadores]</pre>
+<h3 id="debilidades-por-generacion">Debilidades por generación</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Generación</th>
+<th>Autenticación</th>
+<th>Problemas conocidos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>2G (GSM)</strong></td>
+<td><strong>Solo la red autentica al móvil</strong>, no al revés</td>
+<td><strong>Estaciones base falsas</strong> (<em>IMSI catchers</em>, «Stingray»): el móvil se conecta a una antena falsa; cifrados A5/1 (roto) y A5/2 (roto); ataques de <em>downgrade</em> a 2G</td>
+</tr>
+<tr>
+<td><strong>3G (UMTS)</strong></td>
+<td>Autenticación <strong>mutua</strong> (AKA)</td>
+<td>Mejor, pero ataques de <em>downgrade</em> a 2G siguen siendo posibles</td>
+</tr>
+<tr>
+<td><strong>4G (LTE)</strong></td>
+<td>AKA mutua, mejores cifrados</td>
+<td>El <strong>IMSI</strong> (identificador del abonado) aún se puede enviar en claro en ciertos casos; ataques de rastreo y <em>downgrade</em>; señalización <strong>Diameter</strong> heredando problemas de SS7</td>
+</tr>
+<tr>
+<td><strong>5G</strong></td>
+<td><strong>5G-AKA / EAP-AKA&#39;</strong>, <strong>SUCI</strong> (el identificador permanente <strong>SUPI</strong> viaja <strong>cifrado</strong> con la clave pública del operador), núcleo basado en servicios (<strong>SBA</strong>, APIs HTTP/2 con TLS y OAuth2), <strong>SEPP</strong> para proteger la interconexión</td>
+<td>Superficie nueva: APIs, <strong>virtualización/nube</strong> (NFV, contenedores), <em>network slicing</em>; en despliegues <strong>NSA</strong> (<em>Non-Standalone</em>), el núcleo sigue siendo 4G</td>
+</tr>
+</tbody></table></div>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía del IMSI catcher.</strong> Es como un <strong>falso buzón de correos</strong> colocado en la calle: tu móvil «echa la carta» en el buzón más cercano y con más señal sin comprobar que sea oficial (en 2G). El 5G obliga a sellar el sobre con el candado del operador (SUCI), así que el buzón falso ya no puede leer tu nombre.</p>
+</blockquote>
+<p><strong>Defensa del usuario/empresa:</strong> desactivar 2G en los móviles corporativos cuando el sistema lo permita (Android 12+ y iOS en <em>Modo de bloqueo</em>), usar comunicaciones cifradas de extremo a extremo (Signal, WhatsApp, Teams/FaceTime con E2E) para información sensible, y gestión de dispositivos móviles (MDM).</p>
+<h3 id="senalizacion-ss7-diameter-y-gtp">Señalización: SS7, Diameter y GTP</h3>
+<p>Los operadores intercambian mensajes de <strong>señalización</strong> para gestionar llamadas, SMS, <em>roaming</em> y datos. Estos protocolos nacieron en un «club cerrado» de operadores que confiaban entre sí:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Protocolo</th>
+<th>Generación</th>
+<th>Abusos documentados</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SS7</strong> (MAP)</td>
+<td>2G/3G</td>
+<td><strong>Localizar</strong> un móvil, <strong>interceptar SMS</strong> (incluidos códigos de verificación bancarios y de MFA), desviar llamadas, fraude</td>
+</tr>
+<tr>
+<td><strong>Diameter</strong></td>
+<td>4G</td>
+<td>Similares: localización, denegación de servicio, fraude</td>
+</tr>
+<tr>
+<td><strong>GTP</strong> (<em>GPRS Tunneling Protocol</em>)</td>
+<td>2G–5G</td>
+<td>Secuestro de sesiones de datos, fraude, DoS en el plano de datos</td>
+</tr>
+</tbody></table></div>
+<p><strong>Defensa del operador:</strong> <strong>firewalls de señalización</strong> SS7/Diameter/GTP, filtrado por categorías según las guías <strong>GSMA FS.11 (SS7)</strong>, <strong>FS.19 (Diameter)</strong>, <strong>FS.20 (GTP)</strong>, monitorización de anomalías (un abonado en España «aparece» de repente en otro continente), <strong>SEPP</strong> en 5G, compartir inteligencia vía <strong>GSMA T-ISAC</strong>.</p>
+<h3 id="sim-swapping">SIM swapping</h3>
+<p>El atacante convence (o soborna) al operador para <strong>duplicar tu SIM</strong> a su nombre, recibiendo tus llamadas y <strong>SMS de verificación</strong>. Con eso resetea contraseñas de banca, correo y criptomonedas.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>🔍 Detección</th>
+<th>🛡️ Prevención</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pérdida repentina de cobertura en el móvil de la víctima</td>
+<td><strong>No usar SMS como MFA</strong> para cuentas críticas: usar apps de autenticación, <strong>FIDO2/passkeys</strong></td>
+</tr>
+<tr>
+<td>Alertas del banco sobre «nuevo dispositivo»</td>
+<td>Operador: <strong>verificación reforzada</strong> para duplicados/portabilidades, PIN de cliente, avisos al titular, retrasos de seguridad</td>
+</tr>
+<tr>
+<td></td>
+<td>En España, la normativa del sector ha reforzado la verificación de identidad para duplicados de SIM</td>
+</tr>
+</tbody></table></div>
+<blockquote class="clave">
+<p>📌 <strong>Clave.</strong> El NIST (SP 800-63B) considera el SMS un autenticador <strong>«restringido»</strong>. Para una empresa: el SMS es mejor que nada, pero <strong>no</strong> para administradores ni accesos sensibles.</p>
+</blockquote>
+<hr>
+<h2 id="163-voip-y-telefonia-empresarial">16.3 VoIP y telefonía empresarial</h2>
+<p>La telefonía moderna usa <strong>VoIP</strong>: <strong>SIP</strong> (señalización: establecer, modificar y terminar llamadas; UDP/TCP 5060, TLS 5061) y <strong>RTP</strong> (la voz en sí, puertos UDP dinámicos). Las empresas usan centralitas IP (Asterisk/FreePBX, 3CX, Cisco CUCM), <strong>SIP trunks</strong> con el operador y plataformas en la nube (Teams Phone, Zoom Phone, Webex).</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Amenaza</th>
+<th>Descripción</th>
+<th>Defensa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Fraude de llamadas</strong> (<em>toll fraud</em>, IRSF)</td>
+<td>Atacantes comprometen la centralita (contraseñas débiles de extensiones SIP) y hacen miles de llamadas a números de tarificación internacional: facturas de decenas de miles de euros en un fin de semana</td>
+<td>Contraseñas robustas por extensión, <strong>fail2ban</strong> para SIP, bloquear destinos internacionales no necesarios, límites de gasto y alertas con el operador, no exponer la centralita a Internet</td>
+</tr>
+<tr>
+<td><strong>Escuchas</strong></td>
+<td>RTP en claro capturable en la red</td>
+<td><strong>SRTP</strong> (voz cifrada) + <strong>SIP sobre TLS</strong>; VLAN de voz separada</td>
+</tr>
+<tr>
+<td><strong>Escaneo y fuerza bruta SIP</strong></td>
+<td>Bots buscando centralitas en Internet</td>
+<td><strong>SBC</strong> (<em>Session Border Controller</em>) delante de la centralita, listas de acceso por IP del operador</td>
+</tr>
+<tr>
+<td><strong>Suplantación del número llamante</strong> (<em>caller ID spoofing</em>)</td>
+<td>Base del <em>vishing</em> («llamo de su banco» con el número real del banco)</td>
+<td><strong>STIR/SHAKEN</strong> (firma de llamadas, obligatorio en EE. UU. y Canadá); en España se han aprobado medidas contra llamadas con numeración suplantada</td>
+</tr>
+<tr>
+<td><strong>DoS</strong></td>
+<td>Inundación SIP</td>
+<td>SBC, limitación de tasa</td>
+</tr>
+<tr>
+<td><strong>Vishing con voz clonada (IA)</strong></td>
+<td>Suplantación de directivos por teléfono</td>
+<td>Procedimientos de verificación por otro canal, palabras clave internas</td>
+</tr>
+<tr>
+<td><strong>Vulnerabilidades del software</strong></td>
+<td>Caso <strong>3CX</strong> (2023): cadena de suministro</td>
+<td>Gestión de parches, EDR en servidores de telefonía</td>
+</tr>
+</tbody></table></div>
+<pre><code class="hljs lang-bash"><span class="hljs-comment"># Analizar tráfico SIP en tiempo real en tu laboratorio (sngrep muestra los diálogos SIP como diagramas)</span>
+$ <span class="hljs-built_in">sudo</span> sngrep -d eth0 port 5060
+<span class="hljs-comment"># Wireshark: Telefonía → Llamadas VoIP → reproducir el audio RTP (¡demostración de por qué hay que usar SRTP!)</span></code></pre>
+<hr>
+<h2 id="164-bgp-el-sistema-de-rutas-de-internet">16.4 BGP: el sistema de rutas de Internet</h2>
+<p>Internet es una red de <strong>~75.000 Sistemas Autónomos (AS)</strong>: redes de operadores, grandes empresas, universidades, proveedores de nube, cada uno identificado por un <strong>ASN</strong> (p. ej., AS3352 Telefónica España, AS15169 Google). Los AS se anuncian entre sí qué bloques de IP (<strong>prefijos</strong>) pueden alcanzar mediante <strong>BGP</strong> (<em>Border Gateway Protocol</em>).</p>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía.</strong> BGP es un sistema de <strong>carteles de carretera</strong> que cada ciudad coloca diciendo «a Madrid, por aquí». Las demás ciudades <strong>se fían</strong> del cartel. Si una ciudad pone un cartel falso («a Madrid, por aquí» cuando no es verdad), los coches se desvían hacia ella. Eso es un <strong>secuestro de BGP</strong>.</p>
+</blockquote>
+<figure><img src="img/bgp-hijack.svg" alt="Secuestro de BGP: un anuncio más específico desvía el tráfico" loading="lazy"><figcaption class="pie">Secuestro de BGP: un anuncio más específico desvía el tráfico</figcaption></figure>
+<h3 id="incidentes-bgp">Incidentes BGP</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Descripción</th>
+<th>Casos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Secuestro de prefijo</strong> (<em>prefix hijack</em>)</td>
+<td>Un AS anuncia prefijos que no son suyos (a menudo <strong>más específicos</strong>, que siempre ganan)</td>
+<td><strong>Pakistan Telecom vs. YouTube</strong> (2008); <strong>MyEtherWallet</strong> (2018): secuestro de las IPs del DNS de Amazon Route 53 para robar criptomonedas</td>
+</tr>
+<tr>
+<td><strong>Fuga de rutas</strong> (<em>route leak</em>)</td>
+<td>Un AS reanuncia rutas que no debería (por error)</td>
+<td>Caídas de grandes servicios (Cloudflare, Google) por fugas de pequeños operadores</td>
+</tr>
+<tr>
+<td><strong>Retirada de rutas</strong></td>
+<td>Un AS deja de anunciar sus rutas</td>
+<td><strong>Facebook (2021)</strong>: un cambio de configuración retiró sus rutas, incluidas las de sus DNS; caída global de 6 horas</td>
+</tr>
+</tbody></table></div>
+<h3 id="defensas">Defensas</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>IRR y filtrado de prefijos</strong></td>
+<td>Los operadores registran sus rutas en bases de datos (RIPE, RADB) y <strong>filtran</strong> lo que aceptan de sus clientes</td>
+</tr>
+<tr>
+<td><strong>RPKI</strong> (<em>Resource Public Key Infrastructure</em>)</td>
+<td>El titular de un bloque de IP crea un <strong>ROA</strong> firmado criptográficamente: «el prefijo 198.51.100.0/24 solo puede originarlo el AS64500, con longitud máxima /24»</td>
+</tr>
+<tr>
+<td><strong>ROV</strong> (<em>Route Origin Validation</em>)</td>
+<td>Los routers <strong>rechazan</strong> anuncios <strong>inválidos</strong> según RPKI. Más de la mitad de las rutas de Internet ya tienen ROA y los grandes operadores aplican ROV</td>
+</tr>
+<tr>
+<td><strong>ASPA</strong> y <strong>BGPsec</strong></td>
+<td>Validan también el <strong>camino</strong> de AS (en despliegue)</td>
+</tr>
+<tr>
+<td><strong>MANRS</strong></td>
+<td>Iniciativa de buenas prácticas para operadores: filtrado, anti-spoofing, coordinación, validación</td>
+</tr>
+<tr>
+<td><strong>Monitorización</strong></td>
+<td>Alertas si alguien anuncia tus prefijos: <strong>Cloudflare Radar Route Leak Detection</strong>, BGPalerter, RIPEstat, BGPStream</td>
+</tr>
+</tbody></table></div>
+<pre><code class="hljs lang-bash"><span class="hljs-comment"># ¿Qué AS origina una IP? ¿Tiene ROA válido?</span>
+$ whois -h whois.cymru.com <span class="hljs-string">&quot; -v 1.1.1.1&quot;</span>
+$ curl -s <span class="hljs-string">&quot;https://stat.ripe.net/data/rpki-validation/data.json?resource=13335&amp;prefix=1.1.0.0/24&quot;</span> | jq <span class="hljs-string">&#x27;.data.status&#x27;</span>
+<span class="hljs-string">&quot;valid&quot;</span>
+<span class="hljs-comment"># Validador RPKI local (Routinator, de NLnet Labs)</span>
+$ routinator vrps --format json | jq <span class="hljs-string">&#x27;.roas | length&#x27;</span></code></pre>
+<blockquote class="clave">
+<p>📌 <strong>Para una empresa:</strong> si tienes tu propio bloque de IP y AS, <strong>crea ROA</strong> en el portal de tu RIR (RIPE NCC en Europa) y monitoriza tus prefijos. Si no, pregunta a tus proveedores si aplican <strong>ROV</strong> y <strong>filtrado MANRS</strong>.</p>
+</blockquote>
+<hr>
+<h2 id="165-dns-a-escala-de-internet">16.5 DNS a escala de Internet</h2>
+<p>Ya conoces DNS (cap. 3). A nivel global, sus amenazas son:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Ataque</th>
+<th>Descripción</th>
+<th>Defensa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Envenenamiento de caché</strong></td>
+<td>Inyectar respuestas falsas en un resolver (ataque <strong>Kaminsky</strong>, 2008; variantes como <strong>SAD DNS</strong>)</td>
+<td>Puertos de origen aleatorios, <strong>DNSSEC</strong></td>
+</tr>
+<tr>
+<td><strong>Secuestro de dominio</strong></td>
+<td>Robar la cuenta del <strong>registrador</strong> y cambiar los servidores NS (campaña <strong>Sea Turtle</strong>, <strong>DNSpionage</strong>)</td>
+<td><strong>MFA en el registrador</strong>, <strong>Registry Lock</strong>, alertas de cambios, monitorizar NS y certificados (CT)</td>
+</tr>
+<tr>
+<td><strong>Subdomain takeover</strong></td>
+<td>Un CNAME apunta a un recurso cloud <strong>ya borrado</strong>; el atacante lo reclama y sirve contenido en tu subdominio</td>
+<td>Inventario de DNS, limpiar registros huérfanos</td>
+</tr>
+<tr>
+<td><strong>Amplificación DDoS</strong></td>
+<td>Resolvers abiertos responden con mucho más tráfico que la petición</td>
+<td>No tener resolvers abiertos; <em>Response Rate Limiting</em></td>
+</tr>
+<tr>
+<td><strong>Túneles DNS / DGA</strong></td>
+<td>C2 y exfiltración</td>
+<td>Cap. 14</td>
+</tr>
+<tr>
+<td><strong>Espionaje del DNS</strong></td>
+<td>Consultas DNS en claro revelan la navegación</td>
+<td><strong>DoT</strong> (DNS sobre TLS, 853) y <strong>DoH</strong> (DNS sobre HTTPS, 443)</td>
+</tr>
+</tbody></table></div>
+<h3 id="dnssec">DNSSEC</h3>
+<p><strong>DNSSEC</strong> añade <strong>firmas digitales</strong> a los registros DNS: el resolver valida una <strong>cadena de confianza</strong> desde la raíz (<code>.</code>) hasta el dominio (<code>.es</code> → <code>ejemplo.es</code>). Garantiza <strong>autenticidad e integridad</strong> de las respuestas (no confidencialidad).</p>
+<pre><code class="hljs lang-bash">$ dig +dnssec ejemplo.es A
+$ delv @1.1.1.1 cloudflare.com A          <span class="hljs-comment"># valida DNSSEC y dice &quot;; fully validated&quot;</span>
+$ dig +short cloudflare.com DS            <span class="hljs-comment"># registro DS en la zona padre (.com)</span></code></pre>
+<blockquote class="aviso">
+<p>⚠️ <strong>DoH en la empresa: espada de doble filo.</strong> DoH protege la privacidad del usuario, pero si los navegadores o el malware lo usan hacia resolvers externos, <strong>pierdes la visibilidad y el filtrado DNS</strong> corporativo. Configura los navegadores corporativos para usar tu resolver (o tu DoH interno) y bloquea DoH/DoT a resolvers públicos no autorizados.</p>
+</blockquote>
+<hr>
+<h2 id="166-ddos-a-escala-de-operador">16.6 DDoS a escala de operador</h2>
+<p>Los mayores ataques DDoS registrados superan <strong>varios Tbps</strong> y <strong>cientos de millones de peticiones por segundo</strong> (por ejemplo, ataques que abusan de <strong>HTTP/2 Rapid Reset</strong>, 2023, o de grandes botnets de dispositivos IoT). Defensas en capas:</p>
+<ol>
+<li><strong>Capacidad y redes de mitigación</strong> del proveedor (scrubbing centers, anycast): Cloudflare, Akamai, AWS Shield Advanced, Azure DDoS Protection, servicios anti-DDoS de los operadores.</li>
+<li><strong>RTBH</strong> (<em>Remotely Triggered Black Hole</em>) y <strong>BGP FlowSpec</strong> para descartar tráfico en el borde del operador.</li>
+<li><strong>Filtrado anti-spoofing</strong> (<strong>BCP 38</strong>): los operadores no deberían dejar salir paquetes con IP de origen falsificada.</li>
+<li><strong>Capa 7</strong>: WAF, limitación de tasa, retos (CAPTCHA/JS), caché.</li>
+<li><strong>Plan de respuesta DDoS</strong> con contactos del proveedor y umbrales definidos <strong>antes</strong> del ataque.</li>
+</ol>
+<hr>
+<h2 id="167-tecnologia-operacional-ot-y-sistemas-industriales-ics">16.7 Tecnología operacional (OT) y sistemas industriales (ICS)</h2>
+<p>La <strong>OT</strong> (<em>Operational Technology</em>) controla procesos físicos: electricidad, agua, gas, fábricas, transporte, edificios. Muchos operadores de telecomunicaciones y casi todas las infraestructuras críticas tienen OT.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>IT</th>
+<th>OT</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Prioridad</td>
+<td><strong>C</strong>onfidencialidad → I → A</td>
+<td><strong>Seguridad física de las personas</strong> y <strong>Disponibilidad</strong> → I → C</td>
+</tr>
+<tr>
+<td>Vida útil</td>
+<td>3–5 años</td>
+<td><strong>15–30 años</strong></td>
+</tr>
+<tr>
+<td>Parches</td>
+<td>Mensuales</td>
+<td>Raros (requieren paradas planificadas, certificaciones)</td>
+</tr>
+<tr>
+<td>Protocolos</td>
+<td>TCP/IP modernos</td>
+<td><strong>Modbus, DNP3, S7, EtherNet/IP, IEC 60870-5-104, IEC 61850, OPC UA</strong>… a menudo <strong>sin autenticación ni cifrado</strong></td>
+</tr>
+<tr>
+<td>Equipos</td>
+<td>Servidores, PC</td>
+<td><strong>PLC</strong>, <strong>RTU</strong>, <strong>HMI</strong>, SCADA, historiadores</td>
+</tr>
+<tr>
+<td>Escaneo activo</td>
+<td>Habitual</td>
+<td><strong>Peligroso</strong>: un escaneo puede colgar un PLC antiguo</td>
+</tr>
+</tbody></table></div>
+<h3 id="modelo-purdue-simplificado">Modelo Purdue (simplificado)</h3>
+<pre class="mermaid">flowchart TB
+    L5["Nivel 5 · Empresa / Internet"] --- L4["Nivel 4 · Red corporativa IT (ERP, correo)"]
+    L4 --- DMZ["Nivel 3.5 · DMZ industrial&lt;br/&gt;(historiador réplica, saltos, parches)"]
+    DMZ --- L3["Nivel 3 · Operaciones de planta&lt;br/&gt;(SCADA, historiador)"]
+    L3 --- L2["Nivel 2 · Supervisión&lt;br/&gt;(HMI, estaciones de ingeniería)"]
+    L2 --- L1["Nivel 1 · Control&lt;br/&gt;(PLC, RTU)"]
+    L1 --- L0["Nivel 0 · Proceso físico&lt;br/&gt;(sensores, actuadores, válvulas)"]
+    style DMZ fill:#fde68a</pre>
+<blockquote class="clave">
+<p>📌 <strong>Clave.</strong> <strong>Ningún tráfico debe ir directamente de IT (nivel 4) a la red de control (niveles 0–3)</strong>: todo pasa por la <strong>DMZ industrial</strong> con firewalls y, en lo más crítico, <strong>diodos de datos</strong> (solo permiten tráfico en un sentido).</p>
+</blockquote>
+<h3 id="ataques-a-ot-que-hay-que-conocer">Ataques a OT que hay que conocer</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Año</th>
+<th>Qué pasó</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Stuxnet</strong></td>
+<td>2010</td>
+<td>Gusano que saboteó centrifugadoras de enriquecimiento de uranio manipulando PLC Siemens mientras mostraba valores normales al operador</td>
+</tr>
+<tr>
+<td><strong>Ucrania (BlackEnergy, Industroyer)</strong></td>
+<td>2015, 2016</td>
+<td>Apagones provocados por atacantes que controlaron remotamente subestaciones eléctricas</td>
+</tr>
+<tr>
+<td><strong>TRITON/TRISIS</strong></td>
+<td>2017</td>
+<td>Malware dirigido a <strong>sistemas instrumentados de seguridad</strong> (SIS) de una petroquímica: diseñado para poder causar daños físicos</td>
+</tr>
+<tr>
+<td><strong>Colonial Pipeline</strong></td>
+<td>2021</td>
+<td>Ransomware en <strong>IT</strong> obligó a parar la <strong>OT</strong> por precaución (falta de segmentación y de confianza)</td>
+</tr>
+<tr>
+<td><strong>Ataques a PLC Unitronics</strong></td>
+<td>2023</td>
+<td>Hacktivistas manipularon PLC expuestos a Internet con contraseña por defecto en instalaciones de agua</td>
+</tr>
+<tr>
+<td><strong>FrostyGoop</strong></td>
+<td>2024</td>
+<td>Malware que usó Modbus TCP para dejar sin calefacción a cientos de edificios en Ucrania</td>
+</tr>
+</tbody></table></div>
+<h3 id="defensa-de-ot">Defensa de OT</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Detalle</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Inventario pasivo</strong></td>
+<td>Herramientas que escuchan el tráfico (Nozomi, Claroty, Dragos, Microsoft Defender for IoT, <strong>Malcolm</strong>, <strong>GRASSMARLIN</strong>) sin escanear</td>
+</tr>
+<tr>
+<td><strong>Segmentación</strong> según Purdue / <strong>zonas y conductos</strong> de <strong>IEC 62443</strong></td>
+<td>DMZ industrial, firewalls industriales con inspección de protocolos OT</td>
+</tr>
+<tr>
+<td><strong>Acceso remoto</strong> controlado</td>
+<td>Nada de TeamViewer directo a una HMI; acceso a través de la DMZ, con MFA, aprobado y grabado</td>
+</tr>
+<tr>
+<td><strong>Nada expuesto a Internet</strong></td>
+<td>Busca tus activos en Shodan/Censys como haría un atacante</td>
+</tr>
+<tr>
+<td><strong>Monitorización específica</strong> (NSM industrial)</td>
+<td>Detectar comandos de escritura/programación a PLC fuera de ventanas de mantenimiento</td>
+</tr>
+<tr>
+<td><strong>Gestión de cambios y copias</strong> de la lógica de los PLC</td>
+<td>Para detectar manipulaciones y recuperar</td>
+</tr>
+<tr>
+<td><strong>Planes de respuesta</strong> con ingeniería y seguridad física</td>
+<td>La respuesta a incidentes OT se coordina con los responsables del proceso</td>
+</tr>
+<tr>
+<td>Marcos: <strong>ISA/IEC 62443</strong>, <strong>NIST SP 800-82r3</strong>, <strong>NERC CIP</strong> (sector eléctrico de Norteamérica), MITRE <strong>ATT&amp;CK for ICS</strong></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="168-normativa-y-marcos-del-sector">16.8 Normativa y marcos del sector</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Marco</th>
+<th>Ámbito</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>NIS2</strong></td>
+<td>Las <strong>infraestructuras digitales</strong> y proveedores de comunicaciones electrónicas son entidades esenciales (cap. 5)</td>
+</tr>
+<tr>
+<td><strong>ENISA 5G Toolbox</strong> y <strong>EU 5G Security Risk Assessment</strong></td>
+<td>Medidas para redes 5G, incluidos los proveedores de alto riesgo</td>
+</tr>
+<tr>
+<td><strong>España: Ley 11/2022 General de Telecomunicaciones</strong></td>
+<td>Obligaciones de seguridad e integridad de las redes; notificación de incidentes</td>
+</tr>
+<tr>
+<td><strong>España: Real Decreto-ley 7/2022</strong> (seguridad de redes 5G) y su desarrollo</td>
+<td>Esquema Nacional de Seguridad de redes y servicios 5G; evaluación de proveedores</td>
+</tr>
+<tr>
+<td><strong>GSMA FS.xx</strong> (FS.11, FS.19, FS.20, FS.31 <em>Baseline Security Controls</em>, NESAS)</td>
+<td>Guías y esquemas de seguridad del sector móvil</td>
+</tr>
+<tr>
+<td><strong>3GPP TS 33.501</strong></td>
+<td>Arquitectura de seguridad de 5G</td>
+</tr>
+<tr>
+<td><strong>Ley PIC</strong> (Ley 8/2011 de protección de infraestructuras críticas) y <strong>CNPIC</strong></td>
+<td>Infraestructuras críticas en España</td>
+</tr>
+</tbody></table></div>
+<h2 id="169-practica-integrada">16.9 Práctica integrada</h2>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 16.1 — Tu huella en Internet.</strong> Para una organización pública (o la tuya, con permiso):</p>
+<ol>
+<li>Averigua sus <strong>ASN</strong> y prefijos (<code>whois</code>, <code>bgp.he.net</code>, RIPEstat).</li>
+<li>Comprueba si sus prefijos tienen <strong>ROA</strong> válidos.</li>
+<li>Comprueba si su dominio tiene <strong>DNSSEC</strong> (<code>delv</code>), qué <strong>NS</strong> usa y si el registrador ofrece <em>Registry Lock</em>.</li>
+<li>Revisa sus certificados en <strong>crt.sh</strong> y busca subdominios con CNAME a servicios cloud: ¿alguno apunta a un recurso inexistente (<em>takeover</em>)?</li>
+</ol>
+</blockquote>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 16.2 — VoIP en el laboratorio.</strong> Instala <strong>Asterisk</strong> (o FreePBX) en una VM, crea dos extensiones y llama entre dos <em>softphones</em>. Captura con Wireshark y reproduce el audio (<em>Telefonía → Llamadas VoIP</em>). Después activa <strong>TLS + SRTP</strong> y comprueba que ya no se puede reproducir. Configura <strong>fail2ban</strong> para Asterisk y simula intentos fallidos de registro.</p>
+</blockquote>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 16.3 — OT sin riesgos.</strong> Analiza los PCAP industriales públicos (por ejemplo, de los repositorios de <em>ICS-pcap</em> o del simulador <strong>GRFICSv2</strong>) con Wireshark y Zeek (con el plugin ICSNPP de CISA/INL): identifica lecturas y <strong>escrituras Modbus</strong>, sus direcciones y valores.</p>
+</blockquote>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>Los operadores son <strong>infraestructura crítica</strong>: su seguridad abarca acceso, transporte, núcleo, interconexión, OSS/BSS e interceptación legal.</li>
+<li>Redes móviles: 2G sin autenticación de la red (IMSI catchers); <strong>SS7/Diameter/GTP</strong> permiten localizar e interceptar SMS → firewalls de señalización; <strong>5G</strong> mejora (SUCI, SBA, SEPP) pero añade superficie.</li>
+<li><strong>El SMS no es un buen segundo factor</strong> (SIM swapping, SS7).</li>
+<li>VoIP: <strong>fraude de llamadas</strong>, escuchas, spoofing → SBC, TLS/SRTP, límites, STIR/SHAKEN.</li>
+<li><strong>BGP</strong> se basa en la confianza: secuestros y fugas → <strong>RPKI/ROV</strong>, filtrado, <strong>MANRS</strong>, monitorización.</li>
+<li><strong>DNS</strong>: secuestro de dominios y envenenamiento → <strong>Registry Lock, MFA en el registrador, DNSSEC</strong>; DoH con criterio.</li>
+<li><strong>OT/ICS</strong>: prioridad a la seguridad física y la disponibilidad; <strong>Purdue/IEC 62443</strong>, inventario pasivo, DMZ industrial, nada expuesto.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Por qué los IMSI catchers funcionan especialmente bien contra 2G?</li>
+<li>¿Qué es el SUCI en 5G y qué problema resuelve?</li>
+<li>¿Qué técnica permite a un atacante recibir tus SMS sin tocar tu teléfono?</li>
+<li>¿Qué hace un ROA y qué hace ROV?</li>
+<li>¿Por qué un anuncio BGP más específico (/24) gana a uno menos específico (/22)?</li>
+<li>¿Qué medida protege mejor un dominio frente al secuestro en el registrador?</li>
+<li>¿Por qué no se debe escanear activamente una red OT sin planificación?</li>
+</ol>
+<details>
+<summary><strong>Soluciones</strong></summary><ol>
+<li>Porque en 2G solo la red autentica al móvil; el móvil no verifica que la antena sea legítima.</li>
+<li>Es el identificador permanente del abonado (SUPI) cifrado con la clave pública del operador; evita que se capture el identificador en claro por radio (rastreo e IMSI catchers).</li>
+<li><strong>SIM swapping</strong> (duplicado fraudulento de la SIM) o abuso de la señalización <strong>SS7</strong>.</li>
+<li>Un ROA es una autorización firmada que indica qué AS puede originar un prefijo y con qué longitud máxima; ROV es la validación en los routers que descarta los anuncios inválidos según esos ROA.</li>
+<li>Porque los routers eligen la ruta con el <strong>prefijo más largo</strong> (<em>longest prefix match</em>), independientemente de otros atributos.</li>
+<li><strong>MFA</strong> en la cuenta del registrador + <strong>Registry Lock</strong> (bloqueo a nivel del registro que exige verificación manual para cambios).</li>
+<li>Porque muchos dispositivos industriales antiguos pueden bloquearse o comportarse de forma impredecible ante tráfico inesperado, afectando a procesos físicos y a la seguridad de las personas.</li>
+</ol>
+</details><h2 id="referencias">Referencias</h2>
+<ul>
+<li>GSMA, <em>FS.11 SS7 Interconnect Security Monitoring</em>, <em>FS.19</em>, <em>FS.20</em>, <em>FS.31</em>.</li>
+<li>3GPP TS 33.501, <em>Security architecture and procedures for 5G System</em>.</li>
+<li>ENISA, <em>5G Threat Landscape</em> y <em>EU Toolbox for 5G Security</em>.</li>
+<li>CISA/NSA/FBI, <em>Enhanced Visibility and Hardening Guidance for Communications Infrastructure</em> (2024).</li>
+<li>MANRS: <a href="https://www.manrs.org">https://www.manrs.org</a> · RIPE NCC, documentación RPKI.</li>
+<li>NIST SP 800-82r3 (<em>Guide to OT Security</em>); ISA/IEC 62443; MITRE ATT&amp;CK for ICS.</li>
+<li>Robert M. Lee (Dragos), <em>The ICS Cyber Kill Chain</em>; SANS ICS (GICSP, GRID).</li>
+</ul>
+
+    <nav class="anterior-siguiente" aria-label="Capítulos">
+      <a href="15-wifi-vpn-acceso-remoto.html"><small>← Anterior</small>Capítulo 15. Wi-Fi, VPN y acceso remoto</a>
+      <a class="sig" href="17-web-correo-phishing.html"><small>Siguiente →</small>Capítulo 17. Seguridad web, correo electrónico y phishing</a>
+    </nav>
+  </main>
+  <aside class="en-pagina" aria-label="En esta página"><h4>En esta página</h4><a href="#lo-que-aprenderas">Lo que aprenderás</a><a href="#161-la-red-de-un-operador">16.1 La red de un operador</a><a href="#162-redes-moviles-de-2g-a-5g">16.2 Redes móviles: de 2G a 5G</a><a href="#163-voip-y-telefonia-empresarial">16.3 VoIP y telefonía empresarial</a><a href="#164-bgp-el-sistema-de-rutas-de-internet">16.4 BGP: el sistema de rutas de Internet</a><a href="#165-dns-a-escala-de-internet">16.5 DNS a escala de Internet</a><a href="#166-ddos-a-escala-de-operador">16.6 DDoS a escala de operador</a><a href="#167-tecnologia-operacional-ot-y-sistemas-industriales-ics">16.7 Tecnología operacional (OT) y sistemas industriales (ICS)</a><a href="#168-normativa-y-marcos-del-sector">16.8 Normativa y marcos del sector</a><a href="#169-practica-integrada">16.9 Práctica integrada</a><a href="#resumen">Resumen</a><a href="#autoevaluacion">Autoevaluación</a><a href="#referencias">Referencias</a></aside>
+</div>
+
+<div class="visor" onclick="this.classList.remove('abierto')"><img alt=""></div>
+<script src="../assets/vendor/mermaid.min.js"></script>
+<script src="../assets/js/libro.js"></script>
+</body></html>

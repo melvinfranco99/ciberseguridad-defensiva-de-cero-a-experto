@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 330" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Regla 3-2-1-1-0">
+<rect width="980" height="330" rx="16" fill="#f8fafc"/>
+<text x="490" y="38" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">La regla 3-2-1-1-0 de las copias de seguridad</text>
+<g text-anchor="middle">
+<g><rect x="20" y="64" width="176" height="236" rx="16" fill="#1d4ed8"/><text x="108" y="140" font-size="64" font-weight="800" fill="#fff">3</text><text x="108" y="182" font-size="15" font-weight="700" fill="#fff">copias</text><text x="108" y="212" font-size="12.5" fill="#dbeafe">original + 2 copias</text><text x="108" y="262" font-size="26">📄📄📄</text></g>
+<g><rect x="210" y="64" width="176" height="236" rx="16" fill="#0f766e"/><text x="298" y="140" font-size="64" font-weight="800" fill="#fff">2</text><text x="298" y="182" font-size="15" font-weight="700" fill="#fff">soportes distintos</text><text x="298" y="212" font-size="12.5" fill="#ccfbf1">disco + objeto / cinta</text><text x="298" y="262" font-size="26">💽📼</text></g>
+<g><rect x="400" y="64" width="176" height="236" rx="16" fill="#7c3aed"/><text x="488" y="140" font-size="64" font-weight="800" fill="#fff">1</text><text x="488" y="182" font-size="15" font-weight="700" fill="#fff">fuera de la sede</text><text x="488" y="212" font-size="12.5" fill="#ede9fe">otra ubicación / nube</text><text x="488" y="262" font-size="26">🏢➜☁️</text></g>
+<g><rect x="590" y="64" width="176" height="236" rx="16" fill="#b91c1c"/><text x="678" y="140" font-size="64" font-weight="800" fill="#fff">1</text><text x="678" y="182" font-size="15" font-weight="700" fill="#fff">inmutable / offline</text><text x="678" y="212" font-size="12.5" fill="#fee2e2">el ransomware no llega</text><text x="678" y="262" font-size="26">🔒</text></g>
+<g><rect x="780" y="64" width="176" height="236" rx="16" fill="#15803d"/><text x="868" y="140" font-size="64" font-weight="800" fill="#fff">0</text><text x="868" y="182" font-size="15" font-weight="700" fill="#fff">errores</text><text x="868" y="212" font-size="12.5" fill="#dcfce7">restauraciones probadas</text><text x="868" y="262" font-size="26">✅</text></g>
+</g>
+</svg>

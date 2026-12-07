@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 6. Tu laboratorio de prácticas · Ciberseguridad defensiva: de cero a experto</title>
+<meta name="description" content="Ciberseguridad defensiva: de cero a experto: libro profesional y gratuito de ciberseguridad defensiva (Blue Team).">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+<script src="../assets/js/tema.js"></script>
+<link rel="stylesheet" href="../assets/estilo.css">
+
+</head>
+<body>
+<div class="progreso"></div>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="btn-menu" aria-label="Abrir índice" onclick="document.querySelector('.indice')?.classList.toggle('abierto')">☰</button>
+  <a class="marca" href="../index.html"><span class="escudo">🛡️</span><span class="nombre-largo">Ciberseguridad defensiva</span></a>
+  <nav aria-label="Principal">
+    <a href="../index.html">Inicio</a>
+    <a href="../libro/index.html" class="activo">Libro</a>
+    <a href="../videos.html">Vídeos</a>
+    <a href="../interactivos.html">Interactivos</a>
+    <a href="../practica.html">Ponte a prueba</a>
+  </nav>
+  <button class="btn-tema" type="button">🌙 Oscuro</button>
+</header>
+<div class="libro">
+  <aside class="indice" aria-label="Índice del libro"><h4>Introducción</h4><a href="00-prologo.html">Prólogo: cómo usar este libro</a><h4>Parte I — Fundamentos</h4><a href="01-ciberseguridad-defensiva.html">1. Qué es la ciberseguridad defensiva</a><a href="02-como-funciona-un-ordenador.html">2. Cómo funciona un ordenador (visto por un defensor)</a><a href="03-redes-desde-cero.html">3. Redes desde cero</a><a href="04-criptografia.html">4. Criptografía práctica</a><a href="05-amenazas-y-marcos.html">5. Amenazas, atacantes y marcos de referencia</a><a href="06-laboratorio.html" class="activo" aria-current="page">6. Tu laboratorio de prácticas</a><h4>Parte II — Sistemas</h4><a href="07-linux-para-defensores.html">7. Linux para defensores</a><a href="08-bastionado-linux.html">8. Bastionado y monitorización de Linux</a><a href="09-windows-para-defensores.html">9. Windows para defensores</a><a href="10-bastionado-windows.html">10. Bastionado de Windows</a><a href="11-active-directory-fundamentos.html">11. Active Directory: fundamentos</a><a href="12-active-directory-ataques-defensa.html">12. Active Directory: ataques y defensa</a><h4>Parte III — Redes y telecomunicaciones</h4><a href="13-arquitectura-red-segura.html">13. Arquitectura de red segura</a><a href="14-monitorizacion-red.html">14. Monitorización de red: tcpdump, Wireshark, Zeek y Suricata</a><a href="15-wifi-vpn-acceso-remoto.html">15. Wi-Fi, VPN y acceso remoto</a><a href="16-telecomunicaciones.html">16. Telecomunicaciones: operadores, VoIP, móvil, BGP, DNS y OT</a><a href="17-web-correo-phishing.html">17. Seguridad web, correo electrónico y phishing</a><h4>Parte IV — Cloud</h4><a href="18-fundamentos-cloud.html">18. Fundamentos de seguridad en la nube</a><a href="19-aws.html">19. Seguridad en AWS</a><a href="20-azure-entra-id.html">20. Azure y Microsoft Entra ID</a><a href="21-microsoft-365.html">21. Microsoft 365: Exchange Online, SharePoint, OneDrive y Teams</a><a href="22-gcp-kubernetes-devsecops.html">22. Google Cloud, contenedores, Kubernetes y DevSecOps</a><h4>Parte V — Inteligencia artificial</h4><a href="23-seguridad-ia-llm.html">23. Seguridad de la inteligencia artificial y los LLM</a><a href="24-ia-para-defensores.html">24. La IA al servicio del defensor: Claude, GPT y compañía</a><h4>Parte VI — Operaciones de seguridad</h4><a href="25-logs-siem.html">25. Logs y SIEM: recoger, normalizar, consultar</a><a href="26-ingenieria-deteccion.html">26. Ingeniería de detección: Sigma, detection-as-code y cobertura ATT&amp;CK</a><a href="27-edr-xdr.html">27. EDR, XDR y protección del endpoint</a><a href="28-respuesta-incidentes.html">28. Respuesta a incidentes y operación del SOC</a><a href="29-forense-digital.html">29. Análisis forense digital</a><a href="30-threat-hunting-cti.html">30. Threat hunting e inteligencia de amenazas (CTI)</a><a href="31-analisis-malware.html">31. Análisis de malware para defensores</a><a href="32-gestion-vulnerabilidades.html">32. Gestión de vulnerabilidades y exposición</a><h4>Parte VII — Gobierno y resiliencia</h4><a href="33-identidad-zero-trust-pam.html">33. Identidad, Zero Trust y gestión de accesos privilegiados (PAM)</a><a href="34-backup-ransomware-continuidad.html">34. Copias de seguridad, ransomware y continuidad de negocio</a><a href="35-grc-cumplimiento.html">35. Gobierno, riesgo y cumplimiento (GRC)</a><h4>Parte VIII — Carrera</h4><a href="36-carrera-certificaciones.html">36. Carrera profesional y certificaciones</a><a href="37-proyectos-integradores.html">37. Proyectos integradores: del laboratorio al mundo real</a><h4>Apéndices</h4><a href="A-chuleta-comandos.html">A. Chuleta de comandos del defensor</a><a href="B-event-ids.html">B. Event IDs y fuentes de registro clave</a><a href="C-puertos-protocolos.html">C. Puertos y protocolos</a><a href="D-glosario.html">D. Glosario</a><a href="E-recursos.html">E. Recursos y bibliografía</a></aside>
+  <main class="contenido" id="contenido">
+    <div class="chip">Parte I — Fundamentos</div>
+    <h1 id="capitulo-6-tu-laboratorio-de-practicas">Capítulo 6. Tu laboratorio de prácticas</h1>
+<p class="meta"><strong>Nivel:</strong> 🟢 Principiante · <strong>Tiempo estimado:</strong> 6–10 horas (montaje) · <strong>Certificaciones relacionadas:</strong> todas (la práctica es imprescindible para BTL1, CySA+, CCD, GIAC…)</p>
+<h2 id="lo-que-aprenderas">Lo que aprenderás</h2>
+<ul>
+<li>Por qué necesitas un laboratorio y cómo diseñarlo de forma <strong>segura y aislada</strong>.</li>
+<li>Qué <strong>hardware</strong> necesitas (y alternativas si tienes poco).</li>
+<li>Cómo montar paso a paso: hipervisor, red aislada, <strong>firewall OPNsense/pfSense</strong>, <strong>controlador de dominio Windows Server</strong>, <strong>cliente Windows 11</strong>, <strong>servidores Linux</strong>, <strong>SIEM (Wazuh)</strong>, <strong>Security Onion</strong> y una máquina para <strong>simular ataques</strong>.</li>
+<li>Cómo instalar <strong>Sysmon</strong> y generar telemetría de calidad.</li>
+<li>Cómo <strong>simular ataques</strong> controlados con <strong>Atomic Red Team</strong> para probar tus detecciones.</li>
+<li>Laboratorios en la <strong>nube</strong> sin arruinarte, y plataformas online de entrenamiento defensivo.</li>
+</ul>
+<blockquote class="clave">
+<p>📌 <strong>Clave.</strong> Un defensor que no ha visto un ataque en sus propios logs no sabe cómo se ve. El laboratorio es donde <strong>rompes cosas sin consecuencias</strong>, generas ataques controlados y aprendes a detectarlos. Es, además, tu mejor material para entrevistas: «lo monté yo y detecté esto así».</p>
+</blockquote>
+<hr>
+<h2 id="61-diseno-del-laboratorio">6.1 Diseño del laboratorio</h2>
+<p>Vamos a construir una <strong>mini-empresa</strong> ficticia llamada <strong>Empresa Lab</strong> con dominio <code>empresa.local</code>:</p>
+<figure><img src="img/laboratorio-topologia.svg" alt="Topología del laboratorio" loading="lazy"><figcaption class="pie">Topología del laboratorio</figcaption></figure>
+<pre class="mermaid">flowchart TB
+    INET((Internet)) --- FW
+    subgraph HOST["Tu PC (hipervisor)"]
+    FW["🧱 OPNsense&lt;br/&gt;WAN: NAT del hipervisor&lt;br/&gt;LAN: 10.10.0.1"]
+    subgraph LAN["Red interna aislada 10.10.0.0/24"]
+        DC["🗄️ DC01 · Windows Server 2022/2025&lt;br/&gt;AD DS + DNS · 10.10.0.10"]
+        WS["💻 WS01 · Windows 11 Enterprise&lt;br/&gt;unido al dominio · 10.10.0.21"]
+        LNX["🐧 SRV-LNX01 · Ubuntu Server 24.04&lt;br/&gt;web + SSH · 10.10.0.30"]
+        SIEM["📊 SIEM01 · Ubuntu + Wazuh&lt;br/&gt;10.10.0.50"]
+        ATK["🧪 Atacante · Kali Linux&lt;br/&gt;10.10.0.66"]
+    end
+    SO["🔭 Security Onion&lt;br/&gt;(interfaz de monitorización&lt;br/&gt;en modo promiscuo)"]
+    end
+    FW --- LAN
+    LAN -. copia del tráfico .-&gt; SO</pre>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Máquina</th>
+<th>Sistema</th>
+<th>vCPU</th>
+<th>RAM</th>
+<th>Disco</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>FW01</td>
+<td>OPNsense (o pfSense CE)</td>
+<td>1</td>
+<td>1–2 GB</td>
+<td>20 GB</td>
+<td>Firewall, DHCP, salida a Internet controlada</td>
+</tr>
+<tr>
+<td>DC01</td>
+<td>Windows Server 2022/2025 (evaluación 180 días)</td>
+<td>2</td>
+<td>4 GB</td>
+<td>60 GB</td>
+<td>Controlador de dominio, DNS, GPO, AD CS</td>
+</tr>
+<tr>
+<td>WS01</td>
+<td>Windows 11 Enterprise (evaluación 90 días)</td>
+<td>2</td>
+<td>4 GB</td>
+<td>64 GB</td>
+<td>Puesto de usuario</td>
+</tr>
+<tr>
+<td>SRV-LNX01</td>
+<td>Ubuntu Server 24.04 LTS</td>
+<td>1</td>
+<td>2 GB</td>
+<td>25 GB</td>
+<td>Servidor web/SSH a bastionar</td>
+</tr>
+<tr>
+<td>SIEM01</td>
+<td>Ubuntu Server 24.04 + Wazuh</td>
+<td>4</td>
+<td>8 GB</td>
+<td>80 GB</td>
+<td>SIEM/XDR, recepción de logs</td>
+</tr>
+<tr>
+<td>SO01 (opcional)</td>
+<td>Security Onion 2.4</td>
+<td>4</td>
+<td>16 GB</td>
+<td>200 GB</td>
+<td>NSM: Zeek, Suricata, capturas</td>
+</tr>
+<tr>
+<td>ATK01</td>
+<td>Kali Linux</td>
+<td>2</td>
+<td>4 GB</td>
+<td>40 GB</td>
+<td>Simulación de ataques <strong>solo en el laboratorio</strong></td>
+</tr>
+</tbody></table></div>
+<h3 id="hardware-recomendado">Hardware recomendado</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Requisitos del PC anfitrión</th>
+<th>Qué puedes ejecutar a la vez</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mínimo</td>
+<td>16 GB RAM, CPU 4 núcleos con virtualización (VT-x/AMD-V), SSD 256 GB libres</td>
+<td>FW + DC + WS + Linux (sin Security Onion)</td>
+</tr>
+<tr>
+<td>Recomendado</td>
+<td>32 GB RAM, 6–8 núcleos, SSD NVMe 500 GB</td>
+<td>Todo excepto Security Onion «completo»</td>
+</tr>
+<tr>
+<td>Ideal</td>
+<td>64 GB RAM, 8+ núcleos, 1 TB NVMe, o un mini-PC/servidor dedicado con <strong>Proxmox</strong></td>
+<td>Todo, incluido Security Onion y varios laboratorios</td>
+</tr>
+</tbody></table></div>
+<blockquote class="analogia">
+<p>💡 <strong>Si tienes poco hardware:</strong> enciende solo las máquinas que necesites para cada práctica; usa las plataformas online (sección 6.9); o monta parte en la nube con créditos gratuitos y <strong>alertas de presupuesto</strong>.</p>
+</blockquote>
+<h3 id="reglas-de-oro-de-seguridad-del-laboratorio">Reglas de oro de seguridad del laboratorio</h3>
+<ol>
+<li><strong>Aislamiento:</strong> la red del laboratorio debe estar <strong>separada</strong> de tu red doméstica. Usa una <strong>red interna</strong> del hipervisor; la única salida a Internet es a través del firewall del laboratorio, y puedes cortarla cuando trabajes con malware.</li>
+<li><strong>Nunca</strong> analices malware real en una VM con carpetas compartidas, portapapeles compartido o conectada a tu red.</li>
+<li><strong>Instantáneas</strong> (<em>snapshots</em>): haz una instantánea «limpia» de cada VM tras instalarla. Así vuelves atrás en segundos.</li>
+<li><strong>Contraseñas</strong> del laboratorio distintas de las tuyas reales.</li>
+<li>Todo lo que ataques debe ser <strong>tuyo</strong>.</li>
+</ol>
+<hr>
+<h2 id="62-elegir-el-hipervisor">6.2 Elegir el hipervisor</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Hipervisor</th>
+<th>Tipo</th>
+<th>Coste</th>
+<th>Plataforma</th>
+<th>Comentario</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>VirtualBox</strong></td>
+<td>2</td>
+<td>Gratis (open source)</td>
+<td>Windows, Linux, macOS (Intel; soporte ARM en desarrollo)</td>
+<td>El más sencillo para empezar</td>
+</tr>
+<tr>
+<td><strong>VMware Workstation Pro / Fusion Pro</strong></td>
+<td>2</td>
+<td><strong>Gratis</strong> para uso personal y comercial desde 2024</td>
+<td>Windows, Linux / macOS</td>
+<td>Rendimiento y funciones de red avanzadas</td>
+</tr>
+<tr>
+<td><strong>Hyper-V</strong></td>
+<td>1</td>
+<td>Incluido en Windows Pro/Enterprise</td>
+<td>Windows</td>
+<td>Bueno si ya usas Windows Pro</td>
+</tr>
+<tr>
+<td><strong>Proxmox VE</strong></td>
+<td>1</td>
+<td>Gratis (open source)</td>
+<td>Servidor dedicado</td>
+<td>Lo mejor para un laboratorio permanente («homelab»)</td>
+</tr>
+<tr>
+<td><strong>KVM/QEMU + virt-manager</strong></td>
+<td>1</td>
+<td>Gratis</td>
+<td>Linux</td>
+<td>Excelente en Linux</td>
+</tr>
+<tr>
+<td><strong>UTM</strong></td>
+<td>2</td>
+<td>Gratis</td>
+<td>macOS Apple Silicon</td>
+<td>Para Mac con chip M; las VM deben ser ARM (Windows 11 ARM, Ubuntu ARM)</td>
+</tr>
+</tbody></table></div>
+<blockquote class="aviso">
+<p>⚠️ <strong>Mac con Apple Silicon (M1–M4):</strong> no ejecutan imágenes x86 de forma eficiente. Usa versiones <strong>ARM64</strong> (Ubuntu, Kali y Windows 11 ARM existen); Windows Server no tiene ISO ARM oficial, así que para Active Directory considera Proxmox en otro equipo o la nube.</p>
+</blockquote>
+<p>En este capítulo usaremos <strong>VirtualBox</strong> en los ejemplos de comandos, pero los pasos son equivalentes en cualquier hipervisor.</p>
+<hr>
+<h2 id="63-paso-1-red-interna-y-firewall-opnsense">6.3 Paso 1: red interna y firewall OPNsense</h2>
+<h3 id="crear-la-red-interna">Crear la red interna</h3>
+<p>En VirtualBox, una «red interna» (<em>Internal Network</em>) es un switch virtual sin conexión con el exterior. Solo hay que poner el <strong>mismo nombre</strong> en todas las VMs (<code>labnet</code>).</p>
+<pre><code class="hljs lang-bash"><span class="hljs-comment"># Crear la VM del firewall con dos tarjetas: NAT (WAN) e interna (LAN)</span>
+$ VBoxManage createvm --name FW01 --ostype FreeBSD_64 --register
+$ VBoxManage modifyvm FW01 --memory 2048 --cpus 1 \
+    --nic1 nat --nic2 intnet --intnet2 labnet
+$ VBoxManage createmedium disk --filename ~/VMs/FW01.vdi --size 20480
+$ VBoxManage storagectl FW01 --name SATA --add sata
+$ VBoxManage storageattach FW01 --storagectl SATA --port 0 --<span class="hljs-built_in">type</span> hdd --medium ~/VMs/FW01.vdi
+$ VBoxManage storageattach FW01 --storagectl SATA --port 1 --<span class="hljs-built_in">type</span> dvddrive --medium ~/ISOs/OPNsense-amd64.iso</code></pre>
+<h3 id="instalar-opnsense">Instalar OPNsense</h3>
+<ol>
+<li>Descarga la ISO de <a href="https://opnsense.org/download/">https://opnsense.org/download/</a> (imagen <em>dvd</em>, amd64) y <strong>verifica el hash</strong> SHA-256 (cap. 4).</li>
+<li>Arranca la VM, inicia sesión como <code>installer</code> / <code>opnsense</code> y sigue el asistente (ZFS o UFS, disco de 20 GB).</li>
+<li>Asigna interfaces: <strong>WAN</strong> = <code>em0</code> (NAT, DHCP), <strong>LAN</strong> = <code>em1</code> (interna).</li>
+<li>Configura la IP de LAN: <code>10.10.0.1/24</code>, activa <strong>DHCP</strong> en LAN con rango <code>10.10.0.100–10.10.0.200</code> (los servidores usarán IP fija).</li>
+<li>Desde una VM de la LAN, entra en <code>https://10.10.0.1</code> y completa el asistente: cambia la contraseña de <code>root</code>, zona horaria, servidores NTP.</li>
+</ol>
+<blockquote class="analogia">
+<p>💡 Usar un firewall real en el laboratorio te permite practicar <strong>reglas, NAT, logs de firewall, IDS (Suricata integrado en OPNsense)</strong> y cortar Internet al laboratorio con un clic.</p>
+</blockquote>
+<hr>
+<h2 id="64-paso-2-controlador-de-dominio-windows-server">6.4 Paso 2: controlador de dominio (Windows Server)</h2>
+<p>Descarga <strong>Windows Server 2022 o 2025</strong> en versión de evaluación (180 días) desde el <em>Microsoft Evaluation Center</em>. Crea la VM (2 vCPU, 4 GB, 60 GB) en la red <code>labnet</code> e instala la edición <strong>Standard (Desktop Experience)</strong>.</p>
+<h3 id="configuracion-inicial-con-powershell">Configuración inicial con PowerShell</h3>
+<pre><code class="hljs lang-powershell"><span class="hljs-comment"># 1. Nombre e IP fija</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Rename-Computer</span> <span class="hljs-literal">-NewName</span> DC01 <span class="hljs-literal">-Restart</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">New-NetIPAddress</span> <span class="hljs-literal">-InterfaceAlias</span> <span class="hljs-string">&quot;Ethernet&quot;</span> <span class="hljs-literal">-IPAddress</span> <span class="hljs-number">10.10</span>.<span class="hljs-number">0.10</span> <span class="hljs-literal">-PrefixLength</span> <span class="hljs-number">24</span> <span class="hljs-literal">-DefaultGateway</span> <span class="hljs-number">10.10</span>.<span class="hljs-number">0.1</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Set-DnsClientServerAddress</span> <span class="hljs-literal">-InterfaceAlias</span> <span class="hljs-string">&quot;Ethernet&quot;</span> <span class="hljs-literal">-ServerAddresses</span> <span class="hljs-number">127.0</span>.<span class="hljs-number">0.1</span>
+
+<span class="hljs-comment"># 2. Instalar el rol de Active Directory y crear el bosque empresa.local</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Install-WindowsFeature</span> AD<span class="hljs-literal">-Domain-Services</span> <span class="hljs-literal">-IncludeManagementTools</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Install-ADDSForest</span> <span class="hljs-literal">-DomainName</span> <span class="hljs-string">&quot;empresa.local&quot;</span> <span class="hljs-literal">-DomainNetbiosName</span> <span class="hljs-string">&quot;EMPRESA&quot;</span> `
+          <span class="hljs-literal">-InstallDns</span> <span class="hljs-literal">-SafeModeAdministratorPassword</span> (<span class="hljs-built_in">Read-Host</span> <span class="hljs-literal">-AsSecureString</span> <span class="hljs-string">&quot;Contraseña DSRM&quot;</span>)</code></pre>
+<p>El servidor se reiniciará como <strong>controlador de dominio</strong>. Configura un <strong>reenviador DNS</strong> hacia el firewall (<code>10.10.0.1</code>) para que el dominio resuelva nombres de Internet:</p>
+<pre><code class="hljs lang-powershell"><span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Add-DnsServerForwarder</span> <span class="hljs-literal">-IPAddress</span> <span class="hljs-number">10.10</span>.<span class="hljs-number">0.1</span></code></pre>
+<h3 id="poblar-el-dominio-con-usuarios-y-estructura">Poblar el dominio con usuarios y estructura</h3>
+<p>Una empresa realista tiene unidades organizativas (OU), grupos y usuarios. Este script crea una estructura básica:</p>
+<pre><code class="hljs lang-powershell"><span class="hljs-variable">$base</span> = <span class="hljs-string">&quot;DC=empresa,DC=local&quot;</span>
+<span class="hljs-string">&quot;Usuarios&quot;</span>,<span class="hljs-string">&quot;Equipos&quot;</span>,<span class="hljs-string">&quot;Servidores&quot;</span>,<span class="hljs-string">&quot;Grupos&quot;</span>,<span class="hljs-string">&quot;Admins&quot;</span>,<span class="hljs-string">&quot;Servicios&quot;</span> | <span class="hljs-built_in">ForEach-Object</span> {
+    <span class="hljs-built_in">New-ADOrganizationalUnit</span> <span class="hljs-literal">-Name</span> <span class="hljs-variable">$_</span> <span class="hljs-literal">-Path</span> <span class="hljs-variable">$base</span> <span class="hljs-literal">-ProtectedFromAccidentalDeletion</span> <span class="hljs-variable">$true</span>
+}
+<span class="hljs-variable">$deptos</span> = <span class="hljs-string">&quot;Contabilidad&quot;</span>,<span class="hljs-string">&quot;RRHH&quot;</span>,<span class="hljs-string">&quot;IT&quot;</span>,<span class="hljs-string">&quot;Ventas&quot;</span>,<span class="hljs-string">&quot;Direccion&quot;</span>
+<span class="hljs-keyword">foreach</span> (<span class="hljs-variable">$d</span> <span class="hljs-keyword">in</span> <span class="hljs-variable">$deptos</span>) {
+    <span class="hljs-built_in">New-ADGroup</span> <span class="hljs-literal">-Name</span> <span class="hljs-string">&quot;GRP_<span class="hljs-variable">$d</span>&quot;</span> <span class="hljs-literal">-GroupScope</span> Global <span class="hljs-literal">-Path</span> <span class="hljs-string">&quot;OU=Grupos,<span class="hljs-variable">$base</span>&quot;</span>
+}
+<span class="hljs-variable">$pass</span> = <span class="hljs-built_in">ConvertTo-SecureString</span> <span class="hljs-string">&quot;Lab-Cambiame-2026!&quot;</span> <span class="hljs-literal">-AsPlainText</span> <span class="hljs-literal">-Force</span>
+<span class="hljs-variable">$usuarios</span> = <span class="hljs-selector-tag">@</span>(
+  <span class="hljs-selector-tag">@</span>{N=<span class="hljs-string">&quot;Ana&quot;</span>;A=<span class="hljs-string">&quot;Garcia&quot;</span>;D=<span class="hljs-string">&quot;Contabilidad&quot;</span>}, <span class="hljs-selector-tag">@</span>{N=<span class="hljs-string">&quot;Bruno&quot;</span>;A=<span class="hljs-string">&quot;Lopez&quot;</span>;D=<span class="hljs-string">&quot;IT&quot;</span>},
+  <span class="hljs-selector-tag">@</span>{N=<span class="hljs-string">&quot;Carla&quot;</span>;A=<span class="hljs-string">&quot;Martin&quot;</span>;D=<span class="hljs-string">&quot;RRHH&quot;</span>},       <span class="hljs-selector-tag">@</span>{N=<span class="hljs-string">&quot;David&quot;</span>;A=<span class="hljs-string">&quot;Ruiz&quot;</span>;D=<span class="hljs-string">&quot;Ventas&quot;</span>},
+  <span class="hljs-selector-tag">@</span>{N=<span class="hljs-string">&quot;Elena&quot;</span>;A=<span class="hljs-string">&quot;Sanz&quot;</span>;D=<span class="hljs-string">&quot;Direccion&quot;</span>}
+)
+<span class="hljs-keyword">foreach</span> (<span class="hljs-variable">$u</span> <span class="hljs-keyword">in</span> <span class="hljs-variable">$usuarios</span>) {
+    <span class="hljs-variable">$sam</span> = (<span class="hljs-variable">$u</span>.N.Substring(<span class="hljs-number">0</span>,<span class="hljs-number">1</span>) + <span class="hljs-variable">$u</span>.A).ToLower()
+    <span class="hljs-built_in">New-ADUser</span> <span class="hljs-literal">-Name</span> <span class="hljs-string">&quot;<span class="hljs-variable">$</span>(<span class="hljs-variable">$u</span>.N) <span class="hljs-variable">$</span>(<span class="hljs-variable">$u</span>.A)&quot;</span> <span class="hljs-literal">-SamAccountName</span> <span class="hljs-variable">$sam</span> <span class="hljs-literal">-UserPrincipalName</span> <span class="hljs-string">&quot;<span class="hljs-variable">$sam</span>@empresa.local&quot;</span> `
+      <span class="hljs-literal">-Path</span> <span class="hljs-string">&quot;OU=Usuarios,<span class="hljs-variable">$base</span>&quot;</span> <span class="hljs-literal">-AccountPassword</span> <span class="hljs-variable">$pass</span> <span class="hljs-literal">-Enabled</span> <span class="hljs-variable">$true</span> <span class="hljs-literal">-Department</span> <span class="hljs-variable">$u</span>.D
+    <span class="hljs-built_in">Add-ADGroupMember</span> <span class="hljs-literal">-Identity</span> <span class="hljs-string">&quot;GRP_<span class="hljs-variable">$</span>(<span class="hljs-variable">$u</span>.D)&quot;</span> <span class="hljs-literal">-Members</span> <span class="hljs-variable">$sam</span>
+}
+<span class="hljs-comment"># Una cuenta de servicio con SPN (la usaremos para estudiar Kerberoasting en el cap. 12)</span>
+<span class="hljs-built_in">New-ADUser</span> <span class="hljs-literal">-Name</span> <span class="hljs-string">&quot;svc_sql&quot;</span> <span class="hljs-literal">-SamAccountName</span> svc_sql <span class="hljs-literal">-Path</span> <span class="hljs-string">&quot;OU=Servicios,<span class="hljs-variable">$base</span>&quot;</span> `
+  <span class="hljs-literal">-AccountPassword</span> (<span class="hljs-built_in">ConvertTo-SecureString</span> <span class="hljs-string">&quot;Verano2024!&quot;</span> <span class="hljs-literal">-AsPlainText</span> <span class="hljs-literal">-Force</span>) <span class="hljs-literal">-Enabled</span> <span class="hljs-variable">$true</span> `
+  <span class="hljs-literal">-ServicePrincipalNames</span> <span class="hljs-string">&quot;MSSQLSvc/srv-sql01.empresa.local:1433&quot;</span></code></pre>
+<blockquote class="aviso">
+<p>⚠️ <strong>Cuidado.</strong> La cuenta <code>svc_sql</code> tiene una contraseña débil <strong>a propósito</strong>, para practicar su detección. Es exactamente el tipo de error que encontrarás en empresas reales.</p>
+</blockquote>
+<blockquote class="practica">
+<p>🧪 <strong>Alternativa avanzada: GOAD.</strong> El proyecto <strong>GOAD</strong> (<em>Game of Active Directory</em>, de Orange Cyberdefense) despliega automáticamente con Vagrant/Ansible un bosque de AD completo con varios dominios y decenas de configuraciones vulnerables realistas. <strong>Ludus</strong> automatiza laboratorios similares en Proxmox. Son ideales cuando domines lo básico.</p>
+</blockquote>
+<hr>
+<h2 id="65-paso-3-cliente-windows-11-unido-al-dominio">6.5 Paso 3: cliente Windows 11 unido al dominio</h2>
+<p>Descarga <strong>Windows 11 Enterprise</strong> (evaluación de 90 días). Instálalo en <code>labnet</code>, y luego:</p>
+<pre><code class="hljs lang-powershell"><span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Set-DnsClientServerAddress</span> <span class="hljs-literal">-InterfaceAlias</span> <span class="hljs-string">&quot;Ethernet&quot;</span> <span class="hljs-literal">-ServerAddresses</span> <span class="hljs-number">10.10</span>.<span class="hljs-number">0.10</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Add-Computer</span> <span class="hljs-literal">-DomainName</span> empresa.local <span class="hljs-literal">-NewName</span> WS01 <span class="hljs-literal">-Credential</span> EMPRESA\Administrator <span class="hljs-literal">-Restart</span></code></pre>
+<p>Inicia sesión como <code>EMPRESA\agarcia</code>. Ya tienes una mini-empresa.</p>
+<h3 id="instalar-sysmon-telemetria-de-calidad">Instalar Sysmon: telemetría de calidad</h3>
+<p><strong>Sysmon</strong> (<em>System Monitor</em>, de Microsoft Sysinternals) es un servicio gratuito que registra con gran detalle la actividad del sistema: creación de procesos con línea de comandos y hashes, conexiones de red, creación de ficheros, cambios de registro, carga de drivers, consultas DNS… Es la fuente de datos favorita de los equipos azules en Windows (cap. 9).</p>
+<pre><code class="hljs lang-powershell"><span class="hljs-comment"># Descargar Sysmon y una configuración de calidad (p. ej., la de SwiftOnSecurity u Olaf Hartong &quot;sysmon-modular&quot;)</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Invoke-WebRequest</span> https://download.sysinternals.com/files/Sysmon.zip <span class="hljs-literal">-OutFile</span> Sysmon.zip
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Expand-Archive</span> Sysmon.zip <span class="hljs-literal">-DestinationPath</span> C:\Tools\Sysmon
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Invoke-WebRequest</span> https://raw.githubusercontent.com/SwiftOnSecurity/sysmon<span class="hljs-literal">-config</span>/master/sysmonconfig<span class="hljs-literal">-export</span>.xml <span class="hljs-literal">-OutFile</span> C:\Tools\Sysmon\sysmonconfig.xml
+<span class="hljs-built_in">PS</span> C:\&gt; C:\Tools\Sysmon\Sysmon64.exe <span class="hljs-literal">-accepteula</span> <span class="hljs-literal">-i</span> C:\Tools\Sysmon\sysmonconfig.xml</code></pre>
+<p>Comprueba en el <em>Visor de eventos</em> → <em>Registros de aplicaciones y servicios</em> → <em>Microsoft</em> → <em>Windows</em> → <em>Sysmon</em> → <em>Operational</em>. Ejecuta <code>notepad.exe</code> y busca el <strong>Event ID 1</strong> (creación de proceso).</p>
+<blockquote class="clave">
+<p>📌 <strong>Clave.</strong> Instala Sysmon también en <strong>DC01</strong>. Y en Windows 11 24H2 / Server 2025 en adelante, Microsoft está integrando Sysmon como característica opcional del sistema; comprueba si tu versión lo incluye.</p>
+</blockquote>
+<h3 id="activar-el-registro-de-powershell-y-la-auditoria-avanzada">Activar el registro de PowerShell y la auditoría avanzada</h3>
+<p>Desde <strong>DC01</strong>, crea una GPO vinculada al dominio (lo detallaremos en el cap. 10):</p>
+<ul>
+<li><em>Configuración del equipo → Directivas → Plantillas administrativas → Componentes de Windows → Windows PowerShell</em>: activar <strong>Registro de bloques de script</strong> (<em>Script Block Logging</em>, evento 4104) y <strong>Registro de módulos</strong>.</li>
+<li><em>Configuración del equipo → Directivas → Configuración de Windows → Configuración de seguridad → Configuración de directiva de auditoría avanzada</em>: activar auditoría de <strong>inicio de sesión</strong>, <strong>creación de procesos</strong> (evento 4688) con <strong>línea de comandos</strong> incluida, <strong>servicios de directorio</strong>, <strong>Kerberos</strong>, etc.</li>
+</ul>
+<hr>
+<h2 id="66-paso-4-servidor-linux">6.6 Paso 4: servidor Linux</h2>
+<p>Instala <strong>Ubuntu Server 24.04 LTS</strong> en <code>labnet</code> con IP fija <code>10.10.0.30</code>. Ubuntu usa <strong>netplan</strong>:</p>
+<pre><code class="hljs lang-yaml"><span class="hljs-comment"># /etc/netplan/50-lab.yaml</span>
+<span class="hljs-attr">network:</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">2</span>
+  <span class="hljs-attr">ethernets:</span>
+    <span class="hljs-attr">enp0s3:</span>
+      <span class="hljs-attr">addresses:</span> [<span class="hljs-number">10.10</span><span class="hljs-number">.0</span><span class="hljs-number">.30</span><span class="hljs-string">/24</span>]
+      <span class="hljs-attr">routes:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">to:</span> <span class="hljs-string">default</span>
+          <span class="hljs-attr">via:</span> <span class="hljs-number">10.10</span><span class="hljs-number">.0</span><span class="hljs-number">.1</span>
+      <span class="hljs-attr">nameservers:</span>
+        <span class="hljs-attr">addresses:</span> [<span class="hljs-number">10.10</span><span class="hljs-number">.0</span><span class="hljs-number">.10</span>]
+        <span class="hljs-attr">search:</span> [<span class="hljs-string">empresa.local</span>]</code></pre>
+<pre><code class="hljs lang-bash">$ <span class="hljs-built_in">sudo</span> netplan apply
+$ <span class="hljs-built_in">sudo</span> apt update &amp;&amp; <span class="hljs-built_in">sudo</span> apt -y upgrade
+$ <span class="hljs-built_in">sudo</span> apt -y install nginx openssh-server auditd
+$ <span class="hljs-built_in">sudo</span> hostnamectl set-hostname srv-lnx01</code></pre>
+<p>Este servidor lo bastionaremos en el capítulo 8.</p>
+<hr>
+<h2 id="67-paso-5-el-siem-con-wazuh">6.7 Paso 5: el SIEM con Wazuh</h2>
+<p><strong>Wazuh</strong> es una plataforma <strong>open source</strong> de SIEM/XDR: recibe logs, tiene reglas de detección, monitoriza integridad de ficheros, evalúa configuraciones (CIS), detecta vulnerabilidades e integra respuestas activas. Es perfecta para aprender (y la usan muchas empresas en producción).</p>
+<pre><code class="hljs lang-bash"><span class="hljs-comment"># En SIEM01 (Ubuntu 24.04, 4 vCPU, 8 GB RAM): instalación &quot;todo en uno&quot;</span>
+$ curl -sO https://packages.wazuh.com/4.x/wazuh-install.sh
+$ <span class="hljs-built_in">sudo</span> bash ./wazuh-install.sh -a
+<span class="hljs-comment"># Al terminar muestra la URL https://10.10.0.50 y la contraseña de &#x27;admin&#x27;</span></code></pre>
+<blockquote class="aviso">
+<p>⚠️ <strong>Cuidado con <code>curl | bash</code>.</strong> Descargar y ejecutar scripts directamente es cómodo pero arriesgado. En un entorno real, <strong>descarga, revisa y verifica</strong> el script antes de ejecutarlo. Comprueba siempre la versión vigente y el procedimiento en la documentación oficial de Wazuh.</p>
+</blockquote>
+<p>Instala el <strong>agente</strong> en cada máquina:</p>
+<pre><code class="hljs lang-bash"><span class="hljs-comment"># Linux (srv-lnx01): sigue el comando generado en el panel (Agents → Deploy new agent)</span>
+$ <span class="hljs-built_in">sudo</span> WAZUH_MANAGER=<span class="hljs-string">&#x27;10.10.0.50&#x27;</span> WAZUH_AGENT_NAME=<span class="hljs-string">&#x27;srv-lnx01&#x27;</span> apt-get install ./wazuh-agent_4.x_amd64.deb
+$ <span class="hljs-built_in">sudo</span> systemctl <span class="hljs-built_in">enable</span> --now wazuh-agent</code></pre>
+<pre><code class="hljs lang-powershell"><span class="hljs-comment"># Windows (WS01 y DC01)</span>
+<span class="hljs-built_in">PS</span> C:\&gt; msiexec.exe /i wazuh<span class="hljs-literal">-agent</span>.msi /q WAZUH_MANAGER=<span class="hljs-string">&quot;10.10.0.50&quot;</span> WAZUH_AGENT_NAME=<span class="hljs-string">&quot;WS01&quot;</span>
+<span class="hljs-built_in">PS</span> C:\&gt; NET <span class="hljs-built_in">START</span> WazuhSvc</code></pre>
+<p>Para que Wazuh recoja Sysmon, añade en <code>C:\Program Files (x86)\ossec-agent\ossec.conf</code>:</p>
+<pre><code class="hljs lang-xml"><span class="hljs-tag">&lt;<span class="hljs-name">localfile</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">location</span>&gt;</span>Microsoft-Windows-Sysmon/Operational<span class="hljs-tag">&lt;/<span class="hljs-name">location</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">log_format</span>&gt;</span>eventchannel<span class="hljs-tag">&lt;/<span class="hljs-name">log_format</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">localfile</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">localfile</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">location</span>&gt;</span>Microsoft-Windows-PowerShell/Operational<span class="hljs-tag">&lt;/<span class="hljs-name">location</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">log_format</span>&gt;</span>eventchannel<span class="hljs-tag">&lt;/<span class="hljs-name">log_format</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">localfile</span>&gt;</span></code></pre>
+<figure><img src="capturas/gui-wazuh-dashboard.png" alt="Panel de Wazuh con agentes conectados" loading="lazy"><figcaption class="pie">Panel de Wazuh con agentes conectados</figcaption></figure>
+<p><strong>Alternativas</strong> que también puedes probar: <strong>Elastic Stack</strong> (Elasticsearch + Kibana + Elastic Agent, con <em>Elastic Security</em> gratuito en su licencia básica), <strong>Splunk</strong> (versión de prueba / <em>Splunk Free</em> limitado a 500 MB/día), <strong>Microsoft Sentinel</strong> (en Azure, con coste por ingesta), <strong>Graylog</strong>.</p>
+<hr>
+<h2 id="68-paso-6-opcional-security-onion">6.8 Paso 6 (opcional): Security Onion</h2>
+<p><strong>Security Onion</strong> es una distribución Linux gratuita para <strong>monitorización de seguridad de red (NSM)</strong>, <em>threat hunting</em> y gestión de logs: integra <strong>Zeek</strong>, <strong>Suricata</strong>, <strong>Stenographer</strong> (captura completa de paquetes), <strong>Elasticsearch/Kibana</strong> propios, casos y <em>hunting</em>. Necesita dos interfaces: una de gestión y otra de <strong>monitorización</strong> que recibe una <strong>copia</strong> de todo el tráfico.</p>
+<p>En VirtualBox, pon la segunda tarjeta en la red <code>labnet</code> con <strong>modo promiscuo: Permitir todo</strong>, para que vea el tráfico de las demás VMs. Instala con el modo <strong>EVAL</strong> o <strong>STANDALONE</strong> siguiendo el asistente. Lo usaremos intensamente en los capítulos 14 y 30.</p>
+<hr>
+<h2 id="69-paso-7-simular-ataques-de-forma-controlada">6.9 Paso 7: simular ataques de forma controlada</h2>
+<p>Para comprobar que tus defensas detectan, necesitas <strong>generar actividad maliciosa controlada</strong>. Opciones de menor a mayor complejidad:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Qué hace</th>
+<th>Dónde</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Atomic Red Team</strong> (Red Canary)</td>
+<td>Cientos de pruebas pequeñas («atómicas»), cada una mapeada a una técnica ATT&amp;CK</td>
+<td>Windows, Linux, macOS</td>
+</tr>
+<tr>
+<td><strong>Invoke-AtomicRedTeam</strong></td>
+<td>Ejecutor PowerShell de las pruebas atómicas</td>
+<td>Windows / PowerShell Core</td>
+</tr>
+<tr>
+<td><strong>MITRE Caldera</strong></td>
+<td>Emulación automatizada de adversarios con agentes</td>
+<td>Plataforma propia</td>
+</tr>
+<tr>
+<td><strong>Kali Linux</strong></td>
+<td>Distribución con herramientas de pentesting (nmap, Impacket, Hydra…)</td>
+<td>VM atacante</td>
+</tr>
+<tr>
+<td><strong>Infection Monkey</strong>, <strong>APTSimulator</strong></td>
+<td>Simulación de comportamientos</td>
+<td>Varios</td>
+</tr>
+</tbody></table></div>
+<p>Ejemplo con Atomic Red Team en <strong>WS01</strong> (¡solo en el laboratorio!):</p>
+<pre><code class="hljs lang-powershell"><span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">IEX</span> (<span class="hljs-built_in">IWR</span> <span class="hljs-string">&#x27;https://raw.githubusercontent.com/redcanaryco/invoke-atomicredteam/master/install-atomicredteam.ps1&#x27;</span> <span class="hljs-literal">-UseBasicParsing</span>)
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Install-AtomicRedTeam</span> <span class="hljs-literal">-getAtomics</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Import-Module</span> <span class="hljs-string">&quot;C:\AtomicRedTeam\invoke-atomicredteam\Invoke-AtomicRedTeam.psd1&quot;</span>
+
+<span class="hljs-comment"># Ver qué hace una prueba antes de ejecutarla</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Invoke-AtomicTest</span> T1059.<span class="hljs-number">001</span> <span class="hljs-literal">-ShowDetailsBrief</span>
+<span class="hljs-comment"># Ejecutar la prueba nº 1 de &quot;Tareas programadas&quot; (persistencia)</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Invoke-AtomicTest</span> T1053.<span class="hljs-number">005</span> <span class="hljs-literal">-TestNumbers</span> <span class="hljs-number">1</span>
+<span class="hljs-comment"># Limpiar lo que creó</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Invoke-AtomicTest</span> T1053.<span class="hljs-number">005</span> <span class="hljs-literal">-TestNumbers</span> <span class="hljs-number">1</span> <span class="hljs-literal">-Cleanup</span></code></pre>
+<p>Después, ve al SIEM y busca: ¿se generó alerta? ¿Qué eventos aparecen (Sysmon 1, 4698 de tarea creada…)? Si no hay alerta, <strong>escribe la regla</strong> (cap. 26). Este ciclo —<strong>atacar, observar, detectar, mejorar</strong>— es el corazón del <em>Purple Teaming</em>.</p>
+<pre class="mermaid">flowchart LR
+    A[🧪 Ejecutar técnica&lt;br/&gt;Atomic Red Team] --&gt; B[📜 ¿Se generaron logs?]
+    B --&gt;|No| C[Mejorar telemetría&lt;br/&gt;Sysmon, auditoría]
+    B --&gt;|Sí| D[🚨 ¿Saltó alerta?]
+    D --&gt;|No| E[Escribir regla&lt;br/&gt;Sigma / Wazuh / KQL]
+    D --&gt;|Sí| F[✅ Documentar cobertura&lt;br/&gt;en ATT&amp;CK Navigator]
+    C --&gt; A
+    E --&gt; A</pre>
+<blockquote class="aviso">
+<p>⚠️ <strong>Cuidado.</strong> Desactiva temporalmente Defender <strong>solo</strong> si la práctica lo requiere y <strong>solo en el laboratorio</strong>. Mejor aún: deja Defender activo y observa <strong>qué bloquea</strong> — también es aprendizaje.</p>
+</blockquote>
+<hr>
+<h2 id="610-laboratorios-en-la-nube">6.10 Laboratorios en la nube</h2>
+<p>Para los capítulos 18–22 necesitarás cuentas en la nube:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Plataforma</th>
+<th>Opción gratuita</th>
+<th>Precauciones</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>AWS</strong></td>
+<td><em>Free Tier</em> (servicios limitados, 6 meses de créditos para cuentas nuevas desde 2025)</td>
+<td>Crea <strong>alertas de presupuesto</strong> (AWS Budgets) el primer día; activa MFA en la cuenta <em>root</em> y no la uses</td>
+</tr>
+<tr>
+<td><strong>Azure</strong></td>
+<td>Cuenta gratuita con crédito inicial (unos 200 USD, 30 días) + servicios gratuitos 12 meses</td>
+<td>Alertas de presupuesto en <em>Cost Management</em>; borra los <em>resource groups</em> al terminar</td>
+</tr>
+<tr>
+<td><strong>Microsoft 365</strong></td>
+<td><strong>Microsoft 365 Developer Program</strong> (inquilino E5 de pruebas, sujeto a requisitos de elegibilidad) o pruebas de 30 días de E5</td>
+<td>Ideal para SharePoint, Exchange Online, Purview, Defender</td>
+</tr>
+<tr>
+<td><strong>Google Cloud</strong></td>
+<td>Crédito inicial de 300 USD (90 días) + <em>Always Free</em></td>
+<td>Alertas de presupuesto</td>
+</tr>
+</tbody></table></div>
+<blockquote class="defensa">
+<p>🛡️ <strong>Defensa de tu propia cuenta de laboratorio.</strong> Las cuentas de laboratorio comprometidas acaban minando criptomonedas con tu tarjeta de crédito. <strong>MFA en root</strong>, <strong>no subas claves de acceso a GitHub</strong> (hay bots que las buscan en segundos), <strong>alertas de presupuesto</strong> y <strong>borra recursos</strong> al acabar.</p>
+</blockquote>
+<hr>
+<h2 id="611-plataformas-de-entrenamiento-online-defensivas">6.11 Plataformas de entrenamiento online (defensivas)</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Plataforma</th>
+<th>Enfoque</th>
+<th>Coste</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>TryHackMe</strong></td>
+<td>Rutas guiadas: <em>SOC Level 1</em>, <em>SOC Level 2</em>, <em>Cyber Defense</em>, <em>DFIR</em></td>
+<td>Gratis / suscripción</td>
+</tr>
+<tr>
+<td><strong>LetsDefend</strong></td>
+<td>Simulador de SOC con alertas reales, <em>playbooks</em>, casos</td>
+<td>Gratis / suscripción</td>
+</tr>
+<tr>
+<td><strong>Blue Team Labs Online (BTLO)</strong></td>
+<td>Retos de investigación (forense, logs, phishing)</td>
+<td>Gratis / suscripción</td>
+</tr>
+<tr>
+<td><strong>CyberDefenders</strong></td>
+<td>Laboratorios de DFIR, <em>threat hunting</em>, SIEM; preparan para <strong>CCD</strong></td>
+<td>Gratis / suscripción</td>
+</tr>
+<tr>
+<td><strong>Hack The Box – Sherlocks</strong> y <em>HTB Academy (SOC Analyst path)</em></td>
+<td>Investigaciones defensivas; prepara la certificación <strong>CDSA</strong></td>
+<td>Gratis / suscripción</td>
+</tr>
+<tr>
+<td><strong>Splunk Boss of the SOC (BOTS)</strong></td>
+<td>Conjuntos de datos y retos con Splunk</td>
+<td>Gratis</td>
+</tr>
+<tr>
+<td><strong>Microsoft Learn</strong></td>
+<td>Laboratorios para SC-200, AZ-500 con <em>sandbox</em></td>
+<td>Gratis</td>
+</tr>
+<tr>
+<td><strong>AWS Skill Builder / Workshops</strong></td>
+<td>Laboratorios de seguridad en AWS</td>
+<td>Gratis / suscripción</td>
+</tr>
+<tr>
+<td><strong>Detection Engineering / ATT&amp;CK Range</strong>, <strong>Malware Traffic Analysis</strong></td>
+<td>Capturas PCAP reales con ejercicios</td>
+<td>Gratis</td>
+</tr>
+</tbody></table></div>
+<blockquote class="clave">
+<p>🎓 <strong>Certificación.</strong> Las certificaciones prácticas defensivas (BTL1/BTL2 de Security Blue Team, CCD de CyberDefenders, CDSA de Hack The Box, OSDA de OffSec) consisten en <strong>investigar incidentes en un entorno real durante horas</strong>. Este laboratorio y estas plataformas son el entrenamiento directo para ellas.</p>
+</blockquote>
+<hr>
+<h2 id="612-lista-de-comprobacion-final">6.12 Lista de comprobación final</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Hipervisor instalado y virtualización activa en la BIOS/UEFI.</li>
+<li><input disabled="" type="checkbox"> Red interna <code>labnet</code> aislada de tu red doméstica.</li>
+<li><input disabled="" type="checkbox"> OPNsense dando DHCP y salida a Internet controlada.</li>
+<li><input disabled="" type="checkbox"> DC01 con <code>empresa.local</code>, OUs, grupos, usuarios y cuenta de servicio.</li>
+<li><input disabled="" type="checkbox"> WS01 unido al dominio, con <strong>Sysmon</strong> y registro de PowerShell.</li>
+<li><input disabled="" type="checkbox"> SRV-LNX01 con Nginx, SSH y auditd.</li>
+<li><input disabled="" type="checkbox"> SIEM01 con Wazuh y agentes en todas las máquinas.</li>
+<li><input disabled="" type="checkbox"> (Opcional) Security Onion viendo el tráfico.</li>
+<li><input disabled="" type="checkbox"> Atomic Red Team instalado en WS01.</li>
+<li><input disabled="" type="checkbox"> <strong>Instantáneas limpias</strong> de todas las VMs.</li>
+<li><input disabled="" type="checkbox"> Cuentas cloud con MFA y alertas de presupuesto.</li>
+</ul>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 6.1 — Tu primera detección de extremo a extremo.</strong></p>
+<ol>
+<li>Desde ATK01 (Kali), lanza 20 intentos de SSH fallidos contra SRV-LNX01:<pre><code class="hljs lang-bash">$ <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> $(<span class="hljs-built_in">seq</span> 1 20); <span class="hljs-keyword">do</span> sshpass -p <span class="hljs-string">&quot;mal<span class="hljs-variable">$i</span>&quot;</span> ssh -o StrictHostKeyChecking=no root@10.10.0.30 <span class="hljs-built_in">exit</span>; <span class="hljs-keyword">done</span></code></pre>
+</li>
+<li>En SRV-LNX01, revisa <code>journalctl -u ssh</code> (o <code>/var/log/auth.log</code>).</li>
+<li>En Wazuh, busca las alertas de la regla <strong>5710/5712</strong> (intentos de SSH fallidos / fuerza bruta).</li>
+<li>Documenta: hora, IP origen, usuario atacado, número de intentos, regla que saltó, acción propuesta.</li>
+</ol>
+<p>¡Enhorabuena: acabas de hacer un ciclo completo de detección y triaje!</p>
+</blockquote>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>El laboratorio es <strong>imprescindible</strong>: es donde se aprende a ver ataques en los logs.</li>
+<li>Diseño: red <strong>aislada</strong> + firewall + DC + cliente + Linux + SIEM (+ NSM + atacante).</li>
+<li><strong>Sysmon</strong>, el registro de PowerShell y la <strong>auditoría avanzada</strong> son la base de la telemetría en Windows.</li>
+<li><strong>Wazuh</strong> es un SIEM/XDR libre ideal para aprender; alternativas: Elastic, Splunk, Sentinel.</li>
+<li><strong>Atomic Red Team</strong> permite simular técnicas ATT&amp;CK y validar detecciones (Purple Team).</li>
+<li>Complementa con plataformas online (TryHackMe, LetsDefend, BTLO, CyberDefenders, HTB Sherlocks).</li>
+</ul>
+<h2 id="referencias">Referencias</h2>
+<ul>
+<li>Microsoft Evaluation Center (Windows Server / Windows 11 Enterprise).</li>
+<li>OPNsense: <a href="https://docs.opnsense.org">https://docs.opnsense.org</a> · Wazuh: <a href="https://documentation.wazuh.com">https://documentation.wazuh.com</a> · Security Onion: <a href="https://docs.securityonion.net">https://docs.securityonion.net</a></li>
+<li>Sysmon: <a href="https://learn.microsoft.com/sysinternals/downloads/sysmon">https://learn.microsoft.com/sysinternals/downloads/sysmon</a> · configuraciones: SwiftOnSecurity/sysmon-config, olafhartong/sysmon-modular.</li>
+<li>Atomic Red Team: <a href="https://github.com/redcanaryco/atomic-red-team">https://github.com/redcanaryco/atomic-red-team</a></li>
+<li>GOAD: <a href="https://github.com/Orange-Cyberdefense/GOAD">https://github.com/Orange-Cyberdefense/GOAD</a> · Ludus: <a href="https://ludus.cloud">https://ludus.cloud</a></li>
+</ul>
+
+    <nav class="anterior-siguiente" aria-label="Capítulos">
+      <a href="05-amenazas-y-marcos.html"><small>← Anterior</small>Capítulo 5. Amenazas, atacantes y marcos de referencia</a>
+      <a class="sig" href="07-linux-para-defensores.html"><small>Siguiente →</small>Capítulo 7. Linux para defensores</a>
+    </nav>
+  </main>
+  <aside class="en-pagina" aria-label="En esta página"><h4>En esta página</h4><a href="#lo-que-aprenderas">Lo que aprenderás</a><a href="#61-diseno-del-laboratorio">6.1 Diseño del laboratorio</a><a href="#62-elegir-el-hipervisor">6.2 Elegir el hipervisor</a><a href="#63-paso-1-red-interna-y-firewall-opnsense">6.3 Paso 1: red interna y firewall OPNsense</a><a href="#64-paso-2-controlador-de-dominio-windows-server">6.4 Paso 2: controlador de dominio (Windows Server)</a><a href="#65-paso-3-cliente-windows-11-unido-al-dominio">6.5 Paso 3: cliente Windows 11 unido al dominio</a><a href="#66-paso-4-servidor-linux">6.6 Paso 4: servidor Linux</a><a href="#67-paso-5-el-siem-con-wazuh">6.7 Paso 5: el SIEM con Wazuh</a><a href="#68-paso-6-opcional-security-onion">6.8 Paso 6 (opcional): Security Onion</a><a href="#69-paso-7-simular-ataques-de-forma-controlada">6.9 Paso 7: simular ataques de forma controlada</a><a href="#610-laboratorios-en-la-nube">6.10 Laboratorios en la nube</a><a href="#611-plataformas-de-entrenamiento-online-defensivas">6.11 Plataformas de entrenamiento online (defensivas)</a><a href="#612-lista-de-comprobacion-final">6.12 Lista de comprobación final</a><a href="#resumen">Resumen</a><a href="#referencias">Referencias</a></aside>
+</div>
+
+<div class="visor" onclick="this.classList.remove('abierto')"><img alt=""></div>
+<script src="../assets/vendor/mermaid.min.js"></script>
+<script src="../assets/js/libro.js"></script>
+</body></html>

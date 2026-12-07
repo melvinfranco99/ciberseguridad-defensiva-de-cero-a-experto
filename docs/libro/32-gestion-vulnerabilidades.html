@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 32. Gestión de vulnerabilidades y exposición · Ciberseguridad defensiva: de cero a experto</title>
+<meta name="description" content="Ciberseguridad defensiva: de cero a experto: libro profesional y gratuito de ciberseguridad defensiva (Blue Team).">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+<script src="../assets/js/tema.js"></script>
+<link rel="stylesheet" href="../assets/estilo.css">
+
+</head>
+<body>
+<div class="progreso"></div>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="btn-menu" aria-label="Abrir índice" onclick="document.querySelector('.indice')?.classList.toggle('abierto')">☰</button>
+  <a class="marca" href="../index.html"><span class="escudo">🛡️</span><span class="nombre-largo">Ciberseguridad defensiva</span></a>
+  <nav aria-label="Principal">
+    <a href="../index.html">Inicio</a>
+    <a href="../libro/index.html" class="activo">Libro</a>
+    <a href="../videos.html">Vídeos</a>
+    <a href="../interactivos.html">Interactivos</a>
+    <a href="../practica.html">Ponte a prueba</a>
+  </nav>
+  <button class="btn-tema" type="button">🌙 Oscuro</button>
+</header>
+<div class="libro">
+  <aside class="indice" aria-label="Índice del libro"><h4>Introducción</h4><a href="00-prologo.html">Prólogo: cómo usar este libro</a><h4>Parte I — Fundamentos</h4><a href="01-ciberseguridad-defensiva.html">1. Qué es la ciberseguridad defensiva</a><a href="02-como-funciona-un-ordenador.html">2. Cómo funciona un ordenador (visto por un defensor)</a><a href="03-redes-desde-cero.html">3. Redes desde cero</a><a href="04-criptografia.html">4. Criptografía práctica</a><a href="05-amenazas-y-marcos.html">5. Amenazas, atacantes y marcos de referencia</a><a href="06-laboratorio.html">6. Tu laboratorio de prácticas</a><h4>Parte II — Sistemas</h4><a href="07-linux-para-defensores.html">7. Linux para defensores</a><a href="08-bastionado-linux.html">8. Bastionado y monitorización de Linux</a><a href="09-windows-para-defensores.html">9. Windows para defensores</a><a href="10-bastionado-windows.html">10. Bastionado de Windows</a><a href="11-active-directory-fundamentos.html">11. Active Directory: fundamentos</a><a href="12-active-directory-ataques-defensa.html">12. Active Directory: ataques y defensa</a><h4>Parte III — Redes y telecomunicaciones</h4><a href="13-arquitectura-red-segura.html">13. Arquitectura de red segura</a><a href="14-monitorizacion-red.html">14. Monitorización de red: tcpdump, Wireshark, Zeek y Suricata</a><a href="15-wifi-vpn-acceso-remoto.html">15. Wi-Fi, VPN y acceso remoto</a><a href="16-telecomunicaciones.html">16. Telecomunicaciones: operadores, VoIP, móvil, BGP, DNS y OT</a><a href="17-web-correo-phishing.html">17. Seguridad web, correo electrónico y phishing</a><h4>Parte IV — Cloud</h4><a href="18-fundamentos-cloud.html">18. Fundamentos de seguridad en la nube</a><a href="19-aws.html">19. Seguridad en AWS</a><a href="20-azure-entra-id.html">20. Azure y Microsoft Entra ID</a><a href="21-microsoft-365.html">21. Microsoft 365: Exchange Online, SharePoint, OneDrive y Teams</a><a href="22-gcp-kubernetes-devsecops.html">22. Google Cloud, contenedores, Kubernetes y DevSecOps</a><h4>Parte V — Inteligencia artificial</h4><a href="23-seguridad-ia-llm.html">23. Seguridad de la inteligencia artificial y los LLM</a><a href="24-ia-para-defensores.html">24. La IA al servicio del defensor: Claude, GPT y compañía</a><h4>Parte VI — Operaciones de seguridad</h4><a href="25-logs-siem.html">25. Logs y SIEM: recoger, normalizar, consultar</a><a href="26-ingenieria-deteccion.html">26. Ingeniería de detección: Sigma, detection-as-code y cobertura ATT&amp;CK</a><a href="27-edr-xdr.html">27. EDR, XDR y protección del endpoint</a><a href="28-respuesta-incidentes.html">28. Respuesta a incidentes y operación del SOC</a><a href="29-forense-digital.html">29. Análisis forense digital</a><a href="30-threat-hunting-cti.html">30. Threat hunting e inteligencia de amenazas (CTI)</a><a href="31-analisis-malware.html">31. Análisis de malware para defensores</a><a href="32-gestion-vulnerabilidades.html" class="activo" aria-current="page">32. Gestión de vulnerabilidades y exposición</a><h4>Parte VII — Gobierno y resiliencia</h4><a href="33-identidad-zero-trust-pam.html">33. Identidad, Zero Trust y gestión de accesos privilegiados (PAM)</a><a href="34-backup-ransomware-continuidad.html">34. Copias de seguridad, ransomware y continuidad de negocio</a><a href="35-grc-cumplimiento.html">35. Gobierno, riesgo y cumplimiento (GRC)</a><h4>Parte VIII — Carrera</h4><a href="36-carrera-certificaciones.html">36. Carrera profesional y certificaciones</a><a href="37-proyectos-integradores.html">37. Proyectos integradores: del laboratorio al mundo real</a><h4>Apéndices</h4><a href="A-chuleta-comandos.html">A. Chuleta de comandos del defensor</a><a href="B-event-ids.html">B. Event IDs y fuentes de registro clave</a><a href="C-puertos-protocolos.html">C. Puertos y protocolos</a><a href="D-glosario.html">D. Glosario</a><a href="E-recursos.html">E. Recursos y bibliografía</a></aside>
+  <main class="contenido" id="contenido">
+    <div class="chip">Parte VI — Operaciones de seguridad</div>
+    <h1 id="capitulo-32-gestion-de-vulnerabilidades-y-exposicion">Capítulo 32. Gestión de vulnerabilidades y exposición</h1><div class="complemento">
+    
+    <a class="btn secundario" href="../practica.html#32-gestion-vulnerabilidades">🧠 Tarjetas de repaso (6)</a>
+  </div>
+<p class="meta"><strong>Nivel:</strong> 🟡 Intermedio → 🟠 Avanzado · <strong>Tiempo estimado:</strong> 10 horas · <strong>Certificaciones relacionadas:</strong> CySA+ (dominio de gestión de vulnerabilidades), Tenable/Qualys/Rapid7 certificaciones de producto, GEVA (SANS <em>Enterprise Vulnerability Assessor</em>), CompTIA PenTest+ (perspectiva complementaria)</p>
+<h2 id="lo-que-aprenderas">Lo que aprenderás</h2>
+<ul>
+<li>El <strong>ciclo de vida</strong> de la gestión de vulnerabilidades y su evolución a <strong>CTEM</strong> (<em>Continuous Threat Exposure Management</em>).</li>
+<li><strong>CVE, CWE, CPE, CVSS v4.0</strong>, <strong>EPSS</strong>, <strong>CISA KEV</strong> y <strong>SSVC</strong>: cómo <strong>priorizar</strong> de verdad.</li>
+<li><strong>Escáneres</strong>: autenticados vs. no autenticados, agentes, escaneo externo; OpenVAS, Nessus, Qualys, Rapid7, Defender Vulnerability Management.</li>
+<li><strong>Superficie de ataque externa</strong> (EASM) y escaneo continuo.</li>
+<li><strong>Gestión de parches</strong>: anillos, SLA, excepciones, compensación.</li>
+<li>Métricas e informes para la dirección.</li>
+<li>Pentest, Red Team y <em>bug bounty</em> desde la óptica del defensor.</li>
+</ul>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía.</strong> Gestionar vulnerabilidades es como <strong>mantener un edificio antiguo</strong>: siempre habrá grietas, goteras y cerraduras viejas. No puedes arreglarlo todo a la vez, así que priorizas: primero <strong>la puerta principal que no cierra y que los ladrones del barrio ya están probando</strong> (vulnerabilidad expuesta, explotada activamente), después las ventanas del primer piso, y la grieta estética del ático puede esperar. El error típico es arreglar por orden de lista en lugar de por <strong>riesgo real</strong>.</p>
+</blockquote>
+<hr>
+<h2 id="321-el-ciclo-de-vida">32.1 El ciclo de vida</h2>
+<pre class="mermaid">flowchart LR
+    A[1 · Inventario&lt;br/&gt;de activos] --&gt; B[2 · Descubrir&lt;br/&gt;escanear, agentes,&lt;br/&gt;SBOM, EASM]
+    B --&gt; C[3 · Priorizar&lt;br/&gt;CVSS + EPSS + KEV&lt;br/&gt;+ criticidad + exposición]
+    C --&gt; D[4 · Remediar&lt;br/&gt;parchear, configurar,&lt;br/&gt;mitigar, aceptar]
+    D --&gt; E[5 · Verificar&lt;br/&gt;re-escanear]
+    E --&gt; F[6 · Informar&lt;br/&gt;métricas, SLA,&lt;br/&gt;tendencias]
+    F --&gt; A</pre>
+<blockquote class="clave">
+<p>📌 <strong>Clave.</strong> Sin <strong>inventario de activos</strong> (cap. 1: CIS Control 1 y 2) no hay gestión de vulnerabilidades: no puedes proteger lo que no sabes que tienes. Los atacantes encuentran a menudo <strong>el servidor olvidado</strong> antes que tú.</p>
+</blockquote>
+<h3 id="de-la-gestion-de-vulnerabilidades-a-ctem">De la gestión de vulnerabilidades a CTEM</h3>
+<p>Gartner propuso <strong>CTEM</strong> (2022) como programa continuo de <strong>gestión de la exposición</strong> en cinco etapas: <strong>alcance</strong> (qué importa al negocio), <strong>descubrimiento</strong> (activos, vulnerabilidades, malas configuraciones, identidades expuestas), <strong>priorización</strong> (explotabilidad y rutas de ataque), <strong>validación</strong> (¿es realmente explotable? BAS, pentest, rutas de ataque) y <strong>movilización</strong> (que los equipos responsables lo arreglen). La diferencia: no solo CVE, sino <strong>toda la exposición</strong> (configuraciones, identidades, SaaS, nube) y validada.</p>
+<hr>
+<h2 id="322-el-vocabulario">32.2 El vocabulario</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Término</th>
+<th>Significado</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>CVE</strong></td>
+<td>Identificador único de una vulnerabilidad pública (MITRE, con <strong>CNA</strong> que los asignan)</td>
+<td>CVE-2021-44228 (Log4Shell)</td>
+</tr>
+<tr>
+<td><strong>NVD</strong></td>
+<td>Base de datos del NIST que enriquece los CVE (CVSS, CPE, CWE)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>EUVD</strong></td>
+<td>Base de datos europea de vulnerabilidades de <strong>ENISA</strong> (operativa desde 2025, prevista en NIS2)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>CWE</strong></td>
+<td>Tipo de debilidad</td>
+<td>CWE-79 (XSS), CWE-89 (SQLi), CWE-787 (escritura fuera de límites)</td>
+</tr>
+<tr>
+<td><strong>CPE</strong></td>
+<td>Nombre estandarizado de producto/versión</td>
+<td><code>cpe:2.3:a:apache:log4j:2.14.1:*:*:*:*:*:*:*</code></td>
+</tr>
+<tr>
+<td><strong>CVSS</strong></td>
+<td>Puntuación de <strong>gravedad técnica</strong> (0–10)</td>
+<td>10.0 Crítica</td>
+</tr>
+<tr>
+<td><strong>EPSS</strong></td>
+<td><strong>Probabilidad</strong> (0–1) de que se explote en los próximos 30 días, calculada por FIRST con datos reales</td>
+<td>0,97 = muy probable</td>
+</tr>
+<tr>
+<td><strong>CISA KEV</strong></td>
+<td>Catálogo de vulnerabilidades <strong>explotadas activamente</strong> (<em>Known Exploited Vulnerabilities</em>)</td>
+<td>~1.400+ entradas</td>
+</tr>
+<tr>
+<td><strong>SSVC</strong></td>
+<td>Árbol de decisión (CISA/CERT-CC) para decidir <em>Track / Track* / Attend / Act</em></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Zero-day</strong></td>
+<td>Vulnerabilidad explotada antes de que exista parche</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>N-day</strong></td>
+<td>Vulnerabilidad conocida con parche disponible (la mayoría de los ataques)</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<h3 id="cvss-v40">CVSS v4.0</h3>
+<p><strong>CVSS v4.0</strong> (FIRST, noviembre de 2023) sustituye progresivamente a v3.1. Grupos de métricas:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th>Métricas (resumen)</th>
+<th>Quién lo rellena</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Base</strong> (CVSS-B)</td>
+<td>Vector de ataque (Red/Adyacente/Local/Físico), complejidad, <strong>requisitos de ataque</strong> (nuevo), privilegios, interacción del usuario (Ninguna/Pasiva/Activa), impacto CIA en el <strong>sistema vulnerable</strong> y en <strong>sistemas subsiguientes</strong></td>
+<td>Fabricante / NVD</td>
+</tr>
+<tr>
+<td><strong>Threat</strong> (CVSS-BT)</td>
+<td>Madurez del exploit (<em>Attacked / POC / Unreported</em>)</td>
+<td>Tú (o con inteligencia)</td>
+</tr>
+<tr>
+<td><strong>Environmental</strong> (CVSS-BE / BTE)</td>
+<td>Requisitos de seguridad (CIA) del activo en <strong>tu</strong> entorno, métricas modificadas</td>
+<td>Tú</td>
+</tr>
+<tr>
+<td><strong>Supplemental</strong></td>
+<td>Automatable, Recovery, Safety, Value Density… (informativas, no alteran la puntuación)</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Puntuación</th>
+<th>Severidad</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0.0</td>
+<td>Ninguna</td>
+</tr>
+<tr>
+<td>0.1–3.9</td>
+<td>Baja</td>
+</tr>
+<tr>
+<td>4.0–6.9</td>
+<td>Media</td>
+</tr>
+<tr>
+<td>7.0–8.9</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td>9.0–10.0</td>
+<td>Crítica</td>
+</tr>
+</tbody></table></div>
+<blockquote class="aviso">
+<p>⚠️ <strong>CVSS mide gravedad, no riesgo.</strong> Más de la mitad de las vulnerabilidades publicadas tienen CVSS alto o crítico, pero solo un pequeño porcentaje se explota alguna vez. Si priorizas solo por CVSS, tu equipo intentará parchear miles de «críticas» y se perderá las pocas que importan.</p>
+</blockquote>
+<hr>
+<h2 id="323-priorizar-por-riesgo">32.3 Priorizar por riesgo</h2>
+<figure><img src="img/priorizacion-vulns.svg" alt="Matriz de priorización de vulnerabilidades" loading="lazy"><figcaption class="pie">Matriz de priorización de vulnerabilidades</figcaption></figure>
+<p>Combina <strong>cuatro preguntas</strong>:</p>
+<ol>
+<li><strong>¿Se está explotando?</strong> → <strong>CISA KEV</strong>, inteligencia, alertas del CCN-CERT/INCIBE, <strong>EPSS</strong> alto.</li>
+<li><strong>¿Está expuesto?</strong> → ¿Accesible desde Internet? ¿Desde la red de usuarios? ¿Requiere autenticación?</li>
+<li><strong>¿Qué importancia tiene el activo?</strong> → Tier 0, datos sensibles, sistema crítico de negocio.</li>
+<li><strong>¿Hay controles compensatorios?</strong> → WAF con regla virtual, segmentación, EDR, servicio desactivado.</li>
+</ol>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Prioridad</th>
+<th>Criterio (ejemplo de política)</th>
+<th>SLA orientativo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>P0 – Emergencia</strong></td>
+<td>En <strong>KEV</strong> o explotada activamente <strong>y</strong> expuesta a Internet / activo Tier 0</td>
+<td><strong>24–72 h</strong> (o mitigación inmediata)</td>
+</tr>
+<tr>
+<td><strong>P1 – Crítica</strong></td>
+<td>KEV o EPSS ≥ 0,5 en activos internos; o CVSS ≥ 9 expuesto</td>
+<td>7 días</td>
+</tr>
+<tr>
+<td><strong>P2 – Alta</strong></td>
+<td>CVSS ≥ 7 en activos importantes, EPSS moderado</td>
+<td>30 días</td>
+</tr>
+<tr>
+<td><strong>P3 – Media</strong></td>
+<td>Resto de altas y medias</td>
+<td>90 días</td>
+</tr>
+<tr>
+<td><strong>P4 – Baja</strong></td>
+<td>Bajas, informativas</td>
+<td>Ciclo normal / aceptar</td>
+</tr>
+</tbody></table></div>
+<blockquote class="clave">
+<p>📌 La <strong>Directiva Operativa Vinculante BOD 22-01</strong> de CISA obliga a las agencias federales de EE. UU. a corregir las vulnerabilidades del KEV en plazos (normalmente 2–3 semanas). Es una <strong>buena referencia</strong> para cualquier organización: <strong>el catálogo KEV es la lista de lo que, con seguridad, se está usando</strong>.</p>
+</blockquote>
+<pre><code class="hljs lang-bash"><span class="hljs-comment"># ¿Está este CVE en el KEV de CISA? ¿Cuál es su EPSS?</span>
+$ curl -s https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json \
+    | jq <span class="hljs-string">&#x27;.vulnerabilities[] | select(.cveID==&quot;CVE-2024-3400&quot;) | {cveID, vendorProject, product, dateAdded, dueDate, knownRansomwareCampaignUse}&#x27;</span>
+$ curl -s <span class="hljs-string">&quot;https://api.first.org/data/v1/epss?cve=CVE-2024-3400&quot;</span> | jq <span class="hljs-string">&#x27;.data[0] | {cve, epss, percentile}&#x27;</span></code></pre>
+<figure><img src="capturas/kev-epss.svg" alt="Consultando KEV y EPSS para priorizar" loading="lazy"><figcaption class="pie">Consultando KEV y EPSS para priorizar</figcaption></figure>
+<hr>
+<h2 id="324-descubrir-escaneres-y-fuentes">32.4 Descubrir: escáneres y fuentes</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Ventajas</th>
+<th>Limitaciones</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Escaneo de red no autenticado</strong></td>
+<td>Ve lo que ve un atacante desde la red</td>
+<td>Muchos falsos positivos/negativos; no ve software local</td>
+</tr>
+<tr>
+<td><strong>Escaneo autenticado</strong> (credenciales SSH/WinRM/SMB)</td>
+<td><strong>Mucho más preciso</strong>: versiones instaladas, parches, configuración</td>
+<td>Gestionar credenciales del escáner con mínimo privilegio y cuidado (son un objetivo)</td>
+</tr>
+<tr>
+<td><strong>Agentes</strong></td>
+<td>Portátiles fuera de la oficina, sin credenciales de red, continuo</td>
+<td>Despliegue y mantenimiento</td>
+</tr>
+<tr>
+<td><strong>EDR / gestión de vulnerabilidades integrada</strong> (Defender Vulnerability Management, CrowdStrike Spotlight…)</td>
+<td>Sin agente adicional, inventario de software en tiempo real</td>
+<td>Cobertura limitada a donde hay EDR</td>
+</tr>
+<tr>
+<td><strong>Escaneo de imágenes, contenedores y SBOM</strong></td>
+<td>DevSecOps (cap. 22)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>CSPM</strong></td>
+<td>Malas configuraciones en la nube</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>EASM</strong> (<em>External Attack Surface Management</em>)</td>
+<td>Descubre <strong>activos expuestos que no conocías</strong> (subdominios, IPs, certificados, buckets)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Pentest / Red Team / bug bounty</strong></td>
+<td>Valida la explotabilidad real y encadena fallos</td>
+<td>Puntual (salvo bug bounty)</td>
+</tr>
+</tbody></table></div>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Tipo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Greenbone / OpenVAS</strong></td>
+<td>Open source</td>
+</tr>
+<tr>
+<td><strong>Tenable Nessus / Tenable.io / Tenable One</strong></td>
+<td>Comercial (Nessus Essentials gratuito hasta 16 IPs)</td>
+</tr>
+<tr>
+<td><strong>Qualys VMDR</strong>, <strong>Rapid7 InsightVM</strong></td>
+<td>Comerciales</td>
+</tr>
+<tr>
+<td><strong>Microsoft Defender Vulnerability Management</strong></td>
+<td>Integrado en Defender for Endpoint</td>
+</tr>
+<tr>
+<td><strong>Nuclei</strong> (ProjectDiscovery)</td>
+<td>Plantillas comunitarias para comprobar vulnerabilidades concretas (web, red, nube); muy rápido para «¿estoy afectado por el CVE de hoy?»</td>
+</tr>
+<tr>
+<td><strong>Trivy</strong>, <strong>Grype</strong></td>
+<td>Contenedores, SBOM, IaC</td>
+</tr>
+<tr>
+<td><strong>Wazuh</strong> (módulo de vulnerabilidades)</td>
+<td>Inventario de paquetes vs. bases de CVE</td>
+</tr>
+</tbody></table></div>
+<pre><code class="hljs lang-bash"><span class="hljs-comment"># OpenVAS/Greenbone con contenedores oficiales (laboratorio)</span>
+$ docker compose -f docker-compose.yml -p greenbone-community-edition up -d
+<span class="hljs-comment"># Comprobar rápidamente una exposición concreta con Nuclei (solo sobre tus activos autorizados)</span>
+$ nuclei -u https://srv-web.empresa.local -tags cve,kev -severity critical,high
+<span class="hljs-comment"># Nmap: detección de versiones y scripts de vulnerabilidades (autorizado)</span>
+$ nmap -sV --script vulners -p 22,80,443,445,3389 10.10.0.0/24</code></pre>
+<blockquote class="aviso">
+<p>⚠️ <strong>Escanea solo lo que tienes autorización para escanear.</strong> Coordina con los responsables (un escaneo puede tumbar sistemas frágiles, especialmente OT e impresoras), define ventanas y avisa al SOC para que no lo trate como un ataque (o mejor: que <strong>sí</strong> lo detecte y lo documente como prueba).</p>
+</blockquote>
+<hr>
+<h2 id="325-remediar">32.5 Remediar</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Cuándo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Parchear / actualizar</strong></td>
+<td>Lo normal</td>
+</tr>
+<tr>
+<td><strong>Cambiar la configuración</strong></td>
+<td>Desactivar el protocolo/servicio vulnerable (SMBv1, TLS 1.0, módulo innecesario)</td>
+</tr>
+<tr>
+<td><strong>Mitigar / compensar</strong></td>
+<td>No hay parche o no se puede aplicar aún: <strong>WAF con <em>virtual patching</em></strong>, aislar, restringir acceso, desactivar funcionalidad, reglas IPS, monitorización reforzada</td>
+</tr>
+<tr>
+<td><strong>Aceptar el riesgo</strong></td>
+<td>Formalmente, con <strong>responsable del negocio</strong>, justificación, controles compensatorios y <strong>fecha de revisión</strong></td>
+</tr>
+<tr>
+<td><strong>Retirar el activo</strong></td>
+<td>Sistemas sin soporte (EOL) que no pueden protegerse</td>
+</tr>
+</tbody></table></div>
+<h3 id="gestion-de-parches">Gestión de parches</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Buenas prácticas</th>
+<th>Detalle</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Anillos de despliegue</strong></td>
+<td>Piloto (TI) → primera ola (10 %) → general → críticos; con criterios de avance</td>
+</tr>
+<tr>
+<td><strong>Automatizar</strong></td>
+<td>WSUS/<strong>Intune</strong> (Windows Update for Business, <em>Autopatch</em>), <strong>SCCM/ConfigMgr</strong>, Ansible, <code>unattended-upgrades</code>/<code>dnf-automatic</code>, gestores de terceros para software no Microsoft (navegadores, Java, Adobe, 7-Zip…)</td>
+</tr>
+<tr>
+<td><strong>Prioridad al perímetro</strong></td>
+<td>VPN, firewalls, gateways, servidores de correo, aplicaciones web expuestas: <strong>horas, no semanas</strong></td>
+</tr>
+<tr>
+<td><strong>Firmware y dispositivos</strong></td>
+<td>BIOS/UEFI, BMC (iLO/iDRAC), switches, impresoras, IoT: a menudo olvidados</td>
+</tr>
+<tr>
+<td><strong>Ventanas de mantenimiento</strong> acordadas con el negocio</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Excepciones</strong> documentadas y con caducidad</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Verificación</strong></td>
+<td>Re-escaneo tras parchear; no basta con «se lanzó el despliegue»</td>
+</tr>
+<tr>
+<td><strong>Martes de parches</strong></td>
+<td>Microsoft publica el <strong>segundo martes</strong> de cada mes; muchos fabricantes se alinean. Sigue los avisos fuera de ciclo</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="326-metricas-e-informes">32.6 Métricas e informes</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Cumplimiento de SLA</strong> por prioridad (% remediadas en plazo)</td>
+<td>La métrica principal</td>
+</tr>
+<tr>
+<td><strong>MTTR</strong> de vulnerabilidades por prioridad</td>
+<td>Velocidad</td>
+</tr>
+<tr>
+<td><strong>Vulnerabilidades KEV abiertas</strong> (número y antigüedad)</td>
+<td>Exposición real; debería tender a <strong>cero</strong></td>
+</tr>
+<tr>
+<td><strong>Cobertura</strong> de escaneo (% de activos escaneados autenticadamente en los últimos 30 días)</td>
+<td>Puntos ciegos</td>
+</tr>
+<tr>
+<td><strong>Activos EOL</strong></td>
+<td>Riesgo estructural</td>
+</tr>
+<tr>
+<td><strong>Tendencia</strong> de exposición (no solo recuento bruto)</td>
+<td>Para la dirección</td>
+</tr>
+<tr>
+<td><strong>Excepciones</strong> activas y caducadas</td>
+<td>Gobierno</td>
+</tr>
+</tbody></table></div>
+<blockquote class="analogia">
+<p>💡 <strong>Para la dirección</strong>, menos números y más riesgo: «Tenemos 3 vulnerabilidades explotadas activamente en sistemas expuestos a Internet; 2 se corregirán esta semana; la tercera requiere sustituir un equipo sin soporte: necesitamos aprobar 15.000 €».</p>
+</blockquote>
+<hr>
+<h2 id="327-pruebas-ofensivas-desde-la-optica-del-defensor">32.7 Pruebas ofensivas desde la óptica del defensor</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Ejercicio</th>
+<th>Objetivo</th>
+<th>Qué aporta al Blue Team</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Escaneo de vulnerabilidades</strong></td>
+<td>Encontrar fallos conocidos</td>
+<td>Lista para remediar</td>
+</tr>
+<tr>
+<td><strong>Pentest</strong></td>
+<td>Explotar y encadenar fallos en un alcance definido</td>
+<td>Validación real, rutas de ataque</td>
+</tr>
+<tr>
+<td><strong>Red Team</strong></td>
+<td>Emular a un adversario con un objetivo (p. ej., acceder a la nómina), sigilosamente</td>
+<td><strong>Prueba la detección y respuesta</strong>, no solo la prevención</td>
+</tr>
+<tr>
+<td><strong>Purple Team</strong></td>
+<td>Colaborativo, técnica a técnica (cap. 26)</td>
+<td>Mejora directa de detecciones</td>
+</tr>
+<tr>
+<td><strong>Bug bounty / divulgación coordinada (VDP)</strong></td>
+<td>Investigadores externos reportan fallos</td>
+<td>Descubrimiento continuo; publica un <code>security.txt</code> (RFC 9116) y una política de divulgación</td>
+</tr>
+<tr>
+<td><strong>TIBER-EU / TLPT</strong> (DORA)</td>
+<td>Red Team basado en inteligencia para entidades financieras críticas</td>
+<td>Obligatorio para algunas entidades bajo DORA</td>
+</tr>
+</tbody></table></div>
+<h2 id="328-practica-integrada">32.8 Práctica integrada</h2>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 32.1 — Programa en miniatura.</strong> En el laboratorio:</p>
+<ol>
+<li>Inventaria los activos (nmap + lista manual) en una hoja con criticidad y exposición.</li>
+<li>Escanea con <strong>Greenbone/OpenVAS</strong> en modo autenticado (crea una cuenta de escaneo con mínimo privilegio en Windows y Linux).</li>
+<li>Exporta los resultados y enriquécelos con <strong>EPSS</strong> y <strong>KEV</strong> con un script (Python o PowerShell).</li>
+<li>Prioriza según la tabla 32.3, «parchea» lo P0/P1 y verifica con un re-escaneo.</li>
+<li>Elabora un informe de una página para «dirección».</li>
+</ol>
+</blockquote>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 32.2 — Superficie externa.</strong> Para un dominio propio (o de un programa de bug bounty con alcance público, respetando sus reglas): descubre subdominios (<code>subfinder</code>, crt.sh), servicios (<code>httpx</code>, <code>naabu</code> o <code>nmap</code>) y tecnologías; identifica qué expondría a un atacante y qué deberías retirar.</p>
+</blockquote>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>Ciclo: <strong>inventario → descubrir → priorizar → remediar → verificar → informar</strong>; evolución a <strong>CTEM</strong>.</li>
+<li>Vocabulario: <strong>CVE, CWE, CPE, CVSS v4.0, EPSS, KEV, SSVC</strong>, EUVD.</li>
+<li><strong>Prioriza por riesgo</strong>: ¿explotada (KEV/EPSS)? ¿expuesta? ¿activo crítico? ¿controles compensatorios? SLA por prioridad.</li>
+<li>Descubrimiento: escaneo <strong>autenticado</strong>, agentes, EDR, contenedores, CSPM, <strong>EASM</strong>, Nuclei para comprobaciones rápidas.</li>
+<li>Remediar: parchear, configurar, mitigar (<em>virtual patching</em>), aceptar formalmente, retirar EOL; parches por <strong>anillos</strong>, perímetro en horas.</li>
+<li>Métricas: SLA, MTTR, <strong>KEV abiertas</strong>, cobertura, EOL.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Por qué el inventario de activos es el primer paso?</li>
+<li>¿Qué diferencia hay entre CVSS y EPSS?</li>
+<li>¿Qué es el catálogo KEV y por qué es tan útil?</li>
+<li>¿Por qué el escaneo autenticado es preferible?</li>
+<li>¿Qué harías con una vulnerabilidad crítica explotada en un dispositivo que no tiene parche?</li>
+<li>¿Qué métrica de vulnerabilidades presentarías a la dirección y por qué?</li>
+</ol>
+<details>
+<summary><strong>Soluciones</strong></summary><ol>
+<li>Porque no se pueden escanear, priorizar ni proteger activos que no se conocen; los olvidados son los más vulnerables.</li>
+<li>CVSS mide la <strong>gravedad técnica</strong> de la vulnerabilidad; EPSS estima la <strong>probabilidad de explotación</strong> en los próximos 30 días.</li>
+<li>La lista de vulnerabilidades con explotación activa confirmada; permite centrar el esfuerzo en lo que los atacantes usan realmente.</li>
+<li>Porque obtiene versiones y parches instalados con precisión, reduciendo falsos positivos y negativos.</li>
+<li>Mitigar: restringir o cortar la exposición, <em>virtual patching</em> (WAF/IPS), desactivar la funcionalidad, segmentar, vigilar; planificar la sustitución y documentar la aceptación temporal del riesgo.</li>
+<li>Por ejemplo, el número y antigüedad de vulnerabilidades explotadas activamente (KEV) en activos expuestos o críticos, y el cumplimiento de SLA: reflejan el riesgo real y la capacidad de respuesta.</li>
+</ol>
+</details><h2 id="referencias">Referencias</h2>
+<ul>
+<li>Gartner, <em>Implement a Continuous Threat Exposure Management (CTEM) Program</em> (2022).</li>
+<li>FIRST: CVSS v4.0 Specification, EPSS: <a href="https://www.first.org/epss/">https://www.first.org/epss/</a></li>
+<li>CISA: Known Exploited Vulnerabilities Catalog, BOD 22-01, SSVC.</li>
+<li>NIST SP 800-40r4 (<em>Guide to Enterprise Patch Management Planning</em>).</li>
+<li>ENISA, European Vulnerability Database (EUVD).</li>
+<li>CCN-CERT, <em>CCN-STIC 817/818</em> y avisos de vulnerabilidades; INCIBE-CERT, avisos.</li>
+<li>RFC 9116 (<code>security.txt</code>).</li>
+</ul>
+
+    <nav class="anterior-siguiente" aria-label="Capítulos">
+      <a href="31-analisis-malware.html"><small>← Anterior</small>Capítulo 31. Análisis de malware para defensores</a>
+      <a class="sig" href="33-identidad-zero-trust-pam.html"><small>Siguiente →</small>Capítulo 33. Identidad, Zero Trust y gestión de accesos privilegiados (PAM)</a>
+    </nav>
+  </main>
+  <aside class="en-pagina" aria-label="En esta página"><h4>En esta página</h4><a href="#lo-que-aprenderas">Lo que aprenderás</a><a href="#321-el-ciclo-de-vida">32.1 El ciclo de vida</a><a href="#322-el-vocabulario">32.2 El vocabulario</a><a href="#323-priorizar-por-riesgo">32.3 Priorizar por riesgo</a><a href="#324-descubrir-escaneres-y-fuentes">32.4 Descubrir: escáneres y fuentes</a><a href="#325-remediar">32.5 Remediar</a><a href="#326-metricas-e-informes">32.6 Métricas e informes</a><a href="#327-pruebas-ofensivas-desde-la-optica-del-defensor">32.7 Pruebas ofensivas desde la óptica del defensor</a><a href="#328-practica-integrada">32.8 Práctica integrada</a><a href="#resumen">Resumen</a><a href="#autoevaluacion">Autoevaluación</a><a href="#referencias">Referencias</a></aside>
+</div>
+
+<div class="visor" onclick="this.classList.remove('abierto')"><img alt=""></div>
+<script src="../assets/vendor/mermaid.min.js"></script>
+<script src="../assets/js/libro.js"></script>
+</body></html>

@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 4. Criptografía práctica · Ciberseguridad defensiva: de cero a experto</title>
+<meta name="description" content="Ciberseguridad defensiva: de cero a experto: libro profesional y gratuito de ciberseguridad defensiva (Blue Team).">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+<script src="../assets/js/tema.js"></script>
+<link rel="stylesheet" href="../assets/estilo.css">
+
+</head>
+<body>
+<div class="progreso"></div>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="btn-menu" aria-label="Abrir índice" onclick="document.querySelector('.indice')?.classList.toggle('abierto')">☰</button>
+  <a class="marca" href="../index.html"><span class="escudo">🛡️</span><span class="nombre-largo">Ciberseguridad defensiva</span></a>
+  <nav aria-label="Principal">
+    <a href="../index.html">Inicio</a>
+    <a href="../libro/index.html" class="activo">Libro</a>
+    <a href="../videos.html">Vídeos</a>
+    <a href="../interactivos.html">Interactivos</a>
+    <a href="../practica.html">Ponte a prueba</a>
+  </nav>
+  <button class="btn-tema" type="button">🌙 Oscuro</button>
+</header>
+<div class="libro">
+  <aside class="indice" aria-label="Índice del libro"><h4>Introducción</h4><a href="00-prologo.html">Prólogo: cómo usar este libro</a><h4>Parte I — Fundamentos</h4><a href="01-ciberseguridad-defensiva.html">1. Qué es la ciberseguridad defensiva</a><a href="02-como-funciona-un-ordenador.html">2. Cómo funciona un ordenador (visto por un defensor)</a><a href="03-redes-desde-cero.html">3. Redes desde cero</a><a href="04-criptografia.html" class="activo" aria-current="page">4. Criptografía práctica</a><a href="05-amenazas-y-marcos.html">5. Amenazas, atacantes y marcos de referencia</a><a href="06-laboratorio.html">6. Tu laboratorio de prácticas</a><h4>Parte II — Sistemas</h4><a href="07-linux-para-defensores.html">7. Linux para defensores</a><a href="08-bastionado-linux.html">8. Bastionado y monitorización de Linux</a><a href="09-windows-para-defensores.html">9. Windows para defensores</a><a href="10-bastionado-windows.html">10. Bastionado de Windows</a><a href="11-active-directory-fundamentos.html">11. Active Directory: fundamentos</a><a href="12-active-directory-ataques-defensa.html">12. Active Directory: ataques y defensa</a><h4>Parte III — Redes y telecomunicaciones</h4><a href="13-arquitectura-red-segura.html">13. Arquitectura de red segura</a><a href="14-monitorizacion-red.html">14. Monitorización de red: tcpdump, Wireshark, Zeek y Suricata</a><a href="15-wifi-vpn-acceso-remoto.html">15. Wi-Fi, VPN y acceso remoto</a><a href="16-telecomunicaciones.html">16. Telecomunicaciones: operadores, VoIP, móvil, BGP, DNS y OT</a><a href="17-web-correo-phishing.html">17. Seguridad web, correo electrónico y phishing</a><h4>Parte IV — Cloud</h4><a href="18-fundamentos-cloud.html">18. Fundamentos de seguridad en la nube</a><a href="19-aws.html">19. Seguridad en AWS</a><a href="20-azure-entra-id.html">20. Azure y Microsoft Entra ID</a><a href="21-microsoft-365.html">21. Microsoft 365: Exchange Online, SharePoint, OneDrive y Teams</a><a href="22-gcp-kubernetes-devsecops.html">22. Google Cloud, contenedores, Kubernetes y DevSecOps</a><h4>Parte V — Inteligencia artificial</h4><a href="23-seguridad-ia-llm.html">23. Seguridad de la inteligencia artificial y los LLM</a><a href="24-ia-para-defensores.html">24. La IA al servicio del defensor: Claude, GPT y compañía</a><h4>Parte VI — Operaciones de seguridad</h4><a href="25-logs-siem.html">25. Logs y SIEM: recoger, normalizar, consultar</a><a href="26-ingenieria-deteccion.html">26. Ingeniería de detección: Sigma, detection-as-code y cobertura ATT&amp;CK</a><a href="27-edr-xdr.html">27. EDR, XDR y protección del endpoint</a><a href="28-respuesta-incidentes.html">28. Respuesta a incidentes y operación del SOC</a><a href="29-forense-digital.html">29. Análisis forense digital</a><a href="30-threat-hunting-cti.html">30. Threat hunting e inteligencia de amenazas (CTI)</a><a href="31-analisis-malware.html">31. Análisis de malware para defensores</a><a href="32-gestion-vulnerabilidades.html">32. Gestión de vulnerabilidades y exposición</a><h4>Parte VII — Gobierno y resiliencia</h4><a href="33-identidad-zero-trust-pam.html">33. Identidad, Zero Trust y gestión de accesos privilegiados (PAM)</a><a href="34-backup-ransomware-continuidad.html">34. Copias de seguridad, ransomware y continuidad de negocio</a><a href="35-grc-cumplimiento.html">35. Gobierno, riesgo y cumplimiento (GRC)</a><h4>Parte VIII — Carrera</h4><a href="36-carrera-certificaciones.html">36. Carrera profesional y certificaciones</a><a href="37-proyectos-integradores.html">37. Proyectos integradores: del laboratorio al mundo real</a><h4>Apéndices</h4><a href="A-chuleta-comandos.html">A. Chuleta de comandos del defensor</a><a href="B-event-ids.html">B. Event IDs y fuentes de registro clave</a><a href="C-puertos-protocolos.html">C. Puertos y protocolos</a><a href="D-glosario.html">D. Glosario</a><a href="E-recursos.html">E. Recursos y bibliografía</a></aside>
+  <main class="contenido" id="contenido">
+    <div class="chip">Parte I — Fundamentos</div>
+    <h1 id="capitulo-4-criptografia-practica">Capítulo 4. Criptografía práctica</h1><div class="complemento">
+    <a class="btn secundario" href="../videos.html#criptografia">🎬 Vídeo: Criptografía sin fórmulas</a>
+    <a class="btn secundario" href="../practica.html#04-criptografia">🧠 Tarjetas de repaso (8)</a>
+  </div>
+<p class="meta"><strong>Nivel:</strong> 🟢 Principiante → 🟡 Intermedio · <strong>Tiempo estimado:</strong> 6 horas · <strong>Certificaciones relacionadas:</strong> Security+ (dominio 1), CISSP (dominio 3), ISC2 CC</p>
+<h2 id="lo-que-aprenderas">Lo que aprenderás</h2>
+<ul>
+<li>Para qué sirve la criptografía y qué <strong>no</strong> puede hacer.</li>
+<li><strong>Hash</strong>: la huella digital de los datos. MD5, SHA-1, SHA-256 y por qué las contraseñas se guardan con funciones especiales (bcrypt, Argon2).</li>
+<li><strong>Cifrado simétrico</strong> (AES, ChaCha20) y <strong>asimétrico</strong> (RSA, curvas elípticas).</li>
+<li><strong>Firmas digitales</strong>, <strong>certificados</strong>, <strong>PKI</strong> y cómo funciona <strong>TLS</strong>.</li>
+<li>Cifrado <strong>en reposo, en tránsito y en uso</strong>; gestión de <strong>claves</strong> (KMS, HSM).</li>
+<li>Errores típicos que encontrarás en auditorías y cómo detectarlos con comandos.</li>
+<li>El horizonte de la <strong>criptografía poscuántica</strong>.</li>
+</ul>
+<blockquote class="clave">
+<p>📌 <strong>Clave.</strong> No necesitas saber matemáticas para usar bien la criptografía. Necesitas saber <strong>qué herramienta resuelve qué problema</strong>, cuáles están rotas y cómo <strong>comprobar</strong> que se usan correctamente.</p>
+</blockquote>
+<hr>
+<h2 id="41-los-cuatro-problemas-que-resuelve-la-criptografia">4.1 Los cuatro problemas que resuelve la criptografía</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Necesidad</th>
+<th>Pregunta</th>
+<th>Herramienta criptográfica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Confidencialidad</strong></td>
+<td>¿Puede leerlo alguien más?</td>
+<td><strong>Cifrado</strong> (simétrico / asimétrico)</td>
+</tr>
+<tr>
+<td><strong>Integridad</strong></td>
+<td>¿Ha cambiado por el camino?</td>
+<td><strong>Hash</strong>, <strong>HMAC</strong></td>
+</tr>
+<tr>
+<td><strong>Autenticidad</strong></td>
+<td>¿Viene de quien dice?</td>
+<td><strong>HMAC</strong>, <strong>firma digital</strong>, certificados</td>
+</tr>
+<tr>
+<td><strong>No repudio</strong></td>
+<td>¿Puede negar que lo envió?</td>
+<td><strong>Firma digital</strong> (solo el firmante tiene la clave privada)</td>
+</tr>
+</tbody></table></div>
+<blockquote class="aviso">
+<p>⚠️ <strong>Cuidado.</strong> La criptografía protege datos, <strong>no</strong> sistemas comprometidos. Si el atacante controla tu equipo, puede leer los datos <strong>antes</strong> de que se cifren o <strong>después</strong> de descifrarlos. Por eso el cifrado es una capa más de la defensa en profundidad, no la solución a todo.</p>
+</blockquote>
+<hr>
+<h2 id="42-funciones-hash-la-huella-dactilar-de-los-datos">4.2 Funciones hash: la huella dactilar de los datos</h2>
+<p>Una <strong>función hash</strong> toma cualquier dato (una palabra o un disco de 2 TB) y produce un resumen de <strong>longitud fija</strong>. Propiedades:</p>
+<ol>
+<li><strong>Determinista:</strong> el mismo dato produce siempre el mismo hash.</li>
+<li><strong>Efecto avalancha:</strong> cambiar un solo bit cambia el hash por completo.</li>
+<li><strong>Unidireccional:</strong> a partir del hash no se puede obtener el dato original.</li>
+<li><strong>Resistente a colisiones:</strong> es inviable encontrar dos datos distintos con el mismo hash.</li>
+</ol>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía.</strong> Un hash es como la <strong>huella dactilar</strong> de un fichero: identifica de forma única a su dueño, ocupa muy poco, y a partir de la huella no puedes reconstruir a la persona.</p>
+</blockquote>
+<pre><code class="hljs lang-bash">$ <span class="hljs-built_in">echo</span> -n <span class="hljs-string">&quot;Hola&quot;</span> | <span class="hljs-built_in">sha256sum</span>
+$ <span class="hljs-built_in">echo</span> -n <span class="hljs-string">&quot;hola&quot;</span> | <span class="hljs-built_in">sha256sum</span></code></pre>
+<figure><img src="capturas/hash-avalancha.svg" alt="Efecto avalancha: una letra cambia todo el hash" loading="lazy"><figcaption class="pie">Efecto avalancha: una letra cambia todo el hash</figcaption></figure>
+<h3 id="algoritmos">Algoritmos</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Algoritmo</th>
+<th>Longitud</th>
+<th>Estado</th>
+<th>Uso que verás</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>MD5</strong></td>
+<td>128 bits (32 hex)</td>
+<td>❌ <strong>Roto</strong> (colisiones fáciles desde 2004)</td>
+<td>Aún como identificador de muestras de malware; <strong>nunca</strong> para seguridad</td>
+</tr>
+<tr>
+<td><strong>SHA-1</strong></td>
+<td>160 bits (40 hex)</td>
+<td>❌ <strong>Roto</strong> (colisión práctica <em>SHAttered</em>, 2017)</td>
+<td>Git (migrando), sistemas antiguos</td>
+</tr>
+<tr>
+<td><strong>SHA-256 / SHA-512</strong> (familia SHA-2)</td>
+<td>256 / 512 bits</td>
+<td>✅ Seguro</td>
+<td>Estándar actual: IOCs, certificados, integridad, blockchain</td>
+</tr>
+<tr>
+<td><strong>SHA-3</strong></td>
+<td>Variable</td>
+<td>✅ Seguro</td>
+<td>Alternativa con diseño distinto</td>
+</tr>
+<tr>
+<td><strong>BLAKE2 / BLAKE3</strong></td>
+<td>Variable</td>
+<td>✅ Seguro y muy rápido</td>
+<td>Software moderno</td>
+</tr>
+</tbody></table></div>
+<h3 id="usos-del-hash-en-el-trabajo-defensivo">Usos del hash en el trabajo defensivo</h3>
+<ul>
+<li><strong>Identificar ficheros</strong> (IOCs): «el malware tiene SHA-256 <code>9f2c…</code>». Lo buscas en VirusTotal, en el EDR o en el SIEM.</li>
+<li><strong>Integridad de evidencias forenses:</strong> calculas el hash al adquirir la imagen del disco; si coincide después, nadie la ha alterado (cap. 29).</li>
+<li><strong>Integridad de descargas:</strong> comparar con el hash publicado por el fabricante.</li>
+<li><strong>Monitorización de integridad de ficheros (FIM):</strong> Wazuh, AIDE o Tripwire guardan hashes de ficheros críticos y alertan si cambian.</li>
+<li><strong>Almacenar contraseñas</strong> (con matices, ver abajo).</li>
+</ul>
+<pre><code class="hljs lang-bash">$ <span class="hljs-built_in">sha256sum</span> ubuntu-24.04-live-server-amd64.iso
+$ <span class="hljs-built_in">sha256sum</span> -c SHA256SUMS 2&gt;/dev/null | grep OK</code></pre>
+<pre><code class="hljs lang-powershell"><span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Get-FileHash</span> .\setup.exe <span class="hljs-literal">-Algorithm</span> SHA256</code></pre>
+<blockquote class="aviso">
+<p>⚠️ <strong>Cuidado con los hashes de malware.</strong> Un atacante puede cambiar un solo byte de su malware y obtener un hash totalmente nuevo. Por eso los hashes son IOCs muy <strong>frágiles</strong> (base de la «Pirámide del Dolor», cap. 30). Existen hashes «difusos» como <strong>ssdeep</strong> o <strong>TLSH</strong>, que detectan ficheros <em>parecidos</em>, e <strong>imphash</strong>, que agrupa ejecutables por las funciones que importan.</p>
+</blockquote>
+<h3 id="hash-de-contrasenas-no-vale-cualquier-hash">Hash de contraseñas: no vale cualquier hash</h3>
+<p>Los sistemas no deberían guardar tu contraseña, sino su hash. Al iniciar sesión, calculan el hash de lo que escribes y lo comparan. Pero si un atacante roba la base de datos de hashes, puede intentar <strong>adivinar</strong> contraseñas probando millones por segundo (con GPU, miles de millones con hashes rápidos como MD5).</p>
+<p>Contramedidas:</p>
+<ul>
+<li><strong>Sal</strong> (<em>salt</em>): un valor aleatorio distinto por usuario que se mezcla con la contraseña. Evita que dos usuarios con la misma contraseña tengan el mismo hash y anula las <strong>tablas arcoíris</strong> (hashes precalculados).</li>
+<li><strong>Funciones lentas a propósito</strong> (<em>key stretching</em>): <strong>bcrypt</strong>, <strong>scrypt</strong>, <strong>PBKDF2</strong>, <strong>Argon2id</strong> (la recomendada hoy por OWASP). Hacen que cada intento cueste mucho tiempo y memoria.</li>
+</ul>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Cómo se guarda</th>
+<th>Tiempo para probar 1.000 millones de contraseñas con una GPU moderna</th>
+<th>Veredicto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Texto plano</td>
+<td>0 (ya la tienes)</td>
+<td>😱</td>
+</tr>
+<tr>
+<td>MD5 sin sal</td>
+<td>Segundos</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>SHA-256 sin sal</td>
+<td>Segundos–minutos</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>NTLM (Windows)</td>
+<td>Segundos</td>
+<td>❌ (por eso proteger los hashes NTLM es vital, cap. 12)</td>
+</tr>
+<tr>
+<td>bcrypt (coste 12)</td>
+<td>Años</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Argon2id (parámetros recomendados)</td>
+<td>Años y mucha memoria</td>
+<td>✅</td>
+</tr>
+</tbody></table></div>
+<p>En Linux, el fichero <code>/etc/shadow</code> guarda los hashes. El prefijo indica el algoritmo:</p>
+<pre><code class="hljs">analista:$y$j9T$Hk2…$8sP…:20064:0:99999:7:::
+         └┬┘ └─sal─┘ └hash┘
+          $y$ = yescrypt (moderno, por defecto en Debian/Ubuntu recientes)
+          $6$ = SHA-512-crypt   $5$ = SHA-256-crypt   $2b$ = bcrypt   $1$ = MD5-crypt (obsoleto)</code></pre>
+<blockquote class="defensa">
+<p>🛡️ <strong>Defensa.</strong> La mejor defensa ante el robo de hashes es que las contraseñas sean <strong>largas</strong> (frases de contraseña de 14+ caracteres), <strong>únicas</strong> y que exista <strong>MFA</strong>, de modo que aunque se descubra la contraseña no baste para entrar.</p>
+</blockquote>
+<h3 id="hmac">HMAC</h3>
+<p>Un <strong>HMAC</strong> es un hash calculado con una <strong>clave secreta</strong>. Garantiza integridad <strong>y</strong> autenticidad: solo quien conoce la clave puede generar un HMAC válido. Se usa en APIs (firmar peticiones), tokens JWT (HS256), cookies de sesión, protocolos como TLS e IPsec.</p>
+<hr>
+<h2 id="43-cifrado-simetrico-una-sola-llave">4.3 Cifrado simétrico: una sola llave</h2>
+<p>En el <strong>cifrado simétrico</strong> se usa <strong>la misma clave</strong> para cifrar y descifrar.</p>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía.</strong> Una caja fuerte con <strong>una llave</strong>: quien tenga una copia puede abrirla y cerrarla. Es rápida y cómoda, pero ¿cómo le haces llegar una copia de la llave a alguien que está en otro país sin que nadie la copie por el camino? Ese es el <strong>problema de la distribución de claves</strong>.</p>
+</blockquote>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Algoritmo</th>
+<th>Estado</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>AES</strong> (128/192/256 bits)</td>
+<td>✅ Estándar mundial</td>
+<td>Aceleración por hardware (AES-NI). Usado en TLS, BitLocker, LUKS, Wi-Fi WPA2/3…</td>
+</tr>
+<tr>
+<td><strong>ChaCha20</strong> (con Poly1305)</td>
+<td>✅ Moderno</td>
+<td>Muy rápido en móviles sin AES-NI; usado en TLS 1.3, WireGuard, SSH</td>
+</tr>
+<tr>
+<td><strong>3DES</strong></td>
+<td>❌ Obsoleto</td>
+<td>Retirado por NIST</td>
+</tr>
+<tr>
+<td><strong>DES</strong>, <strong>RC4</strong></td>
+<td>❌ Roto</td>
+<td>RC4 aún aparece en Kerberos antiguo (cap. 12) — debe deshabilitarse</td>
+</tr>
+</tbody></table></div>
+<h3 id="modos-de-operacion">Modos de operación</h3>
+<p>AES cifra bloques de 16 bytes. Para cifrar mensajes largos se usa un <strong>modo</strong>:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Modo</th>
+<th>Estado</th>
+<th>Comentario</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>ECB</strong></td>
+<td>❌ Nunca</td>
+<td>Bloques iguales producen cifrados iguales: se ven los patrones (el famoso «pingüino de Linux» cifrado en ECB sigue viéndose)</td>
+</tr>
+<tr>
+<td><strong>CBC</strong></td>
+<td>⚠️ Aceptable con cuidado</td>
+<td>Necesita IV aleatorio y un MAC aparte; vulnerable a <em>padding oracle</em> si se implementa mal</td>
+</tr>
+<tr>
+<td><strong>GCM</strong></td>
+<td>✅ Recomendado</td>
+<td><strong>Cifrado autenticado (AEAD)</strong>: cifra y garantiza integridad a la vez</td>
+</tr>
+<tr>
+<td><strong>ChaCha20-Poly1305</strong></td>
+<td>✅ Recomendado</td>
+<td>AEAD</td>
+</tr>
+<tr>
+<td><strong>XTS</strong></td>
+<td>✅ Para discos</td>
+<td>BitLocker, FileVault, LUKS</td>
+</tr>
+</tbody></table></div>
+<pre><code class="hljs lang-bash"><span class="hljs-comment"># Cifrar y descifrar un fichero con AES-256 (contraseña derivada con PBKDF2)</span>
+$ openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -<span class="hljs-keyword">in</span> secreto.txt -out secreto.enc
+$ openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -<span class="hljs-keyword">in</span> secreto.enc -out secreto.txt
+
+<span class="hljs-comment"># Herramienta moderna y sencilla: age</span>
+$ age -p -o informe.pdf.age informe.pdf</code></pre>
+<hr>
+<h2 id="44-cifrado-asimetrico-el-candado-abierto">4.4 Cifrado asimétrico: el candado abierto</h2>
+<p>El <strong>cifrado asimétrico</strong> (o de <strong>clave pública</strong>) usa <strong>un par de claves</strong> matemáticamente relacionadas:</p>
+<ul>
+<li><strong>Clave pública:</strong> se puede dar a todo el mundo.</li>
+<li><strong>Clave privada:</strong> solo la tiene su dueño. <strong>Nunca</strong> se comparte.</li>
+</ul>
+<p>Lo que se cifra con una solo se descifra con la otra.</p>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía del candado.</strong> Repartes por el mundo <strong>candados abiertos</strong> (tu clave pública). Cualquiera puede meter un mensaje en una caja y <strong>cerrarla con tu candado</strong>, pero solo tú tienes <strong>la llave</strong> (tu clave privada) para abrirla. Ni siquiera quien la cerró puede volver a abrirla.</p>
+</blockquote>
+<figure><img src="img/simetrico-asimetrico.svg" alt="Cifrado simétrico vs. asimétrico" loading="lazy"><figcaption class="pie">Cifrado simétrico vs. asimétrico</figcaption></figure>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Algoritmo</th>
+<th>Basado en</th>
+<th>Tamaño recomendado hoy</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>RSA</strong></td>
+<td>Factorizar números enormes</td>
+<td>≥ 3072 bits (2048 aún aceptado)</td>
+<td>Certificados, firmas, intercambio de claves (antiguo)</td>
+</tr>
+<tr>
+<td><strong>ECDSA / ECDH</strong></td>
+<td>Curvas elípticas</td>
+<td>P-256 / P-384</td>
+<td>TLS, certificados modernos</td>
+</tr>
+<tr>
+<td><strong>Ed25519 / X25519</strong></td>
+<td>Curva 25519</td>
+<td>256 bits</td>
+<td>SSH, firmas, TLS 1.3, Signal, WireGuard</td>
+</tr>
+</tbody></table></div>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Simétrico</th>
+<th>Asimétrico</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Claves</td>
+<td>Una compartida</td>
+<td>Par pública/privada</td>
+</tr>
+<tr>
+<td>Velocidad</td>
+<td>Muy rápido</td>
+<td>Lento (100–1000 veces más)</td>
+</tr>
+<tr>
+<td>Problema</td>
+<td>Distribuir la clave</td>
+<td>Confiar en que la clave pública es de quien dice (→ <strong>certificados</strong>)</td>
+</tr>
+<tr>
+<td>Uso real</td>
+<td>Cifrar los datos</td>
+<td>Intercambiar la clave simétrica y firmar</td>
+</tr>
+</tbody></table></div>
+<blockquote class="clave">
+<p>📌 <strong>Clave — criptografía híbrida.</strong> En la práctica se combinan: con criptografía asimétrica se <strong>acuerda una clave simétrica</strong> de sesión, y con esa clave simétrica (AES/ChaCha20) se cifran los datos. Así funcionan TLS, SSH, PGP, Signal…</p>
+</blockquote>
+<h3 id="intercambio-de-claves-diffie-hellman">Intercambio de claves Diffie-Hellman</h3>
+<p><strong>Diffie-Hellman (DH)</strong> y su versión con curvas elípticas (<strong>ECDH</strong>) permiten que dos partes acuerden una clave secreta <strong>hablando en público</strong>, sin que quien escuche pueda calcularla.</p>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía de las pinturas.</strong> Ana y Bruno acuerdan en público un color base (amarillo). Cada uno elige un color secreto (Ana rojo, Bruno azul), lo mezcla con el amarillo y se envían las mezclas en público. Cada uno añade su color secreto a la mezcla recibida: ambos obtienen el mismo color final (amarillo + rojo + azul). Quien escuchó solo vio amarillo, naranja y verde, y separar una mezcla de pintura es «imposible».</p>
+</blockquote>
+<p>Si las claves DH se generan nuevas en cada sesión (<strong>ECDHE</strong>, la <em>E</em> de <em>ephemeral</em>), se obtiene <strong>secreto perfecto hacia adelante</strong> (<em>Perfect Forward Secrecy</em>, PFS): aunque mañana roben la clave privada del servidor, no podrán descifrar el tráfico grabado hoy. TLS 1.3 lo hace obligatorio.</p>
+<hr>
+<h2 id="45-firmas-digitales">4.5 Firmas digitales</h2>
+<p>Una <strong>firma digital</strong> demuestra <strong>quién</strong> firmó algo y que <strong>no ha cambiado</strong> desde entonces:</p>
+<ol>
+<li>El firmante calcula el <strong>hash</strong> del documento.</li>
+<li>Lo <strong>cifra con su clave privada</strong> → esa es la firma.</li>
+<li>Cualquiera puede verificar: descifra la firma con la <strong>clave pública</strong> del firmante y compara con el hash del documento recibido.</li>
+</ol>
+<pre class="mermaid">flowchart LR
+    subgraph Firmar
+    D1[📄 Documento] --&gt; H1[SHA-256] --&gt; F[🔏 Cifrar hash con&lt;br/&gt;clave PRIVADA] --&gt; S[Firma]
+    end
+    subgraph Verificar
+    D2[📄 Documento recibido] --&gt; H2[SHA-256] --&gt; C{¿Coinciden?}
+    S --&gt; V[🔓 Descifrar firma con&lt;br/&gt;clave PÚBLICA] --&gt; C
+    C --&gt;|Sí| OK[✅ Auténtico e íntegro]
+    C --&gt;|No| KO[❌ Alterado o falso]
+    end</pre>
+<p>Usos en defensa:</p>
+<ul>
+<li><strong>Firma de código</strong> (<em>code signing</em>): Windows comprueba la firma de ejecutables y drivers. Un ejecutable <strong>sin firmar</strong> en <code>C:\Windows\System32</code> o un driver firmado con un certificado <strong>robado o revocado</strong> son señales de alarma.</li>
+<li><strong>Actualizaciones de software:</strong> paquetes <code>.deb</code>/<code>.rpm</code> firmados con GPG.</li>
+<li><strong>Correo:</strong> DKIM firma los correos salientes del dominio (cap. 17); S/MIME firma y cifra mensajes.</li>
+<li><strong>Documentos</strong> con firma electrónica cualificada (eIDAS en la UE).</li>
+</ul>
+<pre><code class="hljs lang-powershell"><span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Get-AuthenticodeSignature</span> C:\Windows\System32\notepad.exe | <span class="hljs-built_in">Format-List</span> Status,SignerCertificate</code></pre>
+<pre><code class="hljs lang-bash">$ sigcheck -a -h fichero.exe       <span class="hljs-comment"># Sysinternals (Windows)</span>
+$ gpg --verify paquete.tar.gz.sig paquete.tar.gz</code></pre>
+<hr>
+<h2 id="46-certificados-y-pki-de-quien-es-esta-clave-publica">4.6 Certificados y PKI: ¿de quién es esta clave pública?</h2>
+<p>El problema del cifrado asimétrico es: ¿cómo sé que la clave pública que recibo de <code>mibanco.es</code> es realmente del banco y no de un atacante en medio? Solución: un tercero de confianza la <strong>certifica</strong>.</p>
+<p>Un <strong>certificado digital X.509</strong> es un documento que dice: «la clave pública <strong>X</strong> pertenece a <strong>mibanco.es</strong>», firmado por una <strong>Autoridad de Certificación (CA)</strong> en la que confías.</p>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía.</strong> El certificado es como el <strong>DNI</strong>: tu foto y tu nombre (la clave pública y el dominio), avalados por una autoridad (la Policía = la CA) con elementos difíciles de falsificar (la firma digital de la CA). Te fías del DNI porque te fías de quien lo expide.</p>
+</blockquote>
+<h3 id="la-cadena-de-confianza">La cadena de confianza</h3>
+<pre class="mermaid">flowchart TB
+    R["🏛️ CA raíz&lt;br/&gt;(preinstalada en el sistema/navegador)&lt;br/&gt;autofirmada, guardada offline"] --&gt;|firma| I["🏢 CA intermedia&lt;br/&gt;(emite el día a día)"]
+    I --&gt;|firma| L["🌐 Certificado del servidor&lt;br/&gt;CN/SAN = www.mibanco.es&lt;br/&gt;válido 90–398 días"]
+    N[Navegador] -. comprueba cadena, fechas,&lt;br/&gt;nombre y revocación .-&gt; L</pre>
+<p>Qué comprueba el navegador (o cualquier cliente TLS):</p>
+<ol>
+<li>Que el certificado está <strong>firmado</strong> por una CA intermedia, que a su vez lo está por una <strong>raíz de confianza</strong> del almacén del sistema.</li>
+<li>Que el <strong>nombre</strong> (campo <em>SAN</em>, <em>Subject Alternative Name</em>) coincide con el dominio visitado.</li>
+<li>Que está dentro de sus <strong>fechas de validez</strong>.</li>
+<li>Que <strong>no está revocado</strong> (listas <strong>CRL</strong> u <strong>OCSP</strong>).</li>
+</ol>
+<p>Campos de un certificado que debes saber leer:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Ejemplo</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Subject / CN</td>
+<td><code>CN=www.mibanco.es</code></td>
+<td>A quién se emitió</td>
+</tr>
+<tr>
+<td><strong>SAN</strong></td>
+<td><code>DNS:www.mibanco.es, DNS:mibanco.es</code></td>
+<td>Nombres válidos (el que de verdad se usa)</td>
+</tr>
+<tr>
+<td>Issuer</td>
+<td><code>CN=R11, O=Let&#39;s Encrypt</code></td>
+<td>Quién lo firmó</td>
+</tr>
+<tr>
+<td>Validity</td>
+<td>Not Before / Not After</td>
+<td>Fechas</td>
+</tr>
+<tr>
+<td>Public Key</td>
+<td>EC P-256 / RSA 2048</td>
+<td>Clave del titular</td>
+</tr>
+<tr>
+<td>Key Usage / EKU</td>
+<td><em>Server Authentication</em>, <em>Code Signing</em></td>
+<td>Para qué se puede usar</td>
+</tr>
+<tr>
+<td>Serial</td>
+<td><code>04:1a:…</code></td>
+<td>Identificador (para revocar)</td>
+</tr>
+<tr>
+<td>Fingerprint</td>
+<td>SHA-256 del certificado</td>
+<td>Identificar el certificado</td>
+</tr>
+</tbody></table></div>
+<pre><code class="hljs lang-bash">$ openssl s_client -connect www.ejemplo.com:443 -servername www.ejemplo.com &lt;/dev/null 2&gt;/dev/null | openssl x509 -noout -subject -issuer -dates -ext subjectAltName</code></pre>
+<figure><img src="capturas/openssl-cert.svg" alt="Inspeccionando un certificado TLS con openssl" loading="lazy"><figcaption class="pie">Inspeccionando un certificado TLS con openssl</figcaption></figure>
+<h3 id="pki-interna-de-la-empresa">PKI interna de la empresa</h3>
+<p>Muchas empresas tienen su <strong>propia CA</strong> (en Windows, <strong>Active Directory Certificate Services, AD CS</strong>) para emitir certificados a equipos, usuarios, Wi-Fi 802.1X, VPN… </p>
+<blockquote class="aviso">
+<p>⚠️ <strong>Cuidado.</strong> AD CS mal configurado es una de las vías <strong>más frecuentes</strong> para convertirse en administrador del dominio (ataques <strong>ESC1–ESC16</strong>, cap. 12). Auditar las plantillas de certificados es tarea obligatoria del defensor de AD.</p>
+</blockquote>
+<h3 id="certificate-transparency">Certificate Transparency</h3>
+<p>Desde 2018, todas las CA públicas deben registrar los certificados que emiten en <strong>logs públicos de Certificate Transparency (CT)</strong>. Como defensor, puedes:</p>
+<ul>
+<li>Vigilar si alguien ha emitido un certificado para <strong>tu dominio</strong> sin tu permiso.</li>
+<li>Detectar dominios de <strong>phishing</strong> que imitan tu marca (<code>mibanco-seguridad.com</code>) en cuanto obtienen certificado.</li>
+</ul>
+<p>Herramienta web: <a href="https://crt.sh/?q=%25.tudominio.com">https://crt.sh/?q=%25.tudominio.com</a></p>
+<hr>
+<h2 id="47-tls-como-se-protege-la-web">4.7 TLS: cómo se protege la web</h2>
+<p><strong>TLS</strong> (<em>Transport Layer Security</em>, sucesor de SSL) crea un canal cifrado y autenticado sobre TCP. Es la «S» de HTTPS, y también protege correo (SMTPS, IMAPS, STARTTLS), LDAPS, VPN SSL, RDP, bases de datos…</p>
+<h3 id="el-saludo-tls-13-simplificado">El saludo TLS 1.3 (simplificado)</h3>
+<pre class="mermaid">sequenceDiagram
+    participant C as Cliente (navegador)
+    participant S as Servidor www.ejemplo.com
+    C-&gt;&gt;S: ClientHello: versiones, cifrados soportados,&lt;br/&gt;SNI=www.ejemplo.com, clave efímera ECDHE
+    S-&gt;&gt;C: ServerHello: cifrado elegido + clave efímera ECDHE
+    Note over C,S: Ambos calculan la misma clave de sesión (ECDHE)&lt;br/&gt;A partir de aquí, todo va cifrado
+    S-&gt;&gt;C: Certificado + firma (CertificateVerify) + Finished
+    C-&gt;&gt;C: Valida cadena, nombre, fechas, revocación
+    C-&gt;&gt;S: Finished
+    C-&gt;&gt;S: GET / (cifrado con AES-GCM o ChaCha20)
+    S-&gt;&gt;C: 200 OK (cifrado)</pre>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Versión</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SSL 2.0 / 3.0</td>
+<td>❌ Prohibidos (POODLE…)</td>
+</tr>
+<tr>
+<td>TLS 1.0 / 1.1</td>
+<td>❌ Obsoletos (RFC 8996, 2021)</td>
+</tr>
+<tr>
+<td><strong>TLS 1.2</strong></td>
+<td>✅ Aceptable con <em>cipher suites</em> modernas (ECDHE + AES-GCM/ChaCha20)</td>
+</tr>
+<tr>
+<td><strong>TLS 1.3</strong></td>
+<td>✅ Recomendado: más rápido, solo algoritmos seguros, PFS obligatorio</td>
+</tr>
+</tbody></table></div>
+<h3 id="que-puede-ver-un-defensor-del-trafico-tls-sin-descifrarlo">Qué puede ver un defensor del tráfico TLS (sin descifrarlo)</h3>
+<p>Aunque el contenido va cifrado, hay <strong>metadatos</strong> muy útiles:</p>
+<ul>
+<li><strong>SNI</strong> (<em>Server Name Indication</em>): el dominio al que se conecta el cliente (salvo con ECH, <em>Encrypted Client Hello</em>, que se va extendiendo).</li>
+<li><strong>Certificado</strong> del servidor (en TLS 1.2 en claro; en 1.3 cifrado).</li>
+<li><strong>Huellas JA3/JA3S y JA4+</strong>: resumen de cómo «saluda» un cliente o servidor TLS. Un malware concreto suele tener una huella característica distinta a la de los navegadores.</li>
+<li>Tamaños, tiempos y <strong>periodicidad</strong> de las conexiones (el <em>beaconing</em> de un C2 suele ser regular: cada 60 s ± <em>jitter</em>).</li>
+</ul>
+<h3 id="problemas-de-tls-que-encontraras-en-auditorias">Problemas de TLS que encontrarás en auditorías</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Hallazgo</th>
+<th>Riesgo</th>
+<th>Cómo detectarlo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Certificado caducado o autofirmado</td>
+<td>Usuarios acostumbrados a «aceptar el aviso» → MitM fácil</td>
+<td>Navegador, <code>openssl</code>, escáneres</td>
+</tr>
+<tr>
+<td>TLS 1.0/1.1 habilitado</td>
+<td>Cifrados débiles</td>
+<td><code>nmap --script ssl-enum-ciphers</code>, <code>testssl.sh</code></td>
+</tr>
+<tr>
+<td>Cifrados débiles (RC4, 3DES, NULL, EXPORT)</td>
+<td>Descifrado del tráfico</td>
+<td><code>testssl.sh</code></td>
+</tr>
+<tr>
+<td>Sin HSTS</td>
+<td>Ataques de <em>SSL stripping</em></td>
+<td>Cabecera <code>Strict-Transport-Security</code></td>
+</tr>
+<tr>
+<td>Clave privada expuesta (en un repositorio Git, en un backup)</td>
+<td>Suplantación del servidor</td>
+<td>Escáneres de secretos (cap. 22)</td>
+</tr>
+<tr>
+<td>Validación de certificados desactivada en scripts (<code>curl -k</code>, <code>verify=False</code>)</td>
+<td>MitM</td>
+<td>Revisión de código</td>
+</tr>
+</tbody></table></div>
+<pre><code class="hljs lang-bash">$ nmap --script ssl-enum-ciphers -p 443 www.ejemplo.com
+$ ./testssl.sh https://www.ejemplo.com</code></pre>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 4.1.</strong> Analiza tu web favorita con <a href="https://www.ssllabs.com/ssltest/">https://www.ssllabs.com/ssltest/</a> y descarga <code>testssl.sh</code> para analizar un servidor de tu laboratorio. Configura después un Nginx solo con TLS 1.2/1.3 y vuelve a medir. Busca la configuración recomendada en <a href="https://ssl-config.mozilla.org">https://ssl-config.mozilla.org</a> (perfil <em>Intermediate</em>).</p>
+</blockquote>
+<h3 id="inspeccion-tls-en-la-empresa">Inspección TLS en la empresa</h3>
+<p>Muchas empresas <strong>descifran</strong> el tráfico web de sus empleados en el proxy o NGFW para inspeccionarlo (<em>TLS inspection / SSL break-and-inspect</em>): el proxy presenta al navegador un certificado emitido por una CA interna instalada en todos los equipos corporativos. Ventajas: ver malware y fugas de datos. Inconvenientes: privacidad (se excluyen banca y salud), rompe aplicaciones con <em>certificate pinning</em> y el propio proxy se convierte en un objetivo muy valioso.</p>
+<hr>
+<h2 id="48-cifrado-en-reposo-en-transito-y-en-uso">4.8 Cifrado en reposo, en tránsito y en uso</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Ejemplos de protección</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>En tránsito</strong> (viajando por la red)</td>
+<td>TLS, SSH, IPsec, WireGuard, SMB3 con cifrado, Kerberos/LDAP con firma y sellado</td>
+</tr>
+<tr>
+<td><strong>En reposo</strong> (almacenado)</td>
+<td>Cifrado de disco completo (BitLocker, FileVault, LUKS), cifrado de bases de datos (TDE), cifrado de objetos en la nube (S3 SSE-KMS, Azure Storage), cifrado de backups</td>
+</tr>
+<tr>
+<td><strong>En uso</strong> (procesándose en memoria)</td>
+<td>Computación confidencial (Intel TDX/SGX, AMD SEV-SNP, <em>confidential VMs</em> en Azure/GCP/AWS Nitro Enclaves)</td>
+</tr>
+</tbody></table></div>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía.</strong> En tránsito = el furgón blindado que lleva el dinero. En reposo = la caja fuerte del banco. En uso = contar el dinero dentro de una sala acorazada con cámaras. Si proteges solo el furgón, el dinero sigue expuesto en el banco.</p>
+</blockquote>
+<pre><code class="hljs lang-bash">$ <span class="hljs-built_in">sudo</span> cryptsetup status cryptroot        <span class="hljs-comment"># Linux: ¿disco cifrado con LUKS?</span>
+$ lsblk -f</code></pre>
+<pre><code class="hljs lang-powershell"><span class="hljs-built_in">PS</span> C:\&gt; manage<span class="hljs-literal">-bde</span> <span class="hljs-literal">-status</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Get-BitLockerVolume</span> | <span class="hljs-built_in">Select</span> MountPoint,VolumeStatus,EncryptionMethod,ProtectionStatus</code></pre>
+<hr>
+<h2 id="49-gestion-de-claves-donde-fallan-las-empresas">4.9 Gestión de claves: donde fallan las empresas</h2>
+<p>La criptografía moderna casi nunca se rompe matemáticamente; lo que falla es la <strong>gestión de las claves</strong>.</p>
+<blockquote class="clave">
+<p>📌 <strong>Clave.</strong> La seguridad del cifrado es la seguridad de la clave. AES-256 con la clave escrita en un fichero <code>config.ini</code> del repositorio público es igual de seguro que no cifrar.</p>
+</blockquote>
+<p>Buenas prácticas:</p>
+<ul>
+<li><strong>Generación</strong> con fuentes aleatorias seguras (<code>/dev/urandom</code>, <code>openssl rand</code>, APIs criptográficas del sistema).</li>
+<li><strong>Almacenamiento</strong> en <strong>HSM</strong> (<em>Hardware Security Module</em>, dispositivo físico a prueba de manipulaciones), <strong>KMS</strong> en la nube (AWS KMS, Azure Key Vault, Google Cloud KMS) o <strong>gestores de secretos</strong> (HashiCorp Vault, AWS Secrets Manager).</li>
+<li><strong>Rotación</strong> periódica y tras cualquier sospecha.</li>
+<li><strong>Separación de funciones:</strong> quien administra los datos no debería poder usar las claves sin control.</li>
+<li><strong>Copia de seguridad de las claves</strong> (¡perder la clave de BitLocker o del backup cifrado = perder los datos!). En AD/Entra ID, las claves de recuperación de BitLocker se pueden custodiar automáticamente.</li>
+<li><strong>Inventario de certificados</strong> con fechas de caducidad: los certificados caducados causan caídas de servicio sonadas todos los años.</li>
+</ul>
+<pre><code class="hljs lang-bash">$ openssl rand -<span class="hljs-built_in">base64</span> 32          <span class="hljs-comment"># 32 bytes aleatorios, válidos como clave</span>
+$ ssh-keygen -t ed25519 -C <span class="hljs-string">&quot;analista@empresa&quot;</span>   <span class="hljs-comment"># par de claves SSH moderno</span></code></pre>
+<hr>
+<h2 id="410-criptografia-poscuantica">4.10 Criptografía poscuántica</h2>
+<p>Un ordenador cuántico suficientemente grande podría romper <strong>RSA y las curvas elípticas</strong> (algoritmo de Shor). Los algoritmos simétricos y hash solo se debilitan a la mitad (algoritmo de Grover), por lo que AES-256 y SHA-384+ siguen siendo seguros.</p>
+<p>El riesgo ya es actual por la estrategia <strong>«captura ahora, descifra después»</strong> (<em>harvest now, decrypt later</em>): un actor puede grabar hoy tráfico cifrado y guardarlo hasta tener el ordenador cuántico.</p>
+<p>En agosto de 2024 el NIST publicó los primeros estándares poscuánticos:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Estándar</th>
+<th>Algoritmo</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>FIPS 203</strong></td>
+<td><strong>ML-KEM</strong> (antes Kyber)</td>
+<td>Intercambio de claves</td>
+</tr>
+<tr>
+<td><strong>FIPS 204</strong></td>
+<td><strong>ML-DSA</strong> (antes Dilithium)</td>
+<td>Firmas digitales</td>
+</tr>
+<tr>
+<td><strong>FIPS 205</strong></td>
+<td><strong>SLH-DSA</strong> (antes SPHINCS+)</td>
+<td>Firmas digitales (basadas en hash)</td>
+</tr>
+</tbody></table></div>
+<p>Los navegadores principales y Cloudflare ya usan intercambio de claves <strong>híbrido</strong> (X25519 + ML-KEM) en TLS 1.3, y OpenSSH lo usa por defecto desde la versión 10. Como defensor, tu tarea es <strong>inventariar dónde se usa criptografía</strong> (<em>crypto-agility</em>) para poder migrar cuando toque; la guía de la NSA (CNSA 2.0) y la Comisión Europea plantean calendarios de transición hasta ~2030–2035.</p>
+<hr>
+<h2 id="411-resumen-visual-que-usar-y-que-no">4.11 Resumen visual: qué usar y qué no</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Necesidad</th>
+<th>✅ Usa</th>
+<th>❌ Evita</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hash de integridad</td>
+<td>SHA-256, SHA-3, BLAKE2/3</td>
+<td>MD5, SHA-1</td>
+</tr>
+<tr>
+<td>Guardar contraseñas</td>
+<td>Argon2id, bcrypt, scrypt, PBKDF2 (muchas iteraciones)</td>
+<td>MD5, SHA-x sin sal y sin estiramiento, cifrado reversible</td>
+</tr>
+<tr>
+<td>Cifrado simétrico</td>
+<td>AES-GCM, ChaCha20-Poly1305</td>
+<td>DES, 3DES, RC4, AES-ECB</td>
+</tr>
+<tr>
+<td>Asimétrico</td>
+<td>RSA ≥ 3072, ECDSA P-256/384, Ed25519, X25519 (+ ML-KEM)</td>
+<td>RSA &lt; 2048, DSA</td>
+</tr>
+<tr>
+<td>Protocolos</td>
+<td>TLS 1.3 (o 1.2 bien configurado), SSH con Ed25519, WireGuard, IPsec IKEv2</td>
+<td>SSL, TLS 1.0/1.1, Telnet, FTP, SNMPv1/2c</td>
+</tr>
+<tr>
+<td>Aleatoriedad</td>
+<td><code>/dev/urandom</code>, <code>secrets</code> (Python), <code>crypto.getRandomValues</code></td>
+<td><code>rand()</code>, <code>Math.random()</code> para seguridad</td>
+</tr>
+<tr>
+<td>Tu propio algoritmo</td>
+<td><strong>Nunca</strong>. «No inventes tu propia criptografía»</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<h2 id="412-practica-integrada">4.12 Práctica integrada</h2>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 4.2 — Hash y avalancha.</strong> Crea dos ficheros que difieran en una letra y compara sus SHA-256. Después, comprueba la integridad de una ISO descargada con su fichero <code>SHA256SUMS</code>.</p>
+</blockquote>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 4.3 — Claves SSH.</strong> Genera un par Ed25519 con <code>ssh-keygen</code>, copia la pública a tu servidor del laboratorio con <code>ssh-copy-id</code>, y desactiva el login por contraseña (cap. 8). Mira la diferencia entre <code>~/.ssh/id_ed25519</code> (privada, permisos 600) e <code>id_ed25519.pub</code>.</p>
+</blockquote>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 4.4 — Firma GPG.</strong></p>
+<pre><code class="hljs lang-bash">$ gpg --quick-gen-key <span class="hljs-string">&quot;Analista Lab &lt;analista@lab.local&gt;&quot;</span> ed25519 sign 1y
+$ <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;Informe de incidente INC-001&quot;</span> &gt; informe.txt
+$ gpg --detach-sign --armor informe.txt
+$ gpg --verify informe.txt.asc informe.txt
+$ <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;modificado&quot;</span> &gt;&gt; informe.txt &amp;&amp; gpg --verify informe.txt.asc informe.txt   <span class="hljs-comment"># BAD signature</span></code></pre>
+</blockquote>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 4.5 — Certificate Transparency.</strong> Busca en <a href="https://crt.sh">https://crt.sh</a> los certificados emitidos para un dominio de tu empresa (o uno público). ¿Hay subdominios que no conocías? Eso es <strong>superficie de ataque</strong> que deberías inventariar.</p>
+</blockquote>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li><strong>Hash</strong> = huella (integridad); para contraseñas, funciones lentas con sal (<strong>Argon2id</strong>, <strong>bcrypt</strong>).</li>
+<li><strong>Simétrico</strong> (AES-GCM, ChaCha20) = rápido, una clave; <strong>asimétrico</strong> (RSA, ECC) = par de claves; en la práctica, <strong>híbrido</strong>.</li>
+<li><strong>Firma digital</strong> = hash cifrado con la clave privada → autenticidad, integridad y no repudio.</li>
+<li><strong>Certificados X.509</strong> + <strong>PKI</strong> responden a «¿de quién es esta clave pública?»; la confianza nace en las <strong>CA raíz</strong>.</li>
+<li><strong>TLS 1.3</strong> protege el tránsito; aun cifrado, el defensor ve SNI, certificados, JA3/JA4 y patrones temporales.</li>
+<li>La criptografía rara vez falla por matemáticas: falla por <strong>gestión de claves</strong> y <strong>configuraciones obsoletas</strong>.</li>
+<li>Prepárate para la <strong>criptografía poscuántica</strong> (ML-KEM, ML-DSA): inventaria y busca agilidad criptográfica.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Por qué MD5 sigue apareciendo en informes de malware si está «roto»?</li>
+<li>¿Qué dos problemas resuelve añadir sal y usar bcrypt en lugar de SHA-256 para contraseñas?</li>
+<li>Si quieres enviar un fichero confidencial a Ana, ¿con qué clave lo cifras: tu privada, tu pública, la privada de Ana o la pública de Ana?</li>
+<li>Para firmar un documento, ¿qué clave usas?</li>
+<li>¿Qué es el <em>Perfect Forward Secrecy</em> y por qué importa?</li>
+<li>Nombra cuatro comprobaciones que hace un navegador al validar un certificado.</li>
+<li>Un script de Python usa <code>requests.get(url, verify=False)</code>. ¿Qué riesgo introduce?</li>
+<li>¿Qué significa «captura ahora, descifra después»?</li>
+</ol>
+<details>
+<summary><strong>Soluciones</strong></summary><ol>
+<li>Porque como <strong>identificador</strong> de un fichero sigue siendo práctico (las bases de datos de malware lo usan). Lo que está roto es su resistencia a colisiones, crítica en usos de seguridad como firmas.</li>
+<li>La sal evita las tablas arcoíris y que contraseñas iguales tengan el mismo hash; bcrypt es lento a propósito, lo que hace inviable probar miles de millones de contraseñas por segundo.</li>
+<li>Con la <strong>clave pública de Ana</strong>: solo su clave privada podrá descifrarlo.</li>
+<li>Tu <strong>clave privada</strong> (y los demás verifican con tu pública).</li>
+<li>Que cada sesión usa claves efímeras: comprometer la clave privada del servidor en el futuro no permite descifrar sesiones grabadas en el pasado.</li>
+<li>Cadena de firmas hasta una raíz de confianza, nombre (SAN) coincidente, fechas de validez, estado de revocación (y usos permitidos de la clave).</li>
+<li>Desactiva la validación del certificado: cualquiera en medio puede suplantar al servidor (MitM) sin que el script se entere.</li>
+<li>Que un adversario graba hoy comunicaciones cifradas para descifrarlas cuando disponga de un ordenador cuántico capaz de romper RSA/ECC.</li>
+</ol>
+</details><h2 id="referencias">Referencias</h2>
+<ul>
+<li>Christof Paar y Jan Pelzl, <em>Understanding Cryptography</em> (y sus vídeos gratuitos).</li>
+<li>Dan Boneh, <em>Cryptography I</em> (Coursera, gratuito).</li>
+<li>Mozilla, <em>Server Side TLS</em>: <a href="https://wiki.mozilla.org/Security/Server_Side_TLS">https://wiki.mozilla.org/Security/Server_Side_TLS</a></li>
+<li>OWASP, <em>Password Storage Cheat Sheet</em>.</li>
+<li>NIST FIPS 203/204/205 (2024); NIST SP 800-57 (gestión de claves); NIST SP 800-52r2 (TLS).</li>
+<li>CCN-STIC 807 (criptología de empleo en el ENS).</li>
+</ul>
+
+    <nav class="anterior-siguiente" aria-label="Capítulos">
+      <a href="03-redes-desde-cero.html"><small>← Anterior</small>Capítulo 3. Redes desde cero</a>
+      <a class="sig" href="05-amenazas-y-marcos.html"><small>Siguiente →</small>Capítulo 5. Amenazas, atacantes y marcos de referencia</a>
+    </nav>
+  </main>
+  <aside class="en-pagina" aria-label="En esta página"><h4>En esta página</h4><a href="#lo-que-aprenderas">Lo que aprenderás</a><a href="#41-los-cuatro-problemas-que-resuelve-la-criptografia">4.1 Los cuatro problemas que resuelve la criptografía</a><a href="#42-funciones-hash-la-huella-dactilar-de-los-datos">4.2 Funciones hash: la huella dactilar de los datos</a><a href="#43-cifrado-simetrico-una-sola-llave">4.3 Cifrado simétrico: una sola llave</a><a href="#44-cifrado-asimetrico-el-candado-abierto">4.4 Cifrado asimétrico: el candado abierto</a><a href="#45-firmas-digitales">4.5 Firmas digitales</a><a href="#46-certificados-y-pki-de-quien-es-esta-clave-publica">4.6 Certificados y PKI: ¿de quién es esta clave pública?</a><a href="#47-tls-como-se-protege-la-web">4.7 TLS: cómo se protege la web</a><a href="#48-cifrado-en-reposo-en-transito-y-en-uso">4.8 Cifrado en reposo, en tránsito y en uso</a><a href="#49-gestion-de-claves-donde-fallan-las-empresas">4.9 Gestión de claves: donde fallan las empresas</a><a href="#410-criptografia-poscuantica">4.10 Criptografía poscuántica</a><a href="#411-resumen-visual-que-usar-y-que-no">4.11 Resumen visual: qué usar y qué no</a><a href="#412-practica-integrada">4.12 Práctica integrada</a><a href="#resumen">Resumen</a><a href="#autoevaluacion">Autoevaluación</a><a href="#referencias">Referencias</a></aside>
+</div>
+
+<div class="visor" onclick="this.classList.remove('abierto')"><img alt=""></div>
+<script src="../assets/vendor/mermaid.min.js"></script>
+<script src="../assets/js/libro.js"></script>
+</body></html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+<script src="assets/js/tema.js"></script><link rel="stylesheet" href="assets/estilo.css"><title>Ponte a prueba · Ciberseguridad defensiva</title></head><body>
+<header class="barra"><a class="marca" href="index.html"><span class="escudo">🛡️</span><span class="nombre-largo">Ciberseguridad defensiva</span></a><nav aria-label="Principal"><a href="index.html">Inicio</a><a href="libro/index.html">Libro</a><a href="videos.html">Vídeos</a><a href="interactivos.html">Interactivos</a><a href="practica.html" class="activo">Ponte a prueba</a></nav><button class="btn-tema" type="button">🌙 Oscuro</button></header>
+<main class="contenido" id="contenido" style="margin:0 auto;max-width:900px">
+<h1>🧠 Ponte a prueba</h1>
+<p>Tarjetas de repaso con las preguntas de autoevaluación de cada capítulo. Piensa la respuesta, dale la vuelta y marca si la sabías. Tu progreso se guarda en este navegador.</p>
+<label>Capítulo: <select id="cap" class="vr-vel"></select></label>
+<div class="tarjeta" style="padding:24px;margin:18px 0;min-height:200px">
+ <div id="cont" style="color:var(--texto3);font-size:14px"></div>
+ <p id="preg" style="font-size:1.25rem;font-weight:700"></p>
+ <p id="resp" style="display:none;border-left:4px solid var(--verde);padding-left:12px"></p>
+ <div class="complemento"><button class="btn secundario" id="ver">👀 Ver respuesta</button><button class="btn secundario" id="si">✅ La sabía</button><button class="btn secundario" id="no">🔁 Repasar</button></div>
+</div>
+<p id="prog"></p>
+</main>
+<script src="assets/datos/libro.js"></script>
+<script>
+var caps=LIBRO.capitulos.filter(function(c){return c.preguntas.length}),sel=document.getElementById('cap'),K='cd-practica',est={};
+try{est=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+sel.innerHTML='<option value="*">Todos (aleatorio)</option>'+caps.map(function(c){return '<option value="'+c.id+'">'+c.titulo+'</option>'}).join('');
+if(location.hash&&caps.some(function(c){return c.id===location.hash.slice(1)}))sel.value=location.hash.slice(1);
+var cola=[],act;
+function preparar(){var cs=sel.value==='*'?caps:caps.filter(function(c){return c.id===sel.value});cola=[];cs.forEach(function(c){c.preguntas.forEach(function(q,i){var k=c.id+'#'+i;cola.push({k:k,c:c,q:q,w:est[k]===1?1:3})})});siguiente();progreso()}
+function siguiente(){var tot=cola.reduce(function(s,x){return s+x.w},0),r=Math.random()*tot;for(var i=0;i<cola.length;i++){r-=cola[i].w;if(r<=0){act=cola[i];break}}act=act||cola[0];
+document.getElementById('cont').textContent=act.c.titulo;document.getElementById('preg').textContent=act.q.p;var rp=document.getElementById('resp');rp.textContent=act.q.r;rp.style.display='none'}
+function marcar(v){est[act.k]=v;act.w=v===1?1:3;try{localStorage.setItem(K,JSON.stringify(est))}catch(e){}progreso();siguiente()}
+function progreso(){var n=cola.filter(function(x){return est[x.k]===1}).length;document.getElementById('prog').textContent='Dominadas: '+n+' / '+cola.length}
+document.getElementById('ver').onclick=function(){document.getElementById('resp').style.display='block'};
+document.getElementById('si').onclick=function(){marcar(1)};document.getElementById('no').onclick=function(){marcar(0)};
+sel.onchange=preparar;preparar();
+</script></body></html>

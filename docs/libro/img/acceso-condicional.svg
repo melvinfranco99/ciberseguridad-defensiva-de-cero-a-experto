@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Acceso condicional">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="960" height="440" rx="16" fill="#f8fafc"/>
+<text x="480" y="36" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">Acceso condicional: SEÑALES → DECISIÓN → ACCESO</text>
+<g font-size="13.5">
+<rect x="30" y="70" width="270" height="340" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="165" y="98" text-anchor="middle" font-weight="700" font-size="16" fill="#1d4ed8">Señales (SI…)</text>
+<text x="50" y="132">👤 Usuario / grupo / rol</text><text x="50" y="164">📱 Aplicación solicitada</text><text x="50" y="196">💻 Dispositivo: ¿conforme? ¿unido?</text><text x="50" y="228">🌍 Ubicación / IP / país</text><text x="50" y="260">🖥️ Plataforma (Windows, iOS…)</text><text x="50" y="292">⚠️ Riesgo de inicio de sesión</text><text x="50" y="324">⚠️ Riesgo del usuario</text><text x="50" y="356">🔐 Protocolo (heredado, device code)</text>
+<rect x="355" y="150" width="250" height="140" rx="70" fill="#7c3aed"/>
+<text x="480" y="208" text-anchor="middle" fill="#fff" font-weight="700" font-size="17">Motor de</text><text x="480" y="232" text-anchor="middle" fill="#fff" font-weight="700" font-size="17">acceso condicional</text><text x="480" y="258" text-anchor="middle" fill="#ede9fe" font-size="12">evalúa TODAS las políticas</text>
+<rect x="660" y="70" width="270" height="100" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/><text x="680" y="100" font-weight="700" fill="#b91c1c" font-size="15">⛔ Bloquear</text><text x="680" y="126">autenticación heredada, países,</text><text x="680" y="148">riesgo alto sin remediar</text>
+<rect x="660" y="185" width="270" height="110" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><text x="680" y="214" font-weight="700" fill="#b45309" font-size="15">🔑 Conceder CON controles</text><text x="680" y="240">MFA resistente a phishing,</text><text x="680" y="262">dispositivo conforme,</text><text x="680" y="284">cambio de contraseña seguro</text>
+<rect x="660" y="310" width="270" height="100" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="680" y="340" font-weight="700" fill="#15803d" font-size="15">⏱️ Controles de sesión</text><text x="680" y="366">frecuencia de inicio, sin</text><text x="680" y="388">persistencia, Token Protection</text>
+</g>
+<g stroke="#475569" stroke-width="3" fill="none" marker-end="url(#a)"><line x1="302" y1="220" x2="350" y2="220"/><path d="M607 200 L655 120"/><path d="M607 220 L655 240"/><path d="M607 240 L655 360"/></g>
+</svg>

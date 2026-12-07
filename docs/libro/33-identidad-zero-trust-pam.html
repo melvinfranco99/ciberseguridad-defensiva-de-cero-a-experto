@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 33. Identidad, Zero Trust y gestión de accesos privilegiados (PAM) · Ciberseguridad defensiva: de cero a experto</title>
+<meta name="description" content="Ciberseguridad defensiva: de cero a experto: libro profesional y gratuito de ciberseguridad defensiva (Blue Team).">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+<script src="../assets/js/tema.js"></script>
+<link rel="stylesheet" href="../assets/estilo.css">
+
+</head>
+<body>
+<div class="progreso"></div>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="btn-menu" aria-label="Abrir índice" onclick="document.querySelector('.indice')?.classList.toggle('abierto')">☰</button>
+  <a class="marca" href="../index.html"><span class="escudo">🛡️</span><span class="nombre-largo">Ciberseguridad defensiva</span></a>
+  <nav aria-label="Principal">
+    <a href="../index.html">Inicio</a>
+    <a href="../libro/index.html" class="activo">Libro</a>
+    <a href="../videos.html">Vídeos</a>
+    <a href="../interactivos.html">Interactivos</a>
+    <a href="../practica.html">Ponte a prueba</a>
+  </nav>
+  <button class="btn-tema" type="button">🌙 Oscuro</button>
+</header>
+<div class="libro">
+  <aside class="indice" aria-label="Índice del libro"><h4>Introducción</h4><a href="00-prologo.html">Prólogo: cómo usar este libro</a><h4>Parte I — Fundamentos</h4><a href="01-ciberseguridad-defensiva.html">1. Qué es la ciberseguridad defensiva</a><a href="02-como-funciona-un-ordenador.html">2. Cómo funciona un ordenador (visto por un defensor)</a><a href="03-redes-desde-cero.html">3. Redes desde cero</a><a href="04-criptografia.html">4. Criptografía práctica</a><a href="05-amenazas-y-marcos.html">5. Amenazas, atacantes y marcos de referencia</a><a href="06-laboratorio.html">6. Tu laboratorio de prácticas</a><h4>Parte II — Sistemas</h4><a href="07-linux-para-defensores.html">7. Linux para defensores</a><a href="08-bastionado-linux.html">8. Bastionado y monitorización de Linux</a><a href="09-windows-para-defensores.html">9. Windows para defensores</a><a href="10-bastionado-windows.html">10. Bastionado de Windows</a><a href="11-active-directory-fundamentos.html">11. Active Directory: fundamentos</a><a href="12-active-directory-ataques-defensa.html">12. Active Directory: ataques y defensa</a><h4>Parte III — Redes y telecomunicaciones</h4><a href="13-arquitectura-red-segura.html">13. Arquitectura de red segura</a><a href="14-monitorizacion-red.html">14. Monitorización de red: tcpdump, Wireshark, Zeek y Suricata</a><a href="15-wifi-vpn-acceso-remoto.html">15. Wi-Fi, VPN y acceso remoto</a><a href="16-telecomunicaciones.html">16. Telecomunicaciones: operadores, VoIP, móvil, BGP, DNS y OT</a><a href="17-web-correo-phishing.html">17. Seguridad web, correo electrónico y phishing</a><h4>Parte IV — Cloud</h4><a href="18-fundamentos-cloud.html">18. Fundamentos de seguridad en la nube</a><a href="19-aws.html">19. Seguridad en AWS</a><a href="20-azure-entra-id.html">20. Azure y Microsoft Entra ID</a><a href="21-microsoft-365.html">21. Microsoft 365: Exchange Online, SharePoint, OneDrive y Teams</a><a href="22-gcp-kubernetes-devsecops.html">22. Google Cloud, contenedores, Kubernetes y DevSecOps</a><h4>Parte V — Inteligencia artificial</h4><a href="23-seguridad-ia-llm.html">23. Seguridad de la inteligencia artificial y los LLM</a><a href="24-ia-para-defensores.html">24. La IA al servicio del defensor: Claude, GPT y compañía</a><h4>Parte VI — Operaciones de seguridad</h4><a href="25-logs-siem.html">25. Logs y SIEM: recoger, normalizar, consultar</a><a href="26-ingenieria-deteccion.html">26. Ingeniería de detección: Sigma, detection-as-code y cobertura ATT&amp;CK</a><a href="27-edr-xdr.html">27. EDR, XDR y protección del endpoint</a><a href="28-respuesta-incidentes.html">28. Respuesta a incidentes y operación del SOC</a><a href="29-forense-digital.html">29. Análisis forense digital</a><a href="30-threat-hunting-cti.html">30. Threat hunting e inteligencia de amenazas (CTI)</a><a href="31-analisis-malware.html">31. Análisis de malware para defensores</a><a href="32-gestion-vulnerabilidades.html">32. Gestión de vulnerabilidades y exposición</a><h4>Parte VII — Gobierno y resiliencia</h4><a href="33-identidad-zero-trust-pam.html" class="activo" aria-current="page">33. Identidad, Zero Trust y gestión de accesos privilegiados (PAM)</a><a href="34-backup-ransomware-continuidad.html">34. Copias de seguridad, ransomware y continuidad de negocio</a><a href="35-grc-cumplimiento.html">35. Gobierno, riesgo y cumplimiento (GRC)</a><h4>Parte VIII — Carrera</h4><a href="36-carrera-certificaciones.html">36. Carrera profesional y certificaciones</a><a href="37-proyectos-integradores.html">37. Proyectos integradores: del laboratorio al mundo real</a><h4>Apéndices</h4><a href="A-chuleta-comandos.html">A. Chuleta de comandos del defensor</a><a href="B-event-ids.html">B. Event IDs y fuentes de registro clave</a><a href="C-puertos-protocolos.html">C. Puertos y protocolos</a><a href="D-glosario.html">D. Glosario</a><a href="E-recursos.html">E. Recursos y bibliografía</a></aside>
+  <main class="contenido" id="contenido">
+    <div class="chip">Parte VII — Gobierno y resiliencia</div>
+    <h1 id="capitulo-33-identidad-zero-trust-y-gestion-de-accesos-privilegiados-pam">Capítulo 33. Identidad, Zero Trust y gestión de accesos privilegiados (PAM)</h1><div class="complemento">
+    <a class="btn secundario" href="../videos.html#zero-trust">🎬 Vídeo: Zero Trust en tres minutos</a>
+    <a class="btn secundario" href="../practica.html#33-identidad-zero-trust-pam">🧠 Tarjetas de repaso (7)</a>
+  </div>
+<p class="meta"><strong>Nivel:</strong> 🟡 Intermedio → 🔴 Experto · <strong>Tiempo estimado:</strong> 12 horas · <strong>Certificaciones relacionadas:</strong> <strong>SC-300</strong>, CISSP (dominio 5), CyberArk Defender/Sentry, Okta Certified Professional/Administrator, Certified Identity and Access Manager (CIAM), CISA <em>Zero Trust</em> (formación)</p>
+<h2 id="lo-que-aprenderas">Lo que aprenderás</h2>
+<ul>
+<li><strong>IAM</strong> completo: ciclo de vida de identidades (<strong>JML</strong>: <em>Joiner–Mover–Leaver</em>), <strong>IGA</strong>, revisiones de acceso, roles (<strong>RBAC/ABAC</strong>).</li>
+<li><strong>Federación y SSO</strong>: <strong>SAML 2.0</strong>, <strong>OAuth 2.0</strong>, <strong>OpenID Connect</strong>, <strong>SCIM</strong>; tokens JWT y sus riesgos.</li>
+<li><strong>Autenticación moderna</strong>: MFA resistente a phishing, <strong>passkeys/FIDO2</strong>, <em>passwordless</em>.</li>
+<li><strong>Zero Trust</strong>: principios (NIST SP 800-207), pilares (modelo de madurez de CISA) y cómo implantarlo por fases.</li>
+<li><strong>PAM</strong>: bóvedas, rotación, <strong>JIT/JEA</strong>, grabación de sesiones, cuentas de servicio y <strong>identidades no humanas</strong>.</li>
+<li><strong>ITDR</strong>: detectar y responder a ataques de identidad.</li>
+</ul>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía.</strong> El modelo tradicional es un <strong>castillo con foso</strong>: una vez dentro de las murallas, te mueves libremente. <strong>Zero Trust</strong> es un <strong>hospital moderno</strong>: tu tarjeta abre solo las puertas que necesitas para tu turno, cada puerta comprueba tu tarjeta (y si llevas el uniforme correcto), las zonas críticas (quirófanos, farmacia) piden además un código y queda registrado quién entró y cuándo. Que estés «dentro del edificio» no te da acceso a nada por sí solo.</p>
+</blockquote>
+<hr>
+<h2 id="331-gestion-de-identidades-y-accesos-iam">33.1 Gestión de identidades y accesos (IAM)</h2>
+<h3 id="ciclo-de-vida-joinermoverleaver">Ciclo de vida: Joiner–Mover–Leaver</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Riesgos</th>
+<th>Controles</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Joiner</strong> (alta)</td>
+<td>Permisos copiados de «otro igual», cuentas creadas a mano</td>
+<td><strong>Aprovisionamiento automático</strong> desde RR. HH. (fuente autorizada) con roles predefinidos; MFA desde el primer día (<em>Temporary Access Pass</em>)</td>
+</tr>
+<tr>
+<td><strong>Mover</strong> (cambio de puesto)</td>
+<td><strong>Acumulación de permisos</strong> (<em>privilege creep</em>): conserva los antiguos</td>
+<td>Recalcular permisos por rol, retirar los anteriores, revisión</td>
+</tr>
+<tr>
+<td><strong>Leaver</strong> (baja)</td>
+<td><strong>Cuentas huérfanas</strong> activas de ex-empleados, accesos SaaS no centralizados</td>
+<td><strong>Desactivación automática e inmediata</strong> al registrar la baja en RR. HH., revocación de sesiones, recuperación de dispositivos, transferencia de datos</td>
+</tr>
+</tbody></table></div>
+<h3 id="iga-identity-governance-and-administration">IGA (<em>Identity Governance and Administration</em>)</h3>
+<p>Herramientas (SailPoint, Saviynt, Omada, One Identity, <strong>Microsoft Entra ID Governance</strong>, Okta Identity Governance) que automatizan el ciclo de vida, gestionan <strong>solicitudes y aprobaciones</strong> de acceso, aplican <strong>segregación de funciones</strong> (SoD: quien crea proveedores no puede aprobar pagos) y ejecutan <strong>campañas de revisión de accesos</strong> (<em>access reviews</em>/<em>recertification</em>).</p>
+<h3 id="modelos-de-autorizacion">Modelos de autorización</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Idea</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>RBAC</strong> (por roles)</td>
+<td>Permisos asignados a roles; usuarios en roles</td>
+<td>«Contabilidad» puede leer el ERP de facturas</td>
+</tr>
+<tr>
+<td><strong>ABAC</strong> (por atributos)</td>
+<td>Reglas sobre atributos del usuario, recurso, entorno</td>
+<td>«Médicos del servicio de cardiología pueden ver historias de pacientes ingresados en cardiología, desde dispositivos gestionados»</td>
+</tr>
+<tr>
+<td><strong>ReBAC</strong> (por relaciones)</td>
+<td>Permisos según relaciones (propietario de, miembro de)</td>
+<td>Google Zanzibar, OpenFGA</td>
+</tr>
+<tr>
+<td><strong>PBAC</strong> (por políticas)</td>
+<td>Políticas centralizadas evaluadas en tiempo real</td>
+<td>OPA, Cedar (AWS Verified Permissions)</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="332-federacion-y-sso">33.2 Federación y SSO</h2>
+<p><strong>SSO</strong> (<em>Single Sign-On</em>): el usuario se autentica <strong>una vez</strong> en un <strong>proveedor de identidad (IdP)</strong> (Entra ID, Okta, Ping, Google, Keycloak, AD FS) y accede a muchas aplicaciones (<strong>proveedores de servicio</strong>, SP / <em>relying parties</em>) sin volver a introducir credenciales.</p>
+<figure><img src="img/oidc-flujo.svg" alt="Flujo de OpenID Connect (código de autorización con PKCE)" loading="lazy"><figcaption class="pie">Flujo de OpenID Connect (código de autorización con PKCE)</figcaption></figure>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Protocolo</th>
+<th>Para qué</th>
+<th>Formato</th>
+<th>Notas de seguridad</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SAML 2.0</strong></td>
+<td>SSO empresarial (web)</td>
+<td>Aserciones <strong>XML firmadas</strong></td>
+<td>Validar firma y destinatario; ataques de <em>XML Signature Wrapping</em>; <strong>Golden SAML</strong> (robo del certificado de firma del IdP)</td>
+</tr>
+<tr>
+<td><strong>OAuth 2.0</strong></td>
+<td><strong>Autorización delegada</strong>: una app accede a una API en tu nombre</td>
+<td><em>Access tokens</em> (a menudo JWT), <em>refresh tokens</em></td>
+<td>No es autenticación por sí solo; usar <strong>PKCE</strong>, evitar el flujo implícito, <em>scopes</em> mínimos, validar <code>redirect_uri</code> exactamente; <strong>consentimiento ilícito</strong> (cap. 20)</td>
+</tr>
+<tr>
+<td><strong>OpenID Connect (OIDC)</strong></td>
+<td><strong>Autenticación</strong> sobre OAuth 2.0</td>
+<td><strong>ID token</strong> (JWT)</td>
+<td>Validar <code>iss</code>, <code>aud</code>, <code>exp</code>, <code>nonce</code>, firma</td>
+</tr>
+<tr>
+<td><strong>SCIM 2.0</strong></td>
+<td><strong>Aprovisionamiento</strong> automático de usuarios en aplicaciones SaaS</td>
+<td>REST/JSON</td>
+<td>Crucial para el <em>Leaver</em>: la baja en el IdP propaga la desactivación</td>
+</tr>
+<tr>
+<td><strong>Kerberos / NTLM</strong></td>
+<td>Autenticación en redes Windows</td>
+<td></td>
+<td>Caps. 11–12</td>
+</tr>
+</tbody></table></div>
+<h3 id="jwt-anatomia-y-errores-comunes">JWT: anatomía y errores comunes</h3>
+<p>Un <strong>JWT</strong> tiene tres partes en Base64URL separadas por puntos: <strong>cabecera</strong> (algoritmo), <strong>carga</strong> (<em>claims</em>: <code>sub</code>, <code>iss</code>, <code>aud</code>, <code>exp</code>, <code>scp</code>/<code>roles</code>…) y <strong>firma</strong>.</p>
+<pre><code class="hljs lang-text">eyJhbGciOiJSUzI1NiIsImtpZCI6IjEyMyJ9 . eyJzdWIiOiJhZ2FyY2lhIiwiYXVkIjoiYXBpLWZhY3R1cmFzIiwiZXhwIjoxNzk2NjQ0ODAwfQ . (firma)
+{&quot;alg&quot;:&quot;RS256&quot;,&quot;kid&quot;:&quot;123&quot;}             {&quot;sub&quot;:&quot;agarcia&quot;,&quot;aud&quot;:&quot;api-facturas&quot;,&quot;exp&quot;:1796644800}</code></pre>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Consecuencia</th>
+<th>Corrección</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Aceptar <code>alg: none</code> o confundir algoritmos (RS256 ↔ HS256)</td>
+<td>Tokens falsificados</td>
+<td>Fijar los algoritmos permitidos en el servidor</td>
+</tr>
+<tr>
+<td>No validar <code>aud</code> / <code>iss</code></td>
+<td>Tokens de otra aplicación aceptados</td>
+<td>Validar siempre</td>
+</tr>
+<tr>
+<td>No comprobar <code>exp</code></td>
+<td>Tokens eternos</td>
+<td>Validar caducidad, tokens de vida corta</td>
+</tr>
+<tr>
+<td>Datos sensibles en la carga</td>
+<td>El JWT <strong>no está cifrado</strong>, solo firmado: cualquiera lo lee</td>
+<td>No incluir secretos</td>
+</tr>
+<tr>
+<td>Tokens en <code>localStorage</code></td>
+<td>Robo por XSS</td>
+<td>Cookies <code>HttpOnly</code>/<code>Secure</code>/<code>SameSite</code>, o patrones BFF</td>
+</tr>
+</tbody></table></div>
+<blockquote class="deteccion">
+<p>🔍 <strong>Robo de tokens</strong> (<em>token theft</em>, <em>pass-the-cookie</em>): los <em>infostealers</em> roban cookies de sesión y <em>refresh tokens</em> de los navegadores; con ellos, el atacante <strong>se salta el MFA</strong>. Defensas: dispositivos gestionados con EDR, <strong>vinculación del token al dispositivo</strong> (Token Protection en Entra, <strong>DBSC</strong> — <em>Device Bound Session Credentials</em> — en Chrome), duración corta de sesiones, <strong>evaluación continua de acceso</strong> (CAE) y detección de reutilización desde otra IP/dispositivo.</p>
+</blockquote>
+<hr>
+<h2 id="333-autenticacion-moderna">33.3 Autenticación moderna</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Algo que sabes</strong></td>
+<td>Contraseña, PIN</td>
+</tr>
+<tr>
+<td><strong>Algo que tienes</strong></td>
+<td>Móvil con app, llave de seguridad, tarjeta inteligente</td>
+</tr>
+<tr>
+<td><strong>Algo que eres</strong></td>
+<td>Huella, rostro (normalmente desbloquea un factor «que tienes», no viaja a la red)</td>
+</tr>
+</tbody></table></div>
+<h3 id="contrasenas-lo-que-dice-el-nist-hoy">Contraseñas: lo que dice el NIST hoy</h3>
+<p><strong>NIST SP 800-63B-4</strong> (revisión final publicada en 2025) mantiene y refuerza las recomendaciones modernas:</p>
+<ul>
+<li>Longitud mínima de <strong>15</strong> caracteres si la contraseña es el único factor (8 como mínimo absoluto cuando forma parte de MFA); permitir al menos 64.</li>
+<li><strong>Sin reglas de composición</strong> arbitrarias (mayúsculas + números + símbolos) y <strong>sin caducidad periódica</strong> forzada: solo cambiar ante indicios de compromiso.</li>
+<li>Comprobar contra <strong>listas de contraseñas comprometidas</strong> y comunes.</li>
+<li>Permitir <strong>pegar</strong> (gestores de contraseñas) y todos los caracteres, incluidos espacios.</li>
+</ul>
+<h3 id="passkeys-y-fido2">Passkeys y FIDO2</h3>
+<p><strong>FIDO2</strong> = <strong>WebAuthn</strong> (API del navegador) + <strong>CTAP</strong> (protocolo con el autenticador). Al registrarse, el dispositivo crea un <strong>par de claves</strong> único para ese sitio; la clave privada nunca sale del dispositivo (o del gestor sincronizado). Al iniciar sesión, firma un <strong>reto</strong> del servidor, ligado al <strong>origen</strong> (dominio).</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Ejemplos</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Llaves de seguridad</strong> (<em>device-bound</em>)</td>
+<td>YubiKey, Feitian, Google Titan, Token2</td>
+<td>Máxima garantía; ideales para administradores y <em>break-glass</em></td>
+</tr>
+<tr>
+<td><strong>Passkeys sincronizadas</strong></td>
+<td>iCloud Keychain, Google Password Manager, 1Password, Bitwarden, Microsoft Authenticator</td>
+<td>Comodidad para usuarios; seguridad depende de la cuenta que las sincroniza</td>
+</tr>
+<tr>
+<td><strong>Plataforma</strong></td>
+<td>Windows Hello for Business, Touch ID</td>
+<td>Ligadas al dispositivo</td>
+</tr>
+</tbody></table></div>
+<blockquote class="clave">
+<p>📌 <strong>Por qué resisten el phishing:</strong> la credencial está ligada criptográficamente al <strong>dominio real</strong>. En <code>login-microsoftonline.verify-sso.top</code> el navegador <strong>no ofrecerá</strong> la passkey de <code>login.microsoftonline.com</code>. No hay código que el usuario pueda «dictar» al atacante.</p>
+</blockquote>
+<hr>
+<h2 id="334-zero-trust">33.4 Zero Trust</h2>
+<h3 id="principios-nist-sp-800-207">Principios (NIST SP 800-207)</h3>
+<ol>
+<li>Todos los datos y servicios son <strong>recursos</strong>.</li>
+<li>Toda comunicación se <strong>protege</strong> independientemente de la ubicación de red (estar en la LAN no da confianza).</li>
+<li>El acceso se concede <strong>por sesión</strong> y con <strong>mínimo privilegio</strong>.</li>
+<li>El acceso se decide por <strong>política dinámica</strong> (identidad, dispositivo, comportamiento, entorno).</li>
+<li>Se <strong>monitoriza</strong> la integridad y postura de todos los activos.</li>
+<li>Autenticación y autorización <strong>dinámicas y estrictas</strong> antes de cada acceso.</li>
+<li>Se <strong>recoge información</strong> para mejorar continuamente.</li>
+</ol>
+<pre class="mermaid">flowchart LR
+    S[👩 Sujeto&lt;br/&gt;usuario + dispositivo] --&gt;|solicita| PEP[🚪 PEP&lt;br/&gt;punto de aplicación&lt;br/&gt;proxy, gateway, agente]
+    PEP &lt;--&gt;|¿permito?| PDP[🧠 PDP&lt;br/&gt;motor de políticas&lt;br/&gt;+ administrador]
+    PDP &lt;--- SIG["📡 Señales:&lt;br/&gt;IdP y MFA · postura del&lt;br/&gt;dispositivo (MDM/EDR) · CTI ·&lt;br/&gt;SIEM/UEBA · clasificación de datos"]
+    PEP --&gt;|sesión concedida,&lt;br/&gt;mínima y vigilada| R[🗄️ Recurso]</pre>
+<h3 id="modelo-de-madurez-de-zero-trust-de-cisa-v20">Modelo de madurez de Zero Trust de CISA (v2.0)</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Pilar</th>
+<th>Tradicional → Inicial → Avanzado → <strong>Óptimo</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Identidad</strong></td>
+<td>Contraseñas y MFA básico → MFA resistente a phishing, evaluación continua del riesgo</td>
+</tr>
+<tr>
+<td><strong>Dispositivos</strong></td>
+<td>Inventario manual → postura en tiempo real que condiciona el acceso</td>
+</tr>
+<tr>
+<td><strong>Redes</strong></td>
+<td>Perímetro amplio → microsegmentación, cifrado de todo el tráfico</td>
+</tr>
+<tr>
+<td><strong>Aplicaciones y cargas</strong></td>
+<td>Acceso por red → acceso por aplicación (ZTNA), autorización continua</td>
+</tr>
+<tr>
+<td><strong>Datos</strong></td>
+<td>Sin clasificar → clasificación, cifrado, DLP y acceso por atributos</td>
+</tr>
+<tr>
+<td>Transversales</td>
+<td><strong>Visibilidad y analítica</strong>, <strong>automatización y orquestación</strong>, <strong>gobierno</strong></td>
+</tr>
+</tbody></table></div>
+<h3 id="implantar-zero-trust-por-fases-realista">Implantar Zero Trust por fases (realista)</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Acciones</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>Inventario</strong> de identidades, dispositivos, aplicaciones y datos críticos; IdP único con <strong>SSO</strong> para todo</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>MFA para todos</strong>, resistente a phishing para privilegiados; bloquear autenticación heredada</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Dispositivos gestionados</strong> y conformes como condición para acceder a datos (acceso condicional)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Sustituir VPN de acceso amplio por <strong>ZTNA</strong> por aplicación; <strong>microsegmentación</strong> de lo crítico (cap. 13)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>PAM/JIT</strong> para privilegios; clasificación y protección de datos</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Señales de riesgo en tiempo real (UEBA, EDR) que <strong>modifican</strong> el acceso; automatización de respuestas</td>
+</tr>
+</tbody></table></div>
+<blockquote class="aviso">
+<p>⚠️ <strong>Zero Trust no es un producto</strong> que se compra, aunque muchos fabricantes lo vendan así: es una <strong>estrategia</strong> y una arquitectura que se implanta por pasos durante años.</p>
+</blockquote>
+<hr>
+<h2 id="335-pam-gestion-de-accesos-privilegiados">33.5 PAM: gestión de accesos privilegiados</h2>
+<p>Las cuentas privilegiadas son el <strong>objetivo final</strong> de casi todos los ataques (cap. 12).</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Capacidad</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Descubrimiento</strong></td>
+<td>Encontrar todas las cuentas privilegiadas: administradores de dominio, locales, de bases de datos, de red, de nube, de servicio, claves SSH, secretos en scripts</td>
+</tr>
+<tr>
+<td><strong>Bóveda</strong> (<em>vault</em>)</td>
+<td>Guardar credenciales cifradas; el usuario <strong>no conoce</strong> la contraseña; se inyecta en la sesión</td>
+</tr>
+<tr>
+<td><strong>Rotación</strong></td>
+<td>Cambiar contraseñas automáticamente tras cada uso o periódicamente (<strong>LAPS</strong> para administradores locales, cap. 10)</td>
+</tr>
+<tr>
+<td><strong>Acceso JIT</strong> (<em>Just-In-Time</em>)</td>
+<td>Privilegios concedidos <strong>temporalmente</strong> tras solicitud y aprobación (PIM en Entra, grupos temporales en AD con TTL)</td>
+</tr>
+<tr>
+<td><strong>JEA</strong> (<em>Just Enough Administration</em>)</td>
+<td>Solo los comandos necesarios (endpoints de PowerShell restringidos, <code>sudo</code> con comandos concretos)</td>
+</tr>
+<tr>
+<td><strong>Gestión de sesiones</strong></td>
+<td>Proxy de sesión que <strong>graba</strong> (vídeo y teclado), permite supervisión en vivo y corte</td>
+</tr>
+<tr>
+<td><strong>Elevación en el endpoint</strong> (EPM)</td>
+<td>Usuarios sin administrador local; elevación de aplicaciones concretas según política</td>
+</tr>
+<tr>
+<td><strong>Secretos de aplicaciones</strong></td>
+<td>Gestores de secretos para código, CI/CD y servicios (HashiCorp Vault, AWS Secrets Manager, Azure Key Vault, CyberArk Conjur)</td>
+</tr>
+</tbody></table></div>
+<p>Productos: <strong>CyberArk</strong>, <strong>BeyondTrust</strong>, <strong>Delinea</strong>, <strong>Wallix</strong> (europeo), <strong>Senhasegura</strong>, <strong>Keeper</strong>, <strong>StrongDM</strong>, <strong>Teleport</strong>; abiertos: <strong>HashiCorp Vault/OpenBao</strong>, <strong>Apache Guacamole</strong> + bóveda, <strong>Teleport Community</strong>.</p>
+<h3 id="identidades-no-humanas-nhi">Identidades no humanas (NHI)</h3>
+<p>Cuentas de servicio, <em>service principals</em>, roles de cargas de trabajo, claves de API, tokens de bots y <strong>agentes de IA</strong>: en muchas organizaciones <strong>superan en número a las humanas</strong> por decenas a uno, y suelen tener <strong>permisos excesivos, secretos que no caducan y nadie que las revise</strong>.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Riesgo</th>
+<th>Control</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Secretos de larga duración filtrados (repositorios, logs)</td>
+<td>Identidades gestionadas / federación de cargas (OIDC), rotación, escaneo de secretos</td>
+</tr>
+<tr>
+<td>Permisos excesivos</td>
+<td>Mínimo privilegio, revisión periódica, CIEM</td>
+</tr>
+<tr>
+<td>Sin propietario</td>
+<td>Inventario con <strong>propietario responsable</strong> y fecha de revisión</td>
+</tr>
+<tr>
+<td>Cuentas de servicio de AD con SPN y contraseñas débiles</td>
+<td><strong>gMSA</strong>, contraseñas largas, AES (cap. 12)</td>
+</tr>
+<tr>
+<td>Agentes de IA con acceso amplio</td>
+<td>Identidad propia, permisos delegados y acotados (cap. 23)</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="336-itdr-deteccion-y-respuesta-de-amenazas-de-identidad">33.6 ITDR: detección y respuesta de amenazas de identidad</h2>
+<p><strong>ITDR</strong> (<em>Identity Threat Detection and Response</em>) agrupa la detección específica de ataques a la identidad, tanto on-premises como en la nube: <strong>Microsoft Defender for Identity</strong>, CrowdStrike Falcon Identity, SentinelOne Singularity Identity, Semperis, Silverfort, Netwrix, Proofpoint Identity Threat Defense…</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Ataque</th>
+<th>Señal</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fuerza bruta / spraying</td>
+<td>Fallos repartidos (caps. 20, 25)</td>
+</tr>
+<tr>
+<td>Kerberoasting, AS-REP roasting</td>
+<td>4769 RC4, 4768 sin preautenticación</td>
+</tr>
+<tr>
+<td>DCSync, DCShadow</td>
+<td>Replicación desde no-DC</td>
+</tr>
+<tr>
+<td>Golden/Silver ticket</td>
+<td>Anomalías en tickets, cuentas inexistentes</td>
+</tr>
+<tr>
+<td>Pass-the-hash / ticket</td>
+<td>Logon tipo 9, NTLM desde equipos inusuales</td>
+</tr>
+<tr>
+<td>Robo de tokens / AiTM</td>
+<td>Mismo token desde dos dispositivos/IPs, <em>anomalous token</em></td>
+</tr>
+<tr>
+<td>Persistencia</td>
+<td>Nuevos métodos MFA, apps con credenciales, cambios de federación</td>
+</tr>
+<tr>
+<td>Escalada</td>
+<td>Cambios en grupos privilegiados, ACL de AdminSDHolder, GPO</td>
+</tr>
+</tbody></table></div>
+<h2 id="337-practica-integrada">33.7 Práctica integrada</h2>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 33.1 — SSO con Keycloak.</strong> Despliega <strong>Keycloak</strong> (Docker), crea un <em>realm</em> «empresa», federa los usuarios de DC01 por LDAP y protege una aplicación de ejemplo con <strong>OIDC</strong> (código + PKCE). Captura un ID token y decodifícalo en <strong>jwt.io</strong> o con <code>jq</code> (solo de tu laboratorio). Añade <strong>WebAuthn</strong> (passkeys) como segundo factor.</p>
+</blockquote>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 33.2 — JIT en AD.</strong> En DC01, con el nivel funcional 2016+ y la <strong>característica PAM de AD</strong> activada (<code>Enable-ADOptionalFeature &#39;Privileged Access Management Feature&#39;</code>), añade un usuario a <em>Domain Admins</em> con un <strong>TTL de 30 minutos</strong> (<code>Add-ADGroupMember -MemberTimeToLive</code>) y comprueba que sale automáticamente. Genera la alerta correspondiente en Wazuh (4728/4729).</p>
+</blockquote>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 33.3 — Inventario de NHI.</strong> Haz un inventario de las identidades no humanas de tu laboratorio (cuentas de servicio de AD, cuentas de Wazuh, claves de API, <em>service principals</em> de tu tenant de pruebas): propietario, permisos, tipo de secreto, caducidad. Propón tres mejoras.</p>
+</blockquote>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>IAM: ciclo <strong>Joiner–Mover–Leaver</strong> automatizado desde RR. HH.; <strong>IGA</strong> y revisiones de acceso; RBAC/ABAC.</li>
+<li>Federación: <strong>SAML</strong> (SSO empresarial), <strong>OAuth 2.0</strong> (autorización), <strong>OIDC</strong> (autenticación), <strong>SCIM</strong> (aprovisionamiento); validar JWT bien; proteger los tokens.</li>
+<li>Contraseñas según <strong>NIST 800-63B-4</strong>; <strong>passkeys/FIDO2</strong> resistentes a phishing.</li>
+<li><strong>Zero Trust</strong>: nunca confiar por ubicación, verificar siempre, mínimo privilegio, señales dinámicas; implantación por fases (CISA ZTMM).</li>
+<li><strong>PAM</strong>: descubrimiento, bóveda, rotación, <strong>JIT/JEA</strong>, grabación, EPM; <strong>identidades no humanas</strong> con propietario y sin secretos largos.</li>
+<li><strong>ITDR</strong>: detección específica de ataques a la identidad.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué es el <em>privilege creep</em> y cómo se evita?</li>
+<li>¿Por qué OAuth 2.0 no es un protocolo de autenticación?</li>
+<li>Nombra tres validaciones obligatorias de un ID token de OIDC.</li>
+<li>¿Qué dice NIST 800-63B sobre la caducidad periódica de contraseñas?</li>
+<li>¿Por qué las passkeys resisten el phishing?</li>
+<li>¿Qué son el PDP y el PEP en Zero Trust?</li>
+<li>¿Por qué las identidades no humanas son un riesgo creciente?</li>
+</ol>
+<details>
+<summary><strong>Soluciones</strong></summary><ol>
+<li>La acumulación de permisos al cambiar de puesto sin retirar los anteriores; se evita recalculando permisos por rol en cada cambio y con revisiones de acceso periódicas.</li>
+<li>Porque está diseñado para <strong>delegar autorización</strong> de acceso a recursos; no define cómo verificar la identidad del usuario ante el cliente (para eso está OIDC).</li>
+<li>Firma, emisor (<code>iss</code>), audiencia (<code>aud</code>), caducidad (<code>exp</code>) y <code>nonce</code>.</li>
+<li>Que no debe forzarse; solo debe cambiarse ante indicios de compromiso.</li>
+<li>Porque la credencial está ligada criptográficamente al dominio legítimo y el navegador no la usará en un dominio distinto; no hay secreto que el usuario pueda revelar.</li>
+<li>El PDP (<em>Policy Decision Point</em>) decide si se concede el acceso según las políticas y señales; el PEP (<em>Policy Enforcement Point</em>) aplica esa decisión permitiendo o bloqueando la conexión.</li>
+<li>Porque son muy numerosas, suelen tener permisos excesivos y secretos de larga duración, no tienen MFA ni propietario claro y rara vez se revisan.</li>
+</ol>
+</details><h2 id="referencias">Referencias</h2>
+<ul>
+<li>NIST SP 800-207 (<em>Zero Trust Architecture</em>), SP 800-63-4 (<em>Digital Identity Guidelines</em>).</li>
+<li>CISA, <em>Zero Trust Maturity Model v2.0</em>; NSA, guías de Zero Trust por pilares.</li>
+<li>OASIS SAML 2.0; RFC 6749 (OAuth 2.0), RFC 7636 (PKCE), RFC 9700 (<em>OAuth 2.0 Security BCP</em>), OpenID Connect Core; RFC 7643/7644 (SCIM).</li>
+<li>FIDO Alliance: <a href="https://fidoalliance.org/passkeys/">https://fidoalliance.org/passkeys/</a></li>
+<li>Microsoft, <em>Enterprise access model</em> y <em>Privileged access strategy</em>.</li>
+<li>OWASP, <em>Non-Human Identities Top 10</em> (2025).</li>
+</ul>
+
+    <nav class="anterior-siguiente" aria-label="Capítulos">
+      <a href="32-gestion-vulnerabilidades.html"><small>← Anterior</small>Capítulo 32. Gestión de vulnerabilidades y exposición</a>
+      <a class="sig" href="34-backup-ransomware-continuidad.html"><small>Siguiente →</small>Capítulo 34. Copias de seguridad, ransomware y continuidad de negocio</a>
+    </nav>
+  </main>
+  <aside class="en-pagina" aria-label="En esta página"><h4>En esta página</h4><a href="#lo-que-aprenderas">Lo que aprenderás</a><a href="#331-gestion-de-identidades-y-accesos-iam">33.1 Gestión de identidades y accesos (IAM)</a><a href="#332-federacion-y-sso">33.2 Federación y SSO</a><a href="#333-autenticacion-moderna">33.3 Autenticación moderna</a><a href="#334-zero-trust">33.4 Zero Trust</a><a href="#335-pam-gestion-de-accesos-privilegiados">33.5 PAM: gestión de accesos privilegiados</a><a href="#336-itdr-deteccion-y-respuesta-de-amenazas-de-identidad">33.6 ITDR: detección y respuesta de amenazas de identidad</a><a href="#337-practica-integrada">33.7 Práctica integrada</a><a href="#resumen">Resumen</a><a href="#autoevaluacion">Autoevaluación</a><a href="#referencias">Referencias</a></aside>
+</div>
+
+<div class="visor" onclick="this.classList.remove('abierto')"><img alt=""></div>
+<script src="../assets/vendor/mermaid.min.js"></script>
+<script src="../assets/js/libro.js"></script>
+</body></html>

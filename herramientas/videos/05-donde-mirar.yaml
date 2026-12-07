@@ -1,0 +1,98 @@
+id: donde-mirar
+titulo: Linux y Windows, dónde mirar
+descripcion: Los sistemas operativos como cajas negras de avión. Los registros que todo defensor debe conocer y cómo leerlos.
+capitulos: [07-linux-para-defensores, 08-bastionado-linux, 09-windows-para-defensores, 10-bastionado-windows]
+nivel: 🟢
+voz: es-ES-ElviraNeural
+escenas:
+  - tipo: portada
+    titulo: Linux y Windows, dónde mirar
+    subtitulo: La caja negra de cada sistema
+    icono: 🖥️
+    pasos:
+      - voz: "Cuando un avión tiene un incidente, lo primero que se busca es la caja negra. Los ordenadores también tienen cajas negras: sus registros. El problema es que hay miles de eventos por minuto. La clave es saber dónde mirar."
+  - tipo: tarjetas
+    titulo: Windows, los eventos que hay que conocer
+    pasos:
+      - voz: "En Windows, todo empieza por el registro de seguridad. El evento 4624 es un inicio de sesión correcto, y el 4625, uno fallido. Cientos de 4625 seguidos son fuerza bruta."
+        icono: 🔑
+        texto: 4624 · 4625
+        detalle: Inicio de sesión correcto y fallido
+        color: azul
+      - voz: "El 4688 registra cada proceso que se crea, con su línea de comandos si lo activas."
+        icono: ⚙️
+        texto: "4688"
+        detalle: Proceso creado
+        color: verde
+      - voz: "El 4720 es una cuenta nueva, y el 4728, alguien añadido a un grupo privilegiado."
+        icono: 👤
+        texto: 4720 · 4728
+        detalle: Cuenta creada, grupo modificado
+        color: naranja
+      - voz: "Y el 1102 significa que alguien ha borrado el registro. Casi nunca es buena señal."
+        icono: 🧽
+        texto: "1102"
+        detalle: Registro borrado
+        color: rojo
+  - tipo: idea
+    titulo: Sysmon, la cámara de alta definición
+    pasos:
+      - voz: "Los registros por defecto de Windows son una cámara de baja resolución. Sysmon, una herramienta gratuita de Microsoft, es la cámara de alta definición."
+        icono: 📹
+        texto: Sysmon
+        detalle: Procesos con hash, red, DNS, registro, LSASS
+      - voz: "Te dice qué proceso lanzó a cuál, con qué parámetros, a qué dirección se conectó y quién intentó leer la memoria donde Windows guarda las contraseñas."
+        icono: 🌳
+        texto: Árbol de procesos
+        detalle: "WINWORD → powershell -enc → rundll32"
+  - tipo: terminal
+    titulo: Linux, los primeros comandos
+    pasos:
+      - voz: "En Linux, la caja negra está en texto plano. Para ver quién ha entrado por SSH, buscas en el registro de autenticación."
+        linea: "grep -E 'Accepted|Failed' /var/log/auth.log | tail -3"
+        salida:
+          - "Failed password for root from 203.0.113.77 port 51234 ssh2"
+          - "Failed password for invalid user admin from 203.0.113.77"
+          - "Accepted publickey for blopez from 10.10.0.21 port 50122"
+      - voz: "Para ver qué está escuchando en la red y qué proceso lo hace, usas ss."
+        linea: "sudo ss -tulpn"
+        salida:
+          - "tcp LISTEN 0.0.0.0:22    users:((\"sshd\",pid=812))"
+          - "tcp LISTEN 0.0.0.0:4444  users:((\"nc\",pid=31337))"
+      - voz: "Un proceso escuchando en el puerto 4444 es justo el tipo de cosa que un defensor quiere ver antes que nadie."
+  - tipo: comparar
+    titulo: Bastionar, cerrar puertas
+    izquierda:
+      titulo: ❌ Por defecto
+      color: rojo
+    derecha:
+      titulo: ✅ Bastionado
+      color: verde
+    pasos:
+      - voz: "Mirar no basta: también hay que cerrar puertas. Un sistema recién instalado permite demasiado."
+        lado: izq
+        texto: Usuarios con administrador local
+      - voz: "Bastionar es quitar lo que sobra."
+        lado: der
+        texto: Sin administrador local · LAPS
+      - voz: "SSH con contraseña y acceso de root,"
+        lado: izq
+        texto: SSH con contraseña y root
+      - voz: "se cambia por SSH solo con claves, y sin root."
+        lado: der
+        texto: SSH solo con claves, sin root
+      - voz: "Y los registros mínimos se convierten en auditoría completa, enviada a un sistema central."
+        lado: izq
+        texto: Registros mínimos y locales
+      - voz: "Así, si el atacante borra el equipo, la copia de sus huellas ya está a salvo."
+        lado: der
+        texto: Auditoría completa y centralizada
+  - tipo: cierre
+    titulo: Dónde mirar
+    puntos:
+      - "Windows: 4624, 4625, 4688, 4720, 4728, 1102"
+      - Sysmon, la cámara de alta definición
+      - "Linux: auth.log, journalctl, ss, auditd"
+      - Bastionar y centralizar los registros
+    pasos:
+      - voz: "Ya sabes dónde está la caja negra de cada sistema. Los capítulos siete a diez te enseñan a leerla, a ampliarla y a cerrar las puertas que el atacante busca. Y el apéndice B es tu chuleta de eventos."

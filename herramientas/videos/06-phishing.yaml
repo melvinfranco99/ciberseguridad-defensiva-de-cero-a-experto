@@ -1,0 +1,104 @@
+id: phishing
+titulo: Anatomía de un phishing moderno
+descripcion: Un correo, un clic y una sesión robada. Cómo funciona el phishing con proxy que se salta el doble factor y cómo defenderse.
+capitulos: [17-web-correo-phishing, 21-microsoft-365]
+nivel: 🟡
+voz: es-ES-AlvaroNeural
+escenas:
+  - tipo: portada
+    titulo: Anatomía de un phishing moderno
+    subtitulo: Cuando el doble factor no es suficiente
+    icono: 🎣
+    pasos:
+      - voz: "Lunes, nueve de la mañana. Ana, de contabilidad, recibe un correo: tiene una factura pendiente de revisar en SharePoint. El logotipo es perfecto. El remitente parece un proveedor real. Vamos a ver qué pasa después del clic."
+  - tipo: puntos
+    titulo: Las señales del correo
+    pasos:
+      - voz: "Antes del clic, el correo ya tenía pistas. La urgencia: revisar hoy o se bloquea el pago."
+        icono: ⏰
+        texto: Urgencia artificial
+        detalle: «Hoy o se bloquea el pago»
+      - voz: "El dominio del remitente se parece al real, pero no es el mismo."
+        icono: 🔤
+        texto: Dominio parecido
+        detalle: proveedor-facturas.com en lugar de proveedor.es
+      - voz: "Y el enlace no lleva a Microsoft, sino a un dominio registrado hace dos días."
+        icono: 🔗
+        texto: Enlace a un dominio reciente
+        detalle: Registrado hace 48 horas
+  - tipo: secuencia
+    titulo: El proxy en medio (AiTM)
+    actores:
+      - icono: 👩‍💼
+        texto: Ana
+      - icono: 🕵️
+        texto: Proxy del atacante
+      - icono: ☁️
+        texto: Microsoft 365
+    pasos:
+      - voz: "Ana hace clic. Ve la página de inicio de sesión de Microsoft, idéntica. Pero en realidad habla con un proxy del atacante, que reenvía todo a Microsoft en tiempo real."
+        de: 0
+        a: 1
+        texto: Usuario y contraseña
+      - voz: "El proxy pasa la contraseña a Microsoft."
+        de: 1
+        a: 2
+        texto: Reenvía la contraseña
+      - voz: "Microsoft pide el código del doble factor. Ana lo introduce. El proxy también lo reenvía."
+        de: 0
+        a: 1
+        texto: Código MFA
+      - voz: "Y Microsoft entrega la cookie de sesión. El atacante se queda con una copia. Ya no necesita ni la contraseña ni el doble factor."
+        de: 2
+        a: 1
+        texto: 🍪 Cookie de sesión robada
+  - tipo: cronologia
+    titulo: Lo que hace el atacante después
+    pasos:
+      - voz: "Con la cookie, el atacante entra en el buzón de Ana desde otro país."
+        hora: "09:14"
+        icono: 🌍
+        texto: Inicio de sesión desde una IP extranjera
+        color: naranja
+      - voz: "Crea una regla que esconde los correos que contengan la palabra factura o pago."
+        hora: "09:16"
+        icono: 📥
+        texto: Regla de buzón oculta
+        color: rojo
+      - voz: "Y responde a un cliente con un nuevo número de cuenta bancaria. Es el fraude del correo corporativo, uno de los delitos que más dinero mueve."
+        hora: "09:31"
+        icono: 💸
+        texto: Fraude de cambio de IBAN
+        color: rojo
+  - tipo: tarjetas
+    titulo: Cómo se defiende
+    pasos:
+      - voz: "¿Cómo se para esto? Primero, con autenticación resistente al phishing: las llaves FIDO2 y las passkeys están ligadas al dominio real, y en la página falsa simplemente no funcionan."
+        icono: 🔑
+        texto: Passkeys y FIDO2
+        detalle: No funcionan en dominios falsos
+        color: verde
+      - voz: "Segundo, acceso condicional: solo se entra desde dispositivos gestionados de la empresa."
+        icono: 💻
+        texto: Dispositivo conforme
+        detalle: La cookie robada no sirve desde otro equipo
+        color: azul
+      - voz: "Tercero, detección: inicios de sesión imposibles y reglas de buzón sospechosas son alertas clásicas."
+        icono: 🔍
+        texto: Detección
+        detalle: Viaje imposible · reglas de buzón
+        color: amarillo
+      - voz: "Y cuarto, un proceso: cualquier cambio de cuenta bancaria se confirma por teléfono, con un número conocido."
+        icono: ☎️
+        texto: Verificación por otro canal
+        detalle: Ningún cambio de IBAN solo por correo
+        color: morado
+  - tipo: cierre
+    titulo: Recuerda
+    puntos:
+      - El doble factor clásico puede ser interceptado
+      - Passkeys y FIDO2 resisten el phishing
+      - Vigila inicios de sesión y reglas de buzón
+      - Los procesos de negocio también son controles
+    pasos:
+      - voz: "El phishing moderno no roba contraseñas: roba sesiones. Por eso la defensa combina tecnología, detección y procesos. En los capítulos diecisiete y veintiuno tienes el análisis completo del correo y la respuesta en Microsoft 365."

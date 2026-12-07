@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio interactivo · Ciberseguridad defensiva</title>
+<meta name="description" content="Simuladores y herramientas interactivas de ciberseguridad defensiva que funcionan en el navegador.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+<script src="assets/js/tema.js"></script>
+<link rel="stylesheet" href="assets/estilo.css">
+<link rel="stylesheet" href="assets/interactivos.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="index.html"><span class="escudo">🛡️</span><span class="nombre-largo">Ciberseguridad defensiva</span></a>
+  <nav aria-label="Principal">
+    <a href="index.html">Inicio</a><a href="libro/index.html">Libro</a><a href="videos.html">Vídeos</a><a href="interactivos.html" class="activo">Interactivos</a><a href="practica.html">Ponte a prueba</a>
+  </nav>
+  <button class="btn-tema" type="button">🌙 Oscuro</button>
+</header>
+<main class="int-pagina" id="contenido">
+  <div class="int-cabecera">
+    <span class="chip">🧪 Laboratorio en el navegador</span>
+    <h1>Aprende tocando</h1>
+    <p>Simuladores y utilidades para experimentar con lo que explica el libro. Todo se ejecuta en tu navegador: nada de lo que escribas sale de tu equipo.</p>
+  </div>
+  <nav class="int-nav" id="int-nav" aria-label="Interactivos"></nav>
+  <div id="int-secciones"></div>
+</main>
+<script src="assets/js/interactivos.js"></script>
+<script>
+(function () {
+  var S = [
+    ['tcp', '📡 Saludo TCP y escaneo de puertos', 'Observa paquete a paquete una conexión normal, un puerto cerrado, un escaneo SYN y un barrido de puertos, con la salida de tcpdump.', '3 y 14'],
+    ['queso', '🧀 Defensa en profundidad', 'Activa y desactiva capas de defensa y lanza ataques. Comprueba cómo se multiplican las probabilidades al apilar controles imperfectos.', '1 y 34'],
+    ['phishing', '🎣 Encuentra las pistas del phishing', 'Un correo real de los que llegan cada día. ¿Cuántas señales eres capaz de encontrar?', '17'],
+    ['triaje', '🚨 Turno en el SOC: triaje de alertas', 'Siete alertas, tres decisiones posibles. ¿Benigna, investigar o escalar?', '25 y 28'],
+    ['decodificador', '🔓 Decodificador y extractor de IOC', 'Decodifica PowerShell -EncodedCommand, Base64 y URL, y extrae IP, dominios, URL, hashes y ficheros.', '27 y 31'],
+    ['vulns', '🩹 Prioriza vulnerabilidades', 'CVSS, EPSS, KEV y exposición: compara la prioridad por riesgo real con la ordenación solo por CVSS.', '32'],
+    ['riesgo', '⚖️ Matriz de riesgo y retorno de la inversión', 'Sitúa un riesgo en la matriz y calcula la pérdida anual esperada (ALE) y el ROSI de un control.', '35'],
+    ['copias', '💾 ¿Sobrevivirían tus copias al ransomware?', 'Configura tu estrategia de copias y compruébala contra la regla 3-2-1-1-0.', '34'],
+    ['contrasena', '🔑 ¿Cuánto resiste una contraseña?', 'Estima la resistencia de una contraseña frente a distintos ataques y descubre los patrones que la debilitan.', '33'],
+  ];
+  var nav = document.getElementById('int-nav'), cont = document.getElementById('int-secciones');
+  S.forEach(function (s) {
+    nav.insertAdjacentHTML('beforeend', '<a href="#' + s[0] + '">' + s[1] + '</a>');
+    var sec = document.createElement('section'); sec.className = 'int-seccion tarjeta'; sec.id = s[0];
+    sec.innerHTML = '<h2>' + s[1] + '<span class="chip">📘 Cap. ' + s[3] + '</span></h2><p class="int-intro">' + s[2] + '</p><div class="int-cuerpo"></div>';
+    cont.appendChild(sec);
+    try { window.INTERACTIVOS[s[0]](sec.querySelector('.int-cuerpo')); } catch (e) { console.error(s[0], e); }
+  });
+})();
+</script>
+</body>
+</html>

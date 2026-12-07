@@ -222,7 +222,7 @@ El modelo de «castillo y foso» (perímetro fuerte, interior confiable) no enca
 
 ```mermaid
 flowchart LR
-    U[👤 Usuario + 💻 dispositivo] --> PEP{Punto de aplicación<br/>de políticas<br/>(conector ZTNA / proxy)}
+    U[👤 Usuario + 💻 dispositivo] --> PEP{"Punto de aplicación<br/>de políticas<br/>(conector ZTNA / proxy)"}
     PEP <--> PDP[🧠 Motor de decisión<br/>identidad · MFA · postura del<br/>dispositivo · riesgo · ubicación]
     PDP <--> SIG[Señales: IdP, EDR, MDM,<br/>CTI, UEBA]
     PEP -->|solo esta app| APP1[App ERP]

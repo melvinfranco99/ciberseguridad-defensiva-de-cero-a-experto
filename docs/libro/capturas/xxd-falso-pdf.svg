@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="683" height="317" viewBox="0 0 683 317" role="img" aria-label="Captura de terminal: analista@soc-ws: ~/cuarentena">
+<defs><filter id="s" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity="0.35"/></filter></defs>
+<rect x="4" y="4" width="675" height="309" rx="10" fill="#0d1117" filter="url(#s)"/>
+<path d="M4 14 a10 10 0 0 1 10 -10 h655 a10 10 0 0 1 10 10 v20 h-675 z" fill="#21262d"/>
+<circle cx="24" cy="19" r="6" fill="#ff5f57"/><circle cx="44" cy="19" r="6" fill="#febc2e"/><circle cx="64" cy="19" r="6" fill="#28c840"/>
+<text x="341.5" y="23" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">analista@soc-ws: ~/cuarentena</text>
+<g font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,monospace" font-size="14" fill="#c9d1d9">
+<text x="18" y="64" xml:space="preserve"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#ffffff">ls -l factura.pdf</tspan></text>
+<text x="18" y="83" xml:space="preserve">-rw-r--r-- 1 analista analista 248320 dic  7 11:02 factura.pdf</text>
+<text x="18" y="102" xml:space="preserve"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#ffffff">file factura.pdf</tspan></text>
+<text x="18" y="121" xml:space="preserve">factura.pdf: <tspan fill="#ff7b72">PE32+ executable (GUI) x86-64, for MS Windows</tspan>, 6 sections</text>
+<text x="18" y="140" xml:space="preserve"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#ffffff">xxd factura.pdf | head -6</tspan></text>
+<text x="18" y="159" xml:space="preserve">00000000: <tspan fill="#ff7b72">4d5a</tspan> 9000 0300 0000 0400 0000 ffff 0000  <tspan fill="#ff7b72">MZ</tspan>..............</text>
+<text x="18" y="178" xml:space="preserve">00000010: b800 0000 0000 0000 4000 0000 0000 0000  ........@.......</text>
+<text x="18" y="197" xml:space="preserve">00000020: 0000 0000 0000 0000 0000 0000 0000 0000  ................</text>
+<text x="18" y="216" xml:space="preserve">00000030: 0000 0000 0000 0000 0000 0000 f800 0000  ................</text>
+<text x="18" y="235" xml:space="preserve">00000040: 0e1f ba0e 00b4 09cd 21b8 014c cd21 5468  ........!..L.!Th</text>
+<text x="18" y="254" xml:space="preserve">00000050: 6973 2070 726f 6772 616d 2063 616e 6e6f  <tspan fill="#e3b341">is program canno</tspan></text>
+<text x="18" y="273" xml:space="preserve"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#ffffff">sha256sum factura.pdf</tspan></text>
+<text x="18" y="292" xml:space="preserve">9f2c6d1e4b7a0c83e5d91f27a6b40c3e8d72f5a19b6e04c2d38f71a5e9c0b2d4  factura.pdf</text>
+</g>
+</svg>

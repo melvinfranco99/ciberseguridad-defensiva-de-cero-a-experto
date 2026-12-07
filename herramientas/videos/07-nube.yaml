@@ -1,0 +1,90 @@
+id: nube
+titulo: La nube, un piso de alquiler
+descripcion: El modelo de responsabilidad compartida, la identidad como nuevo perímetro y los errores que causan la mayoría de incidentes en AWS, Azure y Microsoft 365.
+capitulos: [18-fundamentos-cloud, 19-aws, 20-azure-entra-id, 21-microsoft-365]
+nivel: 🟡
+voz: es-ES-ElviraNeural
+escenas:
+  - tipo: portada
+    titulo: La nube, un piso de alquiler
+    subtitulo: Quién protege qué en AWS, Azure y Microsoft 365
+    icono: ☁️
+    pasos:
+      - voz: "Mudarse a la nube es como alquilar un piso en un edificio con conserje. El edificio es seguro. Pero si te dejas la puerta abierta, el conserje no va a cerrarla por ti."
+  - tipo: capas
+    titulo: Responsabilidad compartida
+    pasos:
+      - voz: "El proveedor protege el edificio: los centros de datos, los servidores físicos y la red."
+        texto: Proveedor · infraestructura física
+        detalle: Centros de datos, hardware, red global
+        color: azul
+      - voz: "En infraestructura como servicio, tú gestionas el sistema operativo y todo lo de arriba."
+        texto: Compartido según el servicio
+        detalle: IaaS → tú parcheas · SaaS → el proveedor
+        color: morado
+      - voz: "Pero hay algo que siempre, siempre, es responsabilidad tuya: quién tiene acceso,"
+        texto: Siempre tuyo · identidades y accesos
+        detalle: Usuarios, roles, MFA, claves
+        color: naranja
+      - voz: "y cómo configuras y proteges tus datos."
+        texto: Siempre tuyo · datos y configuración
+        detalle: Compartición, cifrado, copias
+        color: rojo
+  - tipo: tarjetas
+    titulo: Los errores más caros
+    pasos:
+      - voz: "La mayoría de incidentes en la nube no vienen de ataques sofisticados, sino de errores de configuración. El clásico: un almacenamiento de ficheros público."
+        icono: 🪣
+        texto: Bucket público
+        detalle: Datos de clientes abiertos a internet
+        color: rojo
+      - voz: "Otro: claves de acceso escritas en el código y subidas a un repositorio. Hay robots que las encuentran en minutos."
+        icono: 🔑
+        texto: Claves en el código
+        detalle: Robadas en minutos desde GitHub
+        color: naranja
+      - voz: "Permisos de administrador para todo, por comodidad."
+        icono: 👑
+        texto: Permisos excesivos
+        detalle: "\"Action\": \"*\" por si acaso"
+        color: amarillo
+      - voz: "Y en Microsoft 365, enlaces de SharePoint compartidos con cualquiera que tenga el enlace."
+        icono: 🔗
+        texto: Compartir con «cualquiera»
+        detalle: Documentos internos sin control
+        color: morado
+  - tipo: idea
+    titulo: La identidad es el nuevo perímetro
+    pasos:
+      - voz: "En la nube no hay un cortafuegos en la puerta de la oficina. Todo se accede desde internet con una identidad. Por eso la identidad es el nuevo perímetro."
+        icono: 🪪
+        texto: La identidad es el perímetro
+        detalle: Todo se accede por internet con un usuario
+      - voz: "Y el acceso condicional es el guardia de seguridad: comprueba quién eres, desde qué dispositivo, desde dónde y con qué riesgo, antes de abrir cada puerta."
+        icono: 💂
+        texto: Acceso condicional
+        detalle: Usuario · dispositivo · ubicación · riesgo
+  - tipo: flujo
+    titulo: Visibilidad, los registros de la nube
+    pasos:
+      - voz: "Y para detectar, hay que registrar. En AWS, CloudTrail anota cada acción de la API."
+        icono: 📜
+        texto: CloudTrail
+      - voz: "En Azure y Microsoft 365, los registros de inicio de sesión y de auditoría."
+        icono: 📋
+        texto: Entra ID y M365
+      - voz: "Todo se envía a un SIEM, como Microsoft Sentinel,"
+        icono: 🧠
+        texto: SIEM
+      - voz: "donde las reglas de detección encuentran, por ejemplo, a alguien que desactiva los registros. Lo primero que intenta un atacante en la nube."
+        icono: 🚨
+        texto: Alerta
+  - tipo: cierre
+    titulo: En la nube
+    puntos:
+      - El proveedor protege la nube; tú, lo que pones en ella
+      - Identidad con MFA y mínimo privilegio
+      - Nada público por defecto, ninguna clave en el código
+      - Registros activados y enviados al SIEM
+    pasos:
+      - voz: "La nube puede ser más segura que tu centro de datos, si haces tu parte. Los capítulos dieciocho a veintidós te guían por AWS, Azure, Microsoft 365, Google Cloud y Kubernetes, con laboratorios en cuentas de prueba."

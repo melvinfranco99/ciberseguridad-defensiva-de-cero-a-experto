@@ -1,0 +1,112 @@
+id: ransomware
+titulo: Ransomware y el paracaídas de las copias
+descripcion: Cómo trabaja una banda de ransomware, por qué va primero a por las copias y la regla 3-2-1-1-0 para sobrevivir.
+capitulos: [34-backup-ransomware-continuidad]
+nivel: 🟡
+voz: es-ES-ElviraNeural
+escenas:
+  - tipo: portada
+    titulo: Ransomware
+    subtitulo: Y el paracaídas que tiene que abrirse a la primera
+    icono: 💥
+    pasos:
+      - voz: "Lunes, siete de la mañana. Las pantallas de toda la empresa muestran el mismo mensaje: tus ficheros están cifrados, paga o publicaremos tus datos. Pero el ataque no empezó el lunes. Empezó tres semanas antes."
+  - tipo: cronologia
+    titulo: Tres semanas en silencio
+    pasos:
+      - voz: "Día uno: el atacante entra por una VPN sin doble factor, con una contraseña robada."
+        hora: Día 1
+        icono: 🚪
+        texto: Acceso por VPN sin MFA
+        color: naranja
+      - voz: "Día tres: roba credenciales de administrador y explora la red."
+        hora: Día 3
+        icono: 🔑
+        texto: Credenciales y reconocimiento
+        color: naranja
+      - voz: "Día diez: localiza la consola de copias de seguridad."
+        hora: Día 10
+        icono: 🎯
+        texto: Encuentra el sistema de backup
+        color: rojo
+      - voz: "Día dieciocho: copia cientos de gigas de datos a un almacenamiento en la nube."
+        hora: Día 18
+        icono: 📤
+        texto: Exfiltración de datos
+        color: rojo
+      - voz: "Y el domingo por la noche, borra las copias y lanza el cifrado en todos los equipos a la vez."
+        hora: Día 21
+        icono: 💥
+        texto: Borra copias y cifra todo
+        color: rojo
+  - tipo: idea
+    titulo: Cortar las cuerdas del paracaídas
+    pasos:
+      - voz: "Fíjate en el día diez. Antes de empujarte del avión, el atacante corta las cuerdas de tu paracaídas: borra tus copias de seguridad. Sin copias, no te queda más remedio que negociar."
+        icono: 🪂
+        texto: Primero van a por las copias
+        detalle: Sin copias, la víctima paga
+  - tipo: tarjetas
+    titulo: La regla 3-2-1-1-0
+    pasos:
+      - voz: "Por eso las copias se diseñan pensando en el atacante. Tres copias de los datos,"
+        icono: "3"
+        texto: Tres copias
+        detalle: El original y dos copias
+        color: azul
+      - voz: "en dos soportes distintos,"
+        icono: "2"
+        texto: Dos soportes
+        detalle: Disco y nube, o cinta
+        color: verde
+      - voz: "una de ellas fuera de la oficina,"
+        icono: "1"
+        texto: Una fuera
+        detalle: Otra ubicación o la nube
+        color: morado
+      - voz: "una inmutable o desconectada, que nadie pueda borrar, ni siquiera un administrador,"
+        icono: "1"
+        texto: Una inmutable
+        detalle: Ni el atacante ni el admin la borran
+        color: rojo
+      - voz: "y cero errores en las pruebas de restauración."
+        icono: "0"
+        texto: Cero errores
+        detalle: Restauraciones probadas de verdad
+        color: amarillo
+  - tipo: comparar
+    titulo: Dos lunes distintos
+    izquierda:
+      titulo: 😱 Sin preparación
+      color: rojo
+    derecha:
+      titulo: 😌 Con preparación
+      color: verde
+    pasos:
+      - voz: "Comparemos dos empresas el mismo lunes. La primera descubre que sus copias estaban en el mismo dominio y han sido borradas."
+        lado: izq
+        texto: Copias borradas por el atacante
+      - voz: "La segunda tiene una copia inmutable, fuera del dominio."
+        lado: der
+        texto: Copia inmutable intacta
+      - voz: "La primera nunca había probado una restauración y no sabe por dónde empezar."
+        lado: izq
+        texto: Nadie sabe cómo restaurar
+      - voz: "La segunda lo ensaya cada trimestre: sabe que su sistema crítico vuelve en cuatro horas."
+        lado: der
+        texto: Restauración ensayada · 4 horas
+      - voz: "Una pasa semanas parada. La otra, un mal día."
+        lado: izq
+        texto: Semanas parada
+      - voz: "Esa es la diferencia que marca la preparación."
+        lado: der
+        texto: Un mal día
+  - tipo: cierre
+    titulo: Contra el ransomware
+    puntos:
+      - MFA en todo acceso remoto
+      - EDR vigilado las 24 horas
+      - Copias inmutables y fuera del dominio
+      - Restauraciones probadas y un plan ensayado
+    pasos:
+      - voz: "Contra el ransomware: doble factor en todo acceso remoto, parches rápidos, un EDR vigilado y copias que nadie pueda borrar y que hayas probado. El capítulo treinta y cuatro tiene la guía completa, fase a fase."

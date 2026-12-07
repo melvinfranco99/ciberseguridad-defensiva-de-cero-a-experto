@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 19. Seguridad en AWS · Ciberseguridad defensiva: de cero a experto</title>
+<meta name="description" content="Ciberseguridad defensiva: de cero a experto: libro profesional y gratuito de ciberseguridad defensiva (Blue Team).">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+<script src="../assets/js/tema.js"></script>
+<link rel="stylesheet" href="../assets/estilo.css">
+
+</head>
+<body>
+<div class="progreso"></div>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="btn-menu" aria-label="Abrir índice" onclick="document.querySelector('.indice')?.classList.toggle('abierto')">☰</button>
+  <a class="marca" href="../index.html"><span class="escudo">🛡️</span><span class="nombre-largo">Ciberseguridad defensiva</span></a>
+  <nav aria-label="Principal">
+    <a href="../index.html">Inicio</a>
+    <a href="../libro/index.html" class="activo">Libro</a>
+    <a href="../videos.html">Vídeos</a>
+    <a href="../interactivos.html">Interactivos</a>
+    <a href="../practica.html">Ponte a prueba</a>
+  </nav>
+  <button class="btn-tema" type="button">🌙 Oscuro</button>
+</header>
+<div class="libro">
+  <aside class="indice" aria-label="Índice del libro"><h4>Introducción</h4><a href="00-prologo.html">Prólogo: cómo usar este libro</a><h4>Parte I — Fundamentos</h4><a href="01-ciberseguridad-defensiva.html">1. Qué es la ciberseguridad defensiva</a><a href="02-como-funciona-un-ordenador.html">2. Cómo funciona un ordenador (visto por un defensor)</a><a href="03-redes-desde-cero.html">3. Redes desde cero</a><a href="04-criptografia.html">4. Criptografía práctica</a><a href="05-amenazas-y-marcos.html">5. Amenazas, atacantes y marcos de referencia</a><a href="06-laboratorio.html">6. Tu laboratorio de prácticas</a><h4>Parte II — Sistemas</h4><a href="07-linux-para-defensores.html">7. Linux para defensores</a><a href="08-bastionado-linux.html">8. Bastionado y monitorización de Linux</a><a href="09-windows-para-defensores.html">9. Windows para defensores</a><a href="10-bastionado-windows.html">10. Bastionado de Windows</a><a href="11-active-directory-fundamentos.html">11. Active Directory: fundamentos</a><a href="12-active-directory-ataques-defensa.html">12. Active Directory: ataques y defensa</a><h4>Parte III — Redes y telecomunicaciones</h4><a href="13-arquitectura-red-segura.html">13. Arquitectura de red segura</a><a href="14-monitorizacion-red.html">14. Monitorización de red: tcpdump, Wireshark, Zeek y Suricata</a><a href="15-wifi-vpn-acceso-remoto.html">15. Wi-Fi, VPN y acceso remoto</a><a href="16-telecomunicaciones.html">16. Telecomunicaciones: operadores, VoIP, móvil, BGP, DNS y OT</a><a href="17-web-correo-phishing.html">17. Seguridad web, correo electrónico y phishing</a><h4>Parte IV — Cloud</h4><a href="18-fundamentos-cloud.html">18. Fundamentos de seguridad en la nube</a><a href="19-aws.html" class="activo" aria-current="page">19. Seguridad en AWS</a><a href="20-azure-entra-id.html">20. Azure y Microsoft Entra ID</a><a href="21-microsoft-365.html">21. Microsoft 365: Exchange Online, SharePoint, OneDrive y Teams</a><a href="22-gcp-kubernetes-devsecops.html">22. Google Cloud, contenedores, Kubernetes y DevSecOps</a><h4>Parte V — Inteligencia artificial</h4><a href="23-seguridad-ia-llm.html">23. Seguridad de la inteligencia artificial y los LLM</a><a href="24-ia-para-defensores.html">24. La IA al servicio del defensor: Claude, GPT y compañía</a><h4>Parte VI — Operaciones de seguridad</h4><a href="25-logs-siem.html">25. Logs y SIEM: recoger, normalizar, consultar</a><a href="26-ingenieria-deteccion.html">26. Ingeniería de detección: Sigma, detection-as-code y cobertura ATT&amp;CK</a><a href="27-edr-xdr.html">27. EDR, XDR y protección del endpoint</a><a href="28-respuesta-incidentes.html">28. Respuesta a incidentes y operación del SOC</a><a href="29-forense-digital.html">29. Análisis forense digital</a><a href="30-threat-hunting-cti.html">30. Threat hunting e inteligencia de amenazas (CTI)</a><a href="31-analisis-malware.html">31. Análisis de malware para defensores</a><a href="32-gestion-vulnerabilidades.html">32. Gestión de vulnerabilidades y exposición</a><h4>Parte VII — Gobierno y resiliencia</h4><a href="33-identidad-zero-trust-pam.html">33. Identidad, Zero Trust y gestión de accesos privilegiados (PAM)</a><a href="34-backup-ransomware-continuidad.html">34. Copias de seguridad, ransomware y continuidad de negocio</a><a href="35-grc-cumplimiento.html">35. Gobierno, riesgo y cumplimiento (GRC)</a><h4>Parte VIII — Carrera</h4><a href="36-carrera-certificaciones.html">36. Carrera profesional y certificaciones</a><a href="37-proyectos-integradores.html">37. Proyectos integradores: del laboratorio al mundo real</a><h4>Apéndices</h4><a href="A-chuleta-comandos.html">A. Chuleta de comandos del defensor</a><a href="B-event-ids.html">B. Event IDs y fuentes de registro clave</a><a href="C-puertos-protocolos.html">C. Puertos y protocolos</a><a href="D-glosario.html">D. Glosario</a><a href="E-recursos.html">E. Recursos y bibliografía</a></aside>
+  <main class="contenido" id="contenido">
+    <div class="chip">Parte IV — Cloud</div>
+    <h1 id="capitulo-19-seguridad-en-aws">Capítulo 19. Seguridad en AWS</h1><div class="complemento">
+    <a class="btn secundario" href="../videos.html#nube">🎬 Vídeo: La nube, un piso de alquiler</a>
+    <a class="btn secundario" href="../practica.html#19-aws">🧠 Tarjetas de repaso (7)</a>
+  </div>
+<p class="meta"><strong>Nivel:</strong> 🟡 Intermedio → 🟠 Avanzado · <strong>Tiempo estimado:</strong> 16 horas · <strong>Certificaciones relacionadas:</strong> AWS Certified Cloud Practitioner, <strong>AWS Certified Security – Specialty (SCS-C02)</strong>, AWS Solutions Architect Associate, CCSK, GCLD/GPCS (SANS)</p>
+<h2 id="lo-que-aprenderas">Lo que aprenderás</h2>
+<ul>
+<li>La estructura de una organización AWS segura: <strong>Organizations, OU, SCP, Control Tower, landing zone</strong>.</li>
+<li><strong>IAM</strong> a fondo: usuarios, grupos, roles, políticas, evaluación de permisos, <strong>IAM Identity Center</strong>.</li>
+<li>Protección de la cuenta raíz y de las credenciales.</li>
+<li>Red: <strong>VPC</strong>, Security Groups, NACL, endpoints, <strong>IMDSv2</strong>.</li>
+<li>Datos: <strong>S3</strong> (Block Public Access, políticas de bucket), <strong>KMS</strong>, Secrets Manager.</li>
+<li>Registro y detección: <strong>CloudTrail</strong>, <strong>GuardDuty</strong>, <strong>Security Hub</strong>, <strong>Config</strong>, <strong>Detective</strong>, <strong>Security Lake</strong>.</li>
+<li>Cómo <strong>investigar</strong> un incidente en AWS con CloudTrail y Athena, y cómo <strong>responder</strong> (aislar instancias, revocar credenciales).</li>
+</ul>
+<hr>
+<h2 id="191-organizacion-multicuenta">19.1 Organización multicuenta</h2>
+<p>En AWS, la <strong>cuenta</strong> es la frontera de aislamiento más fuerte. La buena práctica es <strong>muchas cuentas</strong> organizadas en <strong>AWS Organizations</strong>:</p>
+<pre class="mermaid">flowchart TB
+    M["🏛️ Cuenta de gestión (management)&lt;br/&gt;solo facturación y Organizations&lt;br/&gt;¡nada de cargas!"]
+    M --&gt; SEC["OU Security"]
+    M --&gt; INF["OU Infrastructure"]
+    M --&gt; WL["OU Workloads"]
+    M --&gt; SBX["OU Sandbox"]
+    SEC --&gt; LOG["📜 Cuenta Log Archive&lt;br/&gt;CloudTrail/Config de toda la org,&lt;br/&gt;buckets inmutables"]
+    SEC --&gt; AUD["🔍 Cuenta Security Tooling / Audit&lt;br/&gt;administrador delegado de&lt;br/&gt;GuardDuty, Security Hub, Detective"]
+    INF --&gt; NET["🌐 Cuenta de red&lt;br/&gt;Transit Gateway, inspección"]
+    WL --&gt; PROD["🟥 Prod"]
+    WL --&gt; DEV["🟩 Dev / Test"]
+    SBX --&gt; S1["🧪 Pruebas personales&lt;br/&gt;presupuesto limitado"]</pre>
+<ul>
+<li><strong>AWS Control Tower</strong> despliega esta estructura (<em>landing zone</em>) con controles preventivos y detectivos.</li>
+<li><strong>SCP</strong> (<em>Service Control Policies</em>): límites máximos de permisos para cuentas/OU (no conceden, <strong>restringen</strong>; afectan incluso al root de las cuentas miembro). <strong>RCP</strong> (<em>Resource Control Policies</em>, 2024) limitan lo que se puede hacer <strong>sobre los recursos</strong> desde fuera.</li>
+</ul>
+<pre><code class="hljs lang-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;Version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2012-10-17&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Statement&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;Sid&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ProtegerRegistro&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;Effect&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Deny&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;Action&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;cloudtrail:StopLogging&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;cloudtrail:DeleteTrail&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;cloudtrail:UpdateTrail&quot;</span><span class="hljs-punctuation">,</span>
+                 <span class="hljs-string">&quot;guardduty:DeleteDetector&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;guardduty:DisassociateFromMasterAccount&quot;</span><span class="hljs-punctuation">,</span>
+                 <span class="hljs-string">&quot;config:StopConfigurationRecorder&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;config:DeleteConfigurationRecorder&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;Resource&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;*&quot;</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;Sid&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;SoloRegionesUE&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;Effect&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Deny&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;NotAction&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;iam:*&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;organizations:*&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;sts:*&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;support:*&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;cloudfront:*&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;route53:*&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;budgets:*&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;Resource&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;*&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;Condition&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;StringNotEquals&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;aws:RequestedRegion&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;eu-west-1&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;eu-south-2&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;eu-central-1&quot;</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;Sid&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;NoSalirDeLaOrganizacion&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;Effect&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Deny&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;Action&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;organizations:LeaveOrganization&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;Resource&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;*&quot;</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre>
+<blockquote class="clave">
+<p>📌 <strong>Clave.</strong> Esta SCP impide que un atacante (o un administrador despistado) <strong>apague el registro</strong>, use <strong>regiones no autorizadas</strong> (los mineros de criptomonedas suelen lanzar instancias en regiones que nadie vigila) o saque la cuenta de la organización.</p>
+</blockquote>
+<hr>
+<h2 id="192-iam-identidades-y-permisos">19.2 IAM: identidades y permisos</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Qué es</th>
+<th>Recomendación</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Usuario raíz</strong> (<em>root</em>)</td>
+<td>Dueño absoluto de la cuenta (el correo del registro)</td>
+<td>MFA físico, <strong>sin claves de acceso</strong>, no usar nunca salvo tareas que lo requieran; en organizaciones, <strong>gestión centralizada del root</strong> (2024) para eliminar sus credenciales en las cuentas miembro</td>
+</tr>
+<tr>
+<td><strong>Usuario IAM</strong></td>
+<td>Identidad con credenciales de larga duración (contraseña y/o <em>access keys</em>)</td>
+<td><strong>Evitar</strong>: usar <strong>IAM Identity Center</strong> (SSO) para personas</td>
+</tr>
+<tr>
+<td><strong>Grupo IAM</strong></td>
+<td>Conjunto de usuarios</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Rol IAM</strong></td>
+<td>Identidad <strong>asumible</strong>, con <strong>credenciales temporales</strong> (STS)</td>
+<td><strong>Lo preferido</strong> para personas (vía SSO), servicios, instancias, CI/CD (OIDC)</td>
+</tr>
+<tr>
+<td><strong>Política</strong></td>
+<td>Documento JSON que permite/deniega acciones sobre recursos</td>
+<td>Mínimo privilegio, condiciones</td>
+</tr>
+<tr>
+<td><strong>IAM Identity Center</strong></td>
+<td>SSO para personas, federado con tu IdP (Entra ID, Okta…) y <em>permission sets</em> por cuenta</td>
+<td><strong>Estándar</strong> para acceso humano</td>
+</tr>
+</tbody></table></div>
+<h3 id="anatomia-de-una-politica">Anatomía de una política</h3>
+<pre><code class="hljs lang-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;Version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2012-10-17&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Statement&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;Sid&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;LecturaBucketInformes&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Effect&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Allow&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Action&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;s3:GetObject&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;s3:ListBucket&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Resource&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;arn:aws:s3:::empresa-informes&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;arn:aws:s3:::empresa-informes/*&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Condition&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;Bool&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;aws:MultiFactorAuthPresent&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;true&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;IpAddress&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;aws:SourceIp&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;198.51.100.0/24&quot;</span> <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Effect</code></td>
+<td><code>Allow</code> o <code>Deny</code></td>
+</tr>
+<tr>
+<td><code>Action</code></td>
+<td>Operaciones de la API (<code>servicio:Acción</code>)</td>
+</tr>
+<tr>
+<td><code>Resource</code></td>
+<td><strong>ARN</strong> de los recursos</td>
+</tr>
+<tr>
+<td><code>Condition</code></td>
+<td>Condiciones (MFA, IP, etiquetas, VPC, organización…)</td>
+</tr>
+<tr>
+<td><code>Principal</code></td>
+<td>(En políticas de recurso) quién puede</td>
+</tr>
+</tbody></table></div>
+<h3 id="como-decide-aws">Cómo decide AWS</h3>
+<pre class="mermaid">flowchart TD
+    A[Petición] --&gt; B{¿Algún Deny explícito&lt;br/&gt;en cualquier política?}
+    B --&gt;|sí| D[❌ DENEGADO]
+    B --&gt;|no| C{¿SCP/RCP lo permite?}
+    C --&gt;|no| D
+    C --&gt;|sí| E{¿Política de recurso&lt;br/&gt;o de identidad lo permite?}
+    E --&gt;|no| D
+    E --&gt;|sí| F{¿Permissions boundary&lt;br/&gt;y política de sesión lo permiten?}
+    F --&gt;|no| D
+    F --&gt;|sí| G[✅ PERMITIDO]</pre>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía.</strong> <strong>Por defecto todo está prohibido.</strong> Un permiso es una llave; un <code>Deny</code> explícito es un candado que <strong>ninguna llave abre</strong>. Las SCP son el reglamento del edificio: aunque tu jefe te dé una llave, si el reglamento lo prohíbe, no entras.</p>
+</blockquote>
+<h3 id="escalada-de-privilegios-en-iam">Escalada de privilegios en IAM</h3>
+<p>Permisos que parecen inocentes pero permiten <strong>hacerse administrador</strong>:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Permiso peligroso</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>iam:CreatePolicyVersion</code> / <code>iam:SetDefaultPolicyVersion</code></td>
+<td>Reescribir tu política para darte <code>*:*</code></td>
+</tr>
+<tr>
+<td><code>iam:AttachUserPolicy</code> / <code>iam:PutUserPolicy</code> / <code>iam:AttachRolePolicy</code></td>
+<td>Adjuntarte <code>AdministratorAccess</code></td>
+</tr>
+<tr>
+<td><code>iam:CreateAccessKey</code> sobre otros usuarios</td>
+<td>Crear claves de un administrador</td>
+</tr>
+<tr>
+<td><code>iam:UpdateAssumeRolePolicy</code></td>
+<td>Permitirte asumir un rol privilegiado</td>
+</tr>
+<tr>
+<td><code>iam:PassRole</code> + <code>ec2:RunInstances</code> / <code>lambda:CreateFunction</code></td>
+<td>Lanzar un recurso con un rol potente y usar sus credenciales</td>
+</tr>
+<tr>
+<td><code>iam:UpdateLoginProfile</code></td>
+<td>Cambiar la contraseña de otro usuario</td>
+</tr>
+</tbody></table></div>
+<p>Herramientas para encontrarlos: <strong>IAM Access Analyzer</strong> (accesos externos, permisos no usados, validación de políticas), <strong>PMapper</strong>, <strong>Cloudsplaining</strong>, CIEM comerciales.</p>
+<pre><code class="hljs lang-bash">$ aws sts get-caller-identity                     <span class="hljs-comment"># ¿quién soy? (lo primero que hace también un atacante)</span>
+$ aws iam generate-credential-report &amp;&amp; aws iam get-credential-report --query Content --output text | <span class="hljs-built_in">base64</span> -d | column -t -s, | <span class="hljs-built_in">head</span>
+$ aws iam list-users --query <span class="hljs-string">&#x27;Users[].[UserName,CreateDate,PasswordLastUsed]&#x27;</span> --output table
+$ aws iam list-access-keys --user-name svc-backup
+$ aws accessanalyzer list-findings --analyzer-arn &lt;arn&gt; --filter <span class="hljs-string">&#x27;{&quot;status&quot;:{&quot;eq&quot;:[&quot;ACTIVE&quot;]}}&#x27;</span></code></pre>
+<figure><img src="capturas/aws-iam-credenciales.svg" alt="Revisión de credenciales IAM con la CLI" loading="lazy"><figcaption class="pie">Revisión de credenciales IAM con la CLI</figcaption></figure>
+<hr>
+<h2 id="193-red-en-aws">19.3 Red en AWS</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Función</th>
+<th>Buenas prácticas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>VPC</strong></td>
+<td>Red virtual aislada</td>
+<td>Subredes públicas solo para balanceadores/NAT; cargas en <strong>subredes privadas</strong></td>
+</tr>
+<tr>
+<td><strong>Security Group</strong></td>
+<td>Firewall <strong>con estado</strong> por interfaz (solo reglas <em>allow</em>)</td>
+<td>Referenciar otros SG en lugar de IPs; <strong>nunca</strong> <code>0.0.0.0/0</code> a 22/3389/bases de datos</td>
+</tr>
+<tr>
+<td><strong>NACL</strong></td>
+<td>Firewall <strong>sin estado</strong> por subred (allow y deny)</td>
+<td>Bloqueos gruesos</td>
+</tr>
+<tr>
+<td><strong>VPC endpoints / PrivateLink</strong></td>
+<td>Acceso a servicios AWS (S3, KMS…) sin salir a Internet</td>
+<td>Con <strong>políticas de endpoint</strong>; condiciones <code>aws:SourceVpce</code> en buckets</td>
+</tr>
+<tr>
+<td><strong>AWS Network Firewall</strong></td>
+<td>IDS/IPS y filtrado por dominio (compatible con reglas Suricata)</td>
+<td>Control de salida (<em>egress</em>)</td>
+</tr>
+<tr>
+<td><strong>Route 53 Resolver DNS Firewall</strong></td>
+<td>Bloqueo de dominios maliciosos</td>
+<td>Listas gestionadas de AWS</td>
+</tr>
+<tr>
+<td><strong>AWS WAF</strong>, <strong>Shield</strong></td>
+<td>WAF y anti-DDoS</td>
+<td>Shield Advanced para lo crítico</td>
+</tr>
+<tr>
+<td><strong>Systems Manager Session Manager</strong></td>
+<td>Acceso a instancias <strong>sin abrir SSH/RDP</strong>, con IAM y registro</td>
+<td><strong>Sustituye al bastión</strong></td>
+</tr>
+</tbody></table></div>
+<h3 id="imdsv2-cerrar-la-puerta-del-caso-capital-one">IMDSv2: cerrar la puerta del caso Capital One</h3>
+<p>El servicio de metadatos (<code>http://169.254.169.254</code>) entrega las credenciales del rol de la instancia. <strong>IMDSv1</strong> respondía a cualquier GET (explotable por SSRF). <strong>IMDSv2</strong> exige obtener antes un <strong>token</strong> con una petición <code>PUT</code> y una cabecera, algo que un SSRF típico no puede hacer.</p>
+<pre><code class="hljs lang-bash"><span class="hljs-comment"># Cómo se consulta con IMDSv2 (desde la instancia)</span>
+$ TOKEN=$(curl -s -X PUT <span class="hljs-string">&quot;http://169.254.169.254/latest/api/token&quot;</span> -H <span class="hljs-string">&quot;X-aws-ec2-metadata-token-ttl-seconds: 300&quot;</span>)
+$ curl -s -H <span class="hljs-string">&quot;X-aws-ec2-metadata-token: <span class="hljs-variable">$TOKEN</span>&quot;</span> http://169.254.169.254/latest/meta-data/iam/security-credentials/
+<span class="hljs-comment"># Exigir IMDSv2 en una instancia existente</span>
+$ aws ec2 modify-instance-metadata-options --instance-id i-0abc123 --http-tokens required --http-put-response-hop-limit 1
+<span class="hljs-comment"># Por defecto en toda la cuenta/región para instancias nuevas</span>
+$ aws ec2 modify-instance-metadata-defaults --http-tokens required</code></pre>
+<hr>
+<h2 id="194-datos-s3-kms-y-secretos">19.4 Datos: S3, KMS y secretos</h2>
+<h3 id="s3">S3</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>S3 Block Public Access</strong> (nivel cuenta y bucket)</td>
+<td>Impide cualquier acceso público. <strong>Activado por defecto</strong> en buckets nuevos desde 2023; actívalo también a nivel de cuenta/organización</td>
+</tr>
+<tr>
+<td><strong>Object Ownership = Bucket owner enforced</strong></td>
+<td>Desactiva las ACL (el modelo antiguo y confuso)</td>
+</tr>
+<tr>
+<td><strong>Política de bucket</strong></td>
+<td>Restringir a la organización (<code>aws:PrincipalOrgID</code>), a un VPC endpoint, exigir TLS (<code>aws:SecureTransport</code>)</td>
+</tr>
+<tr>
+<td><strong>Cifrado</strong></td>
+<td>SSE-S3 por defecto; <strong>SSE-KMS</strong> con clave gestionada por el cliente para datos sensibles</td>
+</tr>
+<tr>
+<td><strong>Versionado + Object Lock</strong> (modo <em>compliance</em>)</td>
+<td>Protección contra borrado y ransomware (cap. 34)</td>
+</tr>
+<tr>
+<td><strong>Registro</strong></td>
+<td><strong>CloudTrail data events</strong> para S3 (GetObject/PutObject) en buckets sensibles; <em>server access logs</em></td>
+</tr>
+<tr>
+<td><strong>Amazon Macie</strong></td>
+<td>Descubre datos sensibles (DNI, tarjetas, IBAN…) en buckets</td>
+</tr>
+</tbody></table></div>
+<pre><code class="hljs lang-json"><span class="hljs-attr">&quot;Statement&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;Sid&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;DenegarFueraDeMiOrganizacion&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Effect&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Deny&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Principal&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;*&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Action&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;s3:*&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Resource&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;arn:aws:s3:::empresa-nominas&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;arn:aws:s3:::empresa-nominas/*&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Condition&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;StringNotEquals&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;aws:PrincipalOrgID&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;o-ab12cd34ef&quot;</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;Sid&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;DenegarSinTLS&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Effect&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Deny&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Principal&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;*&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Action&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;s3:*&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Resource&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;arn:aws:s3:::empresa-nominas&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;arn:aws:s3:::empresa-nominas/*&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Condition&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;Bool&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;aws:SecureTransport&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;false&quot;</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre>
+<blockquote class="aviso">
+<p>⚠️ <strong>Ojo con la lógica de condiciones.</strong> ¿Por qué dos sentencias y no una con las dos condiciones juntas? Porque varias claves dentro del mismo bloque <code>Condition</code> se combinan con <strong>Y</strong>: un único Deny solo se aplicaría a quien estuviera fuera de la organización <strong>y además</strong> sin TLS, dejando pasar a un externo con TLS. Errores así son muy comunes: valida siempre con <strong>IAM Access Analyzer</strong> (<em>policy validation</em>) y con pruebas. (Si el bucket lo usan servicios de AWS en tu nombre, añade las excepciones necesarias, p. ej. con <code>aws:PrincipalIsAWSService</code>.)</p>
+</blockquote>
+<h3 id="kms-y-secretos">KMS y secretos</h3>
+<ul>
+<li><strong>KMS</strong>: claves gestionadas por AWS o por el cliente (<em>CMK</em>); <strong>políticas de clave</strong> que separan administradores de la clave y usuarios; rotación automática; cada uso queda en CloudTrail.</li>
+<li><strong>Secrets Manager</strong>: secretos con <strong>rotación automática</strong> (bases de datos). Nunca secretos en variables de entorno en claro, en el código o en <em>user data</em>.</li>
+</ul>
+<hr>
+<h2 id="195-registro-y-deteccion">19.5 Registro y detección</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Servicio</th>
+<th>Qué registra / detecta</th>
+<th>Configuración recomendada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>CloudTrail</strong></td>
+<td><strong>Toda llamada a la API</strong> (quién, qué, cuándo, desde dónde): <em>management events</em>; opcionalmente <em>data events</em> (S3, Lambda…)</td>
+<td><strong>Trail de organización</strong>, multirregión, a un bucket de la cuenta <strong>Log Archive</strong> con Object Lock, <strong>validación de integridad</strong> de ficheros; CloudTrail Lake o Athena para consultas</td>
+</tr>
+<tr>
+<td><strong>AWS Config</strong></td>
+<td>Inventario e historial de configuración de recursos; reglas de cumplimiento</td>
+<td>Agregador de organización; <em>conformance packs</em> (CIS, NIST)</td>
+</tr>
+<tr>
+<td><strong>GuardDuty</strong></td>
+<td><strong>Detección de amenazas</strong> gestionada: analiza CloudTrail, VPC Flow Logs, DNS, y opcionalmente S3, EKS, RDS, Lambda, <strong>Runtime Monitoring</strong>, <strong>Malware Protection</strong></td>
+<td>Activado en <strong>todas las cuentas y regiones</strong> con administrador delegado; <em>Extended Threat Detection</em> correlaciona secuencias de ataque</td>
+</tr>
+<tr>
+<td><strong>Security Hub</strong></td>
+<td>Agrega hallazgos (GuardDuty, Inspector, Macie, Config, terceros) y evalúa estándares (<strong>AWS FSBP</strong>, CIS)</td>
+<td>Agregación entre regiones; integración con el SIEM</td>
+</tr>
+<tr>
+<td><strong>Inspector</strong></td>
+<td>Vulnerabilidades en EC2, imágenes de contenedor (ECR) y Lambda</td>
+<td>Activado en toda la organización</td>
+</tr>
+<tr>
+<td><strong>Detective</strong></td>
+<td>Grafos para <strong>investigar</strong> hallazgos (comportamiento de identidades, IPs)</td>
+<td>Para analistas</td>
+</tr>
+<tr>
+<td><strong>VPC Flow Logs</strong></td>
+<td>Flujos de red</td>
+<td>En VPC críticas, a S3/CloudWatch</td>
+</tr>
+<tr>
+<td><strong>Security Lake</strong></td>
+<td>Lago de datos de seguridad en formato <strong>OCSF</strong></td>
+<td>Para alimentar el SIEM</td>
+</tr>
+<tr>
+<td><strong>IAM Access Analyzer</strong></td>
+<td>Accesos externos/no usados</td>
+<td>Analizador de organización</td>
+</tr>
+</tbody></table></div>
+<h3 id="leer-un-evento-de-cloudtrail">Leer un evento de CloudTrail</h3>
+<pre><code class="hljs lang-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;eventVersion&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.10&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;userIdentity&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;IAMUser&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;arn&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;arn:aws:iam::111122223333:user/svc-backup&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;accessKeyId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;AKIAEXAMPLEKEY12345&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;userName&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;svc-backup&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;eventTime&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-12-07T03:14:22Z&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;eventSource&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;iam.amazonaws.com&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;eventName&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;CreateUser&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;awsRegion&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;us-east-1&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;sourceIPAddress&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;203.0.113.77&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;userAgent&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;aws-cli/2.17.3 md/awscrt#0.20.11 ua/2.0 os/linux#6.8 md/arch#x86_64 lang/python#3.11&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;requestParameters&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;userName&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;support-sync&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;responseElements&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;user&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;userName&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;support-sync&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;arn&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;arn:aws:iam::111122223333:user/support-sync&quot;</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;errorCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;eventType&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;AwsApiCall&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;recipientAccountId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;111122223333&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre>
+<blockquote class="deteccion">
+<p>🔍 Aquí ya hay cuatro señales: una <strong>cuenta de servicio</strong> de copias (<code>svc-backup</code>) que <strong>crea usuarios</strong> (no es su función), a las <strong>03:14</strong>, desde una <strong>IP externa desconocida</strong>, usando la CLI desde Linux. Probablemente sus claves se filtraron.</p>
+</blockquote>
+<h3 id="eventos-de-cloudtrail-que-deben-alertar">Eventos de CloudTrail que deben alertar</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Categoría</th>
+<th><code>eventName</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Desactivar defensas</strong></td>
+<td><code>StopLogging</code>, <code>DeleteTrail</code>, <code>UpdateTrail</code>, <code>PutEventSelectors</code>, <code>DeleteDetector</code> (GuardDuty), <code>DeleteFlowLogs</code>, <code>StopConfigurationRecorder</code>, <code>DisableSecurityHub</code></td>
+</tr>
+<tr>
+<td><strong>Persistencia</strong></td>
+<td><code>CreateUser</code>, <code>CreateAccessKey</code>, <code>CreateLoginProfile</code>, <code>UpdateLoginProfile</code>, <code>AttachUserPolicy</code>, <code>PutUserPolicy</code>, <code>CreateRole</code> + <code>UpdateAssumeRolePolicy</code> con cuentas externas</td>
+</tr>
+<tr>
+<td><strong>Uso del root</strong></td>
+<td>Cualquier evento con <code>userIdentity.type = Root</code></td>
+</tr>
+<tr>
+<td><strong>Exposición de datos</strong></td>
+<td><code>PutBucketPolicy</code>, <code>PutBucketAcl</code>, <code>DeletePublicAccessBlock</code>, <code>ModifySnapshotAttribute</code> (compartir snapshot), <code>ModifyDBSnapshotAttribute</code>, <code>PutBucketReplication</code> hacia otra cuenta</td>
+</tr>
+<tr>
+<td><strong>Reconocimiento</strong></td>
+<td>Ráfagas de <code>List*</code>/<code>Describe*</code>/<code>Get*</code>, muchos <code>AccessDenied</code> seguidos</td>
+</tr>
+<tr>
+<td><strong>Consola</strong></td>
+<td><code>ConsoleLogin</code> con <code>&quot;MFAUsed&quot;: &quot;No&quot;</code>, fallidos, desde países nuevos</td>
+</tr>
+<tr>
+<td><strong>Recursos</strong></td>
+<td><code>RunInstances</code> de tipos GPU/grandes o en regiones no usadas; <code>CreateKeyPair</code>/<code>ImportKeyPair</code></td>
+</tr>
+<tr>
+<td><strong>Ransomware cloud</strong></td>
+<td><code>PutBucketEncryption</code>/<code>CopyObject</code> con claves KMS <strong>de otra cuenta</strong>, <code>ScheduleKeyDeletion</code>, <code>DeleteObject</code> masivos, <code>PutBucketLifecycleConfiguration</code> que expira objetos</td>
+</tr>
+</tbody></table></div>
+<h3 id="investigar-con-athena">Investigar con Athena</h3>
+<pre><code class="hljs lang-sql"><span class="hljs-comment">-- Todo lo que hizo una clave de acceso concreta en los últimos 7 días</span>
+<span class="hljs-keyword">SELECT</span> eventtime, eventsource, eventname, awsregion, sourceipaddress, useragent, errorcode
+<span class="hljs-keyword">FROM</span> cloudtrail_logs
+<span class="hljs-keyword">WHERE</span> useridentity.accesskeyid <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;AKIAEXAMPLEKEY12345&#x27;</span>
+  <span class="hljs-keyword">AND</span> from_iso8601_timestamp(eventtime) <span class="hljs-operator">&gt;</span> <span class="hljs-built_in">current_timestamp</span> <span class="hljs-operator">-</span> <span class="hljs-type">interval</span> <span class="hljs-string">&#x27;7&#x27;</span> <span class="hljs-keyword">day</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> eventtime;
+
+<span class="hljs-comment">-- Identidades con muchos AccessDenied (enumeración con credenciales robadas)</span>
+<span class="hljs-keyword">SELECT</span> useridentity.arn, sourceipaddress, <span class="hljs-built_in">count</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> denegados
+<span class="hljs-keyword">FROM</span> cloudtrail_logs
+<span class="hljs-keyword">WHERE</span> errorcode <span class="hljs-keyword">IN</span> (<span class="hljs-string">&#x27;AccessDenied&#x27;</span>, <span class="hljs-string">&#x27;Client.UnauthorizedOperation&#x27;</span>)
+  <span class="hljs-keyword">AND</span> from_iso8601_timestamp(eventtime) <span class="hljs-operator">&gt;</span> <span class="hljs-built_in">current_timestamp</span> <span class="hljs-operator">-</span> <span class="hljs-type">interval</span> <span class="hljs-string">&#x27;1&#x27;</span> <span class="hljs-keyword">day</span>
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> <span class="hljs-number">1</span>, <span class="hljs-number">2</span> <span class="hljs-keyword">HAVING</span> <span class="hljs-built_in">count</span>(<span class="hljs-operator">*</span>) <span class="hljs-operator">&gt;</span> <span class="hljs-number">50</span> <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> denegados <span class="hljs-keyword">DESC</span>;</code></pre>
+<figure><img src="capturas/gui-aws-guardduty.png" alt="Consola de GuardDuty con hallazgos de credenciales comprometidas" loading="lazy"><figcaption class="pie">Consola de GuardDuty con hallazgos de credenciales comprometidas</figcaption></figure>
+<p>Hallazgos de GuardDuty frecuentes:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Hallazgo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS</code></td>
+<td>Credenciales <strong>de una instancia EC2</strong> usadas desde fuera de AWS (robadas vía SSRF/IMDS)</td>
+</tr>
+<tr>
+<td><code>CredentialAccess:IAMUser/AnomalousBehavior</code></td>
+<td>Llamadas inusuales para esa identidad</td>
+</tr>
+<tr>
+<td><code>Discovery:IAMUser/AnomalousBehavior</code></td>
+<td>Enumeración anómala</td>
+</tr>
+<tr>
+<td><code>CryptoCurrency:EC2/BitcoinTool.B!DNS</code></td>
+<td>Instancia contactando con pools de minería</td>
+</tr>
+<tr>
+<td><code>Policy:IAMUser/RootCredentialUsage</code></td>
+<td>Uso de la cuenta raíz</td>
+</tr>
+<tr>
+<td><code>Stealth:IAMUser/CloudTrailLoggingDisabled</code></td>
+<td>CloudTrail desactivado</td>
+</tr>
+<tr>
+<td><code>Exfiltration:S3/AnomalousBehavior</code></td>
+<td>Descarga anómala de S3</td>
+</tr>
+<tr>
+<td><code>AttackSequence:IAM/CompromisedCredentials</code></td>
+<td>(Extended Threat Detection) secuencia de ataque completa</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="196-respuesta-a-incidentes-en-aws">19.6 Respuesta a incidentes en AWS</h2>
+<pre class="mermaid">flowchart LR
+    A[🚨 Alerta] --&gt; B[Identificar la identidad&lt;br/&gt;y el recurso]
+    B --&gt; C[Contener credenciales]
+    B --&gt; D[Contener instancias]
+    C --&gt; E[Investigar en CloudTrail&lt;br/&gt;todas las acciones]
+    D --&gt; F[Adquirir evidencias:&lt;br/&gt;snapshot EBS, memoria]
+    E --&gt; G[Erradicar persistencia:&lt;br/&gt;usuarios, claves, roles, recursos]
+    F --&gt; G
+    G --&gt; H[Recuperar y lecciones aprendidas]</pre>
+<h3 id="contener-credenciales-comprometidas">Contener credenciales comprometidas</h3>
+<pre><code class="hljs lang-bash"><span class="hljs-comment"># 1) Desactivar la clave de acceso (no borrarla aún: es evidencia)</span>
+$ aws iam update-access-key --user-name svc-backup --access-key-id AKIAEXAMPLEKEY12345 --status Inactive
+<span class="hljs-comment"># 2) Denegar todo al usuario de forma inmediata</span>
+$ aws iam put-user-policy --user-name svc-backup --policy-name DenyAll-IR \
+    --policy-document <span class="hljs-string">&#x27;{&quot;Version&quot;:&quot;2012-10-17&quot;,&quot;Statement&quot;:[{&quot;Effect&quot;:&quot;Deny&quot;,&quot;Action&quot;:&quot;*&quot;,&quot;Resource&quot;:&quot;*&quot;}]}&#x27;</span>
+<span class="hljs-comment"># 3) Si es un ROL: las credenciales temporales ya emitidas siguen valiendo hasta que caduquen.</span>
+<span class="hljs-comment">#    Revocar sesiones anteriores a &quot;ahora&quot; (equivale a &quot;Revoke active sessions&quot; en la consola):</span>
+$ aws iam put-role-policy --role-name AppRole --policy-name AWSRevokeOlderSessions --policy-document \
+  <span class="hljs-string">&#x27;{&quot;Version&quot;:&quot;2012-10-17&quot;,&quot;Statement&quot;:[{&quot;Effect&quot;:&quot;Deny&quot;,&quot;Action&quot;:&quot;*&quot;,&quot;Resource&quot;:&quot;*&quot;,&quot;Condition&quot;:{&quot;DateLessThan&quot;:{&quot;aws:TokenIssueTime&quot;:&quot;2026-12-07T09:30:00Z&quot;}}}]}&#x27;</span>
+<span class="hljs-comment"># 4) Buscar persistencia creada por el atacante</span>
+$ aws iam list-users --query <span class="hljs-string">&#x27;Users[?CreateDate&gt;=`2026-12-06`].[UserName,CreateDate]&#x27;</span></code></pre>
+<h3 id="aislar-una-instancia-ec2">Aislar una instancia EC2</h3>
+<ol>
+<li><strong>No la apagues</strong> (perderías la memoria). Etiquétala (<code>Estado=Cuarentena</code>, <code>Incidente=INC-0412</code>).</li>
+<li>Cambia su Security Group por uno de <strong>aislamiento</strong> sin reglas de entrada ni salida (o solo hacia tu estación forense). Ojo: al ser con estado, las conexiones <strong>ya establecidas y rastreadas</strong> pueden seguir vivas tras cambiar el SG (por ejemplo, la sesión del C2); para cortarlas de inmediato, añade también una <strong>NACL</strong> de denegación en la subred (sin estado, corta todo el tráfico), teniendo en cuenta que afecta a todas las instancias de esa subred.</li>
+<li>Desasocia el <strong>instance profile</strong> o revoca sus sesiones (como arriba).</li>
+<li>Activa la <strong>protección contra terminación</strong>.</li>
+<li><strong>Captura evidencias</strong>: memoria (con SSM y herramientas como AVML/LiME), <strong>snapshot de los volúmenes EBS</strong>, metadatos, logs.</li>
+<li>Analiza el snapshot montándolo en una instancia forense en una <strong>cuenta de seguridad</strong> aislada.</li>
+</ol>
+<pre><code class="hljs lang-bash">$ aws ec2 create-tags --resources i-0abc123 --tags Key=Estado,Value=Cuarentena Key=Incidente,Value=INC-0412
+$ aws ec2 modify-instance-attribute --instance-id i-0abc123 --<span class="hljs-built_in">groups</span> sg-0aislamiento
+$ aws ec2 modify-instance-attribute --instance-id i-0abc123 --disable-api-termination
+$ aws ec2 create-snapshot --volume-id vol-0def456 --description <span class="hljs-string">&quot;INC-0412 evidencia WS web01&quot;</span> \
+    --tag-specifications <span class="hljs-string">&#x27;ResourceType=snapshot,Tags=[{Key=Incidente,Value=INC-0412}]&#x27;</span></code></pre>
+<blockquote class="defensa">
+<p>🛡️ <strong>Automatiza.</strong> Muchas de estas acciones se pueden convertir en <em>runbooks</em> de <strong>Systems Manager Automation</strong> o funciones Lambda disparadas desde EventBridge cuando GuardDuty genera un hallazgo de severidad alta (cap. 28, SOAR). Ensaya con antelación: los permisos para responder deben existir <strong>antes</strong> del incidente (rol de respuesta en todas las cuentas).</p>
+</blockquote>
+<h2 id="197-practica-integrada">19.7 Práctica integrada</h2>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 19.1 — Línea base segura.</strong> En tu cuenta de laboratorio: MFA en root, IAM Identity Center con un usuario, <strong>CloudTrail</strong> multirregión, <strong>GuardDuty</strong>, <strong>Security Hub</strong> con el estándar <em>AWS Foundational Security Best Practices</em>, <strong>S3 Block Public Access</strong> a nivel de cuenta e <strong>IMDSv2 por defecto</strong>. Ejecuta Prowler antes y después y compara.</p>
+</blockquote>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 19.2 — Generar y detectar.</strong> Con un usuario IAM de pruebas sin privilegios:</p>
+<ol>
+<li>Ejecuta <strong>Stratus Red Team</strong> (DataDog, open source), que reproduce técnicas de ataque en AWS de forma controlada (por ejemplo <code>aws.persistence.iam-create-admin-user</code>, <code>aws.defense-evasion.cloudtrail-stop</code>, <code>aws.exfiltration.ec2-share-ebs-snapshot</code>).</li>
+<li>Busca cada técnica en CloudTrail (Athena o <em>Event history</em>) y en GuardDuty.</li>
+<li>Escribe una regla para tu SIEM (o una regla de <strong>EventBridge</strong> que te envíe un correo vía SNS) para <code>StopLogging</code> y <code>CreateAccessKey</code>.</li>
+<li>Limpia con <code>stratus cleanup --all</code>.</li>
+</ol>
+</blockquote>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 19.3 — CTF.</strong> Resuelve <strong>flAWS</strong> y <strong>flAWS2</strong> (flaws.cloud, flaws2.cloud): retos gratuitos que enseñan los errores clásicos (buckets abiertos, metadatos, claves expuestas) y, en flAWS2, el lado del <strong>defensor</strong> analizando CloudTrail.</p>
+</blockquote>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li><strong>Multicuenta</strong> con Organizations/Control Tower: Log Archive y Security Tooling separadas; <strong>SCP</strong> para proteger el registro y limitar regiones.</li>
+<li><strong>IAM</strong>: SSO con Identity Center, <strong>roles</strong> y credenciales temporales, root bloqueado, cuidado con los permisos de <strong>escalada</strong> (<code>PassRole</code>, <code>CreatePolicyVersion</code>…), Access Analyzer.</li>
+<li>Red: subredes privadas, SG mínimos, endpoints, <strong>Session Manager</strong> en lugar de SSH, <strong>IMDSv2 obligatorio</strong>.</li>
+<li>Datos: <strong>Block Public Access</strong>, políticas de bucket con condiciones, KMS, Secrets Manager, Macie, Object Lock.</li>
+<li>Detección: <strong>CloudTrail</strong> (organización, inmutable) + <strong>GuardDuty</strong> + <strong>Security Hub</strong> + Config + Inspector; eventos clave para alertar.</li>
+<li>Respuesta: desactivar claves, <strong>revocar sesiones de roles</strong>, aislar con SG/NACL, snapshots, cuenta forense.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Por qué la cuenta de gestión de Organizations no debe alojar cargas de trabajo?</li>
+<li>¿Una SCP puede conceder permisos?</li>
+<li>¿Qué combinación de permisos permite escalar privilegios lanzando una instancia?</li>
+<li>¿Qué cambia IMDSv2 respecto a IMDSv1?</li>
+<li>¿Qué tres eventos de CloudTrail alertarías siempre como «desactivar defensas»?</li>
+<li>Has desactivado la clave de acceso de un rol comprometido… ¿o no? ¿Qué hay que hacer con los roles?</li>
+<li>¿Por qué no hay que apagar una instancia comprometida inmediatamente?</li>
+</ol>
+<details>
+<summary><strong>Soluciones</strong></summary><ol>
+<li>Porque las SCP no se aplican a la cuenta de gestión y quien la controla controla toda la organización; debe tener el mínimo de recursos y accesos.</li>
+<li>No: solo <strong>limitan</strong> el máximo de permisos; los permisos se conceden con políticas de identidad o de recurso.</li>
+<li><code>iam:PassRole</code> + <code>ec2:RunInstances</code> (lanzar una instancia con un rol privilegiado y usar sus credenciales).</li>
+<li>IMDSv2 exige un <strong>token de sesión</strong> obtenido con una petición <code>PUT</code> y cabeceras específicas, lo que bloquea los SSRF típicos y limita el número de saltos.</li>
+<li><code>StopLogging</code>, <code>DeleteTrail</code>, <code>DeleteDetector</code> (también <code>UpdateTrail</code>, <code>PutEventSelectors</code>, <code>StopConfigurationRecorder</code>).</li>
+<li>Los roles no tienen claves de acceso permanentes: hay que <strong>revocar las sesiones activas</strong> (política Deny con <code>aws:TokenIssueTime</code>), y corregir la causa (p. ej., la vulnerabilidad SSRF o la política de confianza).</li>
+<li>Porque se perdería la <strong>memoria volátil</strong> (procesos, conexiones, claves, malware que solo reside en RAM); primero se aísla y se adquieren evidencias.</li>
+</ol>
+</details><h2 id="referencias">Referencias</h2>
+<ul>
+<li>AWS Security Reference Architecture (AWS SRA) y <em>AWS Security Incident Response Guide</em>.</li>
+<li>AWS Well-Architected, pilar de seguridad; AWS Foundational Security Best Practices.</li>
+<li>CIS Amazon Web Services Foundations Benchmark.</li>
+<li>Stratus Red Team: <a href="https://stratus-red-team.cloud">https://stratus-red-team.cloud</a> · flAWS: <a href="http://flaws.cloud">http://flaws.cloud</a> · Prowler.</li>
+<li>Rhino Security Labs, <em>AWS IAM Privilege Escalation Methods</em>.</li>
+<li>Guía de estudio oficial de <strong>AWS Certified Security – Specialty</strong>.</li>
+</ul>
+
+    <nav class="anterior-siguiente" aria-label="Capítulos">
+      <a href="18-fundamentos-cloud.html"><small>← Anterior</small>Capítulo 18. Fundamentos de seguridad en la nube</a>
+      <a class="sig" href="20-azure-entra-id.html"><small>Siguiente →</small>Capítulo 20. Azure y Microsoft Entra ID</a>
+    </nav>
+  </main>
+  <aside class="en-pagina" aria-label="En esta página"><h4>En esta página</h4><a href="#lo-que-aprenderas">Lo que aprenderás</a><a href="#191-organizacion-multicuenta">19.1 Organización multicuenta</a><a href="#192-iam-identidades-y-permisos">19.2 IAM: identidades y permisos</a><a href="#193-red-en-aws">19.3 Red en AWS</a><a href="#194-datos-s3-kms-y-secretos">19.4 Datos: S3, KMS y secretos</a><a href="#195-registro-y-deteccion">19.5 Registro y detección</a><a href="#196-respuesta-a-incidentes-en-aws">19.6 Respuesta a incidentes en AWS</a><a href="#197-practica-integrada">19.7 Práctica integrada</a><a href="#resumen">Resumen</a><a href="#autoevaluacion">Autoevaluación</a><a href="#referencias">Referencias</a></aside>
+</div>
+
+<div class="visor" onclick="this.classList.remove('abierto')"><img alt=""></div>
+<script src="../assets/vendor/mermaid.min.js"></script>
+<script src="../assets/js/libro.js"></script>
+</body></html>

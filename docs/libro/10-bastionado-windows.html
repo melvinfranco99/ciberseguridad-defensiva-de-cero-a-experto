@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 10. Bastionado de Windows · Ciberseguridad defensiva: de cero a experto</title>
+<meta name="description" content="Ciberseguridad defensiva: de cero a experto: libro profesional y gratuito de ciberseguridad defensiva (Blue Team).">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+<script src="../assets/js/tema.js"></script>
+<link rel="stylesheet" href="../assets/estilo.css">
+
+</head>
+<body>
+<div class="progreso"></div>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="btn-menu" aria-label="Abrir índice" onclick="document.querySelector('.indice')?.classList.toggle('abierto')">☰</button>
+  <a class="marca" href="../index.html"><span class="escudo">🛡️</span><span class="nombre-largo">Ciberseguridad defensiva</span></a>
+  <nav aria-label="Principal">
+    <a href="../index.html">Inicio</a>
+    <a href="../libro/index.html" class="activo">Libro</a>
+    <a href="../videos.html">Vídeos</a>
+    <a href="../interactivos.html">Interactivos</a>
+    <a href="../practica.html">Ponte a prueba</a>
+  </nav>
+  <button class="btn-tema" type="button">🌙 Oscuro</button>
+</header>
+<div class="libro">
+  <aside class="indice" aria-label="Índice del libro"><h4>Introducción</h4><a href="00-prologo.html">Prólogo: cómo usar este libro</a><h4>Parte I — Fundamentos</h4><a href="01-ciberseguridad-defensiva.html">1. Qué es la ciberseguridad defensiva</a><a href="02-como-funciona-un-ordenador.html">2. Cómo funciona un ordenador (visto por un defensor)</a><a href="03-redes-desde-cero.html">3. Redes desde cero</a><a href="04-criptografia.html">4. Criptografía práctica</a><a href="05-amenazas-y-marcos.html">5. Amenazas, atacantes y marcos de referencia</a><a href="06-laboratorio.html">6. Tu laboratorio de prácticas</a><h4>Parte II — Sistemas</h4><a href="07-linux-para-defensores.html">7. Linux para defensores</a><a href="08-bastionado-linux.html">8. Bastionado y monitorización de Linux</a><a href="09-windows-para-defensores.html">9. Windows para defensores</a><a href="10-bastionado-windows.html" class="activo" aria-current="page">10. Bastionado de Windows</a><a href="11-active-directory-fundamentos.html">11. Active Directory: fundamentos</a><a href="12-active-directory-ataques-defensa.html">12. Active Directory: ataques y defensa</a><h4>Parte III — Redes y telecomunicaciones</h4><a href="13-arquitectura-red-segura.html">13. Arquitectura de red segura</a><a href="14-monitorizacion-red.html">14. Monitorización de red: tcpdump, Wireshark, Zeek y Suricata</a><a href="15-wifi-vpn-acceso-remoto.html">15. Wi-Fi, VPN y acceso remoto</a><a href="16-telecomunicaciones.html">16. Telecomunicaciones: operadores, VoIP, móvil, BGP, DNS y OT</a><a href="17-web-correo-phishing.html">17. Seguridad web, correo electrónico y phishing</a><h4>Parte IV — Cloud</h4><a href="18-fundamentos-cloud.html">18. Fundamentos de seguridad en la nube</a><a href="19-aws.html">19. Seguridad en AWS</a><a href="20-azure-entra-id.html">20. Azure y Microsoft Entra ID</a><a href="21-microsoft-365.html">21. Microsoft 365: Exchange Online, SharePoint, OneDrive y Teams</a><a href="22-gcp-kubernetes-devsecops.html">22. Google Cloud, contenedores, Kubernetes y DevSecOps</a><h4>Parte V — Inteligencia artificial</h4><a href="23-seguridad-ia-llm.html">23. Seguridad de la inteligencia artificial y los LLM</a><a href="24-ia-para-defensores.html">24. La IA al servicio del defensor: Claude, GPT y compañía</a><h4>Parte VI — Operaciones de seguridad</h4><a href="25-logs-siem.html">25. Logs y SIEM: recoger, normalizar, consultar</a><a href="26-ingenieria-deteccion.html">26. Ingeniería de detección: Sigma, detection-as-code y cobertura ATT&amp;CK</a><a href="27-edr-xdr.html">27. EDR, XDR y protección del endpoint</a><a href="28-respuesta-incidentes.html">28. Respuesta a incidentes y operación del SOC</a><a href="29-forense-digital.html">29. Análisis forense digital</a><a href="30-threat-hunting-cti.html">30. Threat hunting e inteligencia de amenazas (CTI)</a><a href="31-analisis-malware.html">31. Análisis de malware para defensores</a><a href="32-gestion-vulnerabilidades.html">32. Gestión de vulnerabilidades y exposición</a><h4>Parte VII — Gobierno y resiliencia</h4><a href="33-identidad-zero-trust-pam.html">33. Identidad, Zero Trust y gestión de accesos privilegiados (PAM)</a><a href="34-backup-ransomware-continuidad.html">34. Copias de seguridad, ransomware y continuidad de negocio</a><a href="35-grc-cumplimiento.html">35. Gobierno, riesgo y cumplimiento (GRC)</a><h4>Parte VIII — Carrera</h4><a href="36-carrera-certificaciones.html">36. Carrera profesional y certificaciones</a><a href="37-proyectos-integradores.html">37. Proyectos integradores: del laboratorio al mundo real</a><h4>Apéndices</h4><a href="A-chuleta-comandos.html">A. Chuleta de comandos del defensor</a><a href="B-event-ids.html">B. Event IDs y fuentes de registro clave</a><a href="C-puertos-protocolos.html">C. Puertos y protocolos</a><a href="D-glosario.html">D. Glosario</a><a href="E-recursos.html">E. Recursos y bibliografía</a></aside>
+  <main class="contenido" id="contenido">
+    <div class="chip">Parte II — Sistemas</div>
+    <h1 id="capitulo-10-bastionado-de-windows">Capítulo 10. Bastionado de Windows</h1><div class="complemento">
+    <a class="btn secundario" href="../videos.html#donde-mirar">🎬 Vídeo: Linux y Windows, dónde mirar</a>
+    <a class="btn secundario" href="../practica.html#10-bastionado-windows">🧠 Tarjetas de repaso (7)</a>
+  </div>
+<p class="meta"><strong>Nivel:</strong> 🟡 Intermedio → 🟠 Avanzado · <strong>Tiempo estimado:</strong> 12 horas · <strong>Certificaciones relacionadas:</strong> Security+, CySA+, MD-102, SC-200, AZ-800/801, GCWN (histórica), CISSP</p>
+<h2 id="lo-que-aprenderas">Lo que aprenderás</h2>
+<ul>
+<li>Cómo aplicar <strong>líneas base de seguridad</strong> (Microsoft Security Baselines, CIS, CCN-STIC) con <strong>GPO</strong> e <strong>Intune</strong>.</li>
+<li><strong>Microsoft Defender Antivirus</strong> bien configurado: protección en la nube, protección contra manipulaciones, <strong>ASR</strong>, <strong>acceso controlado a carpetas</strong>, <strong>protección de red</strong>.</li>
+<li><strong>Control de aplicaciones</strong>: AppLocker y <strong>App Control for Business (WDAC)</strong>.</li>
+<li>Proteger las credenciales: <strong>LAPS</strong>, <strong>Credential Guard</strong>, <strong>LSA Protection</strong>, eliminación de NTLMv1/LM, <strong>Protected Users</strong>.</li>
+<li><strong>BitLocker</strong>, <strong>Secure Boot</strong> y <strong>VBS/HVCI</strong>.</li>
+<li>Reducir la superficie: SMBv1, LLMNR/NBT-NS, macros, PowerShell v2, RDP, WinRM.</li>
+<li><strong>Firewall de Windows</strong> con perfiles y reglas.</li>
+<li>Una <strong>política de auditoría</strong> completa y el reenvío centralizado de eventos (<strong>WEF</strong>).</li>
+</ul>
+<blockquote class="clave">
+<p>📌 <strong>Clave.</strong> La mayoría de los ataques a Windows que verás en el capítulo 12 (robo de credenciales, movimiento lateral, ransomware) se vuelven <strong>mucho más difíciles</strong> con las medidas de este capítulo. Es probablemente el capítulo con mejor relación esfuerzo/beneficio del libro.</p>
+</blockquote>
+<hr>
+<h2 id="101-herramientas-para-bastionar-a-escala">10.1 Herramientas para bastionar a escala</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Para qué</th>
+<th>Dónde</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>GPO</strong> (<em>Group Policy Objects</em>)</td>
+<td>Aplicar configuración a equipos y usuarios del dominio</td>
+<td>Active Directory (<code>gpmc.msc</code>)</td>
+</tr>
+<tr>
+<td><strong>Microsoft Intune</strong></td>
+<td>Gestión de dispositivos en la nube (MDM): políticas, cumplimiento, apps</td>
+<td>Equipos unidos a Entra ID / híbridos</td>
+</tr>
+<tr>
+<td><strong>Microsoft Security Compliance Toolkit (SCT)</strong></td>
+<td><strong>Líneas base oficiales</strong> de Microsoft como GPO importables + <strong>Policy Analyzer</strong> para comparar</td>
+<td>Descarga gratuita</td>
+</tr>
+<tr>
+<td><strong>LGPO.exe</strong></td>
+<td>Aplicar GPO a un equipo sin dominio</td>
+<td>Incluido en SCT</td>
+</tr>
+<tr>
+<td><strong>CIS Benchmarks</strong> / <strong>CIS Build Kits</strong></td>
+<td>Bastionado detallado L1/L2</td>
+<td>CIS</td>
+</tr>
+<tr>
+<td><strong>CCN-STIC 570/599/870…</strong> y herramientas <strong>CLARA</strong> / <strong>INES</strong></td>
+<td>Bastionado conforme al ENS</td>
+<td>CCN-CERT</td>
+</tr>
+<tr>
+<td><strong>Hardening Kitty</strong>, <strong>PingCastle (para AD)</strong></td>
+<td>Auditoría de configuración</td>
+<td>Open source / gratuito</td>
+</tr>
+<tr>
+<td><strong>DSC</strong> (<em>Desired State Configuration</em>), <strong>Ansible</strong></td>
+<td>Configuración como código</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<pre class="mermaid">flowchart LR
+    A[Línea base Microsoft&lt;br/&gt;SCT] --&gt; B[Ajustar con CIS / CCN-STIC&lt;br/&gt;+ excepciones de negocio]
+    B --&gt; C[Piloto en OU de pruebas]
+    C --&gt; D[Despliegue por fases&lt;br/&gt;GPO / Intune]
+    D --&gt; E[Medir cumplimiento&lt;br/&gt;Policy Analyzer, Intune, Wazuh SCA, Defender VM]
+    E --&gt; B</pre>
+<blockquote class="analogia">
+<p>💡 <strong>Buenas prácticas con GPO:</strong> una GPO por función («Bastionado – Estaciones», «Auditoría – Servidores», «Defender – ASR»), nombres claros, vincularlas a OU (no a la raíz salvo lo común), <strong>probar en una OU piloto</strong>, y documentar. Comprueba lo que se aplica con <code>gpresult /h informe.html</code> y <code>rsop.msc</code>.</p>
+</blockquote>
+<hr>
+<h2 id="102-cuentas-locales-y-privilegios">10.2 Cuentas locales y privilegios</h2>
+<h3 id="nadie-es-administrador-local-en-su-dia-a-dia">Nadie es administrador local en su día a día</h3>
+<p>El usuario que lee el correo y navega <strong>no debe ser administrador</strong>. Si lo es, cualquier malware que ejecute obtiene control total del equipo (y, con suerte para el atacante, credenciales para moverse).</p>
+<ul>
+<li>Quita a los usuarios del grupo local <em>Administradores</em> (GPO → <em>Grupos restringidos</em> o <em>Preferencias → Usuarios y grupos locales</em>, o Intune → <em>Account protection</em>).</li>
+<li>Para tareas que requieran elevar, usa soluciones de <strong>EPM</strong> (<em>Endpoint Privilege Management</em>: Intune EPM, BeyondTrust, CyberArk EPM…).</li>
+<li>Desactiva la cuenta <strong>Administrator</strong> integrada en estaciones (o renómbrala y gestiónala con LAPS).</li>
+</ul>
+<h3 id="laps-una-contrasena-distinta-para-cada-administrador-local">LAPS: una contraseña distinta para cada administrador local</h3>
+<p>Si todos los equipos tienen la <strong>misma contraseña de administrador local</strong>, comprometer uno es comprometer todos (<em>pass-the-hash</em> masivo). <strong>Windows LAPS</strong> (integrado en Windows desde abril de 2023) genera una contraseña <strong>aleatoria, única y rotada</strong> para la cuenta de administrador local de cada equipo y la guarda en <strong>Active Directory</strong> (cifrada) o en <strong>Entra ID</strong>.</p>
+<pre><code class="hljs lang-powershell"><span class="hljs-comment"># En el DC: ampliar el esquema y dar permisos a los equipos de la OU para escribir su contraseña</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Update-LapsADSchema</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Set-LapsADComputerSelfPermission</span> <span class="hljs-literal">-Identity</span> <span class="hljs-string">&quot;OU=Equipos,DC=empresa,DC=local&quot;</span>
+<span class="hljs-comment"># GPO: Configuración del equipo &gt; Plantillas administrativas &gt; Sistema &gt; LAPS</span>
+<span class="hljs-comment">#   - Configurar el directorio de copia de seguridad de contraseñas: Active Directory</span>
+<span class="hljs-comment">#   - Configuración de contraseña: complejidad alta, 20+ caracteres, 30 días</span>
+<span class="hljs-comment">#   - Habilitar cifrado de contraseñas</span>
+<span class="hljs-comment">#   - Acciones tras la autenticación: restablecer contraseña y cerrar sesión (tras usarla)</span>
+<span class="hljs-comment"># Consultar la contraseña de un equipo (solo quien tenga permiso de lectura):</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Get-LapsADPassword</span> <span class="hljs-literal">-Identity</span> WS01 <span class="hljs-literal">-AsPlainText</span></code></pre>
+<blockquote class="deteccion">
+<p>🔍 <strong>Detección.</strong> Audita quién <strong>lee</strong> contraseñas LAPS (evento 4662 sobre el atributo <code>msLAPS-Password</code> / <code>msLAPS-EncryptedPassword</code>) y restringe ese permiso a un grupo pequeño.</p>
+</blockquote>
+<h3 id="asignacion-de-derechos-de-usuario">Asignación de derechos de usuario</h3>
+<p>En <em>Configuración de seguridad → Directivas locales → Asignación de derechos de usuario</em>, limita:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Derecho</th>
+<th>Recomendación</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><em>Permitir inicio de sesión a través de Servicios de Escritorio remoto</em></td>
+<td>Solo grupos concretos (no «Usuarios»)</td>
+</tr>
+<tr>
+<td><em>Denegar el acceso desde la red</em> / <em>Denegar inicio de sesión por RDP</em></td>
+<td>Incluir <strong>cuentas locales</strong> (SID «Cuenta local y miembro del grupo Administradores») para bloquear el movimiento lateral con cuentas locales</td>
+</tr>
+<tr>
+<td><em>Depurar programas</em> (<code>SeDebugPrivilege</code>)</td>
+<td>Nadie o solo Administradores (vacío en servidores si es posible)</td>
+</tr>
+<tr>
+<td><em>Actuar como parte del sistema operativo</em></td>
+<td>Nadie</td>
+</tr>
+<tr>
+<td><em>Cargar y descargar controladores</em></td>
+<td>Solo Administradores</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="103-microsoft-defender-antivirus-bien-configurado">10.3 Microsoft Defender Antivirus bien configurado</h2>
+<p>Defender viene incluido en Windows y, bien configurado, está entre los mejores antivirus del mercado. Las claves:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Configuración</th>
+<th>Recomendación</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Protección en tiempo real</td>
+<td>Activada</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Protección en la nube</strong> (MAPS)</td>
+<td>Activada, nivel <strong>Alto</strong> o superior, <em>bloquear a primera vista</em></td>
+<td>Detecciones en segundos con aprendizaje automático en la nube</td>
+</tr>
+<tr>
+<td>Envío de muestras</td>
+<td>Envío automático de muestras seguras</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Protección contra alteraciones</strong> (<em>Tamper Protection</em>)</td>
+<td><strong>Activada</strong> (gestionada desde Intune/Defender for Endpoint)</td>
+<td>Impide que el malware (o un atacante con admin) desactive Defender</td>
+</tr>
+<tr>
+<td>Protección de <strong>PUA</strong> (aplicaciones potencialmente no deseadas)</td>
+<td>Bloquear</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Protección de red</strong></td>
+<td>Bloquear</td>
+<td>Bloquea conexiones a dominios/IPs maliciosos desde cualquier proceso</td>
+</tr>
+<tr>
+<td><strong>Acceso controlado a carpetas</strong> (<em>Controlled Folder Access</em>)</td>
+<td>Activado (al menos en modo auditoría)</td>
+<td>Solo aplicaciones de confianza pueden modificar Documentos, Escritorio… → <strong>anti-ransomware</strong></td>
+</tr>
+<tr>
+<td>Exclusiones</td>
+<td><strong>Mínimas y revisadas</strong></td>
+<td>Los atacantes añaden exclusiones (<code>Add-MpPreference -ExclusionPath C:\</code>) para esconderse</td>
+</tr>
+<tr>
+<td>EDR en modo bloqueo</td>
+<td>Activado (con Defender for Endpoint)</td>
+<td>El EDR bloquea aunque haya otro antivirus</td>
+</tr>
+</tbody></table></div>
+<pre><code class="hljs lang-powershell"><span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Get-MpComputerStatus</span> | <span class="hljs-built_in">Select</span> AMRunningMode,RealTimeProtectionEnabled,IsTamperProtected,AntivirusSignatureAge
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Get-MpPreference</span> | <span class="hljs-built_in">Select</span> MAPSReporting,CloudBlockLevel,EnableNetworkProtection,EnableControlledFolderAccess,PUAProtection
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Get-MpPreference</span> | <span class="hljs-built_in">Select</span> <span class="hljs-literal">-Expand</span> ExclusionPath     <span class="hljs-comment"># ¿exclusiones sospechosas?</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Update-MpSignature</span>; <span class="hljs-built_in">Start-MpScan</span> <span class="hljs-literal">-ScanType</span> QuickScan</code></pre>
+<blockquote class="deteccion">
+<p>🔍 <strong>Detección.</strong> Vigila los eventos de Defender <strong>5001</strong> (tiempo real desactivado), <strong>5007</strong> (configuración cambiada — p. ej., nuevas exclusiones), <strong>1116/1117</strong> (detección/acción) y <strong>1121/1122</strong> (bloqueos/auditorías ASR).</p>
+</blockquote>
+<h3 id="reglas-de-reduccion-de-la-superficie-de-ataque-asr">Reglas de reducción de la superficie de ataque (ASR)</h3>
+<p>Las <strong>reglas ASR</strong> bloquean <strong>comportamientos</strong> típicos del malware. Son de las medidas más eficaces que existen contra phishing con adjuntos y ransomware. Se configuran por GUID con GPO, Intune o PowerShell, en modo <strong>Auditoría</strong> (1 → solo registra), <strong>Bloqueo</strong> (2 → bloquea) o <strong>Advertencia</strong> (6).</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Regla ASR</th>
+<th>GUID</th>
+<th>Recomendación</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bloquear que las aplicaciones de Office creen procesos secundarios</td>
+<td><code>d4f940ab-401b-4efc-aadc-ad5f3c50688a</code></td>
+<td>Bloquear</td>
+</tr>
+<tr>
+<td>Bloquear que Office cree contenido ejecutable</td>
+<td><code>3b576869-a4ec-4529-8536-b80a7769e899</code></td>
+<td>Bloquear</td>
+</tr>
+<tr>
+<td>Bloquear que Office inyecte código en otros procesos</td>
+<td><code>75668c1f-73b5-4cf0-bb93-3ecf5cb7cc84</code></td>
+<td>Bloquear</td>
+</tr>
+<tr>
+<td>Bloquear contenido ejecutable del cliente de correo y webmail</td>
+<td><code>be9ba2d9-53ea-4cdc-84e5-9b1eeee46550</code></td>
+<td>Bloquear</td>
+</tr>
+<tr>
+<td>Bloquear el robo de credenciales del subsistema de autoridad de seguridad local (<strong>lsass.exe</strong>)</td>
+<td><code>9e6c4e1f-7d60-472f-ba1a-a39ef669e4b2</code></td>
+<td>Bloquear</td>
+</tr>
+<tr>
+<td>Bloquear la ejecución de scripts potencialmente ofuscados</td>
+<td><code>5beb7efe-fd9a-4556-801d-275e5ffc04cc</code></td>
+<td>Bloquear</td>
+</tr>
+<tr>
+<td>Bloquear que JavaScript o VBScript inicien contenido ejecutable descargado</td>
+<td><code>d3e037e1-3eb8-44c8-a917-57927947596d</code></td>
+<td>Bloquear</td>
+</tr>
+<tr>
+<td>Bloquear llamadas a la API Win32 desde macros de Office</td>
+<td><code>92e97fa1-2edf-4476-bdd6-9dd0b4dddc7b</code></td>
+<td>Bloquear</td>
+</tr>
+<tr>
+<td>Bloquear la creación de procesos desde comandos PSExec y WMI</td>
+<td><code>d1e49aac-8f56-4280-b9ba-993a6d77406c</code></td>
+<td>Auditar primero (puede afectar a herramientas de gestión)</td>
+</tr>
+<tr>
+<td>Bloquear procesos sin firmar y no confiables que se ejecutan desde USB</td>
+<td><code>b2b3f03d-6a65-4f7b-a9c7-1c7ef74a9ba4</code></td>
+<td>Bloquear</td>
+</tr>
+<tr>
+<td>Usar protección avanzada contra ransomware</td>
+<td><code>c1db55ab-c21a-4637-bb3f-a12568109d35</code></td>
+<td>Bloquear</td>
+</tr>
+<tr>
+<td>Bloquear el abuso de controladores firmados vulnerables</td>
+<td><code>56a863a9-875e-4185-98a7-b882c64b5ce5</code></td>
+<td>Bloquear</td>
+</tr>
+<tr>
+<td>Bloquear la persistencia mediante suscripción de eventos WMI</td>
+<td><code>e6db77e5-3df2-4cf1-b95a-636979351e5b</code></td>
+<td>Bloquear</td>
+</tr>
+<tr>
+<td>Bloquear la ejecución de ficheros ejecutables salvo que cumplan criterios de prevalencia, antigüedad o lista de confianza</td>
+<td><code>01443614-cd74-433a-b99e-2ecdc07bfc25</code></td>
+<td>Auditar y valorar</td>
+</tr>
+<tr>
+<td>Bloquear que Adobe Reader cree procesos secundarios</td>
+<td><code>7674ba52-37eb-4a4f-a9a1-f0f9a1619a2c</code></td>
+<td>Bloquear</td>
+</tr>
+<tr>
+<td>Bloquear la creación de procesos secundarios por aplicaciones de comunicación de Office (Outlook)</td>
+<td><code>26190899-1602-49e8-8b27-eb1d0a1ce869</code></td>
+<td>Bloquear</td>
+</tr>
+</tbody></table></div>
+<pre><code class="hljs lang-powershell"><span class="hljs-comment"># Activar una regla en modo bloqueo</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Add-MpPreference</span> <span class="hljs-literal">-AttackSurfaceReductionRules_Ids</span> d4f940ab<span class="hljs-literal">-401b-4efc-aadc-ad5f3c50688a</span> <span class="hljs-literal">-AttackSurfaceReductionRules_Actions</span> Enabled
+<span class="hljs-comment"># Activar en modo auditoría</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Add-MpPreference</span> <span class="hljs-literal">-AttackSurfaceReductionRules_Ids</span> d1e49aac<span class="hljs-literal">-8f56-4280-b9ba-993a6d77406c</span> <span class="hljs-literal">-AttackSurfaceReductionRules_Actions</span> AuditMode
+<span class="hljs-comment"># Ver estado</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-variable">$p</span> = <span class="hljs-built_in">Get-MpPreference</span>; <span class="hljs-number">0</span>..(<span class="hljs-variable">$p</span>.AttackSurfaceReductionRules_Ids.Count<span class="hljs-literal">-1</span>) | % { <span class="hljs-string">&quot;<span class="hljs-variable">$</span>(<span class="hljs-variable">$p</span>.AttackSurfaceReductionRules_Ids[<span class="hljs-variable">$_</span>]) = <span class="hljs-variable">$</span>(<span class="hljs-variable">$p</span>.AttackSurfaceReductionRules_Actions[<span class="hljs-variable">$_</span>])&quot;</span> }</code></pre>
+<blockquote class="aviso">
+<p>⚠️ <strong>Despliegue responsable.</strong> Activa las reglas primero en <strong>auditoría</strong> durante 2–4 semanas, revisa los eventos 1122 (habría bloqueado) para encontrar aplicaciones legítimas afectadas, crea las exclusiones mínimas y pasa a <strong>bloqueo</strong>. Comprueba siempre la lista y los GUID vigentes en la documentación de Microsoft.</p>
+</blockquote>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 10.1.</strong> En WS01, activa la regla «Office no crea procesos secundarios» en modo bloqueo. Crea un documento con una macro que ejecute <code>Shell(&quot;cmd.exe /c calc&quot;)</code> y ábrelo. Observa la notificación y el evento <strong>1121</strong> en <em>Microsoft-Windows-Windows Defender/Operational</em>. Compáralo con el resultado sin la regla.</p>
+</blockquote>
+<hr>
+<h2 id="104-control-de-aplicaciones-solo-se-ejecuta-lo-autorizado">10.4 Control de aplicaciones: solo se ejecuta lo autorizado</h2>
+<p>El <strong>control de aplicaciones</strong> (lista de permitidos, <em>allowlisting</em>) invierte el modelo: en vez de intentar reconocer lo malo, <strong>solo se permite lo bueno</strong>. Está entre las medidas más eficaces que existen (es uno de los «<em>Essential Eight</em>» del ASD australiano), pero requiere planificación.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>AppLocker</strong></th>
+<th><strong>App Control for Business</strong> (antes <strong>WDAC</strong>)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Antigüedad</td>
+<td>Windows 7</td>
+<td>Windows 10+</td>
+</tr>
+<tr>
+<td>Reglas por</td>
+<td>Ruta, editor (firma), hash</td>
+<td>Firma, hash, ruta, <strong>reputación (ISG)</strong>, instaladores gestionados</td>
+</tr>
+<tr>
+<td>Ámbito</td>
+<td>Por usuario/grupo</td>
+<td>Por equipo (incluye drivers y modo kernel)</td>
+</tr>
+<tr>
+<td>Robustez</td>
+<td>Más fácil de evadir; servicio <code>AppIDSvc</code></td>
+<td><strong>Más robusto</strong> (puede protegerse con VBS); Microsoft lo recomienda</td>
+</tr>
+<tr>
+<td>Efecto en PowerShell</td>
+<td>Activa <em>Constrained Language Mode</em></td>
+<td>Activa <em>Constrained Language Mode</em></td>
+</tr>
+</tbody></table></div>
+<p>Estrategia práctica:</p>
+<ol>
+<li>Empieza en <strong>modo auditoría</strong> (eventos <code>CodeIntegrity</code> 3076 / AppLocker 8003).</li>
+<li>Permite todo lo firmado por <strong>Microsoft</strong> y por los <strong>editores</strong> de tu software corporativo, y lo instalado por tu herramienta de gestión (<em>managed installer</em>: Intune, ConfigMgr).</li>
+<li><strong>Bloquea la ejecución desde carpetas de usuario</strong> escribibles (<code>%APPDATA%</code>, <code>%TEMP%</code>, <code>Downloads</code>, <code>C:\Users\Public</code>), que es donde aterriza el malware.</li>
+<li>Aplica la <strong>lista de bloqueo de drivers vulnerables</strong> de Microsoft y las <strong>reglas de bloqueo recomendadas</strong> (LOLBins que no necesites: <code>mshta.exe</code>, <code>wmic.exe</code>, <code>cscript.exe</code>…).</li>
+<li>Pasa a <strong>modo forzado</strong> por grupos de equipos.</li>
+</ol>
+<pre><code class="hljs lang-powershell"><span class="hljs-comment"># AppLocker: generar reglas por defecto y ver el estado</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Get-AppLockerPolicy</span> <span class="hljs-literal">-Effective</span> <span class="hljs-literal">-Xml</span> &gt; applocker<span class="hljs-literal">-actual</span>.xml
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Get-AppLockerFileInformation</span> <span class="hljs-literal">-Directory</span> C:\Users\Public <span class="hljs-literal">-Recurse</span> | <span class="hljs-built_in">Test-AppLockerPolicy</span> <span class="hljs-literal">-PolicyObject</span> (<span class="hljs-built_in">Get-AppLockerPolicy</span> <span class="hljs-literal">-Effective</span>)
+<span class="hljs-comment"># App Control: crear una política base a partir de la plantilla &quot;AllowMicrosoft&quot; (en modo auditoría)</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Copy-Item</span> <span class="hljs-string">&quot;<span class="hljs-variable">$env:windir</span>\schemas\CodeIntegrity\ExamplePolicies\AllowMicrosoft.xml&quot;</span> .\Base.xml
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Set-RuleOption</span> <span class="hljs-literal">-FilePath</span> .\Base.xml <span class="hljs-literal">-Option</span> <span class="hljs-number">3</span>      <span class="hljs-comment"># 3 = Audit Mode</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">ConvertFrom-CIPolicy</span> <span class="hljs-literal">-XmlFilePath</span> .\Base.xml <span class="hljs-literal">-BinaryFilePath</span> .\Base.cip</code></pre>
+<blockquote class="analogia">
+<p>💡 El <strong>App Control Wizard</strong> de Microsoft simplifica mucho la creación de políticas.</p>
+</blockquote>
+<hr>
+<h2 id="105-proteger-las-credenciales">10.5 Proteger las credenciales</h2>
+<p>En el capítulo 12 verás que el robo de credenciales (volcado de LSASS, pass-the-hash, Kerberoasting) es el corazón de casi todas las intrusiones en Windows. Estas medidas lo dificultan enormemente:</p>
+<h3 id="lsa-protection-runasppl">LSA Protection (RunAsPPL)</h3>
+<p>Hace que <strong>lsass.exe</strong> se ejecute como <strong>proceso protegido</strong>: ni un administrador puede leer su memoria con herramientas normales (como Mimikatz o ProcDump) sin un driver firmado especial.</p>
+<pre><code class="hljs lang-powershell"><span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">New-ItemProperty</span> <span class="hljs-literal">-Path</span> HKLM:\SYSTEM\CurrentControlSet\Control\Lsa <span class="hljs-literal">-Name</span> RunAsPPL <span class="hljs-literal">-Value</span> <span class="hljs-number">1</span> <span class="hljs-literal">-PropertyType</span> DWord <span class="hljs-literal">-Force</span>
+<span class="hljs-comment"># En Windows 11 22H2+ está activado por defecto en instalaciones nuevas compatibles.</span>
+<span class="hljs-comment"># Comprobar tras reiniciar: evento 12 en System (LSASS iniciado como proceso protegido)</span></code></pre>
+<h3 id="credential-guard">Credential Guard</h3>
+<p>Usa la <strong>seguridad basada en virtualización (VBS)</strong>: los secretos (hashes NTLM, tickets Kerberos) se guardan en un proceso aislado (<code>LSAIso.exe</code>) dentro de un contenedor protegido por el hipervisor. Aunque el atacante tenga privilegios de kernel en Windows, <strong>no puede leerlos</strong>. Activado por defecto en Windows 11 22H2+ Enterprise/Education en equipos compatibles.</p>
+<pre><code class="hljs lang-powershell"><span class="hljs-built_in">PS</span> C:\&gt; (<span class="hljs-built_in">Get-CimInstance</span> <span class="hljs-literal">-ClassName</span> Win32_DeviceGuard <span class="hljs-literal">-Namespace</span> root\Microsoft\Windows\DeviceGuard).SecurityServicesRunning
+<span class="hljs-comment"># 1 = Credential Guard en ejecución, 2 = HVCI (integridad de memoria) en ejecución</span></code></pre>
+<blockquote class="aviso">
+<p>⚠️ Credential Guard <strong>no protege</strong> contra todo: no impide el <em>keylogging</em>, ni el abuso de credenciales mientras el usuario está conectado, ni Kerberoasting. Es una capa más.</p>
+</blockquote>
+<h3 id="eliminar-protocolos-y-caches-debiles">Eliminar protocolos y cachés débiles</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Dónde</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>No almacenar el hash LM</strong></td>
+<td>GPO <em>Seguridad de red: no almacenar valor de hash de LAN Manager</em></td>
+<td>Elimina el hash LM (rompible en segundos)</td>
+</tr>
+<tr>
+<td><strong>Solo NTLMv2, rechazar LM y NTLM</strong></td>
+<td><em>Nivel de autenticación de LAN Manager</em> = 5</td>
+<td>Elimina NTLMv1 (crackeable trivialmente)</td>
+</tr>
+<tr>
+<td><strong>Auditar y reducir NTLM</strong></td>
+<td><em>Restringir NTLM: auditar…</em> y luego bloquear por fases</td>
+<td>NTLM permite <em>relay</em> y pass-the-hash; Microsoft está en proceso de retirarlo</td>
+</tr>
+<tr>
+<td><strong>Desactivar WDigest</strong></td>
+<td><code>HKLM\...\SecurityProviders\WDigest\UseLogonCredential = 0</code></td>
+<td>Impide que la contraseña en <strong>texto claro</strong> se guarde en memoria (equipos antiguos)</td>
+</tr>
+<tr>
+<td><strong>Limitar credenciales en caché</strong></td>
+<td><em>Inicio de sesión interactivo: número de inicios de sesión anteriores que se almacenan en caché</em> = 0–2 en servidores</td>
+<td>Menos hashes que robar</td>
+</tr>
+<tr>
+<td><strong>Grupo Protected Users</strong></td>
+<td>Añadir <strong>cuentas privilegiadas</strong></td>
+<td>Sin NTLM, sin DES/RC4 en Kerberos, sin delegación, sin caché de credenciales, TGT de 4 horas</td>
+</tr>
+<tr>
+<td><strong>RDP con Restricted Admin / Remote Credential Guard</strong></td>
+<td>GPO</td>
+<td>Las credenciales no se envían al servidor remoto al conectarse por RDP</td>
+</tr>
+<tr>
+<td><strong>Firma SMB obligatoria</strong></td>
+<td>GPO <em>Cliente/Servidor de red Microsoft: firmar digitalmente las comunicaciones (siempre)</em></td>
+<td>Impide <strong>NTLM relay</strong> por SMB (obligatoria por defecto en Windows 11 24H2 / Server 2025)</td>
+</tr>
+<tr>
+<td><strong>Firma y channel binding LDAP</strong></td>
+<td>En los DC</td>
+<td>Impide relay a LDAP</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="106-plataforma-bitlocker-secure-boot-vbshvci">10.6 Plataforma: BitLocker, Secure Boot, VBS/HVCI</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Comprobación</th>
+<th>Comentario</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Secure Boot</strong></td>
+<td><code>Confirm-SecureBootUEFI</code> → True</td>
+<td>Requiere UEFI</td>
+</tr>
+<tr>
+<td><strong>TPM 2.0</strong></td>
+<td><code>Get-Tpm</code></td>
+<td>Requisito de Windows 11</td>
+</tr>
+<tr>
+<td><strong>BitLocker</strong> con TPM (+ PIN en portátiles de alto riesgo)</td>
+<td><code>manage-bde -status</code></td>
+<td>Cifrado XTS-AES 128/256; <strong>copia de la clave de recuperación en AD/Entra ID</strong></td>
+</tr>
+<tr>
+<td><strong>VBS + HVCI</strong> (<em>Integridad de memoria</em>)</td>
+<td><code>msinfo32</code> → <em>Seguridad basada en virtualización</em></td>
+<td>Impide cargar drivers no firmados o vulnerables en el kernel</td>
+</tr>
+<tr>
+<td><strong>Lista de bloqueo de drivers vulnerables</strong></td>
+<td>Configuración de Seguridad de Windows</td>
+<td>Mitiga BYOVD</td>
+</tr>
+<tr>
+<td><strong>Kernel DMA Protection</strong></td>
+<td><code>msinfo32</code></td>
+<td>Contra ataques por Thunderbolt/PCIe</td>
+</tr>
+<tr>
+<td><strong>Smart App Control</strong> (Windows 11, consumo)</td>
+<td>Seguridad de Windows</td>
+<td>Bloquea apps no confiables (equipos personales)</td>
+</tr>
+</tbody></table></div>
+<pre><code class="hljs lang-powershell"><span class="hljs-comment"># Activar BitLocker en C: con TPM y guardar la clave de recuperación en AD</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Enable-BitLocker</span> <span class="hljs-literal">-MountPoint</span> C: <span class="hljs-literal">-EncryptionMethod</span> XtsAes256 <span class="hljs-literal">-TpmProtector</span> <span class="hljs-literal">-UsedSpaceOnly</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Add-BitLockerKeyProtector</span> <span class="hljs-literal">-MountPoint</span> C: <span class="hljs-literal">-RecoveryPasswordProtector</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-variable">$id</span> = (<span class="hljs-built_in">Get-BitLockerVolume</span> C:).KeyProtector | ? KeyProtectorType <span class="hljs-operator">-eq</span> RecoveryPassword
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Backup-BitLockerKeyProtector</span> <span class="hljs-literal">-MountPoint</span> C: <span class="hljs-literal">-KeyProtectorId</span> <span class="hljs-variable">$id</span>.KeyProtectorId</code></pre>
+<hr>
+<h2 id="107-reducir-la-superficie-de-ataque">10.7 Reducir la superficie de ataque</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Riesgo</th>
+<th>Medida</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SMBv1</strong></td>
+<td>WannaCry/NotPetya (EternalBlue)</td>
+<td><code>Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol</code> (ya no viene instalado en versiones recientes)</td>
+</tr>
+<tr>
+<td><strong>LLMNR</strong> y <strong>NBT-NS</strong></td>
+<td>Envenenamiento de resolución de nombres (Responder) → robo de hashes NTLMv2</td>
+<td>GPO: <em>Desactivar resolución de nombres de multidifusión</em> = Habilitada; NetBIOS sobre TCP/IP desactivado por DHCP o en el adaptador</td>
+</tr>
+<tr>
+<td><strong>mDNS</strong></td>
+<td>Similar a LLMNR</td>
+<td>Desactivar si no se usa</td>
+</tr>
+<tr>
+<td><strong>WPAD</strong></td>
+<td>Proxy falso</td>
+<td>Desactivar autodetección de proxy o crear registro DNS <code>wpad</code> controlado</td>
+</tr>
+<tr>
+<td><strong>IPv6 no gestionado</strong></td>
+<td>mitm6 (DHCPv6 falso)</td>
+<td>Gestionarlo o bloquear DHCPv6/RA no autorizados (RA Guard, firewall) — Microsoft desaconseja desactivar IPv6 por completo</td>
+</tr>
+<tr>
+<td><strong>Macros de Office</strong></td>
+<td>Malware en documentos</td>
+<td>Microsoft ya <strong>bloquea por defecto macros de Internet</strong> (MOTW); por GPO: bloquear macros en ficheros de Internet, permitir solo <strong>firmadas</strong> por editores de confianza</td>
+</tr>
+<tr>
+<td><strong>OLE / DDE / XLL / OneNote embebidos</strong></td>
+<td>Vectores alternativos tras el bloqueo de macros</td>
+<td>Bloquear complementos XLL no firmados, ficheros embebidos en OneNote, ASR</td>
+</tr>
+<tr>
+<td><strong>Montaje automático de ISO/VHD</strong></td>
+<td>Evasión de MOTW</td>
+<td>Quitar la asociación de apertura con doble clic si no se usa</td>
+</tr>
+<tr>
+<td><strong>PowerShell v2</strong></td>
+<td>Evasión de registro/AMSI</td>
+<td><code>Disable-WindowsOptionalFeature -Online -FeatureName MicrosoftWindowsPowerShellV2Root</code> (eliminado en versiones recientes de Windows 11)</td>
+</tr>
+<tr>
+<td><strong>Windows Script Host</strong> (<code>.vbs</code>, <code>.js</code>)</td>
+<td>Malware por adjunto</td>
+<td>Cambiar la asociación de <code>.js</code>, <code>.vbs</code>, <code>.hta</code>, <code>.wsf</code> a Bloc de notas; o desactivar WSH</td>
+</tr>
+<tr>
+<td><strong>RDP</strong></td>
+<td>Fuerza bruta, BlueKeep</td>
+<td>Solo si se necesita, con <strong>NLA</strong>, desde redes de administración/pasarela RD con MFA, nunca expuesto a Internet</td>
+</tr>
+<tr>
+<td><strong>WinRM / PowerShell Remoting</strong></td>
+<td>Movimiento lateral</td>
+<td>Restringir a redes de administración mediante firewall; usar JEA</td>
+</tr>
+<tr>
+<td><strong>Spooler de impresión</strong> en DC y servidores</td>
+<td>PrintNightmare, coerción de autenticación</td>
+<td><code>Stop-Service Spooler; Set-Service Spooler -StartupType Disabled</code> donde no se imprima</td>
+</tr>
+<tr>
+<td><strong>Unidades USB</strong></td>
+<td>Malware, exfiltración</td>
+<td>Control de dispositivos (Defender/Intune): solo USB cifrados corporativos o solo lectura</td>
+</tr>
+<tr>
+<td><strong>Autorun/Autoplay</strong></td>
+<td>Ejecución automática</td>
+<td>Desactivado</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="108-firewall-de-windows-windows-defender-firewall">10.8 Firewall de Windows (Windows Defender Firewall)</h2>
+<p>Tiene tres <strong>perfiles</strong>: <strong>Dominio</strong> (conectado a la red corporativa), <strong>Privado</strong> y <strong>Público</strong>. Recomendaciones:</p>
+<ul>
+<li><strong>Activado en los tres perfiles</strong>, entrante <strong>bloqueado</strong> por defecto, saliente permitido (o restringido en servidores críticos).</li>
+<li><strong>No fusionar reglas locales</strong> (<em>Apply local firewall rules: No</em>) en GPO: así un usuario/malware no puede abrir puertos localmente.</li>
+<li><strong>Bloquear el tráfico entre estaciones de trabajo</strong> (SMB 445, RPC 135, WinRM 5985/5986, RDP 3389 <strong>entre puestos de usuario</strong>): un PC de contabilidad no tiene por qué hablar por SMB con otro PC de contabilidad. Esta medida sola <strong>frena enormemente el movimiento lateral y la propagación del ransomware</strong>.</li>
+<li><strong>Registro</strong> de paquetes descartados y conexiones permitidas (<code>pfirewall.log</code>) para investigar.</li>
+</ul>
+<pre><code class="hljs lang-powershell"><span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Get-NetFirewallProfile</span> | <span class="hljs-built_in">Select</span> Name, Enabled, DefaultInboundAction, DefaultOutboundAction, LogFileName, LogBlocked
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Set-NetFirewallProfile</span> <span class="hljs-literal">-All</span> <span class="hljs-literal">-Enabled</span> True <span class="hljs-literal">-DefaultInboundAction</span> Block <span class="hljs-literal">-LogBlocked</span> True <span class="hljs-literal">-LogMaxSizeKilobytes</span> <span class="hljs-number">32767</span>
+<span class="hljs-comment"># Permitir RDP SOLO desde la red de administración</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">New-NetFirewallRule</span> <span class="hljs-literal">-DisplayName</span> <span class="hljs-string">&quot;RDP desde ADMIN&quot;</span> <span class="hljs-literal">-Direction</span> Inbound <span class="hljs-literal">-Protocol</span> TCP <span class="hljs-literal">-LocalPort</span> <span class="hljs-number">3389</span> <span class="hljs-literal">-RemoteAddress</span> <span class="hljs-number">10.10</span>.<span class="hljs-number">99.0</span>/<span class="hljs-number">24</span> <span class="hljs-literal">-Action</span> Allow
+<span class="hljs-comment"># Ver reglas de entrada habilitadas que permiten tráfico</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Get-NetFirewallRule</span> <span class="hljs-literal">-Enabled</span> True <span class="hljs-literal">-Direction</span> Inbound <span class="hljs-literal">-Action</span> Allow | <span class="hljs-built_in">Select</span> DisplayName, Profile | <span class="hljs-built_in">Sort</span> DisplayName</code></pre>
+<hr>
+<h2 id="109-politica-de-auditoria-y-registro">10.9 Política de auditoría y registro</h2>
+<p>Sin buena auditoría no hay detección. Configura la <strong>directiva de auditoría avanzada</strong> (no la «básica»: si se mezclan, puede ignorarse la avanzada; activa <em>Forzar configuración de subcategorías de directiva de auditoría</em> ) vía GPO.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Categoría → Subcategoría</th>
+<th>Estaciones</th>
+<th>Servidores</th>
+<th>DC</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Inicio de sesión de cuenta → <em>Validación de credenciales</em></td>
+<td>Éxito y error</td>
+<td>Éxito y error</td>
+<td>Éxito y error</td>
+</tr>
+<tr>
+<td>Inicio de sesión de cuenta → <em>Servicio de autenticación Kerberos</em> / <em>Operaciones de vales de servicio Kerberos</em></td>
+<td>—</td>
+<td>—</td>
+<td>Éxito y error</td>
+</tr>
+<tr>
+<td>Administración de cuentas → <em>Administración de cuentas de usuario</em>, <em>de grupos de seguridad</em>, <em>de cuentas de equipo</em></td>
+<td>Éxito</td>
+<td>Éxito</td>
+<td>Éxito y error</td>
+</tr>
+<tr>
+<td>Seguimiento detallado → <strong>Creación de procesos</strong></td>
+<td>Éxito</td>
+<td>Éxito</td>
+<td>Éxito</td>
+</tr>
+<tr>
+<td>Seguimiento detallado → <em>Actividad PNP</em> (USB)</td>
+<td>Éxito</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Acceso DS → <em>Acceso del servicio de directorio</em>, <em>Cambios del servicio de directorio</em></td>
+<td>—</td>
+<td>—</td>
+<td>Éxito y error</td>
+</tr>
+<tr>
+<td>Inicio/cierre de sesión → <em>Inicio de sesión</em>, <em>Cierre</em>, <em>Bloqueo de cuenta</em>, <em>Inicio de sesión especial</em>, <em>Otros eventos</em></td>
+<td>Éxito y error</td>
+<td>Éxito y error</td>
+<td>Éxito y error</td>
+</tr>
+<tr>
+<td>Acceso a objetos → <em>Recurso compartido de archivos detallado</em></td>
+<td></td>
+<td>Error (o éxito en servidores de ficheros sensibles)</td>
+<td></td>
+</tr>
+<tr>
+<td>Acceso a objetos → <em>Otros eventos de objeto</em> (tareas programadas, 4698)</td>
+<td>Éxito y error</td>
+<td>Éxito y error</td>
+<td>Éxito y error</td>
+</tr>
+<tr>
+<td>Cambio de directivas → <em>Cambio de directiva de auditoría</em>, <em>de autenticación</em>, <em>de MPSSVC</em></td>
+<td>Éxito</td>
+<td>Éxito</td>
+<td>Éxito</td>
+</tr>
+<tr>
+<td>Uso de privilegios → <em>Uso de privilegios confidenciales</em></td>
+<td>Error</td>
+<td>Éxito y error</td>
+<td>Éxito y error</td>
+</tr>
+<tr>
+<td>Sistema → <em>Extensión del sistema de seguridad</em> (servicios, 4697), <em>Integridad del sistema</em></td>
+<td>Éxito y error</td>
+<td>Éxito y error</td>
+<td>Éxito y error</td>
+</tr>
+</tbody></table></div>
+<p>Además:</p>
+<ul>
+<li>GPO <em>Incluir línea de comandos en eventos de creación de procesos</em> = <strong>Habilitada</strong> (4688 con la línea de comandos).</li>
+<li><strong>PowerShell</strong>: <em>Script Block Logging</em>, <em>Module Logging</em> (<code>*</code>), y opcionalmente <em>Transcription</em> a una carpeta protegida.</li>
+<li><strong>Tamaño de los registros</strong>: Security al menos 1–4 GB en DC/servidores (el valor por defecto de 20 MB se sobrescribe en minutos en un DC).</li>
+<li><strong>Sysmon</strong> con una configuración mantenida.</li>
+</ul>
+<pre><code class="hljs lang-powershell"><span class="hljs-built_in">PS</span> C:\&gt; auditpol /get /category:*                <span class="hljs-comment"># ver la auditoría efectiva</span>
+<span class="hljs-built_in">PS</span> C:\&gt; auditpol /<span class="hljs-built_in">set</span> /subcategory:<span class="hljs-string">&quot;Process Creation&quot;</span> /success:enable
+<span class="hljs-built_in">PS</span> C:\&gt; wevtutil <span class="hljs-built_in">sl</span> Security /ms:<span class="hljs-number">4294967296</span>       <span class="hljs-comment"># tamaño máximo del registro de Seguridad: 4 GB</span></code></pre>
+<h3 id="reenvio-de-eventos-de-windows-wef">Reenvío de eventos de Windows (WEF)</h3>
+<p><strong>WEF</strong> (<em>Windows Event Forwarding</em>) es una funcionalidad <strong>nativa y gratuita</strong> que envía eventos de todos los equipos a uno o varios servidores <strong>colectores</strong> (WEC), mediante suscripciones definidas por GPO. Desde el colector, un agente del SIEM los ingiere. Es la forma escalable de centralizar logs de Windows sin instalar agentes en todos los equipos (aunque hoy muchos usan directamente el agente del SIEM/EDR).</p>
+<pre class="mermaid">flowchart LR
+    WS1[💻 Estaciones] -- WinRM 5985/5986 --&gt; WEC[🗄️ Colector WEC&lt;br/&gt;suscripciones]
+    SRV[🖥️ Servidores] -- WinRM --&gt; WEC
+    DC[🏛️ DC] -- WinRM --&gt; WEC
+    WEC --&gt; AG[Agente SIEM&lt;br/&gt;Wazuh / Elastic / Splunk UF / AMA] --&gt; SIEM[(SIEM)]</pre>
+<p>Recursos: las suscripciones de ejemplo de la NSA (<em>Event Forwarding Guidance</em>) y de Palantir (<em>windows-event-forwarding</em>).</p>
+<hr>
+<h2 id="1010-actualizaciones">10.10 Actualizaciones</h2>
+<ul>
+<li><strong>Windows Update for Business</strong> (Intune) o <strong>WSUS/ConfigMgr</strong>: anillos de despliegue (piloto → amplio) con plazos máximos (<em>deadlines</em>). Para vulnerabilidades explotadas activamente, el objetivo realista es <strong>días</strong>, no meses.</li>
+<li><strong>Hotpatch</strong> (Windows Server 2022/2025 Azure Edition, Windows Server 2025 con Azure Arc, Windows 11 Enterprise 24H2): parches de seguridad <strong>sin reinicio</strong> en la mayoría de los meses.</li>
+<li>Actualiza también <strong>drivers, firmware/BIOS</strong> y <strong>aplicaciones de terceros</strong> (navegadores, lectores PDF, Java, 7-Zip…), que son vectores muy comunes.</li>
+<li>Equipos sin soporte (Windows 7, Server 2012/2012 R2 sin ESU, <strong>Windows 10 desde el 14 de octubre de 2025</strong>) requieren plan de migración o <strong>ESU</strong> y controles compensatorios (aislamiento).</li>
+</ul>
+<hr>
+<h2 id="1011-lista-de-comprobacion-del-bastionado-de-windows">10.11 Lista de comprobación del bastionado de Windows</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Verificación rápida</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Línea base de seguridad (Microsoft SCT / CIS / CCN) aplicada por GPO/Intune</td>
+<td>Policy Analyzer, <code>gpresult</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Usuarios sin derechos de administrador local</td>
+<td><code>Get-LocalGroupMember Administrators</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>LAPS</strong> desplegado</td>
+<td><code>Get-LapsADPassword</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Defender: nube alta, tamper protection, protección de red, PUA, CFA</td>
+<td><code>Get-MpComputerStatus</code>, <code>Get-MpPreference</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Reglas ASR</strong> en bloqueo</td>
+<td><code>Get-MpPreference</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Control de aplicaciones (App Control/AppLocker) al menos en auditoría</td>
+<td>Eventos CodeIntegrity</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>LSA Protection</strong> y <strong>Credential Guard</strong></td>
+<td><code>msinfo32</code>, evento 12</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Sin LM/NTLMv1; WDigest desactivado; NTLM auditado</td>
+<td>GPO, registro</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Cuentas privilegiadas en <strong>Protected Users</strong></td>
+<td><code>Get-ADGroupMember &quot;Protected Users&quot;</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>BitLocker</strong> + clave de recuperación custodiada</td>
+<td><code>manage-bde -status</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Secure Boot, TPM, <strong>HVCI</strong>, lista de drivers vulnerables</td>
+<td><code>Confirm-SecureBootUEFI</code>, <code>msinfo32</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td>SMBv1 fuera; <strong>firma SMB</strong>; LLMNR/NBT-NS desactivados</td>
+<td><code>Get-SmbServerConfiguration</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Macros de Internet bloqueadas; WSH/HTA controlados</td>
+<td>GPO Office</td>
+</tr>
+<tr>
+<td>14</td>
+<td>PowerShell v2 eliminado; <strong>Script Block Logging</strong></td>
+<td><code>Get-WindowsOptionalFeature</code></td>
+</tr>
+<tr>
+<td>15</td>
+<td>Firewall en todos los perfiles; <strong>sin SMB/RDP/WinRM entre estaciones</strong></td>
+<td><code>Get-NetFirewallProfile</code></td>
+</tr>
+<tr>
+<td>16</td>
+<td>RDP solo desde red de administración, con NLA</td>
+<td>Reglas de firewall</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Spooler desactivado en DC/servidores sin impresión</td>
+<td><code>Get-Service Spooler</code></td>
+</tr>
+<tr>
+<td>18</td>
+<td>Auditoría avanzada + 4688 con línea de comandos + Sysmon</td>
+<td><code>auditpol /get /category:*</code></td>
+</tr>
+<tr>
+<td>19</td>
+<td>Registros con tamaño suficiente y reenvío a SIEM (agente o WEF)</td>
+<td><code>wevtutil gl Security</code></td>
+</tr>
+<tr>
+<td>20</td>
+<td>Parches al día (SO, drivers, firmware, terceros)</td>
+<td>Intune/WSUS, Defender Vulnerability Management</td>
+</tr>
+</tbody></table></div>
+<h2 id="1012-practica-integrada">10.12 Práctica integrada</h2>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 10.2 — Línea base con Policy Analyzer.</strong> Descarga el <strong>Microsoft Security Compliance Toolkit</strong>, importa la línea base de Windows 11 y Windows Server en el DC de tu laboratorio como GPO, y usa <strong>Policy Analyzer</strong> para compararla con la configuración efectiva de WS01. Documenta las 10 diferencias más relevantes.</p>
+</blockquote>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 10.3 — Antes y después.</strong> Con Atomic Red Team en WS01, ejecuta y anota el resultado (¿bloqueado? ¿detectado? ¿sin rastro?) de:</p>
+<ul>
+<li><code>T1003.001</code> (volcado de LSASS con <code>comsvcs.dll</code>),</li>
+<li><code>T1059.001</code> (descarga con PowerShell),</li>
+<li><code>T1490</code> (borrado de instantáneas),</li>
+<li><code>T1218.005</code> (mshta).</li>
+</ul>
+<p>Aplica LSA Protection, ASR y App Control en auditoría, y repite. Construye una tabla con los resultados: es exactamente el tipo de evidencia que se presenta a un comité de seguridad.</p>
+</blockquote>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>Bastiona <strong>a escala</strong> con GPO/Intune partiendo de líneas base oficiales (Microsoft SCT, CIS, CCN-STIC), con piloto y medición.</li>
+<li><strong>Nadie administrador local</strong> en el día a día; <strong>LAPS</strong> para contraseñas únicas.</li>
+<li><strong>Defender</strong> bien configurado (nube, tamper protection, protección de red, CFA) + <strong>reglas ASR</strong> = enorme reducción de riesgo.</li>
+<li><strong>Control de aplicaciones</strong> (App Control/AppLocker) bloquea la ejecución desde carpetas de usuario.</li>
+<li>Credenciales: <strong>LSA Protection</strong>, <strong>Credential Guard</strong>, fuera LM/NTLMv1/WDigest, <strong>Protected Users</strong>, firma SMB/LDAP.</li>
+<li>Plataforma: <strong>Secure Boot, TPM, BitLocker, HVCI</strong>.</li>
+<li>Superficie: fuera SMBv1, LLMNR/NBT-NS, PowerShell v2, macros de Internet; firewall que <strong>bloquea el tráfico entre estaciones</strong>.</li>
+<li><strong>Auditoría avanzada</strong> + Sysmon + PowerShell logging + <strong>reenvío centralizado</strong>.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Por qué LAPS frena el movimiento lateral?</li>
+<li>¿Qué regla ASR evitaría que una macro de Word lance PowerShell?</li>
+<li>¿Por qué se recomienda desplegar App Control en modo auditoría primero?</li>
+<li>¿Qué diferencia hay entre LSA Protection y Credential Guard?</li>
+<li>¿Qué ataque facilita LLMNR y cómo se mitiga?</li>
+<li>¿Por qué es tan eficaz bloquear SMB entre estaciones de trabajo?</li>
+<li>¿Qué evento te avisaría de que alguien ha añadido una exclusión a Defender?</li>
+</ol>
+<details>
+<summary><strong>Soluciones</strong></summary><ol>
+<li>Porque cada equipo tiene una contraseña de administrador local distinta: el hash robado en uno no sirve en los demás.</li>
+<li><em>Bloquear que las aplicaciones de Office creen procesos secundarios</em> (<code>d4f940ab-…</code>).</li>
+<li>Para descubrir qué aplicaciones legítimas se bloquearían y crear reglas antes de afectar al negocio.</li>
+<li>LSA Protection convierte lsass en proceso protegido (impide leer su memoria desde modo usuario); Credential Guard saca los secretos a un entorno aislado por virtualización (LSAIso), protegiéndolos incluso frente a código en el kernel de Windows.</li>
+<li>Envenenamiento de nombres (Responder) que captura hashes NTLMv2 o permite relay; se mitiga desactivando LLMNR/NBT-NS (y mDNS), y exigiendo firma SMB/LDAP.</li>
+<li>Porque el movimiento lateral y la propagación del ransomware usan SMB/RPC/WinRM entre equipos; las estaciones casi nunca necesitan hablar entre sí con esos protocolos.</li>
+<li>El evento <strong>5007</strong> de Defender (cambio de configuración), junto con alertas del EDR por <em>tampering</em>.</li>
+</ol>
+</details><h2 id="referencias">Referencias</h2>
+<ul>
+<li>Microsoft, <em>Security Compliance Toolkit</em> y <em>Windows security baselines</em>.</li>
+<li>Microsoft Learn, <em>Attack surface reduction rules reference</em>; <em>Windows LAPS</em>; <em>Credential Guard</em>; <em>App Control for Business</em>.</li>
+<li>CIS Microsoft Windows 11 Enterprise / Windows Server Benchmarks.</li>
+<li>CCN-STIC 599AB23/599AB24 (Windows) y guías de la serie 500/800.</li>
+<li>NSA, <em>Windows Event Forwarding guidance</em>; Palantir, <em>windows-event-forwarding</em>.</li>
+<li>ASD (Australia), <em>Essential Eight</em>.</li>
+</ul>
+
+    <nav class="anterior-siguiente" aria-label="Capítulos">
+      <a href="09-windows-para-defensores.html"><small>← Anterior</small>Capítulo 9. Windows para defensores</a>
+      <a class="sig" href="11-active-directory-fundamentos.html"><small>Siguiente →</small>Capítulo 11. Active Directory: fundamentos</a>
+    </nav>
+  </main>
+  <aside class="en-pagina" aria-label="En esta página"><h4>En esta página</h4><a href="#lo-que-aprenderas">Lo que aprenderás</a><a href="#101-herramientas-para-bastionar-a-escala">10.1 Herramientas para bastionar a escala</a><a href="#102-cuentas-locales-y-privilegios">10.2 Cuentas locales y privilegios</a><a href="#103-microsoft-defender-antivirus-bien-configurado">10.3 Microsoft Defender Antivirus bien configurado</a><a href="#104-control-de-aplicaciones-solo-se-ejecuta-lo-autorizado">10.4 Control de aplicaciones: solo se ejecuta lo autorizado</a><a href="#105-proteger-las-credenciales">10.5 Proteger las credenciales</a><a href="#106-plataforma-bitlocker-secure-boot-vbshvci">10.6 Plataforma: BitLocker, Secure Boot, VBS/HVCI</a><a href="#107-reducir-la-superficie-de-ataque">10.7 Reducir la superficie de ataque</a><a href="#108-firewall-de-windows-windows-defender-firewall">10.8 Firewall de Windows (Windows Defender Firewall)</a><a href="#109-politica-de-auditoria-y-registro">10.9 Política de auditoría y registro</a><a href="#1010-actualizaciones">10.10 Actualizaciones</a><a href="#1011-lista-de-comprobacion-del-bastionado-de-windows">10.11 Lista de comprobación del bastionado de Windows</a><a href="#1012-practica-integrada">10.12 Práctica integrada</a><a href="#resumen">Resumen</a><a href="#autoevaluacion">Autoevaluación</a><a href="#referencias">Referencias</a></aside>
+</div>
+
+<div class="visor" onclick="this.classList.remove('abierto')"><img alt=""></div>
+<script src="../assets/vendor/mermaid.min.js"></script>
+<script src="../assets/js/libro.js"></script>
+</body></html>

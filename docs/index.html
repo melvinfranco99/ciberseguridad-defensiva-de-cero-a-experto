@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+<script src="assets/js/tema.js"></script><link rel="stylesheet" href="assets/estilo.css"><title>Ciberseguridad defensiva: de cero a experto</title></head><body>
+<header class="barra"><a class="marca" href="index.html"><span class="escudo">🛡️</span><span class="nombre-largo">Ciberseguridad defensiva</span></a><nav aria-label="Principal"><a href="index.html" class="activo">Inicio</a><a href="libro/index.html">Libro</a><a href="videos.html">Vídeos</a><a href="interactivos.html">Interactivos</a><a href="practica.html">Ponte a prueba</a></nav><button class="btn-tema" type="button">🌙 Oscuro</button></header>
+<main class="contenido" id="contenido" style="margin:0 auto;max-width:1100px">
+<span class="chip">📘 Libro + 🎬 vídeos + 🧪 laboratorio</span>
+<h1 style="font-size:2.8rem">Ciberseguridad defensiva:<br>de cero a experto</h1>
+<p style="font-size:1.15rem;color:var(--texto2)">Sistemas, redes, telecomunicaciones, Active Directory, Linux, cloud (AWS, Azure, Microsoft 365, GCP), inteligencia artificial, SOC, respuesta a incidentes, forense y GRC. Con analogías, ilustraciones, capturas y prácticas, desde los fundamentos hasta nivel de certificación.</p>
+<div class="complemento"><a class="btn primario" href="libro/00-prologo.html">Empezar a leer →</a><a class="btn secundario" href="videos.html">🎬 Ver los vídeos</a><a class="btn secundario" href="interactivos.html">🧪 Interactivos</a><a class="btn secundario" href="descargas/ciberseguridad-defensiva.pdf">⬇️ PDF</a></div>
+<div id="stats" class="meta"></div>
+<h2>Ruta de aprendizaje</h2><div id="ruta"></div>
+<h2>Mapa de certificaciones</h2><figure><img src="libro/img/ruta-certificaciones.svg" alt="Mapa de certificaciones por nivel"></figure>
+</main>
+<script src="assets/datos/libro.js"></script><script src="assets/datos/videos.js"></script>
+<script>
+var L=LIBRO,V=window.VIDEOS||[];
+document.getElementById('stats').innerHTML=L.capitulos.length+' capítulos y apéndices · ~'+Math.round(L.capitulos.reduce(function(s,c){return s+c.palabras},0)/1000)+' 000 palabras · '+V.length+' vídeos narrados ('+Math.round(V.reduce(function(s,v){return s+v.duracion},0)/60)+' min) · 9 simuladores · '+L.capitulos.reduce(function(s,c){return s+c.preguntas.length},0)+' preguntas de repaso';
+document.getElementById('ruta').innerHTML=L.partes.map(function(p){return '<h3>'+p.nombre+'</h3><div class="tabla"><table><tbody>'+p.caps.map(function(id){var c=L.capitulos.find(function(x){return x.id===id});return '<tr><td><a href="libro/'+id+'.html">'+c.titulo+'</a></td><td>'+c.nivel+'</td><td>'+c.tiempo+'</td></tr>'}).join('')+'</tbody></table></div>'}).join('');
+</script></body></html>

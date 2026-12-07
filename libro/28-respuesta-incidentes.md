@@ -243,7 +243,7 @@ flowchart TD
     D -->|Sí| F[Buscar el mismo correo<br/>en todos los buzones]
     F --> G[Purgar correos<br/>bloquear remitente/URL/hash]
     G --> H{¿Alguien hizo clic<br/>o introdujo credenciales?}
-    H -->|Sí| I[🔔 Crear incidente P2<br/>revocar sesiones (con aprobación N2)]
+    H -->|Sí| I["🔔 Crear incidente P2<br/>revocar sesiones (con aprobación N2)"]
     H -->|No| J[Cerrar con informe<br/>y agradecer al usuario]
 ```
 

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Ciclo de threat hunting">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="900" height="420" rx="16" fill="#f8fafc"/>
+<text x="450" y="36" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">Ciclo de un hunt basado en hipótesis (PEAK)</text>
+<g font-size="13" text-anchor="middle">
+<rect x="40" y="70" width="240" height="140" rx="14" fill="#1d4ed8"/><text x="160" y="100" fill="#fff" font-weight="700" font-size="16">1 · PREPARAR</text><text x="160" y="126" fill="#dbeafe">tema (CTI, incidente, hueco)</text><text x="160" y="146" fill="#dbeafe">investigar la técnica</text><text x="160" y="166" fill="#dbeafe">hipótesis comprobable</text><text x="160" y="186" fill="#dbeafe">¿qué datos necesito?</text>
+<rect x="330" y="70" width="240" height="140" rx="14" fill="#7c3aed"/><text x="450" y="100" fill="#fff" font-weight="700" font-size="16">2 · EJECUTAR</text><text x="450" y="126" fill="#ede9fe">recoger y consultar</text><text x="450" y="146" fill="#ede9fe">stacking · línea base</text><text x="450" y="166" fill="#ede9fe">refinar la hipótesis</text><text x="450" y="186" fill="#ede9fe">¿hallazgo? → escalar a IR</text>
+<rect x="620" y="70" width="240" height="140" rx="14" fill="#15803d"/><text x="740" y="100" fill="#fff" font-weight="700" font-size="16">3 · ACTUAR</text><text x="740" y="126" fill="#dcfce7">documentar el hunt</text><text x="740" y="146" fill="#dcfce7">crear detecciones</text><text x="740" y="166" fill="#dcfce7">pedir más visibilidad</text><text x="740" y="186" fill="#dcfce7">comunicar resultados</text>
+</g>
+<g stroke="#475569" stroke-width="3" fill="none" marker-end="url(#a)"><line x1="282" y1="140" x2="326" y2="140"/><line x1="572" y1="140" x2="616" y2="140"/><path d="M740 212 C 740 300 160 300 160 214"/></g>
+<text x="450" y="296" text-anchor="middle" font-size="13.5" fill="#475569" font-weight="700">el conocimiento obtenido alimenta el siguiente hunt</text>
+<g font-size="13"><rect x="40" y="320" width="820" height="80" rx="12" fill="#fff" stroke="#94a3b8"/><text x="58" y="346" font-weight="700">Ejemplo de hipótesis</text><text x="58" y="370">«Si el grupo X está en nuestra red, encontraremos herramientas RMM no corporativas ejecutándose o</text><text x="58" y="390">contactando con sus dominios en los últimos 30 días, probablemente instaladas fuera del horario laboral.»</text></g>
+</svg>

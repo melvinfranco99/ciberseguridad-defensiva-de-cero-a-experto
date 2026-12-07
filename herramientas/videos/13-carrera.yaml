@@ -1,0 +1,95 @@
+id: carrera
+titulo: Tu carrera en ciberseguridad defensiva
+descripcion: Los roles, las rutas, las certificaciones y cómo conseguir experiencia cuando aún no tienes experiencia.
+capitulos: [36-carrera-certificaciones, 37-proyectos-integradores]
+nivel: 🟢
+voz: es-ES-ElviraNeural
+escenas:
+  - tipo: portada
+    titulo: Tu carrera en ciberseguridad
+    subtitulo: Una montaña con muchas rutas
+    icono: 🏔️
+    pasos:
+      - voz: "La ciberseguridad defensiva no es una escalera, es una montaña con muchas rutas. Todas salen del mismo campamento base. Y la buena noticia es que el sector necesita a muchísima más gente de la que hay."
+  - tipo: capas
+    titulo: El campamento base
+    pasos:
+      - voz: "El campamento base es común: cómo funcionan los sistemas,"
+        texto: Sistemas · Linux y Windows
+        color: azul
+      - voz: "las redes,"
+        texto: Redes y protocolos
+        color: verde
+      - voz: "la identidad y Active Directory,"
+        texto: Identidad · Active Directory y Entra ID
+        color: morado
+      - voz: "y los fundamentos de seguridad. Sin esta base, ninguna herramienta tiene sentido."
+        texto: Fundamentos · amenazas, cripto, marcos
+        color: naranja
+  - tipo: tarjetas
+    titulo: Las rutas
+    pasos:
+      - voz: "Desde ahí, eliges ruta. Analista de SOC, la puerta de entrada más habitual."
+        icono: 🖥️
+        texto: Analista SOC
+        detalle: Alertas, triaje, respuesta
+        color: azul
+      - voz: "Respuesta a incidentes y forense, para quienes disfrutan investigando."
+        icono: 🔬
+        texto: DFIR
+        detalle: Forense, memoria, malware
+        color: rojo
+      - voz: "Ingeniería de detección y threat hunting."
+        icono: 🎯
+        texto: Detección y hunting
+        detalle: Reglas, ATT&CK, emulación
+        color: naranja
+      - voz: "Seguridad en la nube e identidad."
+        icono: ☁️
+        texto: Cloud e identidad
+        detalle: AWS, Azure, Zero Trust
+        color: verde
+      - voz: "Y gobierno, riesgo y cumplimiento, para quienes conectan la técnica con el negocio."
+        icono: 📋
+        texto: GRC
+        detalle: ISO 27001, ENS, NIS2
+        color: morado
+  - tipo: flujo
+    titulo: Certificaciones, los refugios del camino
+    pasos:
+      - voz: "Las certificaciones son los refugios del camino: demuestran hasta dónde has llegado. Para empezar, Security más o la CC de ISC2."
+        icono: 🟢
+        texto: Security+ · ISC2 CC
+      - voz: "Después, certificaciones prácticas como BTL1, CySA más o SC doscientos."
+        icono: 🟡
+        texto: BTL1 · CySA+ · SC-200
+      - voz: "Con experiencia, las avanzadas, como GCIH o AZ quinientos."
+        icono: 🟠
+        texto: GCIH · GCFA · AZ-500
+      - voz: "Y en la cumbre, CISSP, CISM o GREM."
+        icono: 🔴
+        texto: CISSP · CISM · GREM
+  - tipo: puntos
+    titulo: Experiencia sin experiencia
+    pasos:
+      - voz: "¿Y cómo consigues experiencia si nadie te contrata sin ella? Montando tu laboratorio y documentando cada práctica en un repositorio público."
+        icono: 🧪
+        texto: Un laboratorio documentado
+        detalle: Tu portfolio en GitHub o en un blog
+      - voz: "Resolviendo retos defensivos en plataformas como CyberDefenders, LetsDefend o Blue Team Labs."
+        icono: 🏆
+        texto: Retos defensivos
+        detalle: CyberDefenders, LetsDefend, BTLO, KC7
+      - voz: "Y yendo a congresos y comunidades. Muchas ofertas de trabajo nunca se publican."
+        icono: 🤝
+        texto: Comunidad
+        detalle: RootedCON, Navaja Negra, Jornadas STIC
+  - tipo: cierre
+    titulo: Empieza hoy
+    puntos:
+      - Construye el campamento base
+      - Elige una ruta y practica cada semana
+      - Certifícate como hito, no como meta
+      - Publica lo que aprendes
+    pasos:
+      - voz: "Lo que te hace subir la montaña no son los títulos, es caminar: practicar cada semana y compartir lo que aprendes. Este libro es tu mapa. El primer paso, hoy mismo, es montar tu laboratorio del capítulo seis. Nos vemos en la cumbre."

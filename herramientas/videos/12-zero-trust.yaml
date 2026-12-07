@@ -1,0 +1,91 @@
+id: zero-trust
+titulo: Zero Trust en tres minutos
+descripcion: Del castillo con foso al hospital moderno. Los principios de confianza cero, el acceso condicional y la gestión de privilegios.
+capitulos: [33-identidad-zero-trust-pam, 13-arquitectura-red-segura]
+nivel: 🟠
+voz: es-ES-AlvaroNeural
+escenas:
+  - tipo: portada
+    titulo: Zero Trust
+    subtitulo: Nunca confiar, verificar siempre
+    icono: 🏥
+    pasos:
+      - voz: "Durante décadas, las redes se diseñaron como castillos: una muralla fuerte por fuera y confianza total por dentro. El problema es que hoy los atacantes ya están dentro, y los empleados, fuera."
+  - tipo: comparar
+    titulo: Del castillo al hospital
+    izquierda:
+      titulo: 🏰 Castillo con foso
+      color: rojo
+    derecha:
+      titulo: 🏥 Hospital moderno
+      color: verde
+    pasos:
+      - voz: "En el castillo, si cruzas la muralla, puedes ir a cualquier parte."
+        lado: izq
+        texto: Dentro de la red, acceso a todo
+      - voz: "En un hospital moderno, tu tarjeta solo abre las puertas que necesitas para tu turno."
+        lado: der
+        texto: Cada puerta comprueba tu tarjeta
+      - voz: "En el castillo se confía por la ubicación."
+        lado: izq
+        texto: Confianza por estar en la red
+      - voz: "En el hospital, por quién eres, qué llevas y qué necesitas, en cada puerta."
+        lado: der
+        texto: Confianza por identidad, dispositivo y contexto
+  - tipo: flujo
+    titulo: Cómo se decide cada acceso
+    pasos:
+      - voz: "En Zero Trust, cada acceso se decide en el momento. Una persona con su dispositivo pide entrar en una aplicación."
+        icono: 👩‍💻
+        texto: Usuario + dispositivo
+      - voz: "Un punto de control intercepta la petición,"
+        icono: 🚪
+        texto: Punto de control
+      - voz: "y un motor de políticas evalúa las señales: identidad, doble factor, estado del dispositivo, ubicación y nivel de riesgo."
+        icono: 🧠
+        texto: Motor de decisión
+      - voz: "Si todo cuadra, abre una sesión solo para esa aplicación. Nada más."
+        icono: 🗂️
+        texto: Solo esa aplicación
+  - tipo: puntos
+    titulo: Privilegios justo a tiempo
+    pasos:
+      - voz: "Y los privilegios de administrador, que son las llaves maestras, se tratan con aún más cuidado. Nadie es administrador permanentemente."
+        icono: ⏳
+        texto: Justo a tiempo
+        detalle: Se solicitan, se aprueban y caducan solos
+      - voz: "Las contraseñas de las cuentas críticas se guardan en una bóveda y se cambian después de cada uso."
+        icono: 🗝️
+        texto: Bóveda y rotación
+        detalle: Nadie conoce la contraseña
+      - voz: "Y las sesiones de administración se graban, como las cámaras de la farmacia del hospital."
+        icono: 🎥
+        texto: Sesiones grabadas
+        detalle: Quién hizo qué y cuándo
+  - tipo: capas
+    titulo: Un camino de años, por fases
+    pasos:
+      - voz: "Zero Trust no es un producto que se compra: es un camino por fases. Primero, un inventario y un único proveedor de identidad."
+        texto: Fase 1 · Inventario y SSO
+        color: azul
+      - voz: "Después, doble factor para todos, resistente al phishing para los administradores."
+        texto: Fase 2 · MFA para todos
+        color: verde
+      - voz: "Luego, solo dispositivos gestionados y sanos acceden a los datos."
+        texto: Fase 3 · Dispositivos conformes
+        color: amarillo
+      - voz: "Más tarde, acceso por aplicación en lugar de VPN, y microsegmentación."
+        texto: Fase 4 · ZTNA y microsegmentación
+        color: naranja
+      - voz: "Y al final, privilegios justo a tiempo y señales de riesgo en tiempo real."
+        texto: Fase 5 · PAM y riesgo continuo
+        color: rojo
+  - tipo: cierre
+    titulo: Zero Trust
+    puntos:
+      - Estar en la red no da confianza
+      - Cada acceso se verifica con señales
+      - Mínimo privilegio y justo a tiempo
+      - Una estrategia por fases, no un producto
+    pasos:
+      - voz: "Nunca confiar por la ubicación, verificar siempre, y dar solo lo necesario durante el tiempo necesario. En el capítulo treinta y tres tienes los protocolos, los modelos de madurez y prácticas con Keycloak y Active Directory."

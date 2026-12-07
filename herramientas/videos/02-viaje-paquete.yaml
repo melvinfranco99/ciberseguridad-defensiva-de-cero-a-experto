@@ -1,0 +1,110 @@
+id: viaje-paquete
+titulo: El viaje de un paquete por la red
+descripcion: Qué pasa desde que escribes una dirección web hasta que ves la página, contado como el viaje de una carta.
+capitulos: [03-redes-desde-cero]
+nivel: 🟢
+voz: es-ES-AlvaroNeural
+escenas:
+  - tipo: portada
+    titulo: El viaje de un paquete
+    subtitulo: Redes explicadas como un servicio de correos
+    icono: 📦
+    pasos:
+      - voz: "Escribes una dirección en el navegador y pulsas Intro. Medio segundo después, la página aparece. En ese medio segundo ha ocurrido un viaje increíble. Vamos a seguirlo."
+  - tipo: idea
+    titulo: Direcciones y puertos
+    pasos:
+      - voz: "Piensa en internet como un servicio de correos gigante. Cada equipo tiene una dirección postal: su dirección IP."
+        icono: 🏠
+        texto: Dirección IP
+        detalle: La calle y el número del edificio
+      - voz: "Y dentro de cada edificio hay muchos buzones, uno por servicio: el puerto. El 443 es el buzón de las webs seguras; el 22, el de SSH."
+        icono: 📬
+        texto: Puerto
+        detalle: El buzón de cada servicio
+  - tipo: secuencia
+    titulo: Primero, preguntar el camino (DNS)
+    actores:
+      - icono: 💻
+        texto: Tu equipo
+      - icono: 📖
+        texto: Servidor DNS
+    pasos:
+      - voz: "Pero tú no sabes la dirección IP de la web, solo su nombre. Así que tu equipo pregunta al servidor DNS, que es como la guía telefónica de internet."
+        de: 0
+        a: 1
+        texto: ¿IP de www.empresa.es?
+      - voz: "El DNS responde con la dirección. Los defensores vigilamos estas preguntas, porque el malware también tiene que preguntar por sus servidores de control."
+        de: 1
+        a: 0
+        texto: 198.51.100.23
+  - tipo: secuencia
+    titulo: El saludo en tres pasos (TCP)
+    actores:
+      - icono: 💻
+        texto: Cliente
+      - icono: 🖥️
+        texto: Servidor web
+    pasos:
+      - voz: "Antes de enviar nada, cliente y servidor se saludan. El cliente dice: quiero hablar. Es el paquete SYN."
+        de: 0
+        a: 1
+        texto: SYN
+      - voz: "El servidor responde: de acuerdo, yo también. SYN ACK."
+        de: 1
+        a: 0
+        texto: SYN-ACK
+      - voz: "Y el cliente confirma: ACK. Conexión establecida. Muchos SYN sin terminar el saludo son la firma típica de un escaneo de puertos."
+        de: 0
+        a: 1
+        texto: ACK
+  - tipo: capas
+    titulo: Sobres dentro de sobres
+    pasos:
+      - voz: "Ahora viaja el mensaje. Y viaja como una carta metida en varios sobres. Dentro de todo, la petición web, la capa de aplicación."
+        texto: Aplicación · HTTP
+        detalle: «Dame la página de inicio»
+        color: morado
+      - voz: "Ese mensaje va cifrado con TLS, el candado del navegador."
+        texto: Seguridad · TLS
+        detalle: Nadie en el camino puede leerlo
+        color: verde
+      - voz: "Luego un sobre con los puertos de origen y destino: TCP."
+        texto: Transporte · TCP
+        detalle: Puerto origen → puerto 443
+        color: azul
+      - voz: "Después, el sobre con las direcciones IP."
+        texto: Red · IP
+        detalle: 10.10.0.21 → 198.51.100.23
+        color: naranja
+      - voz: "Y por último el sobre para el siguiente salto en tu red local, con las direcciones físicas, las MAC."
+        texto: Enlace · Ethernet / Wi-Fi
+        detalle: MAC del equipo → MAC del router
+        color: rojo
+  - tipo: flujo
+    titulo: Salto a salto
+    pasos:
+      - voz: "La carta sale de tu equipo,"
+        icono: 💻
+        texto: Tu equipo
+      - voz: "pasa por el router y el cortafuegos de la empresa, que decide si puede salir,"
+        icono: 🧱
+        texto: Cortafuegos
+      - voz: "atraviesa la red del operador,"
+        icono: 📡
+        texto: Operador
+      - voz: "salta por internet de router en router,"
+        icono: 🌍
+        texto: Internet
+      - voz: "y llega al servidor, que abre los sobres uno a uno y responde por el mismo camino."
+        icono: 🖥️
+        texto: Servidor web
+  - tipo: cierre
+    titulo: Por qué le importa al defensor
+    puntos:
+      - DNS revela a qué quiere conectarse cada equipo
+      - Los saludos TCP incompletos delatan escaneos
+      - TLS protege el contenido, no los metadatos
+      - Cada salto es un punto de control y de registro
+    pasos:
+      - voz: "¿Y por qué le importa todo esto a un defensor? Porque cada paso deja rastro. El DNS dice a quién quería hablar cada equipo. El cortafuegos registra cada conexión. Y aunque TLS oculta el contenido, no oculta quién habla con quién. En el capítulo tres lo verás con capturas reales."

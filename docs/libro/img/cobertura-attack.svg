@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Cobertura ATT&amp;CK">
+<rect width="1000" height="430" rx="16" fill="#f8fafc"/>
+<text x="500.0" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Cobertura de detecciones sobre ATT&amp;CK (ejemplo simplificado)</text>
+<rect x="20" y="52" width="76" height="40" rx="5" fill="#0f172a"/><text x="58" y="76" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Acceso inicial</text>
+<rect x="20" y="98" width="76" height="48" rx="5" fill="#86efac"/>
+<text x="58" y="118" text-anchor="middle" font-size="10.5" fill="#0f172a">Phishing</text>
+<rect x="20" y="150" width="76" height="48" rx="5" fill="#e2e8f0"/>
+<text x="58" y="165" text-anchor="middle" font-size="10.5" fill="#0f172a">Explotar app</text>
+<text x="58" y="178" text-anchor="middle" font-size="10.5" fill="#0f172a">pública</text>
+<rect x="20" y="202" width="76" height="48" rx="5" fill="#fde68a"/>
+<text x="58" y="217" text-anchor="middle" font-size="10.5" fill="#0f172a">Cuentas</text>
+<text x="58" y="230" text-anchor="middle" font-size="10.5" fill="#0f172a">válidas</text>
+<rect x="20" y="254" width="76" height="48" rx="5" fill="#e2e8f0"/>
+<text x="58" y="269" text-anchor="middle" font-size="10.5" fill="#0f172a">Servicios</text>
+<text x="58" y="282" text-anchor="middle" font-size="10.5" fill="#0f172a">remotos ext.</text>
+<rect x="100" y="52" width="76" height="40" rx="5" fill="#0f172a"/><text x="138" y="76" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Ejecución</text>
+<rect x="100" y="98" width="76" height="48" rx="5" fill="#16a34a"/>
+<text x="138" y="118" text-anchor="middle" font-size="10.5" fill="#fff">PowerShell</text>
+<rect x="100" y="150" width="76" height="48" rx="5" fill="#e2e8f0"/>
+<text x="138" y="170" text-anchor="middle" font-size="10.5" fill="#0f172a">Cmd / shell</text>
+<rect x="100" y="202" width="76" height="48" rx="5" fill="#fde68a"/>
+<text x="138" y="222" text-anchor="middle" font-size="10.5" fill="#0f172a">WMI</text>
+<rect x="100" y="254" width="76" height="48" rx="5" fill="#86efac"/>
+<text x="138" y="269" text-anchor="middle" font-size="10.5" fill="#0f172a">Tareas</text>
+<text x="138" y="282" text-anchor="middle" font-size="10.5" fill="#0f172a">programadas</text>
+<rect x="100" y="306" width="76" height="48" rx="5" fill="#e2e8f0"/>
+<text x="138" y="321" text-anchor="middle" font-size="10.5" fill="#0f172a">Usuario</text>
+<text x="138" y="334" text-anchor="middle" font-size="10.5" fill="#0f172a">ejecuta</text>
+<rect x="180" y="52" width="76" height="40" rx="5" fill="#0f172a"/><text x="218" y="76" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Persistencia</text>
+<rect x="180" y="98" width="76" height="48" rx="5" fill="#86efac"/>
+<text x="218" y="118" text-anchor="middle" font-size="10.5" fill="#0f172a">Run keys</text>
+<rect x="180" y="150" width="76" height="48" rx="5" fill="#16a34a"/>
+<text x="218" y="170" text-anchor="middle" font-size="10.5" fill="#fff">Servicios</text>
+<rect x="180" y="202" width="76" height="48" rx="5" fill="#86efac"/>
+<text x="218" y="217" text-anchor="middle" font-size="10.5" fill="#0f172a">Tareas</text>
+<text x="218" y="230" text-anchor="middle" font-size="10.5" fill="#0f172a">programadas</text>
+<rect x="180" y="254" width="76" height="48" rx="5" fill="#16a34a"/>
+<text x="218" y="269" text-anchor="middle" font-size="10.5" fill="#fff">Cuentas</text>
+<text x="218" y="282" text-anchor="middle" font-size="10.5" fill="#fff">nuevas</text>
+<rect x="180" y="306" width="76" height="48" rx="5" fill="#86efac"/>
+<text x="218" y="326" text-anchor="middle" font-size="10.5" fill="#0f172a">Web shell</text>
+<rect x="260" y="52" width="76" height="40" rx="5" fill="#0f172a"/><text x="298" y="76" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Escalada</text>
+<rect x="260" y="98" width="76" height="48" rx="5" fill="#e2e8f0"/>
+<text x="298" y="113" text-anchor="middle" font-size="10.5" fill="#0f172a">Token</text>
+<text x="298" y="126" text-anchor="middle" font-size="10.5" fill="#0f172a">manipulation</text>
+<rect x="260" y="150" width="76" height="48" rx="5" fill="#e2e8f0"/>
+<text x="298" y="170" text-anchor="middle" font-size="10.5" fill="#0f172a">UAC bypass</text>
+<rect x="260" y="202" width="76" height="48" rx="5" fill="#e2e8f0"/>
+<text x="298" y="222" text-anchor="middle" font-size="10.5" fill="#0f172a">Explotación</text>
+<rect x="260" y="254" width="76" height="48" rx="5" fill="#e2e8f0"/>
+<text x="298" y="274" text-anchor="middle" font-size="10.5" fill="#0f172a">Servicios</text>
+<rect x="340" y="52" width="76" height="40" rx="5" fill="#0f172a"/><text x="378" y="76" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Evasión</text>
+<rect x="340" y="98" width="76" height="48" rx="5" fill="#86efac"/>
+<text x="378" y="113" text-anchor="middle" font-size="10.5" fill="#0f172a">Desactivar</text>
+<text x="378" y="126" text-anchor="middle" font-size="10.5" fill="#0f172a">defensas</text>
+<rect x="340" y="150" width="76" height="48" rx="5" fill="#e2e8f0"/>
+<text x="378" y="170" text-anchor="middle" font-size="10.5" fill="#0f172a">Ofuscación</text>
+<rect x="340" y="202" width="76" height="48" rx="5" fill="#fde68a"/>
+<text x="378" y="222" text-anchor="middle" font-size="10.5" fill="#0f172a">LOLBins</text>
+<rect x="340" y="254" width="76" height="48" rx="5" fill="#16a34a"/>
+<text x="378" y="274" text-anchor="middle" font-size="10.5" fill="#fff">Borrar logs</text>
+<rect x="340" y="306" width="76" height="48" rx="5" fill="#e2e8f0"/>
+<text x="378" y="321" text-anchor="middle" font-size="10.5" fill="#0f172a">Inyección</text>
+<text x="378" y="334" text-anchor="middle" font-size="10.5" fill="#0f172a">proceso</text>
+<rect x="420" y="52" width="76" height="40" rx="5" fill="#0f172a"/><text x="458" y="76" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Credenciales</text>
+<rect x="420" y="98" width="76" height="48" rx="5" fill="#16a34a"/>
+<text x="458" y="118" text-anchor="middle" font-size="10.5" fill="#fff">LSASS dump</text>
+<rect x="420" y="150" width="76" height="48" rx="5" fill="#16a34a"/>
+<text x="458" y="170" text-anchor="middle" font-size="10.5" fill="#fff">Kerberoasting</text>
+<rect x="420" y="202" width="76" height="48" rx="5" fill="#16a34a"/>
+<text x="458" y="222" text-anchor="middle" font-size="10.5" fill="#fff">Fuerza bruta</text>
+<rect x="420" y="254" width="76" height="48" rx="5" fill="#16a34a"/>
+<text x="458" y="274" text-anchor="middle" font-size="10.5" fill="#fff">DCSync</text>
+<rect x="420" y="306" width="76" height="48" rx="5" fill="#e2e8f0"/>
+<text x="458" y="326" text-anchor="middle" font-size="10.5" fill="#0f172a">Navegadores</text>
+<rect x="500" y="52" width="76" height="40" rx="5" fill="#0f172a"/><text x="538" y="76" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Descubrim.</text>
+<rect x="500" y="98" width="76" height="48" rx="5" fill="#e2e8f0"/>
+<text x="538" y="118" text-anchor="middle" font-size="10.5" fill="#0f172a">Cuentas</text>
+<rect x="500" y="150" width="76" height="48" rx="5" fill="#e2e8f0"/>
+<text x="538" y="170" text-anchor="middle" font-size="10.5" fill="#0f172a">Red</text>
+<rect x="500" y="202" width="76" height="48" rx="5" fill="#fde68a"/>
+<text x="538" y="222" text-anchor="middle" font-size="10.5" fill="#0f172a">Dominio (AD)</text>
+<rect x="500" y="254" width="76" height="48" rx="5" fill="#e2e8f0"/>
+<text x="538" y="274" text-anchor="middle" font-size="10.5" fill="#0f172a">Software</text>
+<rect x="580" y="52" width="76" height="40" rx="5" fill="#0f172a"/><text x="618" y="76" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Mov. lateral</text>
+<rect x="580" y="98" width="76" height="48" rx="5" fill="#86efac"/>
+<text x="618" y="118" text-anchor="middle" font-size="10.5" fill="#0f172a">RDP</text>
+<rect x="580" y="150" width="76" height="48" rx="5" fill="#16a34a"/>
+<text x="618" y="170" text-anchor="middle" font-size="10.5" fill="#fff">SMB / PsExec</text>
+<rect x="580" y="202" width="76" height="48" rx="5" fill="#e2e8f0"/>
+<text x="618" y="222" text-anchor="middle" font-size="10.5" fill="#0f172a">WinRM</text>
+<rect x="580" y="254" width="76" height="48" rx="5" fill="#fde68a"/>
+<text x="618" y="274" text-anchor="middle" font-size="10.5" fill="#0f172a">Pass-the-Hash</text>
+<rect x="660" y="52" width="76" height="40" rx="5" fill="#0f172a"/><text x="698" y="76" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Recolección</text>
+<rect x="660" y="98" width="76" height="48" rx="5" fill="#e2e8f0"/>
+<text x="698" y="113" text-anchor="middle" font-size="10.5" fill="#0f172a">Ficheros</text>
+<text x="698" y="126" text-anchor="middle" font-size="10.5" fill="#0f172a">locales</text>
+<rect x="660" y="150" width="76" height="48" rx="5" fill="#e2e8f0"/>
+<text x="698" y="170" text-anchor="middle" font-size="10.5" fill="#0f172a">Correo</text>
+<rect x="660" y="202" width="76" height="48" rx="5" fill="#e2e8f0"/>
+<text x="698" y="217" text-anchor="middle" font-size="10.5" fill="#0f172a">Comprimir</text>
+<text x="698" y="230" text-anchor="middle" font-size="10.5" fill="#0f172a">datos</text>
+<rect x="740" y="52" width="76" height="40" rx="5" fill="#0f172a"/><text x="778" y="76" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">C2</text>
+<rect x="740" y="98" width="76" height="48" rx="5" fill="#e2e8f0"/>
+<text x="778" y="118" text-anchor="middle" font-size="10.5" fill="#0f172a">HTTPS</text>
+<rect x="740" y="150" width="76" height="48" rx="5" fill="#fde68a"/>
+<text x="778" y="170" text-anchor="middle" font-size="10.5" fill="#0f172a">DNS</text>
+<rect x="740" y="202" width="76" height="48" rx="5" fill="#86efac"/>
+<text x="778" y="217" text-anchor="middle" font-size="10.5" fill="#0f172a">Acceso</text>
+<text x="778" y="230" text-anchor="middle" font-size="10.5" fill="#0f172a">remoto (RMM)</text>
+<rect x="740" y="254" width="76" height="48" rx="5" fill="#e2e8f0"/>
+<text x="778" y="274" text-anchor="middle" font-size="10.5" fill="#0f172a">Proxy</text>
+<rect x="820" y="52" width="76" height="40" rx="5" fill="#0f172a"/><text x="858" y="76" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Exfiltración</text>
+<rect x="820" y="98" width="76" height="48" rx="5" fill="#e2e8f0"/>
+<text x="858" y="118" text-anchor="middle" font-size="10.5" fill="#0f172a">Por el C2</text>
+<rect x="820" y="150" width="76" height="48" rx="5" fill="#fde68a"/>
+<text x="858" y="170" text-anchor="middle" font-size="10.5" fill="#0f172a">A la nube</text>
+<rect x="820" y="202" width="76" height="48" rx="5" fill="#e2e8f0"/>
+<text x="858" y="222" text-anchor="middle" font-size="10.5" fill="#0f172a">Cifrado</text>
+<rect x="900" y="52" width="76" height="40" rx="5" fill="#0f172a"/><text x="938" y="76" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Impacto</text>
+<rect x="900" y="98" width="76" height="48" rx="5" fill="#86efac"/>
+<text x="938" y="113" text-anchor="middle" font-size="10.5" fill="#0f172a">Cifrado</text>
+<text x="938" y="126" text-anchor="middle" font-size="10.5" fill="#0f172a">(ransomware)</text>
+<rect x="900" y="150" width="76" height="48" rx="5" fill="#16a34a"/>
+<text x="938" y="165" text-anchor="middle" font-size="10.5" fill="#fff">Borrar</text>
+<text x="938" y="178" text-anchor="middle" font-size="10.5" fill="#fff">copias</text>
+<rect x="900" y="202" width="76" height="48" rx="5" fill="#e2e8f0"/>
+<text x="938" y="217" text-anchor="middle" font-size="10.5" fill="#0f172a">Parar</text>
+<text x="938" y="230" text-anchor="middle" font-size="10.5" fill="#0f172a">servicios</text>
+<rect x="40" y="390" width="20" height="20" rx="4" fill="#e2e8f0" stroke="#94a3b8"/><text x="68" y="405" font-size="13">Sin visibilidad / sin regla</text>
+<rect x="280" y="390" width="20" height="20" rx="4" fill="#fde68a" stroke="#94a3b8"/><text x="308" y="405" font-size="13">Registrado, sin alerta</text>
+<rect x="520" y="390" width="20" height="20" rx="4" fill="#86efac" stroke="#94a3b8"/><text x="548" y="405" font-size="13">Regla (no validada)</text>
+<rect x="760" y="390" width="20" height="20" rx="4" fill="#16a34a" stroke="#94a3b8"/><text x="788" y="405" font-size="13">Regla validada con emulación</text>
+</svg>

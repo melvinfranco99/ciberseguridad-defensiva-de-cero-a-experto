@@ -1,0 +1,101 @@
+id: inc-0412
+titulo: "INC-0412: anatomía de un incidente"
+descripcion: El incidente que recorre todo el libro, de principio a fin. Línea temporal, forense, erradicación y lecciones aprendidas.
+capitulos: [27-edr-xdr, 28-respuesta-incidentes, 29-forense-digital, 31-analisis-malware]
+nivel: 🟠
+voz: es-ES-AlvaroNeural
+escenas:
+  - tipo: portada
+    titulo: "INC-0412"
+    subtitulo: Anatomía de un incidente, de principio a fin
+    icono: 🧾
+    pasos:
+      - voz: "Este es el incidente cuatrocientos doce. Lo has visto aparecer a lo largo del libro. Ahora vamos a reconstruirlo entero, como lo haría un equipo de respuesta: minuto a minuto."
+  - tipo: cronologia
+    titulo: La línea temporal
+    pasos:
+      - voz: "A las nueve y doce, Ana abre un documento adjunto de una supuesta factura."
+        hora: "09:12"
+        icono: 📎
+        texto: agarcia abre factura.docm
+        color: naranja
+      - voz: "Tres segundos después, Word lanza PowerShell, que descarga un script de un servidor externo."
+        hora: "09:12"
+        icono: ⚡
+        texto: powershell -enc descarga desde 203.0.113.77
+        color: rojo
+      - voz: "El script deja un fichero, upd punto dll, y lo ejecuta con rundll32, una herramienta legítima de Windows."
+        hora: "09:13"
+        icono: 🧬
+        texto: rundll32 upd.dll
+        color: rojo
+      - voz: "La DLL empieza a llamar a casa: consultas periódicas al dominio update guión cdn guión check punto com. Es su servidor de mando y control."
+        hora: "09:13"
+        icono: 📡
+        texto: C2 update-cdn-check.com
+        color: rojo
+      - voz: "Y a las diez y cinco, el EDR lo detecta, y el equipo queda aislado a las diez y diecisiete."
+        hora: "10:17"
+        icono: 🛡️
+        texto: Detección y aislamiento
+        color: verde
+  - tipo: terminal
+    titulo: La memoria no miente
+    pasos:
+      - voz: "Antes de apagar nada, se captura la memoria del equipo. Con Volatility, el analista busca código inyectado."
+        linea: "vol -f WS01.raw windows.malfind"
+        salida:
+          - "PID  Process      Start VPN    Protection"
+          - "4120 rundll32.exe 0x1c40000    PAGE_EXECUTE_READWRITE"
+          - "4d 5a 90 00 03 00 00 00   MZ......"
+      - voz: "Memoria ejecutable y escribible con una cabecera de programa dentro: código cargado a mano. Y las conexiones de red confirman el destino."
+        linea: "vol -f WS01.raw windows.netscan | grep 4120"
+        salida:
+          - "TCPv4 10.10.0.21:49822 → 203.0.113.77:443 ESTABLISHED rundll32.exe"
+  - tipo: tarjetas
+    titulo: Contener, erradicar, recuperar
+    pasos:
+      - voz: "Con el alcance claro, se contiene: se bloquean el dominio y la IP en el cortafuegos y el DNS."
+        icono: 🚧
+        texto: Bloquear IOC
+        detalle: Dominio, IP y hash en toda la red
+        color: naranja
+      - voz: "Se restablece la contraseña de Ana y se revocan todas sus sesiones."
+        icono: 🔑
+        texto: Credenciales
+        detalle: Reset y revocación de sesiones
+        color: amarillo
+      - voz: "Se busca la misma huella en todos los equipos. Por suerte, solo había uno."
+        icono: 🔎
+        texto: Hunting en la flota
+        detalle: Mismos hashes, dominio y comportamiento
+        color: azul
+      - voz: "Y el equipo se reinstala desde una imagen limpia, en lugar de intentar limpiarlo."
+        icono: ♻️
+        texto: Reinstalar
+        detalle: Imagen limpia, no limpieza manual
+        color: verde
+  - tipo: puntos
+    titulo: Lecciones aprendidas
+    pasos:
+      - voz: "El incidente termina con lo más importante: aprender. Las macros de Office llegadas de internet deberían estar bloqueadas."
+        icono: 📄
+        texto: Bloquear macros de internet
+        detalle: Directiva de Office y reglas ASR
+      - voz: "La alerta llegó en cincuenta y tres minutos: hay que bajar ese tiempo con una regla específica para Office lanzando PowerShell."
+        icono: ⏱️
+        texto: Detectar antes
+        detalle: Nueva regla Sigma, de 53 a 1 minuto
+      - voz: "Y Ana, que dudó del correo pero no lo reportó, necesita saber que reportar nunca es molestar."
+        icono: 🙋
+        texto: Cultura de reporte
+        detalle: Un botón de reportar y agradecer siempre
+  - tipo: cierre
+    titulo: INC-0412
+    puntos:
+      - Reconstruir la línea temporal con varias fuentes
+      - Capturar la memoria antes de apagar
+      - Contener, erradicar y recuperar
+      - Cerrar con lecciones aprendidas y nuevas detecciones
+    pasos:
+      - voz: "Así es un incidente real: no es una película, es método. Cronología, evidencias, contención y mejora. El proyecto cuatro del capítulo treinta y siete te propone reconstruir este incidente tú mismo en el laboratorio."

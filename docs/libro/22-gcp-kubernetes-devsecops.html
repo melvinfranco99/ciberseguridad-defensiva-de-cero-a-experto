@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 22. Google Cloud, contenedores, Kubernetes y DevSecOps · Ciberseguridad defensiva: de cero a experto</title>
+<meta name="description" content="Ciberseguridad defensiva: de cero a experto: libro profesional y gratuito de ciberseguridad defensiva (Blue Team).">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+<script src="../assets/js/tema.js"></script>
+<link rel="stylesheet" href="../assets/estilo.css">
+
+</head>
+<body>
+<div class="progreso"></div>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="btn-menu" aria-label="Abrir índice" onclick="document.querySelector('.indice')?.classList.toggle('abierto')">☰</button>
+  <a class="marca" href="../index.html"><span class="escudo">🛡️</span><span class="nombre-largo">Ciberseguridad defensiva</span></a>
+  <nav aria-label="Principal">
+    <a href="../index.html">Inicio</a>
+    <a href="../libro/index.html" class="activo">Libro</a>
+    <a href="../videos.html">Vídeos</a>
+    <a href="../interactivos.html">Interactivos</a>
+    <a href="../practica.html">Ponte a prueba</a>
+  </nav>
+  <button class="btn-tema" type="button">🌙 Oscuro</button>
+</header>
+<div class="libro">
+  <aside class="indice" aria-label="Índice del libro"><h4>Introducción</h4><a href="00-prologo.html">Prólogo: cómo usar este libro</a><h4>Parte I — Fundamentos</h4><a href="01-ciberseguridad-defensiva.html">1. Qué es la ciberseguridad defensiva</a><a href="02-como-funciona-un-ordenador.html">2. Cómo funciona un ordenador (visto por un defensor)</a><a href="03-redes-desde-cero.html">3. Redes desde cero</a><a href="04-criptografia.html">4. Criptografía práctica</a><a href="05-amenazas-y-marcos.html">5. Amenazas, atacantes y marcos de referencia</a><a href="06-laboratorio.html">6. Tu laboratorio de prácticas</a><h4>Parte II — Sistemas</h4><a href="07-linux-para-defensores.html">7. Linux para defensores</a><a href="08-bastionado-linux.html">8. Bastionado y monitorización de Linux</a><a href="09-windows-para-defensores.html">9. Windows para defensores</a><a href="10-bastionado-windows.html">10. Bastionado de Windows</a><a href="11-active-directory-fundamentos.html">11. Active Directory: fundamentos</a><a href="12-active-directory-ataques-defensa.html">12. Active Directory: ataques y defensa</a><h4>Parte III — Redes y telecomunicaciones</h4><a href="13-arquitectura-red-segura.html">13. Arquitectura de red segura</a><a href="14-monitorizacion-red.html">14. Monitorización de red: tcpdump, Wireshark, Zeek y Suricata</a><a href="15-wifi-vpn-acceso-remoto.html">15. Wi-Fi, VPN y acceso remoto</a><a href="16-telecomunicaciones.html">16. Telecomunicaciones: operadores, VoIP, móvil, BGP, DNS y OT</a><a href="17-web-correo-phishing.html">17. Seguridad web, correo electrónico y phishing</a><h4>Parte IV — Cloud</h4><a href="18-fundamentos-cloud.html">18. Fundamentos de seguridad en la nube</a><a href="19-aws.html">19. Seguridad en AWS</a><a href="20-azure-entra-id.html">20. Azure y Microsoft Entra ID</a><a href="21-microsoft-365.html">21. Microsoft 365: Exchange Online, SharePoint, OneDrive y Teams</a><a href="22-gcp-kubernetes-devsecops.html" class="activo" aria-current="page">22. Google Cloud, contenedores, Kubernetes y DevSecOps</a><h4>Parte V — Inteligencia artificial</h4><a href="23-seguridad-ia-llm.html">23. Seguridad de la inteligencia artificial y los LLM</a><a href="24-ia-para-defensores.html">24. La IA al servicio del defensor: Claude, GPT y compañía</a><h4>Parte VI — Operaciones de seguridad</h4><a href="25-logs-siem.html">25. Logs y SIEM: recoger, normalizar, consultar</a><a href="26-ingenieria-deteccion.html">26. Ingeniería de detección: Sigma, detection-as-code y cobertura ATT&amp;CK</a><a href="27-edr-xdr.html">27. EDR, XDR y protección del endpoint</a><a href="28-respuesta-incidentes.html">28. Respuesta a incidentes y operación del SOC</a><a href="29-forense-digital.html">29. Análisis forense digital</a><a href="30-threat-hunting-cti.html">30. Threat hunting e inteligencia de amenazas (CTI)</a><a href="31-analisis-malware.html">31. Análisis de malware para defensores</a><a href="32-gestion-vulnerabilidades.html">32. Gestión de vulnerabilidades y exposición</a><h4>Parte VII — Gobierno y resiliencia</h4><a href="33-identidad-zero-trust-pam.html">33. Identidad, Zero Trust y gestión de accesos privilegiados (PAM)</a><a href="34-backup-ransomware-continuidad.html">34. Copias de seguridad, ransomware y continuidad de negocio</a><a href="35-grc-cumplimiento.html">35. Gobierno, riesgo y cumplimiento (GRC)</a><h4>Parte VIII — Carrera</h4><a href="36-carrera-certificaciones.html">36. Carrera profesional y certificaciones</a><a href="37-proyectos-integradores.html">37. Proyectos integradores: del laboratorio al mundo real</a><h4>Apéndices</h4><a href="A-chuleta-comandos.html">A. Chuleta de comandos del defensor</a><a href="B-event-ids.html">B. Event IDs y fuentes de registro clave</a><a href="C-puertos-protocolos.html">C. Puertos y protocolos</a><a href="D-glosario.html">D. Glosario</a><a href="E-recursos.html">E. Recursos y bibliografía</a></aside>
+  <main class="contenido" id="contenido">
+    <div class="chip">Parte IV — Cloud</div>
+    <h1 id="capitulo-22-google-cloud-contenedores-kubernetes-y-devsecops">Capítulo 22. Google Cloud, contenedores, Kubernetes y DevSecOps</h1><div class="complemento">
+    
+    <a class="btn secundario" href="../practica.html#22-gcp-kubernetes-devsecops">🧠 Tarjetas de repaso (7)</a>
+  </div>
+<p class="meta"><strong>Nivel:</strong> 🟠 Avanzado · <strong>Tiempo estimado:</strong> 16 horas · <strong>Certificaciones relacionadas:</strong> Google Professional Cloud Security Engineer, <strong>CKS</strong> (Certified Kubernetes Security Specialist), CKA, KCSA, GIAC GCSA (Cloud Security Automation), Certified DevSecOps Professional (CDP)</p>
+<h2 id="lo-que-aprenderas">Lo que aprenderás</h2>
+<ul>
+<li>Lo esencial de la seguridad en <strong>Google Cloud (GCP)</strong>: jerarquía, IAM, Organization Policies, VPC Service Controls, Cloud Audit Logs, Security Command Center.</li>
+<li><strong>Contenedores</strong>: qué son, en qué se diferencian de las VMs, riesgos de imágenes y de ejecución.</li>
+<li><strong>Kubernetes</strong>: arquitectura, superficie de ataque, <strong>RBAC</strong>, <em>Pod Security Standards</em>, <em>Network Policies</em>, secretos, <strong>audit logs</strong>, detección en tiempo de ejecución con <strong>Falco</strong>.</li>
+<li><strong>DevSecOps</strong>: seguridad en el ciclo de vida del software (SDLC), <em>shift left</em>, <strong>SAST, SCA, DAST, IaC scanning, secretos</strong>, <strong>cadena de suministro</strong> (SBOM, firmas, SLSA) y seguridad de pipelines CI/CD.</li>
+</ul>
+<hr>
+<h2 id="parte-a-google-cloud">Parte A — Google Cloud</h2>
+<h2 id="221-conceptos-y-controles-de-gcp">22.1 Conceptos y controles de GCP</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Organización → carpetas → proyectos</strong></td>
+<td>Jerarquía de recursos; las políticas se <strong>heredan</strong> hacia abajo</td>
+</tr>
+<tr>
+<td><strong>Cloud Identity / Google Workspace</strong></td>
+<td>Directorio de usuarios y grupos</td>
+</tr>
+<tr>
+<td><strong>IAM</strong></td>
+<td><em>Principal</em> + <strong>rol</strong> (básico, predefinido o personalizado) + recurso. Evita los <strong>roles básicos</strong> (<code>Owner</code>, <code>Editor</code>, <code>Viewer</code>), demasiado amplios</td>
+</tr>
+<tr>
+<td><strong>Service accounts</strong></td>
+<td>Identidades de cargas de trabajo. <strong>Evita las claves JSON</strong> de service account (desactívalas por política) y usa <em>Workload Identity Federation</em> (OIDC) o la identidad adjunta al recurso</td>
+</tr>
+<tr>
+<td><strong>Organization Policy Service</strong></td>
+<td><em>Guardrails</em>: p. ej., <code>iam.disableServiceAccountKeyCreation</code>, <code>iam.allowedPolicyMemberDomains</code> (solo identidades de tu dominio), <code>storage.publicAccessPrevention</code>, <code>compute.vmExternalIpAccess</code>, <code>gcp.resourceLocations</code></td>
+</tr>
+<tr>
+<td><strong>VPC Service Controls</strong></td>
+<td>Perímetros alrededor de servicios (BigQuery, Cloud Storage…) que impiden la <strong>exfiltración</strong> aunque se roben credenciales</td>
+</tr>
+<tr>
+<td><strong>Cloud Audit Logs</strong></td>
+<td><em>Admin Activity</em> (siempre activos, gratuitos), <em>Data Access</em> (hay que activarlos), <em>System Event</em>, <em>Policy Denied</em></td>
+</tr>
+<tr>
+<td><strong>Security Command Center (SCC)</strong></td>
+<td>CSPM, detección de amenazas (<em>Event Threat Detection</em>, <em>Container Threat Detection</em>), vulnerabilidades, rutas de ataque</td>
+</tr>
+<tr>
+<td><strong>Google Security Operations</strong> (antes Chronicle)</td>
+<td>SIEM/SOAR de Google, lenguaje <strong>YARA-L</strong> para reglas</td>
+</tr>
+<tr>
+<td><strong>IAP</strong> (<em>Identity-Aware Proxy</em>)</td>
+<td>Acceso a aplicaciones y VMs sin VPN (modelo BeyondCorp/ZTNA)</td>
+</tr>
+<tr>
+<td><strong>Cloud Armor</strong>, <strong>Cloud KMS</strong>, <strong>Secret Manager</strong>, <strong>Binary Authorization</strong></td>
+<td>WAF/anti-DDoS, claves, secretos, solo desplegar imágenes firmadas</td>
+</tr>
+</tbody></table></div>
+<pre><code class="hljs lang-bash"><span class="hljs-comment"># ¿Quién tiene roles básicos en un proyecto?</span>
+$ gcloud projects get-iam-policy mi-proyecto --flatten=<span class="hljs-string">&quot;bindings[].members&quot;</span> \
+    --filter=<span class="hljs-string">&quot;bindings.role:(roles/owner OR roles/editor)&quot;</span> --format=<span class="hljs-string">&quot;table(bindings.role, bindings.members)&quot;</span>
+<span class="hljs-comment"># Claves de service accounts (deberían ser cero)</span>
+$ gcloud iam service-accounts keys list --iam-account=app@mi-proyecto.iam.gserviceaccount.com --managed-by=user
+<span class="hljs-comment"># Eventos sensibles en Admin Activity</span>
+$ gcloud logging <span class="hljs-built_in">read</span> <span class="hljs-string">&#x27;protoPayload.methodName=(&quot;SetIamPolicy&quot; OR &quot;google.iam.admin.v1.CreateServiceAccountKey&quot;)&#x27;</span> \
+    --freshness=7d --format=<span class="hljs-string">&quot;table(timestamp, protoPayload.authenticationInfo.principalEmail, protoPayload.methodName, resource.labels.project_id)&quot;</span></code></pre>
+<blockquote class="deteccion">
+<p>🔍 <strong>Eventos a vigilar en GCP:</strong> <code>SetIamPolicy</code> (cambios de permisos, especialmente concesión de <code>roles/owner</code> o a cuentas externas), <code>CreateServiceAccountKey</code>, <code>google.iam.admin.v1.CreateServiceAccount</code>, cambios en <em>sinks</em> de logs (<code>DeleteSink</code>, <code>UpdateSink</code>), desactivación de APIs de seguridad, buckets que pasan a <code>allUsers</code>, <code>compute.instances.insert</code> de máquinas grandes o con GPU, <code>SetMetadata</code> añadiendo claves SSH.</p>
+</blockquote>
+<hr>
+<h2 id="parte-b-contenedores-y-kubernetes">Parte B — Contenedores y Kubernetes</h2>
+<h2 id="222-contenedores">22.2 Contenedores</h2>
+<p>Un <strong>contenedor</strong> empaqueta una aplicación con sus dependencias y se ejecuta <strong>aislado</strong> usando funciones del kernel de Linux: <strong>namespaces</strong> (qué ve: procesos, red, ficheros, usuarios) y <strong>cgroups</strong> (cuánto consume), más <strong>capabilities</strong>, <strong>seccomp</strong> y <strong>AppArmor/SELinux</strong> (qué puede hacer).</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Máquina virtual</th>
+<th>Contenedor</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Aislamiento</td>
+<td>Hipervisor, kernel propio</td>
+<td><strong>Comparte el kernel del host</strong></td>
+</tr>
+<tr>
+<td>Arranque</td>
+<td>Minutos</td>
+<td>Segundos o menos</td>
+</tr>
+<tr>
+<td>Tamaño</td>
+<td>GB</td>
+<td>MB</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Muy difícil</td>
+<td>Más fácil si está mal configurado (privilegiado, montajes del host, kernel vulnerable)</td>
+</tr>
+</tbody></table></div>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía.</strong> Las VMs son <strong>casas independientes</strong> en una urbanización; los contenedores son <strong>pisos de un mismo edificio</strong>: comparten cimientos y estructura (el kernel). Un vecino que rompe una pared maestra (escape del contenedor) puede entrar en los demás pisos.</p>
+</blockquote>
+<h3 id="errores-comunes-en-contenedores">Errores comunes en contenedores</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Riesgo</th>
+<th>Corrección</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ejecutar como <strong>root</strong></td>
+<td>Escape más fácil, más impacto</td>
+<td><code>USER 10001</code> en el Dockerfile; <code>runAsNonRoot: true</code></td>
+</tr>
+<tr>
+<td><code>--privileged</code></td>
+<td>Acceso total al host</td>
+<td>Nunca en producción; añadir solo las <em>capabilities</em> necesarias</td>
+</tr>
+<tr>
+<td>Montar <code>/var/run/docker.sock</code> o <code>/</code> del host</td>
+<td>Control del host</td>
+<td>Evitar</td>
+</tr>
+<tr>
+<td>Imágenes <strong>grandes y desactualizadas</strong></td>
+<td>Cientos de CVE</td>
+<td>Imágenes mínimas (<strong>distroless</strong>, Alpine, Chainguard/Wolfi), reconstruir a menudo</td>
+</tr>
+<tr>
+<td><strong>Secretos en la imagen</strong> o en variables de entorno en claro</td>
+<td>Fuga al publicar la imagen</td>
+<td>Gestor de secretos, <em>build secrets</em></td>
+</tr>
+<tr>
+<td><code>latest</code> como etiqueta</td>
+<td>No reproducible, imagen cambiante</td>
+<td>Fijar por <strong>digest</strong> (<code>@sha256:…</code>)</td>
+</tr>
+<tr>
+<td>Registros públicos sin verificar</td>
+<td>Imágenes maliciosas (minería)</td>
+<td>Registros privados, imágenes firmadas, escaneo</td>
+</tr>
+</tbody></table></div>
+<pre><code class="hljs lang-dockerfile"><span class="hljs-comment"># Dockerfile endurecido (multi-stage, sin root, imagen mínima)</span>
+<span class="hljs-keyword">FROM</span> golang:<span class="hljs-number">1.23</span> AS build
+<span class="hljs-keyword">WORKDIR</span><span class="language-bash"> /src</span>
+<span class="hljs-keyword">COPY</span><span class="language-bash"> . .</span>
+<span class="hljs-keyword">RUN</span><span class="language-bash"> CGO_ENABLED=0 go build -trimpath -ldflags=<span class="hljs-string">&quot;-s -w&quot;</span> -o /app ./cmd/app</span>
+
+<span class="hljs-keyword">FROM</span> gcr.io/distroless/static-debian12:nonroot
+<span class="hljs-keyword">COPY</span><span class="language-bash"> --from=build /app /app</span>
+<span class="hljs-keyword">USER</span> nonroot:nonroot
+<span class="hljs-keyword">ENTRYPOINT</span><span class="language-bash"> [<span class="hljs-string">&quot;/app&quot;</span>]</span></code></pre>
+<pre><code class="hljs lang-bash"><span class="hljs-comment"># Escanear una imagen (Trivy: vulnerabilidades, secretos, malas configuraciones)</span>
+$ trivy image --severity HIGH,CRITICAL registry.empresa.local/web:1.4.2
+<span class="hljs-comment"># Generar el SBOM de una imagen</span>
+$ syft registry.empresa.local/web:1.4.2 -o spdx-json &gt; sbom.spdx.json
+$ grype sbom:sbom.spdx.json</code></pre>
+<figure><img src="capturas/trivy-imagen.svg" alt="Trivy encontrando vulnerabilidades en una imagen" loading="lazy"><figcaption class="pie">Trivy encontrando vulnerabilidades en una imagen</figcaption></figure>
+<h2 id="223-arquitectura-de-kubernetes-y-su-superficie-de-ataque">22.3 Arquitectura de Kubernetes y su superficie de ataque</h2>
+<figure><img src="img/kubernetes-ataque.svg" alt="Arquitectura de Kubernetes y sus puntos de ataque" loading="lazy"><figcaption class="pie">Arquitectura de Kubernetes y sus puntos de ataque</figcaption></figure>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Función</th>
+<th>Riesgo si se compromete</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>kube-apiserver</strong></td>
+<td>Puerta de entrada de todo (API REST)</td>
+<td>Control total del clúster</td>
+</tr>
+<tr>
+<td><strong>etcd</strong></td>
+<td>Base de datos de todo el estado, <strong>incluidos los Secrets</strong></td>
+<td>Robo de todos los secretos</td>
+</tr>
+<tr>
+<td><strong>kubelet</strong> (en cada nodo, puerto 10250)</td>
+<td>Ejecuta los pods</td>
+<td>Ejecución de comandos en contenedores si permite acceso anónimo</td>
+</tr>
+<tr>
+<td><strong>Pods / contenedores</strong></td>
+<td>Las aplicaciones</td>
+<td>Punto de entrada habitual (vulnerabilidad de la app)</td>
+</tr>
+<tr>
+<td><strong>Service accounts</strong></td>
+<td>Identidad de los pods (token montado en <code>/var/run/secrets/kubernetes.io/serviceaccount/</code>)</td>
+<td>Con permisos RBAC excesivos, el atacante controla el clúster desde un pod</td>
+</tr>
+<tr>
+<td><strong>Dashboard</strong> y paneles expuestos</td>
+<td>Gestión</td>
+<td>Casos de clústeres expuestos usados para minería (Tesla, 2018)</td>
+</tr>
+</tbody></table></div>
+<p>Ruta típica de ataque: vulnerabilidad en la app → shell en el pod → leer el token de la service account → consultar la API → si tiene permisos para crear pods, crear un <strong>pod privilegiado</strong> que monta el sistema de ficheros del nodo → escape al nodo → credenciales de la nube del nodo (IMDS) → nube.</p>
+<h2 id="224-controles-de-seguridad-de-kubernetes">22.4 Controles de seguridad de Kubernetes</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Qué hace</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>RBAC</strong></td>
+<td>Permisos por <em>Role/ClusterRole</em> + <em>RoleBinding</em></td>
+<td>Nada de <code>cluster-admin</code> para aplicaciones; cuidado con verbos <code>*</code>, <code>create pods</code>, <code>get secrets</code>, <code>escalate</code>, <code>bind</code>, <code>impersonate</code></td>
+</tr>
+<tr>
+<td><strong>automountServiceAccountToken: false</strong></td>
+<td>No montar el token si el pod no usa la API</td>
+<td>En la mayoría de pods</td>
+</tr>
+<tr>
+<td><strong>Pod Security Admission</strong> (<em>Pod Security Standards</em>: <code>privileged</code>, <code>baseline</code>, <strong><code>restricted</code></strong>)</td>
+<td>Impide pods peligrosos por namespace</td>
+<td><code>pod-security.kubernetes.io/enforce: restricted</code></td>
+</tr>
+<tr>
+<td><strong>securityContext</strong></td>
+<td><code>runAsNonRoot</code>, <code>readOnlyRootFilesystem</code>, <code>allowPrivilegeEscalation: false</code>, <code>capabilities: drop: [&quot;ALL&quot;]</code>, <code>seccompProfile: RuntimeDefault</code></td>
+<td>Ver ejemplo</td>
+</tr>
+<tr>
+<td><strong>NetworkPolicy</strong></td>
+<td>Firewall entre pods (por defecto, <strong>todos hablan con todos</strong>)</td>
+<td>Denegar por defecto y permitir lo necesario (requiere CNI compatible: Calico, Cilium)</td>
+</tr>
+<tr>
+<td><strong>Secrets</strong></td>
+<td>Cifrado en reposo en etcd (KMS), o gestores externos (External Secrets, Vault, CSI)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Políticas de admisión</strong></td>
+<td><strong>Kyverno</strong>, <strong>OPA Gatekeeper</strong> o <em>ValidatingAdmissionPolicy</em> nativa: solo imágenes de registros de confianza/firmadas, sin <code>latest</code>, con límites…</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>API server</strong></td>
+<td>Privado o con lista de IPs; autenticación con el IdP (OIDC); <strong>audit logging</strong> activado</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Nodos</strong></td>
+<td>SO mínimo (Bottlerocket, COS, Talos), actualizados; IMDS bloqueado desde pods (o IMDSv2 con <em>hop limit</em> 1); Workload Identity (IRSA/EKS Pod Identity, Entra Workload ID, GKE Workload Identity)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Actualizaciones</strong></td>
+<td>Versiones soportadas de Kubernetes (cada versión ~14 meses de soporte)</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<pre><code class="hljs lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Namespace</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">tienda</span>
+  <span class="hljs-attr">labels:</span>
+    <span class="hljs-attr">pod-security.kubernetes.io/enforce:</span> <span class="hljs-string">restricted</span>
+<span class="hljs-meta">---</span>
+<span class="hljs-attr">apiVersion:</span> <span class="hljs-string">networking.k8s.io/v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">NetworkPolicy</span>
+<span class="hljs-attr">metadata:</span> { <span class="hljs-attr">name:</span> <span class="hljs-string">denegar-todo</span>, <span class="hljs-attr">namespace:</span> <span class="hljs-string">tienda</span> }
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">podSelector:</span> {}
+  <span class="hljs-attr">policyTypes:</span> [<span class="hljs-string">&quot;Ingress&quot;</span>, <span class="hljs-string">&quot;Egress&quot;</span>]
+<span class="hljs-meta">---</span>
+<span class="hljs-attr">apiVersion:</span> <span class="hljs-string">apps/v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Deployment</span>
+<span class="hljs-attr">metadata:</span> { <span class="hljs-attr">name:</span> <span class="hljs-string">web</span>, <span class="hljs-attr">namespace:</span> <span class="hljs-string">tienda</span> }
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">replicas:</span> <span class="hljs-number">2</span>
+  <span class="hljs-attr">selector:</span> { <span class="hljs-attr">matchLabels:</span> { <span class="hljs-attr">app:</span> <span class="hljs-string">web</span> } }
+  <span class="hljs-attr">template:</span>
+    <span class="hljs-attr">metadata:</span> { <span class="hljs-attr">labels:</span> { <span class="hljs-attr">app:</span> <span class="hljs-string">web</span> } }
+    <span class="hljs-attr">spec:</span>
+      <span class="hljs-attr">automountServiceAccountToken:</span> <span class="hljs-literal">false</span>
+      <span class="hljs-attr">containers:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">web</span>
+        <span class="hljs-attr">image:</span> <span class="hljs-string">registry.empresa.local/web@sha256:3f1d...e9a2</span>
+        <span class="hljs-attr">securityContext:</span>
+          <span class="hljs-attr">runAsNonRoot:</span> <span class="hljs-literal">true</span>
+          <span class="hljs-attr">readOnlyRootFilesystem:</span> <span class="hljs-literal">true</span>
+          <span class="hljs-attr">allowPrivilegeEscalation:</span> <span class="hljs-literal">false</span>
+          <span class="hljs-attr">capabilities:</span> { <span class="hljs-attr">drop:</span> [<span class="hljs-string">&quot;ALL&quot;</span>] }
+          <span class="hljs-attr">seccompProfile:</span> { <span class="hljs-attr">type:</span> <span class="hljs-string">RuntimeDefault</span> }
+        <span class="hljs-attr">resources:</span>
+          <span class="hljs-attr">limits:</span> { <span class="hljs-attr">cpu:</span> <span class="hljs-string">&quot;500m&quot;</span>, <span class="hljs-attr">memory:</span> <span class="hljs-string">&quot;256Mi&quot;</span> }</code></pre>
+<pre><code class="hljs lang-bash"><span class="hljs-comment"># ¿Qué puede hacer esta service account?</span>
+$ kubectl auth can-i --list --as=system:serviceaccount:tienda:default -n tienda
+<span class="hljs-comment"># ¿Quién es cluster-admin?</span>
+$ kubectl get clusterrolebindings -o json | jq -r <span class="hljs-string">&#x27;.items[] | select(.roleRef.name==&quot;cluster-admin&quot;) | .metadata.name + &quot; → &quot; + ([.subjects[]?.name] | join(&quot;, &quot;))&#x27;</span>
+<span class="hljs-comment"># Pods privilegiados en todo el clúster</span>
+$ kubectl get pods -A -o json | jq -r <span class="hljs-string">&#x27;.items[] | select(.spec.containers[].securityContext.privileged==true) | .metadata.namespace + &quot;/&quot; + .metadata.name&#x27;</span>
+<span class="hljs-comment"># Auditoría con kube-bench (CIS Kubernetes Benchmark) y escaneo con Kubescape (NSA/CISA, MITRE)</span>
+$ kube-bench run --targets node
+$ kubescape scan framework nsa</code></pre>
+<h2 id="225-deteccion-en-kubernetes">22.5 Detección en Kubernetes</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Fuente</th>
+<th>Qué detecta</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Audit logs del API server</strong></td>
+<td>Quién hizo qué en la API: <code>create pods/exec</code>, lectura de <code>secrets</code>, creación de <code>clusterrolebindings</code>, pods privilegiados, uso de tokens anónimos</td>
+</tr>
+<tr>
+<td><strong>Falco</strong> (CNCF)</td>
+<td>Comportamiento en tiempo de ejecución vía eBPF: shell en contenedor, lectura de ficheros sensibles, conexiones salientes inesperadas, escritura en directorios binarios, montaje del sistema de ficheros del host</td>
+</tr>
+<tr>
+<td><strong>Servicios gestionados</strong></td>
+<td>GuardDuty EKS Protection/Runtime, Defender for Containers, GKE Threat Detection / SCC</td>
+</tr>
+<tr>
+<td><strong>Escáneres</strong></td>
+<td>Trivy Operator, Kubescape</td>
+</tr>
+</tbody></table></div>
+<pre><code class="hljs lang-yaml"><span class="hljs-comment"># Regla Falco: shell interactiva dentro de un contenedor</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">rule:</span> <span class="hljs-string">Terminal</span> <span class="hljs-string">shell</span> <span class="hljs-string">in</span> <span class="hljs-string">container</span>
+  <span class="hljs-attr">desc:</span> <span class="hljs-string">Se</span> <span class="hljs-string">ha</span> <span class="hljs-string">abierto</span> <span class="hljs-string">una</span> <span class="hljs-string">shell</span> <span class="hljs-string">con</span> <span class="hljs-string">terminal</span> <span class="hljs-string">en</span> <span class="hljs-string">un</span> <span class="hljs-string">contenedor</span>
+  <span class="hljs-attr">condition:</span> <span class="hljs-string">&gt;
+    spawned_process and container and shell_procs and proc.tty != 0
+    and container_entrypoint
+</span>  <span class="hljs-attr">output:</span> <span class="hljs-string">&gt;
+    Shell en contenedor (usuario=%user.name contenedor=%container.name imagen=%container.image.repository
+    pod=%k8s.pod.name ns=%k8s.ns.name cmd=%proc.cmdline)
+</span>  <span class="hljs-attr">priority:</span> <span class="hljs-string">NOTICE</span>
+  <span class="hljs-attr">tags:</span> [<span class="hljs-string">container</span>, <span class="hljs-string">shell</span>, <span class="hljs-string">mitre_execution</span>]</code></pre>
+<blockquote class="clave">
+<p>📌 <strong>MITRE ATT&amp;CK</strong> incluye una matriz de <strong>Containers</strong>, y Microsoft publica la <strong>Threat Matrix for Kubernetes</strong>: úsalas para mapear tus detecciones.</p>
+</blockquote>
+<hr>
+<h2 id="parte-c-devsecops-y-cadena-de-suministro">Parte C — DevSecOps y cadena de suministro</h2>
+<h2 id="226-seguridad-en-el-ciclo-de-vida-del-software">22.6 Seguridad en el ciclo de vida del software</h2>
+<p><strong>DevSecOps</strong> integra la seguridad en <strong>cada fase</strong> del desarrollo y la operación, de forma <strong>automatizada</strong>, en lugar de una auditoría al final (<em>shift left</em>… y también <em>shield right</em>: proteger y observar en producción).</p>
+<figure><img src="img/devsecops-pipeline.svg" alt="Pipeline DevSecOps con controles en cada fase" loading="lazy"><figcaption class="pie">Pipeline DevSecOps con controles en cada fase</figcaption></figure>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Controles</th>
+<th>Herramientas (ejemplos open source / comerciales)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Planificar/diseñar</strong></td>
+<td>Requisitos de seguridad, <strong>modelado de amenazas</strong></td>
+<td>OWASP ASVS, Threat Dragon, STRIDE</td>
+</tr>
+<tr>
+<td><strong>Programar</strong></td>
+<td>Formación, <em>linters</em> de seguridad en el IDE, <strong>pre-commit</strong> de secretos</td>
+<td>Semgrep, SonarLint, <strong>gitleaks</strong>, <strong>trufflehog</strong></td>
+</tr>
+<tr>
+<td><strong>Repositorio</strong></td>
+<td>Protección de ramas, revisión obligatoria, <strong>commits firmados</strong>, MFA, <em>secret scanning</em> y <em>push protection</em></td>
+<td>GitHub Advanced Security, GitLab Ultimate</td>
+</tr>
+<tr>
+<td><strong>Build/CI</strong></td>
+<td><strong>SAST</strong> (análisis estático), <strong>SCA</strong> (dependencias vulnerables y licencias), <strong>IaC scanning</strong>, escaneo de imágenes, <strong>SBOM</strong>, firma de artefactos</td>
+<td>Semgrep, CodeQL, SonarQube; Dependabot, Renovate, OSV-Scanner, Snyk; <strong>Checkov</strong>, <strong>Trivy</strong>, KICS; Syft; <strong>Cosign/Sigstore</strong></td>
+</tr>
+<tr>
+<td><strong>Test</strong></td>
+<td><strong>DAST</strong> (análisis dinámico), pruebas de API, <em>fuzzing</em></td>
+<td><strong>OWASP ZAP</strong>, Nuclei, Burp Suite</td>
+</tr>
+<tr>
+<td><strong>Release/despliegue</strong></td>
+<td>Políticas de admisión (solo artefactos firmados y aprobados), gestión de secretos, entornos protegidos</td>
+<td>Kyverno, Binary Authorization, Vault</td>
+</tr>
+<tr>
+<td><strong>Operar</strong></td>
+<td>WAF, RASP, CNAPP, detección en runtime, logs</td>
+<td>Falco, CNAPP</td>
+</tr>
+<tr>
+<td><strong>Monitorizar/responder</strong></td>
+<td>Gestión de vulnerabilidades, <em>bug bounty</em>, respuesta</td>
+<td>DefectDojo, Dependency-Track</td>
+</tr>
+</tbody></table></div>
+<pre><code class="hljs lang-bash"><span class="hljs-comment"># Secretos en el repositorio (incluido el historial)</span>
+$ gitleaks git -v .
+<span class="hljs-comment"># SAST multiprograma</span>
+$ semgrep scan --config p/owasp-top-ten --config p/secrets .
+<span class="hljs-comment"># Dependencias vulnerables</span>
+$ osv-scanner scan -r .
+<span class="hljs-comment"># Infraestructura como código (Terraform, Kubernetes, Dockerfile, CloudFormation…)</span>
+$ checkov -d ./infra --compact --quiet
+$ trivy config ./infra
+<span class="hljs-comment"># DAST básico contra un entorno de pruebas</span>
+$ docker run -t ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t https://staging.empresa.local</code></pre>
+<p>Ejemplo de hallazgo de Checkov en Terraform:</p>
+<pre><code class="hljs lang-hcl">resource &quot;aws_s3_bucket_public_access_block&quot; &quot;informes&quot; {
+  <span class="hljs-attr">bucket</span>                  = aws_s3_bucket.informes.id
+  <span class="hljs-attr">block_public_acls</span>       = <span class="hljs-literal">false</span>   <span class="hljs-comment"># ← CKV_AWS_53: debería ser true</span>
+  <span class="hljs-attr">block_public_policy</span>     = <span class="hljs-literal">false</span>   <span class="hljs-comment"># ← CKV_AWS_54</span>
+  <span class="hljs-attr">ignore_public_acls</span>      = <span class="hljs-literal">true</span>
+  <span class="hljs-attr">restrict_public_buckets</span> = <span class="hljs-literal">true</span>
+}</code></pre>
+<h2 id="227-ataques-a-la-cadena-de-suministro-del-software">22.7 Ataques a la cadena de suministro del software</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Año</th>
+<th>Qué pasó</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SolarWinds (SUNBURST)</strong></td>
+<td>2020</td>
+<td>Compromiso del <strong>sistema de build</strong>: puerta trasera firmada distribuida a ~18.000 clientes</td>
+</tr>
+<tr>
+<td><strong>Codecov</strong></td>
+<td>2021</td>
+<td>Script de subida modificado robaba variables de entorno (secretos) de miles de pipelines CI</td>
+</tr>
+<tr>
+<td><strong>Log4Shell</strong></td>
+<td>2021</td>
+<td>Vulnerabilidad crítica en una <strong>dependencia</strong> omnipresente: ¿dónde la uso? (SBOM)</td>
+</tr>
+<tr>
+<td><strong>3CX</strong></td>
+<td>2023</td>
+<td>Cadena de suministro <strong>doble</strong>: un software comprometido llevó a comprometer otro</td>
+</tr>
+<tr>
+<td><strong>xz-utils (CVE-2024-3094)</strong></td>
+<td>2024</td>
+<td>Un «mantenedor» construyó confianza durante años e insertó una puerta trasera en una librería de compresión usada por OpenSSH en algunas distribuciones; detectada por casualidad por un ingeniero que notó 500 ms de retraso</td>
+</tr>
+<tr>
+<td><strong>Paquetes maliciosos en npm/PyPI</strong> (<em>typosquatting</em>, dependency confusion, mantenedores comprometidos, gusanos como <strong>Shai-Hulud</strong> en npm, 2025)</td>
+<td>Continuo</td>
+<td>Robo de credenciales de desarrolladores y de CI</td>
+</tr>
+<tr>
+<td><strong>Acciones de GitHub comprometidas</strong> (<code>tj-actions/changed-files</code>, 2025)</td>
+<td>2025</td>
+<td>Una acción popular modificada volcaba secretos de los pipelines en los logs</td>
+</tr>
+</tbody></table></div>
+<h3 id="defensas-de-la-cadena-de-suministro">Defensas de la cadena de suministro</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Detalle</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SBOM</strong> (<em>Software Bill of Materials</em>) en <strong>SPDX</strong> o <strong>CycloneDX</strong></td>
+<td>Inventario de componentes de cada artefacto; obligatorio en contratos con el Gobierno de EE. UU. y exigido por el <strong>Cyber Resilience Act</strong> europeo (CRA) para productos con elementos digitales</td>
+</tr>
+<tr>
+<td><strong>Firmas y atestaciones</strong></td>
+<td><strong>Sigstore/Cosign</strong> (firma sin claves con OIDC), atestaciones de <em>provenance</em></td>
+</tr>
+<tr>
+<td><strong>SLSA</strong> (<em>Supply-chain Levels for Software Artifacts</em>)</td>
+<td>Niveles de garantía del proceso de build (builds aislados, reproducibles, con procedencia verificable)</td>
+</tr>
+<tr>
+<td><strong>Fijar dependencias</strong></td>
+<td><em>Lockfiles</em>, versiones exactas, <strong>acciones de CI fijadas por SHA</strong> (no por etiqueta)</td>
+</tr>
+<tr>
+<td><strong>Repositorios internos/proxys</strong> de paquetes</td>
+<td>Artifactory, Nexus; bloquear paquetes recién publicados (<em>cooldown</em>) o sin reputación</td>
+</tr>
+<tr>
+<td><strong>Seguridad del CI/CD</strong></td>
+<td>Mínimo privilegio en tokens (<code>permissions:</code> en GitHub Actions), <strong>OIDC</strong> en lugar de secretos de larga duración hacia la nube, <em>runners</em> efímeros, no ejecutar workflows de PR de forks con secretos (<code>pull_request_target</code> con cuidado), revisión de cambios en los workflows</td>
+</tr>
+<tr>
+<td><strong>OpenSSF Scorecard</strong></td>
+<td>Puntuación de prácticas de seguridad de proyectos open source que usas</td>
+</tr>
+<tr>
+<td><strong>VEX</strong> (<em>Vulnerability Exploitability eXchange</em>)</td>
+<td>Indica si una vulnerabilidad de un componente afecta realmente al producto</td>
+</tr>
+</tbody></table></div>
+<pre><code class="hljs lang-yaml"><span class="hljs-comment"># GitHub Actions endurecido: permisos mínimos, acciones fijadas por SHA, OIDC hacia AWS</span>
+<span class="hljs-attr">name:</span> <span class="hljs-string">build</span>
+<span class="hljs-attr">on:</span> [<span class="hljs-string">push</span>]
+<span class="hljs-attr">permissions:</span>
+  <span class="hljs-attr">contents:</span> <span class="hljs-string">read</span>
+  <span class="hljs-attr">id-token:</span> <span class="hljs-string">write</span>          <span class="hljs-comment"># solo para obtener el token OIDC</span>
+<span class="hljs-attr">jobs:</span>
+  <span class="hljs-attr">build:</span>
+    <span class="hljs-attr">runs-on:</span> <span class="hljs-string">ubuntu-latest</span>
+    <span class="hljs-attr">steps:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">uses:</span> <span class="hljs-string">actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683</span>   <span class="hljs-comment"># v4.2.2 fijada por SHA</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">uses:</span> <span class="hljs-string">aws-actions/configure-aws-credentials@&lt;sha-fijado&gt;</span>            <span class="hljs-comment"># sin access keys</span>
+        <span class="hljs-attr">with:</span>
+          <span class="hljs-attr">role-to-assume:</span> <span class="hljs-string">arn:aws:iam::111122223333:role/gha-deploy-web</span>
+          <span class="hljs-attr">aws-region:</span> <span class="hljs-string">eu-south-2</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">run:</span> <span class="hljs-string">trivy</span> <span class="hljs-string">fs</span> <span class="hljs-string">--exit-code</span> <span class="hljs-number">1</span> <span class="hljs-string">--severity</span> <span class="hljs-string">CRITICAL</span> <span class="hljs-string">.</span></code></pre>
+<blockquote class="clave">
+<p>📌 <strong>Clave.</strong> La política de confianza del rol de AWS (u otra nube) para OIDC <strong>debe restringir el <code>sub</code></strong> (repositorio, rama, entorno): <code>&quot;token.actions.githubusercontent.com:sub&quot;: &quot;repo:empresa/web:environment:produccion&quot;</code>. Sin esa condición, <strong>cualquier repositorio de GitHub</strong> podría asumir tu rol.</p>
+</blockquote>
+<h2 id="228-practica-integrada">22.8 Práctica integrada</h2>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 22.1 — Clúster de laboratorio.</strong> Crea un clúster local con <strong>kind</strong> o <strong>k3d</strong>, despliega una aplicación vulnerable (por ejemplo, de <strong>Kubernetes Goat</strong> o un pod con una shell), e instala <strong>Falco</strong> con Helm. Ejecuta <code>kubectl exec -it</code> en el pod y comprueba la alerta. Aplica <em>Pod Security Admission</em> <code>restricted</code> al namespace e intenta desplegar un pod privilegiado: debe fallar. Ejecuta <strong>kube-bench</strong> y <strong>Kubescape</strong>.</p>
+</blockquote>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 22.2 — Pipeline DevSecOps.</strong> En un repositorio de prueba en GitHub (o GitLab), añade un workflow que ejecute <strong>gitleaks</strong>, <strong>Semgrep</strong>, <strong>OSV-Scanner</strong>, <strong>Checkov</strong> y <strong>Trivy</strong>, genere un <strong>SBOM</strong> con Syft y <strong>firme la imagen</strong> con Cosign. Introduce a propósito un secreto falso, una dependencia vulnerable y un Terraform con un bucket público, y comprueba que el pipeline <strong>falla</strong>.</p>
+</blockquote>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 22.3 — GCP.</strong> En un proyecto de prueba: aplica las Organization Policies <code>iam.disableServiceAccountKeyCreation</code> y <code>storage.publicAccessPrevention</code>, activa SCC (nivel estándar), crea un bucket e intenta hacerlo público; revisa los Cloud Audit Logs del intento.</p>
+</blockquote>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li><strong>GCP</strong>: jerarquía organización/carpetas/proyectos, IAM sin roles básicos, <strong>sin claves de service account</strong>, Organization Policies, <strong>VPC Service Controls</strong>, Cloud Audit Logs, SCC.</li>
+<li><strong>Contenedores</strong> comparten kernel: sin root, sin privilegiados, imágenes mínimas fijadas por digest, escaneo y SBOM.</li>
+<li><strong>Kubernetes</strong>: proteger API server y etcd, <strong>RBAC mínimo</strong>, tokens no montados, <strong>Pod Security <code>restricted</code></strong>, <strong>NetworkPolicies</strong> de denegación por defecto, políticas de admisión, audit logs, <strong>Falco</strong>.</li>
+<li><strong>DevSecOps</strong>: controles automatizados en cada fase: secretos, <strong>SAST, SCA, IaC, DAST</strong>, imágenes; <em>shift left</em> y <em>shield right</em>.</li>
+<li><strong>Cadena de suministro</strong>: SBOM, firmas (Sigstore), <strong>SLSA</strong>, dependencias y acciones fijadas, CI/CD con mínimo privilegio y <strong>OIDC con <code>sub</code> restringido</strong>.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Por qué se recomienda deshabilitar la creación de claves de service account en GCP?</li>
+<li>¿Qué diferencia de aislamiento hay entre una VM y un contenedor?</li>
+<li>¿Qué permisos RBAC son especialmente peligrosos en Kubernetes?</li>
+<li>¿Qué ocurre con la comunicación entre pods si no hay NetworkPolicies?</li>
+<li>¿Qué es un SBOM y para qué sirvió durante Log4Shell?</li>
+<li>¿Por qué fijar las acciones de GitHub por SHA y no por etiqueta?</li>
+<li>¿Qué condición es imprescindible en un rol cloud que confía en el OIDC de GitHub Actions?</li>
+</ol>
+<details>
+<summary><strong>Soluciones</strong></summary><ol>
+<li>Porque son credenciales de larga duración que se filtran fácilmente (repositorios, portátiles); hay alternativas sin secretos (identidad adjunta, Workload Identity Federation).</li>
+<li>La VM tiene su propio kernel aislado por el hipervisor; el contenedor <strong>comparte el kernel</strong> del host, aislado por namespaces/cgroups, lo que hace más probable un escape si está mal configurado.</li>
+<li><code>create pods</code> (y <code>pods/exec</code>), <code>get/list secrets</code>, <code>escalate</code>, <code>bind</code>, <code>impersonate</code>, comodines <code>*</code>, y <code>cluster-admin</code> en general.</li>
+<li>Todos los pods pueden comunicarse con todos (red plana), facilitando el movimiento lateral.</li>
+<li>Es el inventario de componentes de un software; permitió responder rápidamente a «¿qué aplicaciones incluyen log4j y en qué versión?».</li>
+<li>Porque una etiqueta se puede mover a otro commit (por un atacante que comprometa la acción); el SHA es inmutable.</li>
+<li>Restringir el <strong><code>sub</code></strong> (repositorio, rama o entorno concretos) y el <code>aud</code>; sin ello, cualquier repositorio podría asumir el rol.</li>
+</ol>
+</details><h2 id="referencias">Referencias</h2>
+<ul>
+<li>Google Cloud, <em>Security foundations blueprint</em> y <em>Enterprise foundations</em>.</li>
+<li>Kubernetes, <em>Security Checklist</em> y <em>Pod Security Standards</em>; NSA/CISA, <em>Kubernetes Hardening Guide</em>.</li>
+<li>CIS Kubernetes Benchmark; CIS Docker Benchmark; OWASP Kubernetes Top 10.</li>
+<li>Liz Rice, <em>Container Security</em> (O&#39;Reilly).</li>
+<li>OWASP DevSecOps Guideline, OWASP SAMM, NIST SP 800-218 (SSDF).</li>
+<li>SLSA: <a href="https://slsa.dev">https://slsa.dev</a> · Sigstore: <a href="https://www.sigstore.dev">https://www.sigstore.dev</a> · OpenSSF Scorecard.</li>
+<li>Kubernetes Goat (Madhu Akula); Falco: <a href="https://falco.org">https://falco.org</a></li>
+</ul>
+
+    <nav class="anterior-siguiente" aria-label="Capítulos">
+      <a href="21-microsoft-365.html"><small>← Anterior</small>Capítulo 21. Microsoft 365: Exchange Online, SharePoint, OneDrive y Teams</a>
+      <a class="sig" href="23-seguridad-ia-llm.html"><small>Siguiente →</small>Capítulo 23. Seguridad de la inteligencia artificial y los LLM</a>
+    </nav>
+  </main>
+  <aside class="en-pagina" aria-label="En esta página"><h4>En esta página</h4><a href="#lo-que-aprenderas">Lo que aprenderás</a><a href="#parte-a-google-cloud">Parte A — Google Cloud</a><a href="#221-conceptos-y-controles-de-gcp">22.1 Conceptos y controles de GCP</a><a href="#parte-b-contenedores-y-kubernetes">Parte B — Contenedores y Kubernetes</a><a href="#222-contenedores">22.2 Contenedores</a><a href="#223-arquitectura-de-kubernetes-y-su-superficie-de-ataque">22.3 Arquitectura de Kubernetes y su superficie de ataque</a><a href="#224-controles-de-seguridad-de-kubernetes">22.4 Controles de seguridad de Kubernetes</a><a href="#225-deteccion-en-kubernetes">22.5 Detección en Kubernetes</a><a href="#parte-c-devsecops-y-cadena-de-suministro">Parte C — DevSecOps y cadena de suministro</a><a href="#226-seguridad-en-el-ciclo-de-vida-del-software">22.6 Seguridad en el ciclo de vida del software</a><a href="#227-ataques-a-la-cadena-de-suministro-del-software">22.7 Ataques a la cadena de suministro del software</a><a href="#228-practica-integrada">22.8 Práctica integrada</a><a href="#resumen">Resumen</a><a href="#autoevaluacion">Autoevaluación</a><a href="#referencias">Referencias</a></aside>
+</div>
+
+<div class="visor" onclick="this.classList.remove('abierto')"><img alt=""></div>
+<script src="../assets/vendor/mermaid.min.js"></script>
+<script src="../assets/js/libro.js"></script>
+</body></html>

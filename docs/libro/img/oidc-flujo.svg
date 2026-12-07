@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Flujo OpenID Connect con PKCE">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+<rect width="960" height="500" rx="16" fill="#f8fafc"/>
+<text x="480" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">OpenID Connect: flujo de código de autorización con PKCE</text>
+<g text-anchor="middle" font-weight="700" font-size="14">
+<rect x="40" y="56" width="170" height="44" rx="10" fill="#1d4ed8"/><text x="125" y="84" fill="#fff">👩 Usuario / navegador</text>
+<rect x="395" y="56" width="170" height="44" rx="10" fill="#0f766e"/><text x="480" y="84" fill="#fff">🧩 Aplicación (cliente)</text>
+<rect x="750" y="56" width="170" height="44" rx="10" fill="#7c3aed"/><text x="835" y="84" fill="#fff">🔐 IdP (Entra, Okta…)</text>
+</g>
+<g stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"><line x1="125" y1="100" x2="125" y2="480"/><line x1="480" y1="100" x2="480" y2="480"/><line x1="835" y1="100" x2="835" y2="480"/></g>
+<g stroke="#334155" stroke-width="2.2" marker-end="url(#a)" fill="none">
+<line x1="125" y1="130" x2="474" y2="130"/>
+<line x1="480" y1="170" x2="131" y2="170"/>
+<line x1="125" y1="210" x2="829" y2="210"/>
+<line x1="835" y1="262" x2="131" y2="262"/>
+<line x1="125" y1="302" x2="474" y2="302"/>
+<line x1="480" y1="342" x2="829" y2="342"/>
+<line x1="835" y1="394" x2="486" y2="394"/>
+</g>
+<g font-size="12.5" fill="#0f172a" paint-order="stroke" stroke="#f8fafc" stroke-width="5">
+<text x="300" y="123" text-anchor="middle">① «Iniciar sesión»</text>
+<text x="300" y="163" text-anchor="middle" font-size="11.5">② Redirige al IdP: client_id, scope=openid, state, nonce, code_challenge</text>
+<text x="480" y="203" text-anchor="middle">③ Autenticación en el IdP (MFA / passkey) y consentimiento</text>
+<text x="480" y="255" text-anchor="middle">④ Redirige a redirect_uri con ?code=… &amp;state=… (código de un solo uso)</text>
+<text x="300" y="295" text-anchor="middle">⑤ El navegador entrega el código a la app</text>
+<text x="657" y="335" text-anchor="middle">⑥ Canje: code + code_verifier (PKCE)</text>
+<text x="657" y="387" text-anchor="middle">⑦ ID token (JWT) + access token (+ refresh)</text>
+</g>
+<g font-size="12.5"><rect x="40" y="420" width="880" height="62" rx="10" fill="#fff" stroke="#15803d" stroke-width="2"/>
+<text x="56" y="444" font-weight="700" fill="#15803d">🛡️ La app debe validar:</text><text x="230" y="444">firma del JWT · iss · aud · exp · nonce · state · redirect_uri exacta</text>
+<text x="56" y="466" font-weight="700" fill="#b91c1c">⚠️ PKCE</text><text x="230" y="466">impide que un código interceptado se canjee sin el code_verifier secreto de la app</text></g>
+</svg>

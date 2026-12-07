@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 3. Redes desde cero · Ciberseguridad defensiva: de cero a experto</title>
+<meta name="description" content="Ciberseguridad defensiva: de cero a experto: libro profesional y gratuito de ciberseguridad defensiva (Blue Team).">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+<script src="../assets/js/tema.js"></script>
+<link rel="stylesheet" href="../assets/estilo.css">
+
+</head>
+<body>
+<div class="progreso"></div>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="btn-menu" aria-label="Abrir índice" onclick="document.querySelector('.indice')?.classList.toggle('abierto')">☰</button>
+  <a class="marca" href="../index.html"><span class="escudo">🛡️</span><span class="nombre-largo">Ciberseguridad defensiva</span></a>
+  <nav aria-label="Principal">
+    <a href="../index.html">Inicio</a>
+    <a href="../libro/index.html" class="activo">Libro</a>
+    <a href="../videos.html">Vídeos</a>
+    <a href="../interactivos.html">Interactivos</a>
+    <a href="../practica.html">Ponte a prueba</a>
+  </nav>
+  <button class="btn-tema" type="button">🌙 Oscuro</button>
+</header>
+<div class="libro">
+  <aside class="indice" aria-label="Índice del libro"><h4>Introducción</h4><a href="00-prologo.html">Prólogo: cómo usar este libro</a><h4>Parte I — Fundamentos</h4><a href="01-ciberseguridad-defensiva.html">1. Qué es la ciberseguridad defensiva</a><a href="02-como-funciona-un-ordenador.html">2. Cómo funciona un ordenador (visto por un defensor)</a><a href="03-redes-desde-cero.html" class="activo" aria-current="page">3. Redes desde cero</a><a href="04-criptografia.html">4. Criptografía práctica</a><a href="05-amenazas-y-marcos.html">5. Amenazas, atacantes y marcos de referencia</a><a href="06-laboratorio.html">6. Tu laboratorio de prácticas</a><h4>Parte II — Sistemas</h4><a href="07-linux-para-defensores.html">7. Linux para defensores</a><a href="08-bastionado-linux.html">8. Bastionado y monitorización de Linux</a><a href="09-windows-para-defensores.html">9. Windows para defensores</a><a href="10-bastionado-windows.html">10. Bastionado de Windows</a><a href="11-active-directory-fundamentos.html">11. Active Directory: fundamentos</a><a href="12-active-directory-ataques-defensa.html">12. Active Directory: ataques y defensa</a><h4>Parte III — Redes y telecomunicaciones</h4><a href="13-arquitectura-red-segura.html">13. Arquitectura de red segura</a><a href="14-monitorizacion-red.html">14. Monitorización de red: tcpdump, Wireshark, Zeek y Suricata</a><a href="15-wifi-vpn-acceso-remoto.html">15. Wi-Fi, VPN y acceso remoto</a><a href="16-telecomunicaciones.html">16. Telecomunicaciones: operadores, VoIP, móvil, BGP, DNS y OT</a><a href="17-web-correo-phishing.html">17. Seguridad web, correo electrónico y phishing</a><h4>Parte IV — Cloud</h4><a href="18-fundamentos-cloud.html">18. Fundamentos de seguridad en la nube</a><a href="19-aws.html">19. Seguridad en AWS</a><a href="20-azure-entra-id.html">20. Azure y Microsoft Entra ID</a><a href="21-microsoft-365.html">21. Microsoft 365: Exchange Online, SharePoint, OneDrive y Teams</a><a href="22-gcp-kubernetes-devsecops.html">22. Google Cloud, contenedores, Kubernetes y DevSecOps</a><h4>Parte V — Inteligencia artificial</h4><a href="23-seguridad-ia-llm.html">23. Seguridad de la inteligencia artificial y los LLM</a><a href="24-ia-para-defensores.html">24. La IA al servicio del defensor: Claude, GPT y compañía</a><h4>Parte VI — Operaciones de seguridad</h4><a href="25-logs-siem.html">25. Logs y SIEM: recoger, normalizar, consultar</a><a href="26-ingenieria-deteccion.html">26. Ingeniería de detección: Sigma, detection-as-code y cobertura ATT&amp;CK</a><a href="27-edr-xdr.html">27. EDR, XDR y protección del endpoint</a><a href="28-respuesta-incidentes.html">28. Respuesta a incidentes y operación del SOC</a><a href="29-forense-digital.html">29. Análisis forense digital</a><a href="30-threat-hunting-cti.html">30. Threat hunting e inteligencia de amenazas (CTI)</a><a href="31-analisis-malware.html">31. Análisis de malware para defensores</a><a href="32-gestion-vulnerabilidades.html">32. Gestión de vulnerabilidades y exposición</a><h4>Parte VII — Gobierno y resiliencia</h4><a href="33-identidad-zero-trust-pam.html">33. Identidad, Zero Trust y gestión de accesos privilegiados (PAM)</a><a href="34-backup-ransomware-continuidad.html">34. Copias de seguridad, ransomware y continuidad de negocio</a><a href="35-grc-cumplimiento.html">35. Gobierno, riesgo y cumplimiento (GRC)</a><h4>Parte VIII — Carrera</h4><a href="36-carrera-certificaciones.html">36. Carrera profesional y certificaciones</a><a href="37-proyectos-integradores.html">37. Proyectos integradores: del laboratorio al mundo real</a><h4>Apéndices</h4><a href="A-chuleta-comandos.html">A. Chuleta de comandos del defensor</a><a href="B-event-ids.html">B. Event IDs y fuentes de registro clave</a><a href="C-puertos-protocolos.html">C. Puertos y protocolos</a><a href="D-glosario.html">D. Glosario</a><a href="E-recursos.html">E. Recursos y bibliografía</a></aside>
+  <main class="contenido" id="contenido">
+    <div class="chip">Parte I — Fundamentos</div>
+    <h1 id="capitulo-3-redes-desde-cero">Capítulo 3. Redes desde cero</h1><div class="complemento">
+    <a class="btn secundario" href="../videos.html#viaje-paquete">🎬 Vídeo: El viaje de un paquete por la red</a>
+    <a class="btn secundario" href="../practica.html#03-redes-desde-cero">🧠 Tarjetas de repaso (8)</a>
+  </div>
+<p class="meta"><strong>Nivel:</strong> 🟢 Principiante → 🟡 Intermedio · <strong>Tiempo estimado:</strong> 8 horas · <strong>Certificaciones relacionadas:</strong> CompTIA Network+, CCNA (fundamentos), Security+ (dominio 3), ISC2 CC (dominio 4)</p>
+<h2 id="lo-que-aprenderas">Lo que aprenderás</h2>
+<ul>
+<li>Cómo viaja la información por una red: los modelos <strong>OSI</strong> y <strong>TCP/IP</strong> con una analogía postal.</li>
+<li>Direcciones <strong>MAC</strong>, <strong>IPv4</strong>, <strong>IPv6</strong>, máscaras, <strong>CIDR</strong> y cálculo de <strong>subredes</strong>.</li>
+<li><strong>TCP vs. UDP</strong>, el saludo de tres vías y los <strong>puertos</strong>.</li>
+<li>Los protocolos esenciales: <strong>ARP, DHCP, DNS, HTTP/HTTPS, ICMP, NAT</strong> y <strong>enrutamiento</strong>.</li>
+<li>Switches, routers, <strong>VLAN</strong>, firewalls y dónde encaja cada uno.</li>
+<li>Los comandos de red imprescindibles en Linux y Windows.</li>
+<li>Por qué cada protocolo es interesante para un atacante… y cómo lo vigila el defensor.</li>
+</ul>
+<blockquote class="clave">
+<p>📌 <strong>Clave.</strong> Si solo pudieras dominar una cosa técnica en seguridad defensiva, que sean las <strong>redes</strong>. Todos los ataques modernos se mueven por la red: llegan por ella, se propagan por ella y sacan los datos por ella.</p>
+</blockquote>
+<hr>
+<h2 id="31-la-analogia-postal-modelo-osi-y-tcpip">3.1 La analogía postal: modelo OSI y TCP/IP</h2>
+<p>Enviar un dato por la red se parece mucho a enviar una carta:</p>
+<ol>
+<li>Escribes el <strong>contenido</strong> (la aplicación: un correo, una página web).</li>
+<li>Lo metes en un <strong>sobre</strong> con el nombre del departamento del destinatario (el <strong>puerto</strong>: ¿lo lee el servicio web o el de correo?).</li>
+<li>El sobre va en una <strong>saca</strong> con la dirección postal (la <strong>dirección IP</strong>: a qué edificio va).</li>
+<li>El cartero de tu barrio lleva la saca a la <strong>oficina más cercana</strong>, de buzón en buzón (la <strong>dirección MAC</strong>: el siguiente salto físico).</li>
+<li>Viaja por carreteras, camiones, aviones (el <strong>medio físico</strong>: cables, fibra, radio).</li>
+</ol>
+<p>Cada «capa» añade su propio envoltorio (<strong>encapsulación</strong>) y en el destino se van quitando en orden inverso (<strong>desencapsulación</strong>).</p>
+<figure><img src="img/osi-postal.svg" alt="Las capas de red como un envío postal" loading="lazy"><figcaption class="pie">Las capas de red como un envío postal</figcaption></figure>
+<h3 id="el-modelo-osi-7-capas-y-el-modelo-tcpip-4-capas">El modelo OSI (7 capas) y el modelo TCP/IP (4 capas)</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Capa OSI</th>
+<th>Qué hace</th>
+<th>Unidad</th>
+<th>Ejemplos</th>
+<th>Capa TCP/IP</th>
+<th>Ataques típicos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>7</td>
+<td><strong>Aplicación</strong></td>
+<td>Servicios para el usuario</td>
+<td>Datos</td>
+<td>HTTP, DNS, SMTP, SSH, SMB, RDP</td>
+<td>Aplicación</td>
+<td>Inyección SQL, phishing, explotación de servicios</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Presentación</strong></td>
+<td>Formato, cifrado, compresión</td>
+<td>Datos</td>
+<td>TLS, codificaciones, JPEG</td>
+<td>Aplicación</td>
+<td>Ataques a TLS, <em>downgrade</em></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Sesión</strong></td>
+<td>Abre/mantiene/cierra diálogos</td>
+<td>Datos</td>
+<td>RPC, NetBIOS</td>
+<td>Aplicación</td>
+<td>Secuestro de sesión</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Transporte</strong></td>
+<td>Entrega extremo a extremo, puertos</td>
+<td><strong>Segmento</strong> (TCP) / <strong>Datagrama</strong> (UDP)</td>
+<td>TCP, UDP</td>
+<td>Transporte</td>
+<td>Escaneo de puertos, SYN flood</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Red</strong></td>
+<td>Direccionamiento lógico y enrutamiento</td>
+<td><strong>Paquete</strong></td>
+<td>IP, ICMP, IPsec</td>
+<td>Internet</td>
+<td>Suplantación de IP, ataques de enrutamiento</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Enlace</strong></td>
+<td>Entrega en la red local</td>
+<td><strong>Trama</strong></td>
+<td>Ethernet, Wi-Fi (802.11), ARP, VLAN</td>
+<td>Acceso a red</td>
+<td>ARP spoofing, MAC flooding, VLAN hopping</td>
+</tr>
+<tr>
+<td>1</td>
+<td><strong>Física</strong></td>
+<td>Bits por el medio</td>
+<td>Bits</td>
+<td>Cable, fibra, radio</td>
+<td>Acceso a red</td>
+<td>Pinchar cables, interferencias (jamming)</td>
+</tr>
+</tbody></table></div>
+<blockquote class="analogia">
+<p>💡 <strong>Regla mnemotécnica</strong> (de abajo arriba, en inglés): <em>«Please Do Not Throw Sausage Pizza Away»</em> → Physical, Data link, Network, Transport, Session, Presentation, Application.</p>
+</blockquote>
+<pre class="mermaid">flowchart LR
+    subgraph Emisor
+    A7[Datos HTTP] --&gt; A4[+ cabecera TCP&lt;br/&gt;puertos] --&gt; A3[+ cabecera IP&lt;br/&gt;direcciones IP] --&gt; A2[+ cabecera Ethernet&lt;br/&gt;direcciones MAC] --&gt; A1[bits 0101…]
+    end
+    A1 == cable / Wi-Fi ==&gt; B1
+    subgraph Receptor
+    B1[bits] --&gt; B2[quita Ethernet] --&gt; B3[quita IP] --&gt; B4[quita TCP] --&gt; B7[Datos HTTP]
+    end</pre>
+<blockquote class="clave">
+<p>📌 <strong>Clave.</strong> En la práctica profesional casi siempre se habla en <strong>números de capa OSI</strong>: «un firewall de capa 7», «un balanceador de capa 4», «un problema de capa 2». Apréndetelos.</p>
+</blockquote>
+<hr>
+<h2 id="32-capa-2-direcciones-mac-switches-y-arp">3.2 Capa 2: direcciones MAC, switches y ARP</h2>
+<h3 id="la-direccion-mac">La dirección MAC</h3>
+<p>Cada tarjeta de red tiene una <strong>dirección MAC</strong> de 48 bits, escrita en hexadecimal: <code>3C:52:82:1A:9F:07</code>. Los 3 primeros bytes (<strong>OUI</strong>) identifican al fabricante (<code>3C:52:82</code> → HP). Solo tiene sentido <strong>dentro de la red local</strong>: los routers no la reenvían.</p>
+<blockquote class="aviso">
+<p>⚠️ <strong>Cuidado.</strong> La MAC <strong>se puede cambiar</strong> por software en segundos. Por eso filtrar el Wi-Fi «por MAC» no es una medida de seguridad seria. Los móviles modernos, además, usan <strong>MAC aleatorias</strong> por privacidad.</p>
+</blockquote>
+<h3 id="el-switch">El switch</h3>
+<p>Un <strong>switch</strong> conecta equipos de la misma red local y aprende en qué puerto está cada MAC (tabla <strong>CAM</strong>). Así envía cada trama solo al puerto correcto (a diferencia de los antiguos <em>hubs</em>, que lo repetían todo a todos).</p>
+<h3 id="arp-de-ip-a-mac">ARP: de IP a MAC</h3>
+<p>Cuando tu equipo quiere hablar con <code>192.168.1.1</code> en su red local, necesita su MAC. Grita a todos (<em>broadcast</em>): «¿Quién tiene la IP 192.168.1.1?». El dueño responde: «Yo, mi MAC es <code>aa:bb:cc:…</code>». Esto es <strong>ARP</strong> (<em>Address Resolution Protocol</em>).</p>
+<pre class="mermaid">sequenceDiagram
+    participant PC as PC 192.168.1.20
+    participant Todos as Todos (broadcast)
+    participant R as Router 192.168.1.1
+    PC-&gt;&gt;Todos: ARP Request: ¿Quién tiene 192.168.1.1? Díselo a 192.168.1.20
+    R--&gt;&gt;PC: ARP Reply: 192.168.1.1 está en aa:bb:cc:11:22:33
+    Note over PC: Guarda la respuesta en su caché ARP</pre>
+<p><strong>El problema:</strong> ARP <strong>no tiene autenticación</strong>. Cualquiera puede responder «yo soy el router». Es el ataque <strong>ARP spoofing / poisoning</strong>: el atacante se coloca en medio (<em>Man-in-the-Middle</em>, MitM) y ve todo el tráfico.</p>
+<blockquote class="defensa">
+<p>🛡️ <strong>Defensa.</strong> <em>Dynamic ARP Inspection</em> (DAI) y <em>DHCP snooping</em> en los switches gestionables; segmentación con VLAN; cifrado extremo a extremo (TLS) para que aunque intercepten no puedan leer; <strong>802.1X</strong> para que solo se conecten equipos autorizados.</p>
+<p>🔍 <strong>Detección.</strong> Varias IPs con la misma MAC en la caché ARP, o cambios frecuentes de la MAC del <em>gateway</em>. Herramientas como <strong>arpwatch</strong>, Zeek o el IDS lo detectan.</p>
+</blockquote>
+<pre><code class="hljs lang-bash">$ ip neigh          <span class="hljs-comment"># caché ARP en Linux</span></code></pre>
+<pre><code class="hljs lang-powershell"><span class="hljs-built_in">PS</span> C:\&gt; arp <span class="hljs-literal">-a</span>       <span class="hljs-comment"># caché ARP en Windows</span></code></pre>
+<h3 id="vlan">VLAN</h3>
+<p>Una <strong>VLAN</strong> divide un switch físico en varios switches lógicos independientes. Los equipos de la VLAN 10 (Contabilidad) no ven a los de la VLAN 20 (Invitados) sin pasar por un router o firewall. Es la herramienta básica de <strong>segmentación</strong> (cap. 13). El estándar es <strong>802.1Q</strong>: añade una etiqueta (<em>tag</em>) con el número de VLAN a la trama.</p>
+<hr>
+<h2 id="33-capa-3-direcciones-ip">3.3 Capa 3: direcciones IP</h2>
+<h3 id="ipv4">IPv4</h3>
+<p>Una dirección <strong>IPv4</strong> tiene 32 bits, escritos como cuatro números decimales de 0 a 255 separados por puntos (<strong>notación decimal punteada</strong>): <code>192.168.1.20</code>.</p>
+<p>Cada dirección tiene dos partes: la <strong>red</strong> (el «barrio») y el <strong>host</strong> (la «casa»). La <strong>máscara</strong> dice dónde está la frontera:</p>
+<pre><code class="hljs">IP:       192.168.1.20      11000000.10101000.00000001.00010100
+Máscara:  255.255.255.0     11111111.11111111.11111111.00000000
+          └──── red ────┘└host┘
+Red:      192.168.1.0/24</code></pre>
+<p>La notación <strong>CIDR</strong> <code>/24</code> indica cuántos bits son de red (24 unos en la máscara).</p>
+<h3 id="rangos-especiales-que-debes-conocer-de-memoria">Rangos especiales que debes conocer de memoria</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Rango</th>
+<th>Uso</th>
+<th>Comentario de seguridad</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>10.0.0.0/8</code></td>
+<td>Privado (RFC 1918)</td>
+<td>Redes internas de empresas</td>
+</tr>
+<tr>
+<td><code>172.16.0.0/12</code> (172.16–172.31)</td>
+<td>Privado (RFC 1918)</td>
+<td>Docker usa <code>172.17.0.0/16</code> por defecto</td>
+</tr>
+<tr>
+<td><code>192.168.0.0/16</code></td>
+<td>Privado (RFC 1918)</td>
+<td>Redes domésticas</td>
+</tr>
+<tr>
+<td><code>127.0.0.0/8</code></td>
+<td><em>Loopback</em> (el propio equipo)</td>
+<td><code>127.0.0.1</code> = «yo mismo»</td>
+</tr>
+<tr>
+<td><code>169.254.0.0/16</code></td>
+<td><em>Link-local</em> (APIPA)</td>
+<td>El equipo no obtuvo IP por DHCP. ¡Y <code>169.254.169.254</code> es el <strong>servicio de metadatos</strong> de la nube! (cap. 18)</td>
+</tr>
+<tr>
+<td><code>100.64.0.0/10</code></td>
+<td>CGNAT de operadores</td>
+<td>Compartida por muchos clientes de un ISP</td>
+</tr>
+<tr>
+<td><code>0.0.0.0</code></td>
+<td>«Cualquier dirección»</td>
+<td>Un servicio escuchando en <code>0.0.0.0</code> acepta conexiones por <strong>todas</strong> las interfaces</td>
+</tr>
+<tr>
+<td><code>224.0.0.0/4</code></td>
+<td>Multicast</td>
+<td></td>
+</tr>
+<tr>
+<td><code>255.255.255.255</code></td>
+<td>Broadcast limitado</td>
+<td></td>
+</tr>
+<tr>
+<td><code>192.0.2.0/24</code>, <code>198.51.100.0/24</code>, <code>203.0.113.0/24</code></td>
+<td>Documentación (RFC 5737)</td>
+<td>Las usamos en este libro como IPs «de atacante» ficticias</td>
+</tr>
+</tbody></table></div>
+<p>Las IPs privadas <strong>no se enrutan en Internet</strong>. Para salir, el router hace <strong>NAT</strong> (traducción de direcciones): sustituye tu IP privada por su IP pública.</p>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía del NAT.</strong> Es la centralita de una empresa: todos los empleados tienen extensiones internas (IPs privadas), pero cuando llaman fuera, el destinatario ve el número general de la empresa (IP pública). Para recibir una llamada directa desde fuera, la centralita necesita una regla que diga a qué extensión pasarla (<strong>redirección de puertos</strong>).</p>
+</blockquote>
+<h3 id="calculo-de-subredes-subnetting-paso-a-paso">Cálculo de subredes (subnetting) paso a paso</h3>
+<p>Es una habilidad que te pedirán en exámenes (Network+, CCNA) y que usarás al diseñar segmentación y reglas de firewall.</p>
+<p><strong>Fórmulas:</strong></p>
+<ul>
+<li>Número de direcciones de una red <code>/n</code> = 2^(32 − n)</li>
+<li>Hosts utilizables = 2^(32 − n) − 2 (se restan la dirección de <strong>red</strong> y la de <strong>broadcast</strong>)</li>
+</ul>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>CIDR</th>
+<th>Máscara</th>
+<th>Direcciones</th>
+<th>Hosts útiles</th>
+<th>Uso típico</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>/8</td>
+<td>255.0.0.0</td>
+<td>16.777.216</td>
+<td>16.777.214</td>
+<td>Grandes bloques</td>
+</tr>
+<tr>
+<td>/16</td>
+<td>255.255.0.0</td>
+<td>65.536</td>
+<td>65.534</td>
+<td>Campus, VPC en la nube</td>
+</tr>
+<tr>
+<td>/22</td>
+<td>255.255.252.0</td>
+<td>1.024</td>
+<td>1.022</td>
+<td>Sede grande</td>
+</tr>
+<tr>
+<td>/24</td>
+<td>255.255.255.0</td>
+<td>256</td>
+<td>254</td>
+<td>LAN típica</td>
+</tr>
+<tr>
+<td>/25</td>
+<td>255.255.255.128</td>
+<td>128</td>
+<td>126</td>
+<td></td>
+</tr>
+<tr>
+<td>/26</td>
+<td>255.255.255.192</td>
+<td>64</td>
+<td>62</td>
+<td></td>
+</tr>
+<tr>
+<td>/27</td>
+<td>255.255.255.224</td>
+<td>32</td>
+<td>30</td>
+<td>VLAN pequeña</td>
+</tr>
+<tr>
+<td>/28</td>
+<td>255.255.255.240</td>
+<td>16</td>
+<td>14</td>
+<td>DMZ pequeña</td>
+</tr>
+<tr>
+<td>/29</td>
+<td>255.255.255.248</td>
+<td>8</td>
+<td>6</td>
+<td></td>
+</tr>
+<tr>
+<td>/30</td>
+<td>255.255.255.252</td>
+<td>4</td>
+<td>2</td>
+<td>Enlace punto a punto</td>
+</tr>
+<tr>
+<td>/32</td>
+<td>255.255.255.255</td>
+<td>1</td>
+<td>1 (host concreto)</td>
+<td>Reglas de firewall para una IP</td>
+</tr>
+</tbody></table></div>
+<p><strong>Ejemplo resuelto.</strong> ¿A qué red pertenece <code>10.20.37.200/26</code> y cuál es su rango?</p>
+<ol>
+<li><code>/26</code> → la máscara en el último byte es <code>11000000</code> = 192 → bloques de <strong>64</strong> (256 − 192).</li>
+<li>Bloques en el último byte: 0, 64, 128, <strong>192</strong>, … → 200 cae en el bloque que empieza en <strong>192</strong>.</li>
+<li>Red: <code>10.20.37.192</code> · Broadcast: <code>10.20.37.255</code> · Hosts: <code>10.20.37.193</code> – <code>10.20.37.254</code> (62 hosts).</li>
+</ol>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 3.1.</strong> Calcula red, broadcast y rango de: <code>172.16.5.130/25</code>, <code>192.168.10.77/28</code>, <code>10.0.3.9/22</code>. Compruébalo con:</p>
+<pre><code class="hljs lang-bash">$ <span class="hljs-built_in">sudo</span> apt install ipcalc
+$ ipcalc 172.16.5.130/25</code></pre>
+<p>También tienes una calculadora interactiva en la web complementaria.</p>
+</blockquote>
+<h3 id="ipv6">IPv6</h3>
+<p>IPv4 solo tiene unos 4.300 millones de direcciones y se agotaron. <strong>IPv6</strong> usa 128 bits, escritos en 8 grupos hexadecimales: <code>2001:0db8:0000:0000:0000:ff00:0042:8329</code>, que se abrevia <code>2001:db8::ff00:42:8329</code> (los ceros a la izquierda se omiten y un bloque de grupos de ceros se sustituye por <code>::</code>, solo una vez).</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tipo IPv6</th>
+<th>Prefijo</th>
+<th>Equivalente IPv4</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><em>Loopback</em></td>
+<td><code>::1</code></td>
+<td>127.0.0.1</td>
+</tr>
+<tr>
+<td><em>Link-local</em></td>
+<td><code>fe80::/10</code></td>
+<td>169.254.x.x (pero en IPv6 <strong>siempre</strong> existe)</td>
+</tr>
+<tr>
+<td><em>Unique local</em> (privadas)</td>
+<td><code>fc00::/7</code> (en la práctica <code>fd00::/8</code>)</td>
+<td>RFC 1918</td>
+</tr>
+<tr>
+<td>Global (públicas)</td>
+<td><code>2000::/3</code></td>
+<td>IPs públicas</td>
+</tr>
+<tr>
+<td>Documentación</td>
+<td><code>2001:db8::/32</code></td>
+<td>192.0.2.0/24</td>
+</tr>
+</tbody></table></div>
+<blockquote class="aviso">
+<p>⚠️ <strong>Cuidado — el IPv6 olvidado.</strong> Windows y Linux tienen <strong>IPv6 activado por defecto</strong>, aunque «la empresa no use IPv6». Si tus firewalls y tu monitorización solo miran IPv4, un atacante puede moverse por IPv6 sin ser visto. Ataques reales como <strong>mitm6</strong> abusan de que Windows prefiere IPv6 y pide configuración por DHCPv6 para colocarse como servidor DNS falso. Decide conscientemente: o lo gestionas y monitorizas, o lo controlas/limitas de forma coherente.</p>
+</blockquote>
+<h3 id="icmp">ICMP</h3>
+<p><strong>ICMP</strong> es el protocolo de mensajes de control de IP: lo usan <code>ping</code> (<em>echo request/reply</em>) y <code>traceroute</code>, y comunica errores («destino inalcanzable», «tiempo excedido»). Bloquear <strong>todo</strong> ICMP rompe cosas (por ejemplo, el descubrimiento de MTU); lo correcto es <strong>filtrarlo con criterio</strong>. Los atacantes lo usan para reconocimiento y, a veces, para <strong>túneles</strong> encubiertos de datos.</p>
+<h3 id="enrutamiento">Enrutamiento</h3>
+<p>Un <strong>router</strong> conecta redes distintas y decide por dónde enviar cada paquete según su <strong>tabla de rutas</strong>. La ruta <strong>por defecto</strong> (<code>0.0.0.0/0</code>) es «si no sé a dónde va, mándalo al <em>gateway</em>». En Internet, los grandes operadores intercambian rutas con <strong>BGP</strong> (lo veremos en el capítulo 16, porque sus fallos de seguridad pueden desviar el tráfico de países enteros).</p>
+<pre><code class="hljs lang-bash">$ ip route              <span class="hljs-comment"># tabla de rutas en Linux</span>
+$ traceroute 1.1.1.1    <span class="hljs-comment"># ver los saltos hasta un destino</span></code></pre>
+<pre><code class="hljs lang-powershell"><span class="hljs-built_in">PS</span> C:\&gt; route print
+<span class="hljs-built_in">PS</span> C:\&gt; tracert <span class="hljs-number">1.1</span>.<span class="hljs-number">1.1</span></code></pre>
+<hr>
+<h2 id="34-capa-4-tcp-udp-y-puertos">3.4 Capa 4: TCP, UDP y puertos</h2>
+<h3 id="puertos">Puertos</h3>
+<p>Una IP identifica un equipo; el <strong>puerto</strong> (número de 0 a 65535) identifica <strong>qué servicio</strong> dentro del equipo. Una conexión se identifica por la «tupla» <strong>(IP origen, puerto origen, IP destino, puerto destino, protocolo)</strong>.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Rango</th>
+<th>Nombre</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–1023</td>
+<td><em>Well-known</em> (bien conocidos)</td>
+<td>Servicios estándar; en Linux requieren privilegios para escuchar</td>
+</tr>
+<tr>
+<td>1024–49151</td>
+<td>Registrados</td>
+<td>Aplicaciones (3389 RDP, 3306 MySQL…)</td>
+</tr>
+<tr>
+<td>49152–65535</td>
+<td>Dinámicos / efímeros</td>
+<td>Puertos de origen temporales de los clientes</td>
+</tr>
+</tbody></table></div>
+<p>Los puertos que tienes que saber sin pensar (lista completa en el Apéndice C):</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Puerto</th>
+<th>Protocolo</th>
+<th>Servicio</th>
+<th>Nota de seguridad</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20/21 TCP</td>
+<td>FTP</td>
+<td>Transferencia de ficheros</td>
+<td>Credenciales en claro; usar SFTP</td>
+</tr>
+<tr>
+<td>22 TCP</td>
+<td>SSH</td>
+<td>Administración remota segura, SFTP</td>
+<td>Fuerza bruta constante en Internet</td>
+</tr>
+<tr>
+<td>23 TCP</td>
+<td>Telnet</td>
+<td>Administración remota <strong>en claro</strong></td>
+<td>Prohibido en entornos modernos</td>
+</tr>
+<tr>
+<td>25 TCP</td>
+<td>SMTP</td>
+<td>Envío de correo entre servidores</td>
+<td>Spam, <em>relays</em> abiertos</td>
+</tr>
+<tr>
+<td>53 UDP/TCP</td>
+<td>DNS</td>
+<td>Resolución de nombres</td>
+<td>Túneles DNS, amplificación DDoS</td>
+</tr>
+<tr>
+<td>67/68 UDP</td>
+<td>DHCP</td>
+<td>Asignación de IPs</td>
+<td>Servidores DHCP falsos</td>
+</tr>
+<tr>
+<td>80 TCP</td>
+<td>HTTP</td>
+<td>Web sin cifrar</td>
+<td></td>
+</tr>
+<tr>
+<td>88 TCP/UDP</td>
+<td>Kerberos</td>
+<td>Autenticación en Active Directory</td>
+<td>Kerberoasting (cap. 12)</td>
+</tr>
+<tr>
+<td>123 UDP</td>
+<td>NTP</td>
+<td>Sincronización horaria</td>
+<td>¡Los logs sin hora correcta no sirven!</td>
+</tr>
+<tr>
+<td>135 TCP</td>
+<td>MS-RPC</td>
+<td>Llamadas a procedimiento remoto en Windows</td>
+<td>Movimiento lateral</td>
+</tr>
+<tr>
+<td>137–139</td>
+<td>NetBIOS</td>
+<td>Compartición antigua de Windows</td>
+<td>Desactivar si es posible</td>
+</tr>
+<tr>
+<td>143 / 993</td>
+<td>IMAP / IMAPS</td>
+<td>Correo</td>
+<td></td>
+</tr>
+<tr>
+<td>161/162 UDP</td>
+<td>SNMP</td>
+<td>Monitorización de dispositivos</td>
+<td>Comunidad <code>public</code> = fuga de información</td>
+</tr>
+<tr>
+<td>389 / 636</td>
+<td>LDAP / LDAPS</td>
+<td>Directorio (AD)</td>
+<td>Exigir firma/cifrado</td>
+</tr>
+<tr>
+<td>443 TCP (y UDP para QUIC)</td>
+<td>HTTPS</td>
+<td>Web cifrada</td>
+<td>La mayoría del tráfico… y del C2 malicioso</td>
+</tr>
+<tr>
+<td>445 TCP</td>
+<td>SMB</td>
+<td>Compartición de ficheros Windows</td>
+<td>WannaCry, movimiento lateral. <strong>Nunca</strong> expuesto a Internet</td>
+</tr>
+<tr>
+<td>514 UDP</td>
+<td>Syslog</td>
+<td>Envío de logs</td>
+<td>En claro; preferible TLS (6514)</td>
+</tr>
+<tr>
+<td>1433</td>
+<td>MS SQL Server</td>
+<td>Base de datos</td>
+<td></td>
+</tr>
+<tr>
+<td>3306</td>
+<td>MySQL/MariaDB</td>
+<td>Base de datos</td>
+<td></td>
+</tr>
+<tr>
+<td>3389 TCP/UDP</td>
+<td>RDP</td>
+<td>Escritorio remoto</td>
+<td>Vía de entrada nº 1 del ransomware si se expone</td>
+</tr>
+<tr>
+<td>5985/5986</td>
+<td>WinRM</td>
+<td>PowerShell remoto</td>
+<td>Movimiento lateral</td>
+</tr>
+<tr>
+<td>8080/8443</td>
+<td>HTTP alternativo</td>
+<td>Paneles de administración, proxies</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<h3 id="tcp-fiable-y-orientado-a-conexion">TCP: fiable y orientado a conexión</h3>
+<p><strong>TCP</strong> garantiza que los datos llegan <strong>completos, en orden y sin errores</strong>: numera cada byte, confirma la recepción (ACK) y reenvía lo que se pierde. Antes de enviar datos, establece una conexión con el <strong>saludo de tres vías</strong> (<em>three-way handshake</em>):</p>
+<figure><img src="img/tcp-handshake.svg" alt="El saludo de tres vías de TCP" loading="lazy"><figcaption class="pie">El saludo de tres vías de TCP</figcaption></figure>
+<pre class="mermaid">sequenceDiagram
+    participant C as Cliente 10.0.0.5:51544
+    participant S as Servidor 10.0.0.10:443
+    C-&gt;&gt;S: SYN (seq=1000) «¿Hablamos?»
+    S-&gt;&gt;C: SYN-ACK (seq=5000, ack=1001) «Vale, ¿me oyes?»
+    C-&gt;&gt;S: ACK (ack=5001) «Te oigo»
+    Note over C,S: Conexión ESTABLECIDA → intercambio de datos
+    C-&gt;&gt;S: FIN «He terminado»
+    S-&gt;&gt;C: ACK + FIN
+    C-&gt;&gt;S: ACK</pre>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía telefónica.</strong> «¿Hola, me oyes?» (SYN) — «Sí, te oigo, ¿y tú a mí?» (SYN-ACK) — «Perfectamente» (ACK). Ya podéis hablar.</p>
+</blockquote>
+<p><strong>Banderas (flags) TCP</strong> que verás en Wireshark y en los IDS:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SYN</strong></td>
+<td>Iniciar conexión</td>
+</tr>
+<tr>
+<td><strong>ACK</strong></td>
+<td>Confirmación</td>
+</tr>
+<tr>
+<td><strong>FIN</strong></td>
+<td>Finalizar ordenadamente</td>
+</tr>
+<tr>
+<td><strong>RST</strong></td>
+<td>Cortar la conexión de golpe (o «aquí no hay nadie escuchando»)</td>
+</tr>
+<tr>
+<td><strong>PSH</strong></td>
+<td>Entregar los datos ya a la aplicación</td>
+</tr>
+<tr>
+<td><strong>URG</strong></td>
+<td>Datos urgentes (casi en desuso)</td>
+</tr>
+</tbody></table></div>
+<blockquote class="deteccion">
+<p>🔍 <strong>Detección — escaneos de puertos.</strong> Un escaneo «SYN» (el modo por defecto de <strong>nmap</strong> con privilegios) envía SYN a muchos puertos: si responde SYN-ACK, el puerto está <strong>abierto</strong>; si responde RST, está <strong>cerrado</strong>; si no responde, probablemente lo <strong>filtra</strong> un firewall. En los logs se ve como <strong>una IP origen tocando muchos puertos distintos en poco tiempo</strong> (escaneo vertical) o <strong>un puerto en muchas IPs</strong> (escaneo horizontal, típico de gusanos y de movimiento lateral).</p>
+<p>🔍 <strong>Detección — SYN flood.</strong> Un ataque de denegación de servicio que envía miles de SYN sin completar el saludo, agotando la memoria del servidor. Defensa: <em>SYN cookies</em>, protección anti-DDoS.</p>
+</blockquote>
+<h3 id="udp-rapido-y-sin-conexion">UDP: rápido y sin conexión</h3>
+<p><strong>UDP</strong> envía datagramas <strong>sin saludo, sin confirmación y sin orden</strong>. Es más rápido y ligero. Se usa en DNS, DHCP, NTP, SNMP, VoIP, videojuegos, streaming y <strong>QUIC</strong> (la base de HTTP/3).</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>TCP</th>
+<th>UDP</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Conexión</td>
+<td>Sí (saludo de 3 vías)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Fiabilidad</td>
+<td>Garantiza entrega y orden</td>
+<td>«Lo envío y ojalá llegue»</td>
+</tr>
+<tr>
+<td>Velocidad</td>
+<td>Menor</td>
+<td>Mayor</td>
+</tr>
+<tr>
+<td>Ejemplos</td>
+<td>HTTP(S), SSH, SMB, RDP, SMTP</td>
+<td>DNS, DHCP, NTP, VoIP, QUIC</td>
+</tr>
+<tr>
+<td>Riesgo típico</td>
+<td>SYN flood, secuestro de sesión</td>
+<td><strong>Suplantación de IP origen</strong> y <strong>ataques de amplificación</strong> (DNS, NTP, memcached)</td>
+</tr>
+</tbody></table></div>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía.</strong> TCP es una <strong>carta certificada con acuse de recibo</strong>. UDP es una <strong>postal</strong>: rápida y barata, pero no sabes si ha llegado.</p>
+</blockquote>
+<hr>
+<h2 id="35-capa-7-los-protocolos-de-aplicacion-esenciales">3.5 Capa 7: los protocolos de aplicación esenciales</h2>
+<h3 id="dhcp-dame-una-ip">DHCP: «dame una IP»</h3>
+<p>Al conectarte a una red, tu equipo pide automáticamente una configuración al servidor <strong>DHCP</strong>: IP, máscara, <em>gateway</em> y servidores DNS. Proceso <strong>DORA</strong>: <em>Discover → Offer → Request → Acknowledge</em>.</p>
+<blockquote class="aviso">
+<p>⚠️ <strong>Riesgo.</strong> Un <strong>servidor DHCP falso</strong> (<em>rogue DHCP</em>) puede entregar un <em>gateway</em> o DNS del atacante y así interceptar todo. <strong>Defensa:</strong> <em>DHCP snooping</em> en los switches (solo los puertos de confianza pueden responder ofertas DHCP).</p>
+</blockquote>
+<h3 id="dns-la-guia-telefonica-de-internet">DNS: la guía telefónica de Internet</h3>
+<p>Las personas recordamos nombres (<code>www.ejemplo.com</code>); las máquinas necesitan IPs. <strong>DNS</strong> traduce unos a otras.</p>
+<pre class="mermaid">sequenceDiagram
+    participant PC as Tu PC
+    participant R as Resolver DNS&lt;br/&gt;(de tu empresa o ISP)
+    participant Raiz as Servidor raíz (.)
+    participant TLD as Servidor .com
+    participant Aut as Servidor autoritativo&lt;br/&gt;de ejemplo.com
+    PC-&gt;&gt;R: ¿IP de www.ejemplo.com?
+    R-&gt;&gt;Raiz: ¿www.ejemplo.com?
+    Raiz--&gt;&gt;R: Pregunta a los servidores de .com
+    R-&gt;&gt;TLD: ¿www.ejemplo.com?
+    TLD--&gt;&gt;R: Pregunta a ns1.ejemplo.com
+    R-&gt;&gt;Aut: ¿www.ejemplo.com?
+    Aut--&gt;&gt;R: 93.184.216.34 (TTL 3600)
+    R--&gt;&gt;PC: 93.184.216.34 (y lo guarda en caché)</pre>
+<p><strong>Tipos de registro DNS</strong> que usarás:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Registro</th>
+<th>Contenido</th>
+<th>Uso en seguridad</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>A</strong> / <strong>AAAA</strong></td>
+<td>IPv4 / IPv6 de un nombre</td>
+<td>Resolver IOCs</td>
+</tr>
+<tr>
+<td><strong>CNAME</strong></td>
+<td>Alias de otro nombre</td>
+<td><em>Subdomain takeover</em> si apunta a un recurso cloud borrado</td>
+</tr>
+<tr>
+<td><strong>MX</strong></td>
+<td>Servidores de correo del dominio</td>
+<td>Análisis de phishing</td>
+</tr>
+<tr>
+<td><strong>TXT</strong></td>
+<td>Texto libre</td>
+<td><strong>SPF, DKIM, DMARC</strong> (cap. 17), verificaciones de dominio</td>
+</tr>
+<tr>
+<td><strong>NS</strong></td>
+<td>Servidores autoritativos</td>
+<td>Secuestro de dominios</td>
+</tr>
+<tr>
+<td><strong>PTR</strong></td>
+<td>IP → nombre (inverso)</td>
+<td>Enriquecer IPs en investigaciones</td>
+</tr>
+<tr>
+<td><strong>SRV</strong></td>
+<td>Localización de servicios</td>
+<td>En AD: <code>_ldap._tcp.dc._msdcs.empresa.local</code> localiza los controladores de dominio</td>
+</tr>
+<tr>
+<td><strong>SOA</strong></td>
+<td>Datos de autoridad de la zona</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<pre><code class="hljs lang-bash">$ dig www.ejemplo.com A +short
+$ dig ejemplo.com MX
+$ dig -x 8.8.8.8          <span class="hljs-comment"># resolución inversa</span>
+$ dig ejemplo.com TXT     <span class="hljs-comment"># ver SPF, DMARC…</span></code></pre>
+<figure><img src="capturas/dig-dns.svg" alt="Consultas DNS con dig" loading="lazy"><figcaption class="pie">Consultas DNS con dig</figcaption></figure>
+<blockquote class="clave">
+<p>📌 <strong>Clave — DNS es oro para el defensor.</strong> Casi todo el malware necesita resolver nombres para hablar con su servidor de control. Registrar y analizar las consultas DNS de la empresa permite detectar: dominios recién registrados, <strong>DGA</strong> (dominios generados por algoritmo, tipo <code>xk7qpz3m.biz</code>), <strong>túneles DNS</strong> (exfiltración codificada en subdominios larguísimos), y conexiones a dominios conocidos como maliciosos. Los <strong>DNS con filtrado</strong> (<em>protective DNS</em>) bloquean dominios maliciosos antes de que se conecte nadie.</p>
+</blockquote>
+<h3 id="http-y-https">HTTP y HTTPS</h3>
+<p><strong>HTTP</strong> es el protocolo de la web: el cliente envía una <strong>petición</strong> (método + ruta + cabeceras) y el servidor devuelve una <strong>respuesta</strong> (código de estado + cabeceras + cuerpo).</p>
+<pre><code class="hljs lang-http"><span class="hljs-keyword">GET</span> <span class="hljs-string">/login</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>intranet.empresa.com
+<span class="hljs-attribute">User-Agent</span><span class="hljs-punctuation">: </span>Mozilla/5.0 (Windows NT 10.0; Win64; x64)
+<span class="hljs-attribute">Cookie</span><span class="hljs-punctuation">: </span>session=8f2a…
+
+<span class="language-dart">HTTP/<span class="hljs-number">1.1</span> <span class="hljs-number">200</span> OK
+<span class="hljs-title class_">Content</span>-<span class="hljs-title class_">Type</span>: text/html; charset=utf-<span class="hljs-number">8</span>
+<span class="hljs-title class_">Set</span>-<span class="hljs-title class_">Cookie</span>: session=91bd…; <span class="hljs-title class_">Secure</span>; <span class="hljs-title class_">HttpOnly</span>; <span class="hljs-title class_">SameSite</span>=<span class="hljs-title class_">Strict</span></span></code></pre>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Métodos</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GET</td>
+<td>Pedir un recurso</td>
+</tr>
+<tr>
+<td>POST</td>
+<td>Enviar datos (formularios, APIs)</td>
+</tr>
+<tr>
+<td>PUT / PATCH / DELETE</td>
+<td>Modificar / borrar (APIs REST)</td>
+</tr>
+<tr>
+<td>OPTIONS / HEAD</td>
+<td>Consultas de capacidades / solo cabeceras</td>
+</tr>
+</tbody></table></div>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Significado</th>
+<th>Interés en logs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>200</td>
+<td>OK</td>
+<td></td>
+</tr>
+<tr>
+<td>301/302</td>
+<td>Redirección</td>
+<td>Cadenas de redirección de phishing</td>
+</tr>
+<tr>
+<td>401 / 403</td>
+<td>No autenticado / prohibido</td>
+<td>Muchos seguidos = fuerza bruta o enumeración</td>
+</tr>
+<tr>
+<td>404</td>
+<td>No encontrado</td>
+<td>Muchos seguidos = escáner buscando rutas</td>
+</tr>
+<tr>
+<td>500</td>
+<td>Error del servidor</td>
+<td>Posibles intentos de explotación</td>
+</tr>
+</tbody></table></div>
+<p><strong>HTTPS</strong> es HTTP dentro de un túnel <strong>TLS</strong> (cap. 4), que cifra y autentica al servidor con un certificado. Hoy más del 90 % del tráfico web es HTTPS, lo que protege a los usuarios… y también <strong>oculta el tráfico malicioso</strong> a los dispositivos de red. Por eso las empresas usan técnicas como la inspección TLS en el proxy, el análisis de metadatos (SNI, huellas <strong>JA3/JA4</strong>) y la visibilidad en el endpoint (EDR).</p>
+<h3 id="otros-protocolos-que-veras">Otros protocolos que verás</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Protocolo</th>
+<th>Para qué</th>
+<th>Riesgo / nota</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SMB</strong> (445)</td>
+<td>Ficheros e impresoras en Windows</td>
+<td>Desactivar <strong>SMBv1</strong>; exigir firma; nunca a Internet</td>
+</tr>
+<tr>
+<td><strong>RDP</strong> (3389)</td>
+<td>Escritorio remoto</td>
+<td>Solo detrás de VPN/pasarela con MFA; NLA activado</td>
+</tr>
+<tr>
+<td><strong>SSH</strong> (22)</td>
+<td>Administración remota cifrada</td>
+<td>Autenticación por clave, sin login de root</td>
+</tr>
+<tr>
+<td><strong>LDAP</strong> (389/636)</td>
+<td>Consultas a directorios</td>
+<td>Exigir firma y LDAPS</td>
+</tr>
+<tr>
+<td><strong>Kerberos</strong> (88)</td>
+<td>Autenticación en AD</td>
+<td>Cap. 11 y 12</td>
+</tr>
+<tr>
+<td><strong>NTP</strong> (123)</td>
+<td>Hora</td>
+<td>Hora sincronizada en <strong>todos</strong> los sistemas: imprescindible para correlacionar logs</td>
+</tr>
+<tr>
+<td><strong>SNMP</strong> (161)</td>
+<td>Monitorizar dispositivos</td>
+<td>Usar SNMPv3 con autenticación y cifrado</td>
+</tr>
+<tr>
+<td><strong>Syslog</strong> (514)</td>
+<td>Envío de logs</td>
+<td>Preferir TLS</td>
+</tr>
+<tr>
+<td><strong>SMTP/IMAP/POP3</strong></td>
+<td>Correo</td>
+<td>Cap. 17</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="36-dispositivos-de-red-y-donde-se-colocan">3.6 Dispositivos de red y dónde se colocan</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Dispositivo</th>
+<th>Capa</th>
+<th>Función</th>
+<th>Rol en seguridad</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Hub</strong> (obsoleto)</td>
+<td>1</td>
+<td>Repite todo a todos</td>
+<td>Cualquiera ve todo el tráfico</td>
+</tr>
+<tr>
+<td><strong>Switch</strong></td>
+<td>2 (o 3)</td>
+<td>Conmuta tramas por MAC</td>
+<td>VLAN, 802.1X, port security, <em>mirror/SPAN</em> para monitorizar</td>
+</tr>
+<tr>
+<td><strong>Router</strong></td>
+<td>3</td>
+<td>Enruta entre redes</td>
+<td>ACL básicas, NAT</td>
+</tr>
+<tr>
+<td><strong>Firewall</strong></td>
+<td>3–4 (y 7 los NGFW)</td>
+<td>Permite o bloquea tráfico según reglas</td>
+<td>Control principal de segmentación</td>
+</tr>
+<tr>
+<td><strong>NGFW</strong> (Next-Gen Firewall)</td>
+<td>3–7</td>
+<td>Firewall + identificación de aplicaciones, IPS, filtrado URL, inspección TLS</td>
+<td>Palo Alto, Fortinet, Check Point, Cisco FTD…</td>
+</tr>
+<tr>
+<td><strong>Proxy</strong></td>
+<td>7</td>
+<td>Intermediario para la navegación</td>
+<td>Filtrado web, inspección, logs de navegación</td>
+</tr>
+<tr>
+<td><strong>Balanceador de carga</strong></td>
+<td>4/7</td>
+<td>Reparte tráfico entre servidores</td>
+<td>Terminación TLS, a veces WAF</td>
+</tr>
+<tr>
+<td><strong>WAF</strong></td>
+<td>7</td>
+<td>Firewall específico para aplicaciones web</td>
+<td>Bloquea inyecciones SQL, XSS… (cap. 17)</td>
+</tr>
+<tr>
+<td><strong>IDS / IPS</strong></td>
+<td>3–7</td>
+<td>Detecta (IDS) o bloquea (IPS) ataques en el tráfico</td>
+<td>Suricata, Snort, Zeek (cap. 14)</td>
+</tr>
+<tr>
+<td><strong>Punto de acceso Wi-Fi</strong></td>
+<td>1–2</td>
+<td>Conexión inalámbrica</td>
+<td>WPA3, 802.1X (cap. 15)</td>
+</tr>
+<tr>
+<td><strong>Concentrador VPN</strong></td>
+<td>3</td>
+<td>Túneles cifrados de acceso remoto</td>
+<td>Objetivo prioritario de atacantes (cap. 15)</td>
+</tr>
+</tbody></table></div>
+<figure><img src="img/red-tipica.svg" alt="Red típica de una pyme" loading="lazy"><figcaption class="pie">Red típica de una pyme</figcaption></figure>
+<hr>
+<h2 id="37-comandos-de-red-imprescindibles">3.7 Comandos de red imprescindibles</h2>
+<h3 id="linux">Linux</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ip a</code> (o <code>ip addr</code>)</td>
+<td>Ver interfaces e IPs</td>
+</tr>
+<tr>
+<td><code>ip route</code></td>
+<td>Tabla de rutas</td>
+</tr>
+<tr>
+<td><code>ip neigh</code></td>
+<td>Caché ARP</td>
+</tr>
+<tr>
+<td><code>ss -tulpn</code></td>
+<td><strong>Puertos en escucha</strong> y el proceso que los usa (sustituye a <code>netstat</code>)</td>
+</tr>
+<tr>
+<td><code>ss -tnp state established</code></td>
+<td>Conexiones activas</td>
+</tr>
+<tr>
+<td><code>ping -c 4 host</code></td>
+<td>Conectividad básica (ICMP)</td>
+</tr>
+<tr>
+<td><code>traceroute</code> / <code>tracepath</code> / <code>mtr</code></td>
+<td>Saltos hasta un destino</td>
+</tr>
+<tr>
+<td><code>dig</code> / <code>host</code> / <code>nslookup</code></td>
+<td>Consultas DNS</td>
+</tr>
+<tr>
+<td><code>curl -v https://…</code></td>
+<td>Peticiones HTTP con detalle</td>
+</tr>
+<tr>
+<td><code>nc -zv host puerto</code></td>
+<td>Probar si un puerto TCP está abierto</td>
+</tr>
+<tr>
+<td><code>tcpdump -i eth0</code></td>
+<td>Capturar tráfico (cap. 14)</td>
+</tr>
+<tr>
+<td><code>nmap</code></td>
+<td>Descubrir equipos y puertos (<strong>solo en tu red/laboratorio</strong>)</td>
+</tr>
+<tr>
+<td><code>whois</code></td>
+<td>Propietario de un dominio o IP</td>
+</tr>
+</tbody></table></div>
+<h3 id="windows-cmd-y-powershell">Windows (CMD y PowerShell)</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ipconfig /all</code></td>
+<td>Interfaces, IPs, DNS, MAC</td>
+</tr>
+<tr>
+<td><code>ipconfig /displaydns</code></td>
+<td>Caché DNS (útil en forense: ¿qué dominios se resolvieron?)</td>
+</tr>
+<tr>
+<td><code>netstat -ano</code></td>
+<td>Conexiones y puertos con PID</td>
+</tr>
+<tr>
+<td><code>Get-NetTCPConnection -State Listen</code></td>
+<td>Puertos en escucha (PowerShell)</td>
+</tr>
+<tr>
+<td><code>Test-NetConnection host -Port 443</code></td>
+<td>Probar conectividad a un puerto</td>
+</tr>
+<tr>
+<td><code>Resolve-DnsName ejemplo.com -Type MX</code></td>
+<td>Consultas DNS</td>
+</tr>
+<tr>
+<td><code>tracert</code>, <code>pathping</code></td>
+<td>Ruta</td>
+</tr>
+<tr>
+<td><code>arp -a</code></td>
+<td>Caché ARP</td>
+</tr>
+<tr>
+<td><code>route print</code></td>
+<td>Rutas</td>
+</tr>
+<tr>
+<td><code>netsh advfirewall show allprofiles</code></td>
+<td>Estado del firewall</td>
+</tr>
+</tbody></table></div>
+<figure><img src="capturas/ss-tulpn.svg" alt="Puertos en escucha con ss" loading="lazy"><figcaption class="pie">Puertos en escucha con ss</figcaption></figure>
+<blockquote class="deteccion">
+<p>🔍 <strong>Detección — la pregunta de oro.</strong> Ante un equipo sospechoso, una de las primeras cosas que harás es ver <strong>qué escucha</strong> (<code>ss -tulpn</code> / <code>Get-NetTCPConnection -State Listen</code>) y <strong>con quién habla</strong> (<code>ss -tnp</code> / <code>netstat -ano</code>). Un proceso desconocido escuchando en un puerto alto, o una conexión establecida con una IP extranjera desde un servidor que no debería navegar, son pistas de primer orden.</p>
+</blockquote>
+<hr>
+<h2 id="38-juntandolo-todo-que-pasa-cuando-escribes-una-url">3.8 Juntándolo todo: ¿qué pasa cuando escribes una URL?</h2>
+<p>Es una pregunta clásica de entrevista. Respuesta resumida para <code>https://www.ejemplo.com</code>:</p>
+<ol>
+<li>El navegador mira su <strong>caché</strong>; si no tiene la IP, pregunta al <strong>resolver DNS</strong> (que puede preguntar a raíz → <code>.com</code> → autoritativo).</li>
+<li>Obtiene la IP, por ejemplo <code>93.184.216.34</code>. Como no está en la red local, enviará el paquete al <strong>gateway</strong>; para ello necesita su MAC → <strong>ARP</strong>.</li>
+<li><strong>Saludo TCP</strong> de tres vías con el puerto 443 (o QUIC sobre UDP 443 en HTTP/3).</li>
+<li><strong>Saludo TLS</strong>: el servidor presenta su certificado, el navegador lo valida, acuerdan claves de sesión (cap. 4).</li>
+<li>El navegador envía la <strong>petición HTTP</strong> (<code>GET /</code>), cifrada.</li>
+<li>El tráfico sale por el <strong>NAT</strong> del router con la IP pública, atraviesa routers del ISP e Internet (<strong>BGP</strong>).</li>
+<li>El servidor responde; el navegador descarga HTML, CSS, JS e imágenes (muchas peticiones más) y <strong>renderiza</strong> la página.</li>
+</ol>
+<p>Y en cada paso, un defensor puede observar algo: logs del DNS, del proxy, del firewall, del IDS, del EDR…</p>
+<hr>
+<h2 id="39-practica-integrada">3.9 Práctica integrada</h2>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 3.2 — Tu red al microscopio.</strong></p>
+<ol>
+<li>Ejecuta <code>ip a</code> (o <code>ipconfig /all</code>). Anota tu IP, máscara, gateway, DNS y MAC. ¿Tu IP es privada? ¿De qué rango?</li>
+<li>Mira tu IP pública con <code>curl ifconfig.me</code>. ¿Por qué es distinta? (NAT).</li>
+<li>Ejecuta <code>ss -tulpn</code> (o <code>Get-NetTCPConnection -State Listen</code>). ¿Qué servicios escuchan? ¿En <code>0.0.0.0</code> o en <code>127.0.0.1</code>? ¿Qué diferencia hay?</li>
+<li>Ejecuta <code>traceroute 1.1.1.1</code> y cuenta los saltos.</li>
+<li>Ejecuta <code>dig gmail.com MX</code> y <code>dig _dmarc.gmail.com TXT</code>.</li>
+</ol>
+</blockquote>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 3.3 — Escaneo en tu laboratorio.</strong> En la red aislada del laboratorio (cap. 6), escanea tu máquina víctima con:</p>
+<pre><code class="hljs lang-bash">$ <span class="hljs-built_in">sudo</span> nmap -sS -sV -O 10.10.0.20</code></pre>
+<p>Luego, en la víctima, revisa los logs del firewall o una captura con <code>tcpdump</code> y observa <strong>cómo se ve el escaneo desde el lado defensivo</strong>.</p>
+</blockquote>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>Las redes funcionan por <strong>capas</strong> (OSI 7, TCP/IP 4); cada una encapsula a la superior.</li>
+<li><strong>MAC</strong> (capa 2, red local), <strong>IP</strong> (capa 3, entre redes), <strong>puertos</strong> (capa 4, servicio).</li>
+<li>Domina el <strong>subnetting</strong>: <code>/24</code> = 254 hosts, <code>/26</code> = 62, <code>/30</code> = 2.</li>
+<li><strong>TCP</strong> = fiable con saludo SYN/SYN-ACK/ACK; <strong>UDP</strong> = rápido sin conexión.</li>
+<li>Protocolos clave: <strong>ARP</strong> (sin autenticación → spoofing), <strong>DHCP</strong> (DORA), <strong>DNS</strong> (oro para detección), <strong>HTTP/HTTPS</strong>, <strong>SMB</strong>, <strong>RDP</strong>, <strong>SSH</strong>, <strong>Kerberos</strong>, <strong>LDAP</strong>.</li>
+<li>No olvides <strong>IPv6</strong> ni la <strong>sincronización horaria (NTP)</strong>.</li>
+<li>Comandos base: <code>ip a</code>, <code>ss -tulpn</code>, <code>dig</code>, <code>curl</code>, <code>traceroute</code>, <code>ipconfig</code>, <code>netstat -ano</code>, <code>Test-NetConnection</code>.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿En qué capa OSI trabaja un switch? ¿Y un router? ¿Y un WAF?</li>
+<li>¿Cuántos hosts útiles tiene una <code>/27</code>? ¿Cuál es la red de <code>192.168.50.100/27</code>?</li>
+<li>Explica el saludo de tres vías de TCP con tus palabras.</li>
+<li>¿Por qué ARP permite ataques <em>Man-in-the-Middle</em>?</li>
+<li>¿Qué indica que un servicio escuche en <code>0.0.0.0:3306</code>? ¿Es un riesgo?</li>
+<li>¿Por qué el puerto 445 nunca debe estar expuesto a Internet?</li>
+<li>Nombra tres formas en que el DNS ayuda a detectar malware.</li>
+<li>¿Para qué sirve <code>169.254.169.254</code> en la nube?</li>
+</ol>
+<details>
+<summary><strong>Soluciones</strong></summary><ol>
+<li>Switch: capa 2 (los switches L3 también enrutan). Router: capa 3. WAF: capa 7.</li>
+<li>30 hosts. Bloques de 32: 96–127 → red <code>192.168.50.96</code>, broadcast <code>.127</code>, hosts <code>.97</code>–<code>.126</code>.</li>
+<li>El cliente pide conexión (SYN), el servidor acepta y pide confirmación (SYN-ACK), el cliente confirma (ACK).</li>
+<li>Porque no autentica las respuestas: cualquiera puede afirmar ser el dueño de una IP (por ejemplo, el <em>gateway</em>) y recibir el tráfico de otros.</li>
+<li>Que la base de datos MySQL acepta conexiones por todas las interfaces de red, no solo localmente. Es un riesgo si no está filtrada por firewall; lo ideal suele ser <code>127.0.0.1</code> o una interfaz interna concreta.</li>
+<li>SMB ha tenido vulnerabilidades críticas «gusanables» (EternalBlue/WannaCry) y permite fuerza bruta y fugas de información.</li>
+<li>Detectando dominios maliciosos conocidos, dominios generados por algoritmo (DGA), dominios recién registrados y túneles DNS por consultas anómalamente largas o frecuentes.</li>
+<li>Es el servicio de metadatos de la instancia: proporciona configuración y <strong>credenciales temporales</strong>. Por eso es objetivo de ataques SSRF (cap. 18–19).</li>
+</ol>
+</details><h2 id="referencias">Referencias</h2>
+<ul>
+<li>CompTIA Network+ N10-009 <em>Exam Objectives</em>.</li>
+<li>Cisco Networking Academy, <em>Networking Essentials</em> (gratuito).</li>
+<li>Kurose &amp; Ross, <em>Computer Networking: A Top-Down Approach</em>.</li>
+<li>RFC 791 (IPv4), RFC 8200 (IPv6), RFC 9293 (TCP), RFC 768 (UDP), RFC 1918, RFC 5737, RFC 1034/1035 (DNS).</li>
+<li>Julia Evans, <em>Networking! ACK!</em> (zine ilustrado).</li>
+</ul>
+
+    <nav class="anterior-siguiente" aria-label="Capítulos">
+      <a href="02-como-funciona-un-ordenador.html"><small>← Anterior</small>Capítulo 2. Cómo funciona un ordenador (visto por un defensor)</a>
+      <a class="sig" href="04-criptografia.html"><small>Siguiente →</small>Capítulo 4. Criptografía práctica</a>
+    </nav>
+  </main>
+  <aside class="en-pagina" aria-label="En esta página"><h4>En esta página</h4><a href="#lo-que-aprenderas">Lo que aprenderás</a><a href="#31-la-analogia-postal-modelo-osi-y-tcpip">3.1 La analogía postal: modelo OSI y TCP/IP</a><a href="#32-capa-2-direcciones-mac-switches-y-arp">3.2 Capa 2: direcciones MAC, switches y ARP</a><a href="#33-capa-3-direcciones-ip">3.3 Capa 3: direcciones IP</a><a href="#34-capa-4-tcp-udp-y-puertos">3.4 Capa 4: TCP, UDP y puertos</a><a href="#35-capa-7-los-protocolos-de-aplicacion-esenciales">3.5 Capa 7: los protocolos de aplicación esenciales</a><a href="#36-dispositivos-de-red-y-donde-se-colocan">3.6 Dispositivos de red y dónde se colocan</a><a href="#37-comandos-de-red-imprescindibles">3.7 Comandos de red imprescindibles</a><a href="#38-juntandolo-todo-que-pasa-cuando-escribes-una-url">3.8 Juntándolo todo: ¿qué pasa cuando escribes una URL?</a><a href="#39-practica-integrada">3.9 Práctica integrada</a><a href="#resumen">Resumen</a><a href="#autoevaluacion">Autoevaluación</a><a href="#referencias">Referencias</a></aside>
+</div>
+
+<div class="visor" onclick="this.classList.remove('abierto')"><img alt=""></div>
+<script src="../assets/vendor/mermaid.min.js"></script>
+<script src="../assets/js/libro.js"></script>
+</body></html>

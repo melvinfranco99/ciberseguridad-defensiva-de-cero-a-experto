@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 580" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Funciones del NIST CSF 2.0">
+<rect width="900" height="580" rx="16" fill="#f8fafc"/>
+<text x="450" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">NIST Cybersecurity Framework 2.0</text>
+<path d="M454.0,70.0 A230,230 0 0 1 667.5,225.1 L554.0,264.2 A110,110 0 0 0 451.9,190.0 Z" fill="#2563eb"/>
+<text x="549.9" y="158.5" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">IDENTIFY</text><text x="549.9" y="180.5" text-anchor="middle" font-size="14" fill="#fff">Identificar</text>
+<path d="M670.0,232.8 A230,230 0 0 1 588.4,483.7 L516.2,387.8 A110,110 0 0 0 555.2,267.8 Z" fill="#4f46e5"/>
+<text x="611.7" y="348.5" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">PROTECT</text><text x="611.7" y="370.5" text-anchor="middle" font-size="14" fill="#fff">Proteger</text>
+<path d="M581.9,488.4 A230,230 0 0 1 318.1,488.4 L386.9,390.1 A110,110 0 0 0 513.1,390.1 Z" fill="#ca8a04"/>
+<text x="450.0" y="466.0" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">DETECT</text><text x="450.0" y="488.0" text-anchor="middle" font-size="14" fill="#fff">Detectar</text>
+<path d="M311.6,483.7 A230,230 0 0 1 230.0,232.8 L344.8,267.8 A110,110 0 0 0 383.8,387.8 Z" fill="#dc2626"/>
+<text x="288.3" y="348.5" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">RESPOND</text><text x="288.3" y="370.5" text-anchor="middle" font-size="14" fill="#fff">Responder</text>
+<path d="M232.5,225.1 A230,230 0 0 1 446.0,70.0 L448.1,190.0 A110,110 0 0 0 346.0,264.2 Z" fill="#16a34a"/>
+<text x="350.1" y="158.5" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">RECOVER</text><text x="350.1" y="180.5" text-anchor="middle" font-size="14" fill="#fff">Recuperar</text>
+<circle cx="450" cy="300" r="102" fill="#0f172a"/><text x="450" y="294" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">GOVERN</text><text x="450" y="318" text-anchor="middle" font-size="15" fill="#cbd5e1">Gobernar</text><text x="450" y="340" text-anchor="middle" font-size="11" fill="#94a3b8">estrategia · riesgo · roles</text>
+<text x="450" y="560" text-anchor="middle" font-size="14" fill="#334155">Gobernar está en el centro: orienta y supervisa todas las demás funciones.</text></svg>

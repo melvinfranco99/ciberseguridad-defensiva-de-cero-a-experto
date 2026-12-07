@@ -1,0 +1,94 @@
+id: active-directory
+titulo: Active Directory, el reino y sus llaves
+descripcion: Kerberos explicado como un parque de atracciones, y los ataques que buscan las llaves del reino. Kerberoasting, golden ticket y el modelo de niveles.
+capitulos: [11-active-directory-fundamentos, 12-active-directory-ataques-defensa]
+nivel: 🟡
+voz: es-ES-AlvaroNeural
+escenas:
+  - tipo: portada
+    titulo: Active Directory
+    subtitulo: El reino, sus llaves y quién las quiere
+    icono: 🏰
+    pasos:
+      - voz: "En casi todas las empresas hay un sistema que decide quién eres y a qué puedes acceder: Active Directory. Si un atacante lo controla, controla la empresa entera. Por eso es su objetivo número uno."
+  - tipo: idea
+    titulo: Kerberos, un parque de atracciones
+    pasos:
+      - voz: "Active Directory usa un protocolo llamado Kerberos. Y Kerberos funciona igual que un parque de atracciones."
+        icono: 🎡
+        texto: Un parque de atracciones
+        detalle: Pulsera en la entrada, tiques en cada atracción
+      - voz: "En la entrada enseñas tu documento y te dan una pulsera. Con esa pulsera pides tiques para cada atracción, sin volver a enseñar el documento."
+        icono: 🎟️
+        texto: Pulsera y tiques
+        detalle: Inicias sesión una vez y accedes a todo
+  - tipo: secuencia
+    titulo: Cómo se pide un tique
+    actores:
+      - icono: 👩‍💼
+        texto: agarcia
+      - icono: 🏛️
+        texto: Controlador de dominio
+      - icono: 🗄️
+        texto: Servidor de ficheros
+    pasos:
+      - voz: "Ana inicia sesión. El controlador de dominio comprueba su contraseña y le entrega la pulsera, el TGT, sellada con la clave de una cuenta especial llamada krbtgt."
+        de: 0
+        a: 1
+        texto: Mi contraseña → recibo el TGT
+      - voz: "Cuando Ana quiere abrir una carpeta compartida, enseña la pulsera y pide un tique para ese servicio."
+        de: 0
+        a: 1
+        texto: TGT → pido tique de servicio
+      - voz: "Y entrega el tique al servidor de ficheros, que la deja pasar."
+        de: 0
+        a: 2
+        texto: Tique de servicio → acceso
+  - tipo: tarjetas
+    titulo: Cómo atacan el parque
+    pasos:
+      - voz: "Los atacantes conocen el parque mejor que nadie. En el Kerberoasting, cualquier usuario pide tiques de servicios cuyas cuentas tienen contraseñas débiles, y los rompe en su casa, sin hacer ruido."
+        icono: 🔥
+        texto: Kerberoasting
+        detalle: "Detección: evento 4769 con cifrado RC4"
+        color: naranja
+      - voz: "Con el pass the hash, reutiliza la huella de una contraseña robada de la memoria de un equipo, sin conocer la contraseña."
+        icono: 🧩
+        texto: Pass-the-hash
+        detalle: "Defensa: LAPS, Credential Guard"
+        color: morado
+      - voz: "Con DCSync, se hace pasar por un controlador de dominio y pide copia de todas las contraseñas."
+        icono: 📥
+        texto: DCSync
+        detalle: "Detección: replicación desde un equipo que no es DC"
+        color: rojo
+      - voz: "Y si roba la clave de krbtgt, fabrica pulseras falsas para quien quiera, con validez de años. Es el golden ticket."
+        icono: 🎫
+        texto: Golden ticket
+        detalle: "Respuesta: restablecer krbtgt dos veces"
+        color: amarillo
+  - tipo: capas
+    titulo: El modelo de niveles
+    pasos:
+      - voz: "¿Cómo se defiende el reino? Separando por niveles. En el nivel cero, lo que controla la identidad: los controladores de dominio y sus administradores."
+        texto: Nivel 0 · Identidad
+        detalle: DC, PKI, Entra Connect · cuentas dedicadas
+        color: rojo
+      - voz: "En el nivel uno, los servidores y sus aplicaciones."
+        texto: Nivel 1 · Servidores
+        detalle: Aplicaciones, bases de datos
+        color: naranja
+      - voz: "Y en el nivel dos, los puestos de trabajo de los usuarios."
+        texto: Nivel 2 · Puestos de trabajo
+        detalle: Equipos de usuario, soporte
+        color: azul
+      - voz: "La regla de oro: una cuenta de un nivel superior nunca inicia sesión en uno inferior. Si un administrador del dominio entra en un portátil infectado, regala las llaves del reino."
+  - tipo: cierre
+    titulo: Las llaves del reino
+    puntos:
+      - Kerberos, pulsera (TGT) y tiques de servicio
+      - Contraseñas largas y gMSA contra el Kerberoasting
+      - LAPS y Credential Guard contra el robo de credenciales
+      - Modelo de niveles y estaciones de administración dedicadas
+    pasos:
+      - voz: "Resumiendo: entiende las pulseras y los tiques, vigila los eventos que dejan los ataques, usa contraseñas largas y gestionadas, y separa por niveles. En los capítulos once y doce tienes el laboratorio para practicar cada ataque y su detección."

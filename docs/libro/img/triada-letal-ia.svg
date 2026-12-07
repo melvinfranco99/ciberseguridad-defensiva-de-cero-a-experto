@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Tríada letal de los agentes de IA">
+<rect width="900" height="470" rx="16" fill="#f8fafc"/>
+<text x="450" y="36" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">La «tríada letal» de un agente de IA</text>
+<g opacity=".9">
+<circle cx="330" cy="200" r="125" fill="#3b82f6" fill-opacity=".28" stroke="#1d4ed8" stroke-width="2"/>
+<circle cx="570" cy="200" r="125" fill="#f59e0b" fill-opacity=".28" stroke="#b45309" stroke-width="2"/>
+<circle cx="450" cy="330" r="125" fill="#ef4444" fill-opacity=".25" stroke="#b91c1c" stroke-width="2"/>
+</g>
+<g text-anchor="middle" font-size="14">
+<text x="275" y="160" font-weight="700" fill="#1d4ed8">🔐 Datos privados</text><text x="275" y="182" font-size="12.5">correo, documentos,</text><text x="275" y="199" font-size="12.5">BBDD, secretos</text>
+<text x="625" y="160" font-weight="700" fill="#b45309">📄 Contenido no confiable</text><text x="625" y="182" font-size="12.5">webs, correos externos,</text><text x="625" y="199" font-size="12.5">PDF, tickets, tools MCP</text>
+<text x="450" y="395" font-weight="700" fill="#b91c1c">📤 Comunicación externa</text><text x="450" y="415" font-size="12.5">enviar correos, llamar APIs,</text><text x="450" y="432" font-size="12.5">cargar imágenes/enlaces</text>
+<circle cx="450" cy="245" r="40" fill="#7f1d1d"/><text x="450" y="241" fill="#fff" font-weight="700" font-size="13">☠️ ROBO</text><text x="450" y="258" fill="#fecaca" font-size="11.5">de datos</text>
+</g>
+<g font-size="13"><rect x="20" y="330" width="235" height="110" rx="10" fill="#fff" stroke="#15803d" stroke-width="2"/><text x="34" y="354" font-weight="700" fill="#15803d">🛡️ Rompe una pata</text><text x="34" y="376">· sin datos sensibles en ese flujo</text><text x="34" y="396">· aislar el contenido externo</text><text x="34" y="416">· sin salida externa / aprobación</text><text x="34" y="434" fill="#64748b" font-size="11.5">(según S. Willison, 2025)</text></g>
+<g font-size="13"><rect x="660" y="330" width="220" height="110" rx="10" fill="#fff" stroke="#b91c1c" stroke-width="2"/><text x="674" y="354" font-weight="700" fill="#b91c1c">Ejemplo</text><text x="674" y="376">Asistente de correo que</text><text x="674" y="396">lee el buzón (1), procesa</text><text x="674" y="416">correos externos (2) y</text><text x="674" y="434">muestra imágenes remotas (3)</text></g>
+</svg>

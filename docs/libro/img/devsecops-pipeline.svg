@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 330" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Pipeline DevSecOps">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="980" height="330" rx="16" fill="#f8fafc"/>
+<text x="490" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">DevSecOps: seguridad automatizada en cada fase</text>
+<g font-size="13" text-anchor="middle">
+<g><rect x="20" y="60" width="125" height="64" rx="12" fill="#1d4ed8"/><text x="82" y="88" fill="#fff" font-weight="700">Diseñar</text><text x="82" y="108" fill="#dbeafe" font-size="11.5">modelo de amenazas</text></g>
+<g><rect x="158" y="60" width="125" height="64" rx="12" fill="#0f766e"/><text x="220" y="88" fill="#fff" font-weight="700">Programar</text><text x="220" y="108" fill="#ccfbf1" font-size="11.5">IDE · pre-commit</text></g>
+<g><rect x="296" y="60" width="125" height="64" rx="12" fill="#7c3aed"/><text x="358" y="88" fill="#fff" font-weight="700">Repositorio</text><text x="358" y="108" fill="#ede9fe" font-size="11.5">revisión · firmas</text></g>
+<g><rect x="434" y="60" width="125" height="64" rx="12" fill="#b45309"/><text x="496" y="88" fill="#fff" font-weight="700">Build / CI</text><text x="496" y="108" fill="#fef3c7" font-size="11.5">análisis · SBOM</text></g>
+<g><rect x="572" y="60" width="125" height="64" rx="12" fill="#be185d"/><text x="634" y="88" fill="#fff" font-weight="700">Test</text><text x="634" y="108" fill="#fce7f3" font-size="11.5">DAST · fuzzing</text></g>
+<g><rect x="710" y="60" width="125" height="64" rx="12" fill="#0369a1"/><text x="772" y="88" fill="#fff" font-weight="700">Desplegar</text><text x="772" y="108" fill="#e0f2fe" font-size="11.5">admisión · secretos</text></g>
+<g><rect x="848" y="60" width="115" height="64" rx="12" fill="#15803d"/><text x="905" y="88" fill="#fff" font-weight="700">Operar</text><text x="905" y="108" fill="#dcfce7" font-size="11.5">runtime · WAF</text></g>
+</g>
+<g stroke="#475569" stroke-width="2.5" marker-end="url(#a)"><line x1="146" y1="92" x2="155" y2="92"/><line x1="284" y1="92" x2="293" y2="92"/><line x1="422" y1="92" x2="431" y2="92"/><line x1="560" y1="92" x2="569" y2="92"/><line x1="698" y1="92" x2="707" y2="92"/><line x1="836" y1="92" x2="845" y2="92"/></g>
+<g font-size="12" fill="#334155" text-anchor="middle">
+<text x="82" y="150">STRIDE</text><text x="82" y="168">ASVS</text><text x="82" y="186">Threat Dragon</text>
+<text x="220" y="150">gitleaks</text><text x="220" y="168">Semgrep (IDE)</text><text x="220" y="186">formación</text>
+<text x="358" y="150">ramas protegidas</text><text x="358" y="168">push protection</text><text x="358" y="186">commits firmados</text>
+<text x="496" y="150">SAST · SCA</text><text x="496" y="168">Checkov · Trivy</text><text x="496" y="186">Syft · Cosign</text>
+<text x="634" y="150">OWASP ZAP</text><text x="634" y="168">Nuclei</text><text x="634" y="186">pruebas de API</text>
+<text x="772" y="150">Kyverno</text><text x="772" y="168">Binary Auth.</text><text x="772" y="186">Vault</text>
+<text x="905" y="150">Falco · CNAPP</text><text x="905" y="168">WAF · logs</text><text x="905" y="186">bug bounty</text>
+</g>
+<path d="M60 230 H920" stroke="#94a3b8" stroke-width="2" marker-end="url(#a)"/>
+<text x="60" y="258" font-size="13.5" font-weight="700" fill="#1d4ed8">⬅ «Shift left»: un fallo encontrado aquí cuesta minutos</text>
+<text x="920" y="258" text-anchor="end" font-size="13.5" font-weight="700" fill="#15803d">«Shield right»: proteger y observar en producción ➡</text>
+<text x="490" y="300" text-anchor="middle" font-size="13" fill="#475569">Las herramientas rompen el pipeline solo con hallazgos críticos verificados: si todo bloquea, nadie las usa</text>
+</svg>

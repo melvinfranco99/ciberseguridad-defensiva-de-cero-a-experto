@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 28. Respuesta a incidentes y operación del SOC · Ciberseguridad defensiva: de cero a experto</title>
+<meta name="description" content="Ciberseguridad defensiva: de cero a experto: libro profesional y gratuito de ciberseguridad defensiva (Blue Team).">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+<script src="../assets/js/tema.js"></script>
+<link rel="stylesheet" href="../assets/estilo.css">
+
+</head>
+<body>
+<div class="progreso"></div>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="btn-menu" aria-label="Abrir índice" onclick="document.querySelector('.indice')?.classList.toggle('abierto')">☰</button>
+  <a class="marca" href="../index.html"><span class="escudo">🛡️</span><span class="nombre-largo">Ciberseguridad defensiva</span></a>
+  <nav aria-label="Principal">
+    <a href="../index.html">Inicio</a>
+    <a href="../libro/index.html" class="activo">Libro</a>
+    <a href="../videos.html">Vídeos</a>
+    <a href="../interactivos.html">Interactivos</a>
+    <a href="../practica.html">Ponte a prueba</a>
+  </nav>
+  <button class="btn-tema" type="button">🌙 Oscuro</button>
+</header>
+<div class="libro">
+  <aside class="indice" aria-label="Índice del libro"><h4>Introducción</h4><a href="00-prologo.html">Prólogo: cómo usar este libro</a><h4>Parte I — Fundamentos</h4><a href="01-ciberseguridad-defensiva.html">1. Qué es la ciberseguridad defensiva</a><a href="02-como-funciona-un-ordenador.html">2. Cómo funciona un ordenador (visto por un defensor)</a><a href="03-redes-desde-cero.html">3. Redes desde cero</a><a href="04-criptografia.html">4. Criptografía práctica</a><a href="05-amenazas-y-marcos.html">5. Amenazas, atacantes y marcos de referencia</a><a href="06-laboratorio.html">6. Tu laboratorio de prácticas</a><h4>Parte II — Sistemas</h4><a href="07-linux-para-defensores.html">7. Linux para defensores</a><a href="08-bastionado-linux.html">8. Bastionado y monitorización de Linux</a><a href="09-windows-para-defensores.html">9. Windows para defensores</a><a href="10-bastionado-windows.html">10. Bastionado de Windows</a><a href="11-active-directory-fundamentos.html">11. Active Directory: fundamentos</a><a href="12-active-directory-ataques-defensa.html">12. Active Directory: ataques y defensa</a><h4>Parte III — Redes y telecomunicaciones</h4><a href="13-arquitectura-red-segura.html">13. Arquitectura de red segura</a><a href="14-monitorizacion-red.html">14. Monitorización de red: tcpdump, Wireshark, Zeek y Suricata</a><a href="15-wifi-vpn-acceso-remoto.html">15. Wi-Fi, VPN y acceso remoto</a><a href="16-telecomunicaciones.html">16. Telecomunicaciones: operadores, VoIP, móvil, BGP, DNS y OT</a><a href="17-web-correo-phishing.html">17. Seguridad web, correo electrónico y phishing</a><h4>Parte IV — Cloud</h4><a href="18-fundamentos-cloud.html">18. Fundamentos de seguridad en la nube</a><a href="19-aws.html">19. Seguridad en AWS</a><a href="20-azure-entra-id.html">20. Azure y Microsoft Entra ID</a><a href="21-microsoft-365.html">21. Microsoft 365: Exchange Online, SharePoint, OneDrive y Teams</a><a href="22-gcp-kubernetes-devsecops.html">22. Google Cloud, contenedores, Kubernetes y DevSecOps</a><h4>Parte V — Inteligencia artificial</h4><a href="23-seguridad-ia-llm.html">23. Seguridad de la inteligencia artificial y los LLM</a><a href="24-ia-para-defensores.html">24. La IA al servicio del defensor: Claude, GPT y compañía</a><h4>Parte VI — Operaciones de seguridad</h4><a href="25-logs-siem.html">25. Logs y SIEM: recoger, normalizar, consultar</a><a href="26-ingenieria-deteccion.html">26. Ingeniería de detección: Sigma, detection-as-code y cobertura ATT&amp;CK</a><a href="27-edr-xdr.html">27. EDR, XDR y protección del endpoint</a><a href="28-respuesta-incidentes.html" class="activo" aria-current="page">28. Respuesta a incidentes y operación del SOC</a><a href="29-forense-digital.html">29. Análisis forense digital</a><a href="30-threat-hunting-cti.html">30. Threat hunting e inteligencia de amenazas (CTI)</a><a href="31-analisis-malware.html">31. Análisis de malware para defensores</a><a href="32-gestion-vulnerabilidades.html">32. Gestión de vulnerabilidades y exposición</a><h4>Parte VII — Gobierno y resiliencia</h4><a href="33-identidad-zero-trust-pam.html">33. Identidad, Zero Trust y gestión de accesos privilegiados (PAM)</a><a href="34-backup-ransomware-continuidad.html">34. Copias de seguridad, ransomware y continuidad de negocio</a><a href="35-grc-cumplimiento.html">35. Gobierno, riesgo y cumplimiento (GRC)</a><h4>Parte VIII — Carrera</h4><a href="36-carrera-certificaciones.html">36. Carrera profesional y certificaciones</a><a href="37-proyectos-integradores.html">37. Proyectos integradores: del laboratorio al mundo real</a><h4>Apéndices</h4><a href="A-chuleta-comandos.html">A. Chuleta de comandos del defensor</a><a href="B-event-ids.html">B. Event IDs y fuentes de registro clave</a><a href="C-puertos-protocolos.html">C. Puertos y protocolos</a><a href="D-glosario.html">D. Glosario</a><a href="E-recursos.html">E. Recursos y bibliografía</a></aside>
+  <main class="contenido" id="contenido">
+    <div class="chip">Parte VI — Operaciones de seguridad</div>
+    <h1 id="capitulo-28-respuesta-a-incidentes-y-operacion-del-soc">Capítulo 28. Respuesta a incidentes y operación del SOC</h1><div class="complemento">
+    <a class="btn secundario" href="../videos.html#dia-soc">🎬 Vídeo: Un día en el SOC</a><a class="btn secundario" href="../videos.html#inc-0412">🎬 Vídeo: INC-0412: anatomía de un incidente</a>
+    <a class="btn secundario" href="../practica.html#28-respuesta-incidentes">🧠 Tarjetas de repaso (7)</a>
+  </div>
+<p class="meta"><strong>Nivel:</strong> 🟡 Intermedio → 🔴 Experto · <strong>Tiempo estimado:</strong> 16 horas · <strong>Certificaciones relacionadas:</strong> <strong>GCIH</strong>, ECIH (EC-Council), CySA+, BTL1/BTL2, CCD, <strong>GCFR</strong> (Cloud Forensics &amp; IR), FIRST <em>Incident Response</em> courses, CREST CRIA/CCIM</p>
+<h2 id="lo-que-aprenderas">Lo que aprenderás</h2>
+<ul>
+<li>El ciclo de respuesta a incidentes según <strong>NIST SP 800-61r3</strong> (2025, alineado con CSF 2.0) y el clásico <strong>PICERL</strong> de SANS.</li>
+<li><strong>Preparación</strong>: plan, equipo, roles, contactos, herramientas, <em>playbooks</em>, ejercicios.</li>
+<li><strong>Triaje</strong> de alertas y clasificación de incidentes (severidad, prioridad).</li>
+<li><strong>Contención, erradicación y recuperación</strong> con criterios para decidir.</li>
+<li><strong>Comunicación</strong> y <strong>notificaciones</strong> obligatorias (RGPD, NIS2, ENS, DORA) con sus plazos.</li>
+<li><strong>Lecciones aprendidas</strong>, métricas y mejora continua.</li>
+<li>Operación del <strong>SOC</strong>: turnos, niveles, gestión de casos, <strong>SOAR</strong> y automatización.</li>
+<li>Un caso completo: <strong>ransomware</strong> de principio a fin.</li>
+</ul>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía.</strong> La respuesta a incidentes funciona como <strong>los bomberos</strong>. Lo más importante ocurre <strong>antes</strong> del fuego: formación, simulacros, hidrantes revisados, planos del edificio, números de teléfono. Cuando suena la alarma: evaluar (¿es un cubo de basura o el edificio entero?), <strong>contener</strong> (cerrar puertas cortafuegos), <strong>extinguir</strong> (erradicar), <strong>ventilar y reconstruir</strong> (recuperar) e <strong>investigar la causa</strong> para que no vuelva a pasar. Y nadie improvisa quién da las instrucciones: hay un <strong>jefe de intervención</strong>.</p>
+</blockquote>
+<hr>
+<h2 id="281-conceptos-evento-alerta-incidente">28.1 Conceptos: evento, alerta, incidente</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Término</th>
+<th>Definición</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Evento</strong></td>
+<td>Cualquier suceso observable</td>
+<td>Un inicio de sesión</td>
+</tr>
+<tr>
+<td><strong>Alerta</strong></td>
+<td>Evento (o combinación) que una regla considera sospechoso</td>
+<td>50 fallos de inicio de sesión en 5 minutos</td>
+</tr>
+<tr>
+<td><strong>Incidente</strong></td>
+<td>Suceso que <strong>compromete</strong> (o amenaza inminentemente) la confidencialidad, integridad o disponibilidad, o viola políticas</td>
+<td>Una cuenta comprometida usada para acceder al correo</td>
+</tr>
+<tr>
+<td><strong>Brecha de datos personales</strong> (RGPD)</td>
+<td>Incidente que afecta a datos personales</td>
+<td>Robo de la base de datos de clientes</td>
+</tr>
+</tbody></table></div>
+<h3 id="los-modelos-de-ciclo-de-vida">Los modelos de ciclo de vida</h3>
+<pre class="mermaid">flowchart LR
+    P[1 · Preparación] --&gt; D[2 · Detección&lt;br/&gt;y análisis]
+    D --&gt; C[3 · Contención]
+    C --&gt; E[4 · Erradicación]
+    E --&gt; R[5 · Recuperación]
+    R --&gt; L[6 · Lecciones&lt;br/&gt;aprendidas]
+    L --&gt; P
+    C -.-&gt; D
+    E -.-&gt; D</pre>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Fase (SANS PICERL)</th>
+<th>NIST SP 800-61r2 (clásico)</th>
+<th>NIST SP 800-61r3 (2025)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Preparación</td>
+<td>Preparación</td>
+<td>Funciones <strong>Govern, Identify, Protect</strong> del CSF 2.0</td>
+</tr>
+<tr>
+<td>Identificación</td>
+<td>Detección y análisis</td>
+<td><strong>Detect</strong></td>
+</tr>
+<tr>
+<td>Contención</td>
+<td>Contención, erradicación y recuperación</td>
+<td><strong>Respond</strong></td>
+</tr>
+<tr>
+<td>Erradicación</td>
+<td></td>
+<td><strong>Respond</strong></td>
+</tr>
+<tr>
+<td>Recuperación</td>
+<td></td>
+<td><strong>Recover</strong></td>
+</tr>
+<tr>
+<td>Lecciones aprendidas</td>
+<td>Actividad post-incidente</td>
+<td><strong>Identify (Improvement)</strong>, integrada en todo el ciclo</td>
+</tr>
+</tbody></table></div>
+<blockquote class="clave">
+<p>📌 <strong>Novedad de NIST SP 800-61r3.</strong> La revisión de 2025 deja de presentar la respuesta como un proceso aislado y la <strong>integra en la gestión del riesgo</strong> de toda la organización usando las funciones del CSF 2.0: la respuesta empieza en el gobierno y la preparación, y termina mejorando la protección y la detección.</p>
+</blockquote>
+<hr>
+<h2 id="282-preparacion-el-80-del-exito">28.2 Preparación: el 80 % del éxito</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Plan de respuesta a incidentes</strong> (IRP)</td>
+<td>Alcance, definiciones, <strong>clasificación de severidad</strong>, roles, escalado, comunicación, obligaciones legales, aprobado por la dirección</td>
+</tr>
+<tr>
+<td><strong>Equipo (CSIRT)</strong> y roles</td>
+<td>Gestor del incidente (<em>incident commander</em>), analistas, forense, comunicación, legal, RR. HH., TI, dirección, proveedor de DFIR externo (con <strong>contrato de retención</strong> firmado <em>antes</em>)</td>
+</tr>
+<tr>
+<td><strong>Contactos</strong></td>
+<td>Lista actualizada <strong>fuera de los sistemas corporativos</strong> (si el correo cae, ¿dónde está la lista?): equipo, dirección, proveedores, aseguradora de ciberriesgos, CERT nacional (<strong>INCIBE-CERT</strong>, <strong>CCN-CERT</strong>), policía/Guardia Civil, AEPD</td>
+</tr>
+<tr>
+<td><strong>Canales de comunicación alternativos</strong> (<em>out-of-band</em>)</td>
+<td>Si el atacante está en tu Teams/correo, te leerá: canal alternativo (Signal, teléfonos, una herramienta de colaboración independiente)</td>
+</tr>
+<tr>
+<td><strong>Playbooks</strong></td>
+<td>Procedimientos por tipo: phishing, cuenta comprometida, malware, ransomware, BEC, fuga de datos, DDoS, insider, compromiso cloud</td>
+</tr>
+<tr>
+<td><strong>Herramientas</strong></td>
+<td>EDR, SIEM, SOAR, Velociraptor, kit forense (cap. 29), almacenamiento de evidencias, equipos limpios para el equipo de respuesta</td>
+</tr>
+<tr>
+<td><strong>Visibilidad previa</strong></td>
+<td>Logs con retención suficiente, inventario de activos, diagramas de red, cuentas privilegiadas conocidas</td>
+</tr>
+<tr>
+<td><strong>Copias de seguridad</strong> probadas e <strong>inmutables</strong> (cap. 34)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Ejercicios</strong></td>
+<td><strong>Tabletop</strong> (sobre el papel) con técnicos y con <strong>dirección</strong>; simulacros técnicos; Purple Team</td>
+</tr>
+<tr>
+<td><strong>Ciberseguro</strong></td>
+<td>Conocer sus condiciones (notificación en plazos, proveedores autorizados)</td>
+</tr>
+</tbody></table></div>
+<h3 id="clasificacion-de-severidad-ejemplo">Clasificación de severidad (ejemplo)</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Criterios</th>
+<th>Ejemplo</th>
+<th>Respuesta</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Crítico (P1)</strong></td>
+<td>Impacto grave en operaciones o datos sensibles masivos; ransomware; compromiso de Tier 0</td>
+<td>Ransomware en servidores, Domain Admin comprometido</td>
+<td>Activación inmediata del CSIRT y dirección, 24/7</td>
+</tr>
+<tr>
+<td><strong>Alto (P2)</strong></td>
+<td>Compromiso confirmado limitado; riesgo de propagación</td>
+<td>Equipo con C2 activo, cuenta comprometida con acceso a datos</td>
+<td>Respuesta en &lt; 1 h</td>
+</tr>
+<tr>
+<td><strong>Medio (P3)</strong></td>
+<td>Actividad maliciosa contenida o sin impacto confirmado</td>
+<td>Malware bloqueado que llegó a ejecutarse parcialmente</td>
+<td>Respuesta en &lt; 4–8 h</td>
+</tr>
+<tr>
+<td><strong>Bajo (P4)</strong></td>
+<td>Intento sin éxito, violación menor de política</td>
+<td>Phishing reportado sin clics</td>
+<td>Siguiente día laborable</td>
+</tr>
+</tbody></table></div>
+<blockquote class="analogia">
+<p>💡 La <strong>Guía Nacional de Notificación y Gestión de Ciberincidentes</strong> (España) y la <strong>CCN-STIC 817</strong> definen taxonomías y niveles de peligrosidad e impacto que conviene usar como referencia, sobre todo si tienes obligaciones de notificación.</p>
+</blockquote>
+<hr>
+<h2 id="283-deteccion-y-analisis-el-triaje">28.3 Detección y análisis: el triaje</h2>
+<p>Cuando llega una alerta, el analista N1 responde rápidamente a cinco preguntas:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Cómo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1. ¿Es real?</strong> (verdadero o falso positivo)</td>
+<td>Revisar la evidencia: línea de comandos, árbol de procesos, contexto del usuario/equipo, ¿hay explicación legítima (cambio aprobado, administrador conocido)?</td>
+</tr>
+<tr>
+<td><strong>2. ¿Qué alcance tiene?</strong></td>
+<td>¿Otros equipos/usuarios con el mismo IOC/comportamiento? Buscar en SIEM/EDR</td>
+</tr>
+<tr>
+<td><strong>3. ¿Qué impacto tiene o puede tener?</strong></td>
+<td>Criticidad del activo, datos implicados, privilegios de la cuenta</td>
+</tr>
+<tr>
+<td><strong>4. ¿Sigue activo?</strong></td>
+<td>Conexiones actuales, procesos vivos, inicios de sesión recientes</td>
+</tr>
+<tr>
+<td><strong>5. ¿Qué hago ahora?</strong></td>
+<td>Cerrar (documentando), escalar a N2, contener según <em>playbook</em></td>
+</tr>
+</tbody></table></div>
+<h3 id="plantilla-de-nota-de-triaje">Plantilla de nota de triaje</h3>
+<pre><code class="hljs lang-text">Alerta: [ID / título]                         Analista: [nombre]       Fecha/hora (UTC): [ ]
+Entidades: usuario [ ], equipo [ ], IP [ ], hash [ ], dominio [ ]
+Resumen (2–3 frases): qué pasó, cuándo, cómo se detectó.
+Evidencias revisadas: [consultas, capturas, enlaces a la consola]
+Valoración: Verdadero positivo / Falso positivo / Benigno esperado / Indeterminado
+Justificación: [ ]
+Severidad propuesta: P1–P4         ATT&amp;CK: [ ]
+Acciones realizadas: [ ]           Próximos pasos / escalado: [ ]</code></pre>
+<blockquote class="aviso">
+<p>⚠️ <strong>Evidencias antes de actuar.</strong> Antes de borrar el malware o reiniciar, <strong>preserva lo necesario</strong> (cap. 29): memoria del equipo si es relevante, ficheros, logs, capturas de la consola. Y <strong>anota todo con hora UTC</strong>: la línea temporal es la columna vertebral de la investigación.</p>
+</blockquote>
+<h3 id="la-linea-temporal-del-incidente">La línea temporal del incidente</h3>
+<p>Mantén desde el minuto uno una tabla compartida:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Hora (UTC)</th>
+<th>Fuente</th>
+<th>Equipo/cuenta</th>
+<th>Evento</th>
+<th>Fase ATT&amp;CK</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>07:12:44</td>
+<td>Pasarela de correo</td>
+<td>agarcia</td>
+<td>Recibe <code>Factura_0412.docm</code></td>
+<td>Acceso inicial</td>
+<td>Remitente suplantado</td>
+</tr>
+<tr>
+<td>07:13:10</td>
+<td>EDR</td>
+<td>WS01</td>
+<td>WINWORD → powershell -enc</td>
+<td>Ejecución</td>
+<td>Decodificado: descarga de 203.0.113.77</td>
+</tr>
+<tr>
+<td>07:13:12</td>
+<td>Proxy</td>
+<td>WS01</td>
+<td>GET <a href="http://203.0.113.77/a">http://203.0.113.77/a</a></td>
+<td>C2</td>
+<td></td>
+</tr>
+<tr>
+<td>07:14:02</td>
+<td>EDR</td>
+<td>WS01</td>
+<td>Tarea <code>\Microsoft\OneDriveSync</code></td>
+<td>Persistencia</td>
+<td></td>
+</tr>
+<tr>
+<td>…</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="284-contencion-erradicacion-y-recuperacion">28.4 Contención, erradicación y recuperación</h2>
+<h3 id="contencion-decisiones-dificiles">Contención: decisiones difíciles</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Estrategia</th>
+<th>Ventajas</th>
+<th>Inconvenientes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Contención inmediata</strong> (aislar, deshabilitar, bloquear)</td>
+<td>Limita el daño ya</td>
+<td>Alerta al atacante, que puede acelerar (cifrar, borrar) o cambiar de técnica; puede perderse visibilidad</td>
+</tr>
+<tr>
+<td><strong>Observación controlada</strong> (vigilar sin actuar)</td>
+<td>Entender el alcance completo antes de expulsar</td>
+<td>Riesgo de más daño; requiere madurez y aprobación de la dirección</td>
+</tr>
+<tr>
+<td><strong>Contención coordinada</strong> («día D»)</td>
+<td>Expulsar al atacante de <strong>todos</strong> los puntos a la vez (cuentas, equipos, persistencias)</td>
+<td>Necesita conocer bien el alcance</td>
+</tr>
+</tbody></table></div>
+<blockquote class="clave">
+<p>📌 <strong>Clave.</strong> En incidentes con <strong>riesgo de daño inminente</strong> (ransomware en curso, exfiltración activa), <strong>contén primero</strong>. En intrusiones sigilosas y extendidas (APT), expulsar al atacante de un punto mientras mantiene otros cinco solo le avisa: planifica una <strong>expulsión coordinada</strong>.</p>
+</blockquote>
+<p>Acciones de contención por tipo:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Contención a corto plazo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Endpoint comprometido</td>
+<td>Aislar con el EDR; bloquear IOC en toda la flota</td>
+</tr>
+<tr>
+<td>Cuenta comprometida</td>
+<td>Deshabilitar o resetear contraseña, <strong>revocar sesiones/tokens</strong>, revisar MFA registrados</td>
+</tr>
+<tr>
+<td>Cuenta privilegiada / Tier 0</td>
+<td>Todo lo anterior + revisar cambios en AD/Entra, preparar el reseteo de <strong>krbtgt</strong> (dos veces, espaciado)</td>
+</tr>
+<tr>
+<td>C2 / exfiltración</td>
+<td>Bloquear dominios/IPs en firewall, proxy y DNS</td>
+</tr>
+<tr>
+<td>Servidor web</td>
+<td>WAF, sacar de balanceo, preservar y reconstruir</td>
+</tr>
+<tr>
+<td>Ransomware</td>
+<td><strong>Aislar segmentos</strong>, cortar conexiones a copias de seguridad, desactivar cuentas comprometidas, <strong>no apagar</strong> sin evaluar (la memoria puede contener claves), contactar con proveedor DFIR y aseguradora</td>
+</tr>
+<tr>
+<td>Nube</td>
+<td>Desactivar claves, revocar sesiones de roles, aislar instancias (cap. 19–21)</td>
+</tr>
+</tbody></table></div>
+<h3 id="erradicacion">Erradicación</h3>
+<p>Eliminar <strong>todo</strong> rastro del atacante: malware, persistencias (tareas, servicios, Run keys, WMI, cuentas, claves SSH, apps OAuth, reglas de buzón), herramientas, cuentas creadas; corregir la <strong>causa raíz</strong> (vulnerabilidad parcheada, configuración corregida, credenciales rotadas).</p>
+<blockquote class="aviso">
+<p>⚠️ <strong>Reconstruir, no limpiar</strong>: un equipo con compromiso profundo (rootkit, acceso de administrador prolongado) debe <strong>reinstalarse</strong> desde una imagen limpia. «Limpiar» es arriesgado: si se escapa una persistencia, el atacante vuelve.</p>
+</blockquote>
+<h3 id="recuperacion">Recuperación</h3>
+<ul>
+<li>Restaurar desde <strong>copias verificadas</strong> como limpias (anteriores al compromiso, escaneadas).</li>
+<li>Volver a producción <strong>por fases</strong>, con <strong>monitorización reforzada</strong> (el atacante suele intentar volver).</li>
+<li>Cambiar credenciales de forma ordenada (servicio, administradores, krbtgt, cuentas de servicio, secretos de aplicaciones).</li>
+<li>Criterios de cierre definidos: sin actividad del atacante durante X días, causa raíz corregida.</li>
+</ul>
+<hr>
+<h2 id="285-comunicacion-y-notificacion">28.5 Comunicación y notificación</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Audiencia</th>
+<th>Qué necesita</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Dirección</strong></td>
+<td>Impacto en negocio, riesgos, decisiones necesarias (pagar o no un rescate es decisión de la dirección, con asesoramiento legal), próximos pasos. <strong>Sin jerga</strong></td>
+</tr>
+<tr>
+<td><strong>Empleados</strong></td>
+<td>Qué hacer y qué no (no apagar equipos, no hablar con prensa), canales alternativos</td>
+</tr>
+<tr>
+<td><strong>Clientes / afectados</strong></td>
+<td>Información clara y veraz; medidas recomendadas</td>
+</tr>
+<tr>
+<td><strong>Reguladores y autoridades</strong></td>
+<td>Notificaciones obligatorias en plazo</td>
+</tr>
+<tr>
+<td><strong>Prensa</strong></td>
+<td>Portavoz único; mensajes aprobados</td>
+</tr>
+</tbody></table></div>
+<h3 id="plazos-de-notificacion-europa-y-espana">Plazos de notificación (Europa y España)</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Norma</th>
+<th>A quién</th>
+<th>Plazo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>RGPD</strong> (art. 33 y 34)</td>
+<td><strong>AEPD</strong> (autoridad de control)</td>
+<td><strong>72 horas</strong> desde que se tiene conocimiento de la brecha de datos personales (salvo improbable riesgo); a los <strong>afectados</strong> sin dilación si hay alto riesgo</td>
+</tr>
+<tr>
+<td><strong>NIS2</strong> (y su transposición en España)</td>
+<td>CSIRT de referencia / autoridad competente (INCIBE-CERT, CCN-CERT, ESPDEF-CERT según el caso)</td>
+<td><strong>Alerta temprana en 24 h</strong>, <strong>notificación en 72 h</strong> (1 mes para el informe final) para incidentes <strong>significativos</strong></td>
+</tr>
+<tr>
+<td><strong>ENS</strong> (RD 311/2022)</td>
+<td><strong>CCN-CERT</strong></td>
+<td>Incidentes de peligrosidad o impacto significativo, sin demora</td>
+</tr>
+<tr>
+<td><strong>DORA</strong> (sector financiero)</td>
+<td>Autoridad competente (Banco de España, CNMV, DGSFP)</td>
+<td>Notificación inicial <strong>en 4 h</strong> desde la clasificación como grave (y máx. 24 h desde el conocimiento), intermedio en 72 h, final en 1 mes</td>
+</tr>
+<tr>
+<td><strong>eIDAS 2</strong>, <strong>PSD2</strong>, sectoriales</td>
+<td>Según el caso</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Denuncia</strong></td>
+<td>Policía Nacional / Guardia Civil</td>
+<td>Recomendable (obligatoria para algunos seguros); conserva evidencias</td>
+</tr>
+</tbody></table></div>
+<blockquote class="clave">
+<p>📌 <strong>Consejo.</strong> Ten las <strong>plantillas de notificación</strong> preparadas y revisadas por Legal <strong>antes</strong> de un incidente, y una matriz de «qué norma aplica a qué tipo de incidente». En un ransomware un viernes a las 23:00 no hay tiempo de investigar qué dice la NIS2.</p>
+</blockquote>
+<hr>
+<h2 id="286-lecciones-aprendidas">28.6 Lecciones aprendidas</h2>
+<p>Reunión <strong>sin culpables</strong> (<em>blameless</em>) en las 2 semanas siguientes al cierre:</p>
+<ol>
+<li>¿Qué pasó y cuándo? (línea temporal final)</li>
+<li>¿Qué funcionó bien?</li>
+<li>¿Qué falló o tardó? (detección, escalado, decisiones, herramientas, información)</li>
+<li>¿Por qué no lo detectamos antes? ¿Qué detecciones nuevas necesitamos? (cap. 26)</li>
+<li>¿Qué controles habrían evitado el incidente?</li>
+<li><strong>Acciones</strong> con responsable y fecha; seguimiento.</li>
+</ol>
+<p>El <strong>informe final</strong> incluye: resumen ejecutivo, línea temporal, alcance, causa raíz, impacto, acciones de respuesta, IOC y TTP, recomendaciones.</p>
+<h3 id="metricas">Métricas</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>MTTD</strong> (<em>Mean Time To Detect</em>)</td>
+<td>Desde el inicio del ataque hasta su detección</td>
+</tr>
+<tr>
+<td><strong>MTTA</strong> (<em>to Acknowledge</em>)</td>
+<td>Desde la alerta hasta que un analista la atiende</td>
+</tr>
+<tr>
+<td><strong>MTTC</strong> (<em>to Contain</em>)</td>
+<td>Desde la detección hasta la contención</td>
+</tr>
+<tr>
+<td><strong>MTTR</strong> (<em>to Respond/Recover</em>)</td>
+<td>Hasta la resolución</td>
+</tr>
+<tr>
+<td><strong>Dwell time</strong></td>
+<td>Tiempo que el atacante estuvo dentro</td>
+</tr>
+<tr>
+<td>% <strong>verdaderos positivos</strong> por regla, volumen por analista y turno, % automatizado</td>
+<td>Eficiencia del SOC</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="287-operacion-del-soc">28.7 Operación del SOC</h2>
+<figure><img src="img/soc-flujo.svg" alt="Estructura y flujo de trabajo de un SOC" loading="lazy"><figcaption class="pie">Estructura y flujo de trabajo de un SOC</figcaption></figure>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Funciones</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Analista N1</strong> (triaje)</td>
+<td>Monitorizar colas, triaje, cerrar FP, escalar, acciones básicas de contención según <em>playbook</em></td>
+</tr>
+<tr>
+<td><strong>Analista N2</strong> (respuesta)</td>
+<td>Investigación profunda, contención/erradicación, coordinación con TI</td>
+</tr>
+<tr>
+<td><strong>N3 / <em>threat hunter</em> / forense</strong></td>
+<td>Hunting proactivo, forense, malware, incidentes complejos</td>
+</tr>
+<tr>
+<td><strong>Ingeniero de detección</strong></td>
+<td>Reglas, ajuste, cobertura (cap. 26)</td>
+</tr>
+<tr>
+<td><strong>Ingeniero de SOAR/automatización</strong></td>
+<td><em>Playbooks</em> automáticos, integraciones</td>
+</tr>
+<tr>
+<td><strong>Analista de CTI</strong></td>
+<td>Inteligencia de amenazas (cap. 30)</td>
+</tr>
+<tr>
+<td><strong>Responsable del SOC</strong></td>
+<td>Métricas, personal, turnos, procesos, relación con el negocio</td>
+</tr>
+</tbody></table></div>
+<h3 id="gestion-de-casos">Gestión de casos</h3>
+<p>Herramientas: <strong>TheHive</strong> (open source) + <strong>Cortex</strong> (analizadores), <strong>DFIR-IRIS</strong> (open source), <strong>Jira/ServiceNow SecOps</strong>, la gestión de incidentes del propio SIEM/XDR. Cada caso registra: alertas asociadas, observables, tareas, línea temporal, evidencias, decisiones y responsables.</p>
+<h3 id="soar-y-automatizacion">SOAR y automatización</h3>
+<p><strong>SOAR</strong> (<em>Security Orchestration, Automation and Response</em>) ejecuta <em>playbooks</em> automáticos: enriquecer, consultar, notificar, contener (con o sin aprobación humana).</p>
+<pre class="mermaid">flowchart TD
+    A[📧 Usuario reporta phishing] --&gt; B[Extraer IOC:&lt;br/&gt;remitente, URLs, adjuntos, hashes]
+    B --&gt; C[Enriquecer:&lt;br/&gt;reputación, sandbox, WHOIS]
+    C --&gt; D{¿Malicioso?}
+    D --&gt;|No| E[Responder al usuario:&lt;br/&gt;«gracias, es legítimo»&lt;br/&gt;cerrar]
+    D --&gt;|Sí| F[Buscar el mismo correo&lt;br/&gt;en todos los buzones]
+    F --&gt; G[Purgar correos&lt;br/&gt;bloquear remitente/URL/hash]
+    G --&gt; H{¿Alguien hizo clic&lt;br/&gt;o introdujo credenciales?}
+    H --&gt;|Sí| I["🔔 Crear incidente P2&lt;br/&gt;revocar sesiones (con aprobación N2)"]
+    H --&gt;|No| J[Cerrar con informe&lt;br/&gt;y agradecer al usuario]</pre>
+<p>Plataformas: Microsoft Sentinel (<em>Logic Apps</em> / automatización), <strong>Splunk SOAR</strong>, <strong>Cortex XSOAR</strong>, <strong>Tines</strong>, <strong>Torq</strong>, <strong>Shuffle</strong> (open source), <strong>n8n</strong> (genérico), Google SecOps SOAR, Elastic (<em>workflows</em>).</p>
+<blockquote class="analogia">
+<p>💡 <strong>Qué automatizar primero:</strong> tareas <strong>repetitivas, frecuentes y de bajo riesgo</strong>: enriquecimiento de alertas, análisis de phishing reportado, bloqueo de IOC confirmados, recogida de evidencias, notificaciones. Las acciones de <strong>alto impacto</strong> (deshabilitar un directivo, aislar un servidor de producción), con <strong>aprobación humana</strong> en el flujo.</p>
+</blockquote>
+<hr>
+<h2 id="288-caso-completo-ransomware">28.8 Caso completo: ransomware</h2>
+<pre class="mermaid">flowchart LR
+    A["Día -14&lt;br/&gt;Credenciales VPN&lt;br/&gt;robadas (infostealer)"] --&gt; B["Día -13&lt;br/&gt;Acceso VPN sin MFA&lt;br/&gt;reconocimiento AD"]
+    B --&gt; C["Día -10&lt;br/&gt;Kerberoasting →&lt;br/&gt;svc_sql (admin local&lt;br/&gt;en servidores)"]
+    C --&gt; D["Día -6&lt;br/&gt;Movimiento lateral&lt;br/&gt;PsExec / RDP&lt;br/&gt;a DC: DCSync"]
+    D --&gt; E["Día -2&lt;br/&gt;Exfiltración con rclone&lt;br/&gt;a la nube (180 GB)"]
+    E --&gt; F["Día 0 · 02:00&lt;br/&gt;Borrado de copias&lt;br/&gt;y snapshots;&lt;br/&gt;desactivar EDR (BYOVD)"]
+    F --&gt; G["Día 0 · 03:00&lt;br/&gt;Cifrado masivo&lt;br/&gt;vía GPO / PsExec&lt;br/&gt;y ESXi"]</pre>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Acciones clave</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Primeros 60 minutos</strong></td>
+<td>Activar el plan y el canal alternativo; <strong>aislar</strong> segmentos/equipos afectados (no apagar indiscriminadamente); <strong>proteger las copias</strong> (desconectar, comprobar inmutabilidad); deshabilitar cuentas comprometidas y la VPN si es el vector; contactar DFIR externo y aseguradora; empezar la línea temporal</td>
+</tr>
+<tr>
+<td><strong>Primeras 24 h</strong></td>
+<td>Determinar alcance (EDR, SIEM, Velociraptor), variante (nota de rescate, extensión; <strong>ID Ransomware</strong>, <strong>No More Ransom</strong> para descifradores), vector de entrada, ¿hubo <strong>exfiltración</strong>? (doble extorsión); notificaciones (24 h NIS2, 72 h RGPD); denuncia</td>
+</tr>
+<tr>
+<td><strong>Decisión sobre el rescate</strong></td>
+<td><strong>Dirección + Legal + aseguradora</strong>. Recomendación general de autoridades: <strong>no pagar</strong> (no garantiza la recuperación ni evita la publicación de datos, financia el crimen y puede vulnerar sanciones internacionales)</td>
+</tr>
+<tr>
+<td><strong>Erradicación</strong></td>
+<td>Reconstruir AD si Tier 0 está comprometido (o recuperación de bosque), <strong>reset de krbtgt ×2</strong>, todas las contraseñas privilegiadas y de servicio, reinstalar equipos afectados, eliminar persistencias, corregir el vector (MFA en VPN, parches)</td>
+</tr>
+<tr>
+<td><strong>Recuperación</strong></td>
+<td>Prioridades del <strong>BIA</strong> (cap. 34): primero identidad (AD), red, sistemas críticos de negocio; restaurar desde copias limpias; monitorización reforzada</td>
+</tr>
+<tr>
+<td><strong>Después</strong></td>
+<td>Lecciones aprendidas, nuevas detecciones (Kerberoasting, rclone, borrado de VSS, BYOVD), plan de mejora</td>
+</tr>
+</tbody></table></div>
+<blockquote class="deteccion">
+<p>🔍 <strong>Detecciones que habrían cortado esta cadena:</strong> inicio de VPN sin MFA desde un ASN de hosting (Día -13); 4769 con RC4 en masa (Día -10); PsExec/servicios remotos entre servidores, DCSync desde un no-DC (Día -6); <code>rclone.exe</code> o volumen saliente anómalo (Día -2); <code>vssadmin delete shadows</code>, <code>wbadmin delete catalog</code>, carga de drivers vulnerables, EDR silencioso (Día 0).</p>
+</blockquote>
+<h2 id="289-practica-integrada">28.9 Práctica integrada</h2>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 28.1 — Tabletop.</strong> Organiza con compañeros (o en solitario, por escrito) un ejercicio de 90 minutos del caso de ransomware anterior con estas inyecciones: (1) el servicio de atención al cliente reporta que «no funciona nada», (2) aparece una nota de rescate, (3) un periodista llama, (4) el atacante publica una muestra de datos, (5) la aseguradora pide un informe preliminar, (6) el CEO pregunta si pagar. Para cada una, ¿quién decide, qué se hace, qué se comunica? Usa los paquetes de <strong>CISA Tabletop Exercise Packages (CTEP)</strong> o los escenarios de INCIBE como base.</p>
+</blockquote>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 28.2 — Incidente técnico en el laboratorio.</strong> Con Atomic Red Team o un <em>script</em> de emulación, recrea en el laboratorio una cadena corta (phishing con macro simulada → PowerShell → tarea programada → Kerberoasting → PsExec a SRV). Después, como Blue Team: detecta, abre un caso en <strong>TheHive</strong> o <strong>DFIR-IRIS</strong>, construye la línea temporal, contén, erradica y escribe el informe final con IOC, TTP y lecciones aprendidas.</p>
+</blockquote>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 28.3 — Un playbook SOAR.</strong> Con <strong>Shuffle</strong> o <strong>n8n</strong> (o Logic Apps en Sentinel), automatiza el <em>playbook</em> de phishing del diagrama: recibe un correo reportado, extrae URLs, consulta su reputación (VirusTotal/urlscan con tu propia clave), y crea un caso con el resultado.</p>
+</blockquote>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>Ciclo: <strong>preparación → detección/análisis → contención → erradicación → recuperación → lecciones</strong>; NIST 800-61r3 lo integra en el CSF 2.0.</li>
+<li><strong>Preparación</strong> es lo que más importa: plan, roles, contactos fuera de banda, <em>playbooks</em>, herramientas, retención de DFIR, ejercicios.</li>
+<li><strong>Triaje</strong> con cinco preguntas, notas estructuradas y <strong>línea temporal en UTC</strong>; preservar evidencias.</li>
+<li>Contención inmediata vs. coordinada; <strong>reconstruir antes que limpiar</strong>; recuperación por fases con monitorización.</li>
+<li><strong>Notificaciones</strong>: RGPD 72 h, NIS2 24 h/72 h, DORA 4 h, ENS al CCN-CERT; plantillas preparadas.</li>
+<li>SOC: niveles, gestión de casos (TheHive, IRIS), <strong>SOAR</strong> para lo repetitivo con aprobación humana en lo crítico.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué diferencia hay entre una alerta y un incidente?</li>
+<li>¿Por qué necesitas un canal de comunicación alternativo durante un incidente?</li>
+<li>¿Cuándo es preferible una expulsión coordinada a una contención inmediata?</li>
+<li>¿Por qué se recomienda reconstruir en lugar de limpiar un servidor comprometido?</li>
+<li>¿Cuáles son los plazos de notificación de RGPD y NIS2?</li>
+<li>Nombra tres tareas idóneas para automatizar con SOAR y una que deba requerir aprobación humana.</li>
+<li>¿Qué detecciones habrían interrumpido el caso de ransomware antes del cifrado?</li>
+</ol>
+<details>
+<summary><strong>Soluciones</strong></summary><ol>
+<li>La alerta es un indicio sospechoso generado por una regla; el incidente es un compromiso real (o amenaza inminente) de la seguridad, confirmado tras el análisis.</li>
+<li>Porque el atacante puede estar leyendo el correo y el chat corporativos, o estos pueden no estar disponibles (ransomware).</li>
+<li>Cuando el atacante tiene múltiples puntos de acceso y persistencias, y no hay daño inminente: expulsarle de uno solo le alerta y le permite reaccionar.</li>
+<li>Porque es difícil garantizar que se han eliminado todas las persistencias y modificaciones; una reinstalación desde una imagen limpia elimina esa incertidumbre.</li>
+<li>RGPD: 72 h a la autoridad de control desde el conocimiento de la brecha. NIS2: alerta temprana en 24 h y notificación en 72 h (informe final en 1 mes).</li>
+<li>Automatizables: enriquecimiento, análisis de phishing reportado, bloqueo de IOC confirmados, recogida de evidencias. Con aprobación: deshabilitar cuentas de directivos, aislar servidores de producción.</li>
+<li>MFA/alerta en la VPN, detección de Kerberoasting (4769 RC4), PsExec/servicios remotos y DCSync, uso de rclone o volumen saliente anómalo, borrado de instantáneas y carga de drivers vulnerables.</li>
+</ol>
+</details><h2 id="referencias">Referencias</h2>
+<ul>
+<li>NIST SP 800-61r3, <em>Incident Response Recommendations and Considerations for Cybersecurity Risk Management</em> (2025).</li>
+<li>SANS, <em>Incident Handler&#39;s Handbook</em>; FIRST, <em>CSIRT Services Framework</em>.</li>
+<li>CCN-CERT, <em>CCN-STIC 817 Gestión de ciberincidentes</em>; <em>Guía Nacional de Notificación y Gestión de Ciberincidentes</em>.</li>
+<li>INCIBE, <em>Gestión de incidentes</em> para empresas; No More Ransom: <a href="https://www.nomoreransom.org">https://www.nomoreransom.org</a></li>
+<li>CISA, <em>#StopRansomware Guide</em> y <em>Tabletop Exercise Packages</em>.</li>
+<li>TheHive: <a href="https://strangebee.com">https://strangebee.com</a> · DFIR-IRIS: <a href="https://dfir-iris.org">https://dfir-iris.org</a> · Shuffle: <a href="https://shuffler.io">https://shuffler.io</a></li>
+</ul>
+
+    <nav class="anterior-siguiente" aria-label="Capítulos">
+      <a href="27-edr-xdr.html"><small>← Anterior</small>Capítulo 27. EDR, XDR y protección del endpoint</a>
+      <a class="sig" href="29-forense-digital.html"><small>Siguiente →</small>Capítulo 29. Análisis forense digital</a>
+    </nav>
+  </main>
+  <aside class="en-pagina" aria-label="En esta página"><h4>En esta página</h4><a href="#lo-que-aprenderas">Lo que aprenderás</a><a href="#281-conceptos-evento-alerta-incidente">28.1 Conceptos: evento, alerta, incidente</a><a href="#282-preparacion-el-80-del-exito">28.2 Preparación: el 80 % del éxito</a><a href="#283-deteccion-y-analisis-el-triaje">28.3 Detección y análisis: el triaje</a><a href="#284-contencion-erradicacion-y-recuperacion">28.4 Contención, erradicación y recuperación</a><a href="#285-comunicacion-y-notificacion">28.5 Comunicación y notificación</a><a href="#286-lecciones-aprendidas">28.6 Lecciones aprendidas</a><a href="#287-operacion-del-soc">28.7 Operación del SOC</a><a href="#288-caso-completo-ransomware">28.8 Caso completo: ransomware</a><a href="#289-practica-integrada">28.9 Práctica integrada</a><a href="#resumen">Resumen</a><a href="#autoevaluacion">Autoevaluación</a><a href="#referencias">Referencias</a></aside>
+</div>
+
+<div class="visor" onclick="this.classList.remove('abierto')"><img alt=""></div>
+<script src="../assets/vendor/mermaid.min.js"></script>
+<script src="../assets/js/libro.js"></script>
+</body></html>

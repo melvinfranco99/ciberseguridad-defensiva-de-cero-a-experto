@@ -122,7 +122,7 @@ eyJhbGciOiJSUzI1NiIsImtpZCI6IjEyMyJ9 . eyJzdWIiOiJhZ2FyY2lhIiwiYXVkIjoiYXBpLWZhY
 flowchart LR
     S[👩 Sujeto<br/>usuario + dispositivo] -->|solicita| PEP[🚪 PEP<br/>punto de aplicación<br/>proxy, gateway, agente]
     PEP <-->|¿permito?| PDP[🧠 PDP<br/>motor de políticas<br/>+ administrador]
-    PDP <--- SIG[📡 Señales:<br/>IdP y MFA · postura del<br/>dispositivo (MDM/EDR) · CTI ·<br/>SIEM/UEBA · clasificación de datos]
+    PDP <--- SIG["📡 Señales:<br/>IdP y MFA · postura del<br/>dispositivo (MDM/EDR) · CTI ·<br/>SIEM/UEBA · clasificación de datos"]
     PEP -->|sesión concedida,<br/>mínima y vigilada| R[🗄️ Recurso]
 ```
 

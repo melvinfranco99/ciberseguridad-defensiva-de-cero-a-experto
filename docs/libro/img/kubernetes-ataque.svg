@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Kubernetes: arquitectura y ruta de ataque">
+<defs><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker></defs>
+<rect width="960" height="500" rx="16" fill="#f8fafc"/>
+<text x="480" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a" dy="-6">Kubernetes: componentes y una ruta de ataque típica</text>
+<rect x="30" y="60" width="330" height="250" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="195" y="86" text-anchor="middle" font-weight="700" fill="#5b21b6">Plano de control</text>
+<g text-anchor="middle" font-size="13.5"><rect x="55" y="104" width="280" height="56" rx="10" fill="#7c3aed"/><text x="195" y="128" fill="#fff" font-weight="700">kube-apiserver</text><text x="195" y="148" fill="#ede9fe" font-size="12">toda la gestión pasa por aquí · audit logs</text>
+<rect x="55" y="172" width="130" height="56" rx="10" fill="#6d28d9"/><text x="120" y="196" fill="#fff" font-weight="700">etcd</text><text x="120" y="216" fill="#ede9fe" font-size="12">estado + Secrets</text>
+<rect x="205" y="172" width="130" height="56" rx="10" fill="#6d28d9"/><text x="270" y="196" fill="#fff" font-weight="700">scheduler</text><text x="270" y="216" fill="#ede9fe" font-size="12">controller-manager</text>
+<text x="195" y="262" font-size="12.5" fill="#5b21b6">🛡️ API privada · OIDC · RBAC mínimo</text><text x="195" y="284" font-size="12.5" fill="#5b21b6">🛡️ etcd cifrado (KMS) · admisión (Kyverno)</text></g>
+<rect x="420" y="60" width="510" height="250" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+<text x="675" y="86" text-anchor="middle" font-weight="700" fill="#075985">Nodo de trabajo</text>
+<g font-size="13" text-anchor="middle"><rect x="445" y="104" width="140" height="50" rx="10" fill="#0369a1"/><text x="515" y="126" fill="#fff" font-weight="700">kubelet</text><text x="515" y="144" fill="#e0f2fe" font-size="11.5">:10250</text>
+<rect x="605" y="104" width="300" height="186" rx="12" fill="#fff" stroke="#94a3b8"/><text x="755" y="126" font-weight="700" fill="#0f172a">Pod «web»</text>
+<rect x="625" y="140" width="260" height="46" rx="8" fill="#fee2e2" stroke="#b91c1c"/><text x="755" y="160" fill="#991b1b" font-weight="700">① RCE en la aplicación</text><text x="755" y="178" fill="#991b1b" font-size="11.5">shell dentro del contenedor</text>
+<rect x="625" y="196" width="260" height="46" rx="8" fill="#fee2e2" stroke="#b91c1c"/><text x="755" y="216" fill="#991b1b" font-weight="700">② Lee el token de la SA</text><text x="755" y="234" fill="#991b1b" font-size="11">/var/run/secrets/kubernetes.io/…</text>
+<text x="755" y="272" font-size="12" fill="#15803d">🛡️ restricted · sin token · Falco</text>
+<rect x="445" y="172" width="140" height="118" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="515" y="196" font-weight="700" fill="#0f172a">Sistema del nodo</text><text x="515" y="218" font-size="11.5">containerd · kernel</text><text x="515" y="246" font-size="11.5" fill="#b91c1c" font-weight="700">IMDS de la nube</text><text x="515" y="264" font-size="11" fill="#b91c1c">credenciales del nodo</text></g>
+<g font-size="13.5"><rect x="30" y="340" width="900" height="140" rx="12" fill="#fff" stroke="#b91c1c" stroke-width="2"/><text x="50" y="366" font-weight="700" fill="#b91c1c">Ruta de ataque</text>
+<text x="50" y="394">① RCE en la app → ② token de la service account → ③ la SA puede «create pods» → crea un pod privilegiado con hostPath: /</text>
+<text x="50" y="420">④ escape al nodo → ⑤ IMDS: credenciales de la nube del nodo → ⑥ movimiento a la cuenta cloud (S3, bases de datos…)</text>
+<text x="50" y="452" fill="#15803d" font-weight="700" font-size="12.3">Cada paso tiene su defensa: parches/WAF · automountServiceAccountToken:false · RBAC · Pod Security · IMDSv2 hop=1 + Workload Identity</text></g>
+<g stroke="#b91c1c" stroke-width="3" fill="none" marker-end="url(#r)"><path d="M640 140 C 600 62 430 50 340 120"/></g>
+<text x="505" y="52" text-anchor="middle" font-size="12.5" fill="#b91c1c" font-weight="700" paint-order="stroke" stroke="#f8fafc" stroke-width="4">③ llamadas a la API con el token</text>
+</svg>

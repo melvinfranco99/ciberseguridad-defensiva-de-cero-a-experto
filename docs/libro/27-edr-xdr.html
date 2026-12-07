@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 27. EDR, XDR y protección del endpoint · Ciberseguridad defensiva: de cero a experto</title>
+<meta name="description" content="Ciberseguridad defensiva: de cero a experto: libro profesional y gratuito de ciberseguridad defensiva (Blue Team).">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+<script src="../assets/js/tema.js"></script>
+<link rel="stylesheet" href="../assets/estilo.css">
+
+</head>
+<body>
+<div class="progreso"></div>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="btn-menu" aria-label="Abrir índice" onclick="document.querySelector('.indice')?.classList.toggle('abierto')">☰</button>
+  <a class="marca" href="../index.html"><span class="escudo">🛡️</span><span class="nombre-largo">Ciberseguridad defensiva</span></a>
+  <nav aria-label="Principal">
+    <a href="../index.html">Inicio</a>
+    <a href="../libro/index.html" class="activo">Libro</a>
+    <a href="../videos.html">Vídeos</a>
+    <a href="../interactivos.html">Interactivos</a>
+    <a href="../practica.html">Ponte a prueba</a>
+  </nav>
+  <button class="btn-tema" type="button">🌙 Oscuro</button>
+</header>
+<div class="libro">
+  <aside class="indice" aria-label="Índice del libro"><h4>Introducción</h4><a href="00-prologo.html">Prólogo: cómo usar este libro</a><h4>Parte I — Fundamentos</h4><a href="01-ciberseguridad-defensiva.html">1. Qué es la ciberseguridad defensiva</a><a href="02-como-funciona-un-ordenador.html">2. Cómo funciona un ordenador (visto por un defensor)</a><a href="03-redes-desde-cero.html">3. Redes desde cero</a><a href="04-criptografia.html">4. Criptografía práctica</a><a href="05-amenazas-y-marcos.html">5. Amenazas, atacantes y marcos de referencia</a><a href="06-laboratorio.html">6. Tu laboratorio de prácticas</a><h4>Parte II — Sistemas</h4><a href="07-linux-para-defensores.html">7. Linux para defensores</a><a href="08-bastionado-linux.html">8. Bastionado y monitorización de Linux</a><a href="09-windows-para-defensores.html">9. Windows para defensores</a><a href="10-bastionado-windows.html">10. Bastionado de Windows</a><a href="11-active-directory-fundamentos.html">11. Active Directory: fundamentos</a><a href="12-active-directory-ataques-defensa.html">12. Active Directory: ataques y defensa</a><h4>Parte III — Redes y telecomunicaciones</h4><a href="13-arquitectura-red-segura.html">13. Arquitectura de red segura</a><a href="14-monitorizacion-red.html">14. Monitorización de red: tcpdump, Wireshark, Zeek y Suricata</a><a href="15-wifi-vpn-acceso-remoto.html">15. Wi-Fi, VPN y acceso remoto</a><a href="16-telecomunicaciones.html">16. Telecomunicaciones: operadores, VoIP, móvil, BGP, DNS y OT</a><a href="17-web-correo-phishing.html">17. Seguridad web, correo electrónico y phishing</a><h4>Parte IV — Cloud</h4><a href="18-fundamentos-cloud.html">18. Fundamentos de seguridad en la nube</a><a href="19-aws.html">19. Seguridad en AWS</a><a href="20-azure-entra-id.html">20. Azure y Microsoft Entra ID</a><a href="21-microsoft-365.html">21. Microsoft 365: Exchange Online, SharePoint, OneDrive y Teams</a><a href="22-gcp-kubernetes-devsecops.html">22. Google Cloud, contenedores, Kubernetes y DevSecOps</a><h4>Parte V — Inteligencia artificial</h4><a href="23-seguridad-ia-llm.html">23. Seguridad de la inteligencia artificial y los LLM</a><a href="24-ia-para-defensores.html">24. La IA al servicio del defensor: Claude, GPT y compañía</a><h4>Parte VI — Operaciones de seguridad</h4><a href="25-logs-siem.html">25. Logs y SIEM: recoger, normalizar, consultar</a><a href="26-ingenieria-deteccion.html">26. Ingeniería de detección: Sigma, detection-as-code y cobertura ATT&amp;CK</a><a href="27-edr-xdr.html" class="activo" aria-current="page">27. EDR, XDR y protección del endpoint</a><a href="28-respuesta-incidentes.html">28. Respuesta a incidentes y operación del SOC</a><a href="29-forense-digital.html">29. Análisis forense digital</a><a href="30-threat-hunting-cti.html">30. Threat hunting e inteligencia de amenazas (CTI)</a><a href="31-analisis-malware.html">31. Análisis de malware para defensores</a><a href="32-gestion-vulnerabilidades.html">32. Gestión de vulnerabilidades y exposición</a><h4>Parte VII — Gobierno y resiliencia</h4><a href="33-identidad-zero-trust-pam.html">33. Identidad, Zero Trust y gestión de accesos privilegiados (PAM)</a><a href="34-backup-ransomware-continuidad.html">34. Copias de seguridad, ransomware y continuidad de negocio</a><a href="35-grc-cumplimiento.html">35. Gobierno, riesgo y cumplimiento (GRC)</a><h4>Parte VIII — Carrera</h4><a href="36-carrera-certificaciones.html">36. Carrera profesional y certificaciones</a><a href="37-proyectos-integradores.html">37. Proyectos integradores: del laboratorio al mundo real</a><h4>Apéndices</h4><a href="A-chuleta-comandos.html">A. Chuleta de comandos del defensor</a><a href="B-event-ids.html">B. Event IDs y fuentes de registro clave</a><a href="C-puertos-protocolos.html">C. Puertos y protocolos</a><a href="D-glosario.html">D. Glosario</a><a href="E-recursos.html">E. Recursos y bibliografía</a></aside>
+  <main class="contenido" id="contenido">
+    <div class="chip">Parte VI — Operaciones de seguridad</div>
+    <h1 id="capitulo-27-edr-xdr-y-proteccion-del-endpoint">Capítulo 27. EDR, XDR y protección del endpoint</h1><div class="complemento">
+    <a class="btn secundario" href="../videos.html#inc-0412">🎬 Vídeo: INC-0412: anatomía de un incidente</a>
+    <a class="btn secundario" href="../practica.html#27-edr-xdr">🧠 Tarjetas de repaso (6)</a>
+  </div>
+<p class="meta"><strong>Nivel:</strong> 🟡 Intermedio → 🟠 Avanzado · <strong>Tiempo estimado:</strong> 10 horas · <strong>Certificaciones relacionadas:</strong> <strong>SC-200</strong> (Defender for Endpoint), CrowdStrike Certified Falcon Responder/Hunter (CCFR/CCFH), SentinelOne certificaciones, Elastic Certified, CySA+</p>
+<h2 id="lo-que-aprenderas">Lo que aprenderás</h2>
+<ul>
+<li>La evolución <strong>antivirus → EPP → EDR → XDR → MDR</strong>.</li>
+<li>Cómo funciona un EDR por dentro: sensores, telemetría, detecciones, respuesta.</li>
+<li>Funciones de respuesta: <strong>aislar</strong>, matar procesos, cuarentena, <strong>live response</strong>, recogida de evidencias.</li>
+<li>Consultas de <strong>hunting</strong> sobre telemetría de endpoints (Defender <em>Advanced Hunting</em>, Elastic, Velociraptor).</li>
+<li>Configuración y <strong>protección del propio EDR</strong>: anti-manipulación, exclusiones, cobertura.</li>
+<li>Ataques contra los EDR (<strong>BYOVD</strong>, <em>unhooking</em>, <em>EDR killers</em>) y cómo detectarlos.</li>
+<li>Alternativas abiertas: <strong>Wazuh</strong>, <strong>Elastic Defend</strong>, <strong>Velociraptor</strong>, <strong>osquery</strong>, <strong>Sysmon</strong>.</li>
+<li>Gestión de <strong>móviles</strong> (MDM/MTD) y macOS.</li>
+</ul>
+<blockquote class="analogia">
+<p>💡 <strong>Analogía.</strong> El antivirus clásico es un <strong>portero con una lista de fotos de delincuentes</strong>: si tu cara está en la lista, no entras; si no, pasas. El EDR es un <strong>equipo de vigilancia con cámaras en todas las habitaciones</strong> que graba <strong>todo lo que hace cada persona</strong> (qué abre, a quién llama, qué se lleva), detecta comportamientos sospechosos aunque la persona no esté en ninguna lista y permite <strong>cerrar las puertas a distancia</strong> (aislar el equipo) cuando algo va mal.</p>
+</blockquote>
+<hr>
+<h2 id="271-evolucion">27.1 Evolución</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Generación</th>
+<th>Qué hace</th>
+<th>Limitación</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Antivirus (AV)</strong></td>
+<td>Firmas de ficheros conocidos</td>
+<td>No detecta lo nuevo ni lo que vive en memoria o usa herramientas legítimas</td>
+</tr>
+<tr>
+<td><strong>EPP</strong> (<em>Endpoint Protection Platform</em>)</td>
+<td>AV + heurística + ML + firewall + control de dispositivos + reducción de superficie</td>
+<td>Prevención; poca visibilidad posterior</td>
+</tr>
+<tr>
+<td><strong>EDR</strong> (<em>Endpoint Detection and Response</em>)</td>
+<td><strong>Telemetría continua</strong> (procesos, ficheros, red, registro, memoria), detección por <strong>comportamiento</strong>, <strong>investigación</strong> y <strong>respuesta</strong> remota</td>
+<td>Solo ve el endpoint</td>
+</tr>
+<tr>
+<td><strong>XDR</strong> (<em>Extended DR</em>)</td>
+<td>Correlaciona endpoint + <strong>identidad</strong> + <strong>correo</strong> + <strong>nube</strong> + <strong>red</strong> en <strong>incidentes</strong> unificados</td>
+<td>Mejor dentro del ecosistema de un mismo fabricante</td>
+</tr>
+<tr>
+<td><strong>MDR</strong> (<em>Managed DR</em>)</td>
+<td><strong>Servicio</strong> 24/7 de un proveedor que opera la herramienta y responde</td>
+<td>Dependencia del proveedor; definir bien qué puede hacer</td>
+</tr>
+<tr>
+<td><strong>ITDR</strong> (<em>Identity Threat DR</em>)</td>
+<td>Detección y respuesta centrada en identidades (AD, Entra ID)</td>
+<td>Complementa a EDR/XDR</td>
+</tr>
+</tbody></table></div>
+<p>Ejemplos: <strong>Microsoft Defender for Endpoint / Defender XDR</strong>, <strong>CrowdStrike Falcon</strong>, <strong>SentinelOne Singularity</strong>, <strong>Palo Alto Cortex XDR</strong>, <strong>Sophos Intercept X</strong>, <strong>Trend Vision One</strong>, <strong>ESET Inspect</strong>, <strong>Bitdefender GravityZone</strong>, <strong>Elastic Defend</strong>, <strong>Cybereason</strong>, <strong>WithSecure</strong>.</p>
+<blockquote class="clave">
+<p>📌 <strong>Clave.</strong> Las evaluaciones independientes <strong>MITRE ATT&amp;CK Evaluations (Enterprise)</strong> muestran cómo cada producto detecta los pasos de un adversario emulado: úsalas para conocer <strong>visibilidad y calidad de las detecciones</strong>, no como un ranking (MITRE no publica ganadores).</p>
+</blockquote>
+<hr>
+<h2 id="272-como-funciona-un-edr">27.2 Cómo funciona un EDR</h2>
+<figure><img src="img/edr-arquitectura.svg" alt="Arquitectura de un EDR" loading="lazy"><figcaption class="pie">Arquitectura de un EDR</figcaption></figure>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Sensor/agente</strong> en el equipo</td>
+<td>Recoge eventos del kernel (<em>callbacks</em> de procesos, hilos, imágenes, registro, ficheros, red; <strong>ETW</strong>, incluido <em>ETW Threat Intelligence</em>; <strong>AMSI</strong> para scripts; minifiltros del sistema de ficheros; en Linux <strong>eBPF</strong>; en macOS <strong>Endpoint Security Framework</strong>)</td>
+</tr>
+<tr>
+<td><strong>Motor local</strong></td>
+<td>Prevención en tiempo real (ML, firmas, comportamiento, protección anti-ransomware, protección de LSASS)</td>
+</tr>
+<tr>
+<td><strong>Nube del fabricante</strong></td>
+<td>Almacena la telemetría (normalmente 30–180 días), correlaciona, aplica analítica y <strong>inteligencia</strong> global</td>
+</tr>
+<tr>
+<td><strong>Consola</strong></td>
+<td>Alertas, incidentes, árbol de procesos, línea temporal, hunting, respuesta</td>
+</tr>
+<tr>
+<td><strong>APIs</strong></td>
+<td>Integración con SIEM/SOAR</td>
+</tr>
+</tbody></table></div>
+<h3 id="telemetria-tipica">Telemetría típica</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Evento</th>
+<th>Ejemplo de uso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Creación de proceso</strong> (línea de comandos, padre, usuario, hash, firma)</td>
+<td>Árboles de procesos sospechosos</td>
+</tr>
+<tr>
+<td><strong>Conexiones de red</strong> por proceso</td>
+<td><code>rundll32.exe</code> conectando a Internet</td>
+</tr>
+<tr>
+<td><strong>Ficheros</strong> creados/modificados/borrados</td>
+<td>Cifrado masivo (ransomware), <em>droppers</em></td>
+</tr>
+<tr>
+<td><strong>Registro</strong></td>
+<td>Persistencia</td>
+</tr>
+<tr>
+<td><strong>Carga de módulos/DLL</strong></td>
+<td><em>DLL sideloading</em></td>
+</tr>
+<tr>
+<td><strong>Acceso a procesos</strong> (<code>OpenProcess</code>)</td>
+<td>Acceso a LSASS</td>
+</tr>
+<tr>
+<td><strong>Scripts</strong> (AMSI)</td>
+<td>Contenido de PowerShell/VBScript/JScript desofuscado</td>
+</tr>
+<tr>
+<td><strong>Inicios de sesión</strong></td>
+<td>Movimiento lateral</td>
+</tr>
+<tr>
+<td><strong>Eventos de memoria</strong></td>
+<td>Inyección, <em>shellcode</em></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="273-responder-con-un-edr">27.3 Responder con un EDR</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Acción</th>
+<th>Cuándo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Aislar el equipo</strong> (<em>network containment</em>)</td>
+<td>Compromiso confirmado o muy probable</td>
+<td>Corta toda la red <strong>excepto</strong> la comunicación con la consola del EDR: puedes seguir investigando</td>
+</tr>
+<tr>
+<td><strong>Matar proceso</strong> / <strong>cuarentena de fichero</strong></td>
+<td>Malware identificado</td>
+<td>Detiene la ejecución, guarda el fichero cifrado</td>
+</tr>
+<tr>
+<td><strong>Bloquear hash/IOC</strong> en toda la organización</td>
+<td>Tras identificar un artefacto</td>
+<td>Prevención en todos los equipos</td>
+</tr>
+<tr>
+<td><strong>Live response</strong> (shell remota)</td>
+<td>Investigar y remediar</td>
+<td>Listar procesos, recoger ficheros, ejecutar scripts aprobados</td>
+</tr>
+<tr>
+<td><strong>Recoger paquete de investigación</strong></td>
+<td>Forense</td>
+<td>Logs, prefetch, registro, tareas, servicios, conexiones</td>
+</tr>
+<tr>
+<td><strong>Restringir ejecución de aplicaciones</strong></td>
+<td>Contención intermedia</td>
+<td>Solo binarios firmados por Microsoft</td>
+</tr>
+<tr>
+<td><strong>Escaneo completo</strong></td>
+<td>Tras la limpieza</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Revertir cambios</strong> (algunos EDR, p. ej., <em>rollback</em> con VSS)</td>
+<td>Ransomware</td>
+<td>Restaurar ficheros</td>
+</tr>
+</tbody></table></div>
+<pre><code class="hljs lang-powershell"><span class="hljs-comment"># Microsoft Defender for Endpoint: acciones por API (ejemplo con Microsoft Graph Security o la API de MDE)</span>
+<span class="hljs-comment"># POST https://api.securitycenter.microsoft.com/api/machines/{id}/isolate</span>
+<span class="hljs-comment"># { &quot;Comment&quot;: &quot;INC-0412: PowerShell malicioso desde Word&quot;, &quot;IsolationType&quot;: &quot;Full&quot; }</span></code></pre>
+<blockquote class="aviso">
+<p>⚠️ <strong>Aislar tiene consecuencias</strong>: el usuario pierde trabajo y conexión; en servidores, el servicio se detiene. Define en tus <em>playbooks</em> <strong>quién puede aislar qué</strong> (por ejemplo, N1 puede aislar estaciones de trabajo con alertas de severidad alta; servidores críticos requieren aprobación del responsable).</p>
+</blockquote>
+<figure><img src="capturas/gui-edr-arbol-procesos.png" alt="Árbol de procesos de un incidente en la consola EDR" loading="lazy"><figcaption class="pie">Árbol de procesos de un incidente en la consola EDR</figcaption></figure>
+<hr>
+<h2 id="274-hunting-en-la-telemetria-del-endpoint">27.4 Hunting en la telemetría del endpoint</h2>
+<h3 id="microsoft-defender-xdr-advanced-hunting-kql">Microsoft Defender XDR — Advanced Hunting (KQL)</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tabla</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>DeviceProcessEvents</code></td>
+<td>Creación de procesos</td>
+</tr>
+<tr>
+<td><code>DeviceNetworkEvents</code></td>
+<td>Conexiones</td>
+</tr>
+<tr>
+<td><code>DeviceFileEvents</code></td>
+<td>Ficheros</td>
+</tr>
+<tr>
+<td><code>DeviceRegistryEvents</code></td>
+<td>Registro</td>
+</tr>
+<tr>
+<td><code>DeviceImageLoadEvents</code></td>
+<td>Carga de DLL</td>
+</tr>
+<tr>
+<td><code>DeviceLogonEvents</code></td>
+<td>Inicios de sesión</td>
+</tr>
+<tr>
+<td><code>DeviceEvents</code></td>
+<td>Otros (AMSI, ASR, exploit protection, acceso a LSASS…)</td>
+</tr>
+<tr>
+<td><code>AlertInfo</code>, <code>AlertEvidence</code></td>
+<td>Alertas</td>
+</tr>
+<tr>
+<td><code>EmailEvents</code>, <code>IdentityLogonEvents</code>, <code>CloudAppEvents</code></td>
+<td>Correo, identidad y nube (XDR)</td>
+</tr>
+</tbody></table></div>
+<pre><code class="hljs lang-kql"><span class="hljs-operator">/</span><span class="hljs-operator">/</span> Procesos hijos de Office que <span class="hljs-keyword">no</span> deberían existir
+DeviceProcessEvents
+<span class="hljs-operator">|</span> <span class="hljs-keyword">where</span> <span class="hljs-type">Timestamp</span> <span class="hljs-operator">&gt;</span> ago(<span class="hljs-number">7</span>d)
+<span class="hljs-operator">|</span> <span class="hljs-keyword">where</span> InitiatingProcessFileName <span class="hljs-keyword">in</span><span class="hljs-operator">~</span> (&quot;winword.exe&quot;, &quot;excel.exe&quot;, &quot;powerpnt.exe&quot;, &quot;outlook.exe&quot;)
+<span class="hljs-operator">|</span> <span class="hljs-keyword">where</span> FileName <span class="hljs-keyword">in</span><span class="hljs-operator">~</span> (&quot;powershell.exe&quot;, &quot;pwsh.exe&quot;, &quot;cmd.exe&quot;, &quot;wscript.exe&quot;, &quot;cscript.exe&quot;, &quot;mshta.exe&quot;, &quot;rundll32.exe&quot;, &quot;regsvr32.exe&quot;)
+<span class="hljs-operator">|</span> project <span class="hljs-type">Timestamp</span>, DeviceName, AccountName, InitiatingProcessFileName, FileName, ProcessCommandLine</code></pre>
+<pre><code class="hljs lang-kql"><span class="hljs-operator">/</span><span class="hljs-operator">/</span> LOLBins con conexiones a Internet
+DeviceNetworkEvents
+<span class="hljs-operator">|</span> <span class="hljs-keyword">where</span> <span class="hljs-type">Timestamp</span> <span class="hljs-operator">&gt;</span> ago(<span class="hljs-number">7</span>d)
+<span class="hljs-operator">|</span> <span class="hljs-keyword">where</span> InitiatingProcessFileName <span class="hljs-keyword">in</span><span class="hljs-operator">~</span> (&quot;rundll32.exe&quot;, &quot;regsvr32.exe&quot;, &quot;mshta.exe&quot;, &quot;certutil.exe&quot;, &quot;bitsadmin.exe&quot;, &quot;msbuild.exe&quot;)
+<span class="hljs-operator">|</span> <span class="hljs-keyword">where</span> RemoteIPType <span class="hljs-operator">=</span><span class="hljs-operator">=</span> &quot;Public&quot;
+<span class="hljs-operator">|</span> summarize Conexiones <span class="hljs-operator">=</span> <span class="hljs-built_in">count</span>(), Destinos <span class="hljs-operator">=</span> make_set(RemoteUrl, <span class="hljs-number">10</span>) <span class="hljs-keyword">by</span> DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine</code></pre>
+<pre><code class="hljs lang-kql"><span class="hljs-operator">/</span><span class="hljs-operator">/</span> Ficheros renombrados masivamente con extensión nueva (posible ransomware)
+DeviceFileEvents
+<span class="hljs-operator">|</span> <span class="hljs-keyword">where</span> <span class="hljs-type">Timestamp</span> <span class="hljs-operator">&gt;</span> ago(<span class="hljs-number">1</span>d) <span class="hljs-keyword">and</span> ActionType <span class="hljs-operator">=</span><span class="hljs-operator">=</span> &quot;FileRenamed&quot;
+<span class="hljs-operator">|</span> extend Ext <span class="hljs-operator">=</span> tostring(split(FileName, &quot;.&quot;)[<span class="hljs-number">-1</span>])
+<span class="hljs-operator">|</span> summarize Ficheros <span class="hljs-operator">=</span> <span class="hljs-built_in">count</span>(), Extensiones <span class="hljs-operator">=</span> make_set(Ext, <span class="hljs-number">5</span>) <span class="hljs-keyword">by</span> DeviceName, InitiatingProcessFileName, bin(<span class="hljs-type">Timestamp</span>, <span class="hljs-number">5</span>m)
+<span class="hljs-operator">|</span> <span class="hljs-keyword">where</span> Ficheros <span class="hljs-operator">&gt;</span> <span class="hljs-number">200</span></code></pre>
+<h3 id="velociraptor-y-osquery-hunting-abierto-a-escala">Velociraptor y osquery: hunting abierto a escala</h3>
+<p><strong>Velociraptor</strong> (Rapid7, open source) recoge artefactos forenses y ejecuta consultas <strong>VQL</strong> en miles de endpoints a la vez: ideal para <strong>respuesta a incidentes</strong> y <em>hunting</em> sin EDR comercial (o complementándolo). <strong>osquery</strong> (Linux Foundation) expone el sistema operativo como <strong>tablas SQL</strong>.</p>
+<pre><code class="hljs lang-sql"><span class="hljs-comment">-- osquery: procesos escuchando en puertos y su binario</span>
+<span class="hljs-keyword">SELECT</span> p.pid, p.name, p.path, l.port, l.address
+<span class="hljs-keyword">FROM</span> listening_ports l <span class="hljs-keyword">JOIN</span> processes p <span class="hljs-keyword">USING</span> (pid)
+<span class="hljs-keyword">WHERE</span> l.port <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">IN</span> (<span class="hljs-number">22</span>, <span class="hljs-number">80</span>, <span class="hljs-number">443</span>);
+
+<span class="hljs-comment">-- osquery: binarios en ejecución cuyo fichero ya no existe en disco (típico de malware)</span>
+<span class="hljs-keyword">SELECT</span> pid, name, path <span class="hljs-keyword">FROM</span> processes <span class="hljs-keyword">WHERE</span> on_disk <span class="hljs-operator">=</span> <span class="hljs-number">0</span>;</code></pre>
+<pre><code class="hljs lang-text">-- Velociraptor (VQL): hunt en toda la flota de tareas programadas
+SELECT * FROM Artifact.Windows.System.TaskScheduler()
+WHERE Command =~ &quot;(?i)(powershell|cmd|mshta|rundll32).*(http|-enc|appdata|temp)&quot;</code></pre>
+<figure><img src="capturas/velociraptor-hunt.svg" alt="Velociraptor recogiendo artefactos en un endpoint" loading="lazy"><figcaption class="pie">Velociraptor recogiendo artefactos en un endpoint</figcaption></figure>
+<hr>
+<h2 id="275-configurar-bien-el-edr">27.5 Configurar bien el EDR</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Buenas prácticas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Cobertura</strong></td>
+<td><strong>100 % de los equipos</strong> (incluidos servidores, Linux, macOS, VDI); informe de equipos <strong>sin agente</strong> o con agente <strong>sin comunicar</strong> (cruza con AD, Intune, CMDB, escaneos de red). Los atacantes buscan el hueco: el servidor antiguo, el hipervisor ESXi sin agente</td>
+</tr>
+<tr>
+<td><strong>Modo</strong></td>
+<td><strong>Bloqueo</strong> (no solo detección), con protección en la nube y envío de muestras</td>
+</tr>
+<tr>
+<td><strong>Protección contra manipulación</strong> (<em>tamper protection</em>)</td>
+<td><strong>Activada</strong>: impide desactivar el agente incluso a administradores locales</td>
+</tr>
+<tr>
+<td><strong>Exclusiones</strong></td>
+<td><strong>Mínimas</strong>, específicas (ruta completa + proceso), documentadas y revisadas. Nunca <code>C:\Temp\*</code>, <code>*.ps1</code> o carpetas de usuario. Los atacantes <strong>leen las exclusiones</strong> y colocan su malware allí</td>
+</tr>
+<tr>
+<td><strong>Reglas ASR</strong> y protección de LSASS</td>
+<td>Activadas (cap. 10)</td>
+</tr>
+<tr>
+<td><strong>Integración</strong></td>
+<td>Alertas e incidentes al SIEM/SOAR; telemetría en bruto si el presupuesto lo permite (para retención larga)</td>
+</tr>
+<tr>
+<td><strong>Actualizaciones</strong></td>
+<td>Anillos de despliegue (piloto → general), lección del <strong>incidente de CrowdStrike (julio de 2024)</strong>: una actualización de contenido defectuosa bloqueó ~8,5 millones de equipos Windows. Ten un plan de <strong>recuperación masiva</strong> (BitLocker: ¿tienes las claves accesibles si el AD también cae?)</td>
+</tr>
+<tr>
+<td><strong>Permisos de respuesta</strong></td>
+<td>RBAC en la consola: quién puede aislar, ejecutar <em>live response</em>, crear exclusiones</td>
+</tr>
+</tbody></table></div>
+<pre><code class="hljs lang-powershell"><span class="hljs-comment"># Defender: estado de protección y exclusiones (local)</span>
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Get-MpComputerStatus</span> | <span class="hljs-built_in">Select-Object</span> AMRunningMode, RealTimeProtectionEnabled, IsTamperProtected, AntivirusSignatureLastUpdated
+<span class="hljs-built_in">PS</span> C:\&gt; <span class="hljs-built_in">Get-MpPreference</span> | <span class="hljs-built_in">Select-Object</span> ExclusionPath, ExclusionProcess, ExclusionExtension</code></pre>
+<hr>
+<h2 id="276-ataques-contra-el-edr">27.6 Ataques contra el EDR</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Descripción</th>
+<th>Detección / defensa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>BYOVD</strong> (<em>Bring Your Own Vulnerable Driver</em>)</td>
+<td>El atacante, con privilegios de administrador, carga un <strong>driver legítimo pero vulnerable</strong> y lo usa para matar procesos del EDR desde el kernel (herramientas como <em>AuKill</em>, <em>Terminator</em>, <em>EDRKillShifter</em>)</td>
+<td><strong>Lista de bloqueo de drivers vulnerables de Microsoft</strong> (activada por defecto en Windows 11 22H2+), <strong>HVCI/Memory Integrity</strong>, App Control; alerta de carga de drivers no habituales (Sysmon 6) y <strong>servicios de tipo kernel nuevos</strong> (7045)</td>
+</tr>
+<tr>
+<td><strong>Desinstalar/parar el agente</strong></td>
+<td>Con credenciales de administrador o el token de desinstalación</td>
+<td>Tamper protection, contraseña/token de desinstalación protegido, <strong>alerta de pérdida de comunicación</strong> del sensor</td>
+</tr>
+<tr>
+<td><em><strong>Unhooking</strong></em> / <em>syscalls</em> directas</td>
+<td>Evitar los <em>hooks</em> en modo usuario</td>
+<td>Los EDR modernos usan telemetría de kernel/ETW-TI; detección de patrones de memoria</td>
+</tr>
+<tr>
+<td><strong>Ataque a ETW/AMSI</strong> (<em>patching</em>)</td>
+<td>Parchear en memoria <code>EtwEventWrite</code> o <code>AmsiScanBuffer</code></td>
+<td>Detección por el propio EDR (integridad de memoria), eventos de AMSI que desaparecen</td>
+</tr>
+<tr>
+<td><strong>Bloquear la comunicación</strong> del EDR (reglas de WFP, <em>EDRSilencer</em>, editar <code>hosts</code>)</td>
+<td>El agente sigue «vivo» pero no informa</td>
+<td>Alertas de equipos <strong>silenciosos</strong>; detección de filtros WFP sobre los procesos del EDR</td>
+</tr>
+<tr>
+<td><strong>Ejecutar donde no hay EDR</strong></td>
+<td>Hipervisores (ESXi), dispositivos de red, equipos sin agente, VMs creadas por el atacante</td>
+<td><strong>Cobertura</strong>, monitorización de hipervisores, NDR</td>
+</tr>
+<tr>
+<td><strong>Abusar de exclusiones</strong></td>
+<td>Colocar herramientas en rutas excluidas</td>
+<td>Exclusiones mínimas y protegidas (no visibles para usuarios locales)</td>
+</tr>
+</tbody></table></div>
+<blockquote class="deteccion">
+<p>🔍 <strong>Señal crítica.</strong> Un equipo que <strong>deja de reportar</strong> al EDR o cuyo agente se <strong>desinstala</strong> sin un cambio aprobado debe tratarse como <strong>incidente potencial</strong>, especialmente si ocurre en varios equipos en poco tiempo: es una fase típica previa al ransomware.</p>
+</blockquote>
+<hr>
+<h2 id="277-alternativas-abiertas-y-combinaciones">27.7 Alternativas abiertas y combinaciones</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Papel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Microsoft Defender Antivirus</strong> (incluido en Windows) + <strong>Sysmon</strong> + <strong>Wazuh</strong></td>
+<td>Combinación gratuita sólida para pymes y laboratorios: prevención + telemetría + SIEM/XDR</td>
+</tr>
+<tr>
+<td><strong>Elastic Defend</strong></td>
+<td>EDR integrado en Elastic Security (prevención de malware, ransomware, memoria, comportamiento), con versión gratuita</td>
+</tr>
+<tr>
+<td><strong>Velociraptor</strong></td>
+<td>Recogida forense y <em>hunting</em> a escala</td>
+</tr>
+<tr>
+<td><strong>osquery</strong> + <strong>Fleet</strong></td>
+<td>Inventario y consultas SQL del estado de los equipos</td>
+</tr>
+<tr>
+<td><strong>LimaCharlie</strong>, <strong>OpenEDR</strong></td>
+<td>Plataformas con opciones gratuitas/comunitarias</td>
+</tr>
+<tr>
+<td><strong>Falco</strong> / <strong>Tetragon</strong></td>
+<td>Seguridad en tiempo de ejecución para Linux y contenedores (eBPF)</td>
+</tr>
+</tbody></table></div>
+<h2 id="278-moviles-y-macos">27.8 Móviles y macOS</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Ámbito</th>
+<th>Controles</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>MDM/UEM</strong> (Intune, Jamf, Workspace ONE, Google Endpoint Management)</td>
+<td>Inventario, cifrado, código de bloqueo, actualizaciones, separación trabajo/personal (Android Work Profile, iOS <em>User Enrollment</em>), borrado remoto, <strong>cumplimiento</strong> usado por el acceso condicional</td>
+</tr>
+<tr>
+<td><strong>MTD</strong> (<em>Mobile Threat Defense</em>: Defender for Endpoint móvil, Lookout, Zimperium)</td>
+<td>Detección de apps maliciosas, phishing, redes peligrosas, jailbreak/root</td>
+</tr>
+<tr>
+<td><strong>Amenazas avanzadas</strong></td>
+<td><em>Spyware</em> mercenario (Pegasus, Predator): <strong>actualizar</strong>, <strong>Modo de bloqueo</strong> de iOS para perfiles de alto riesgo, reiniciar periódicamente, herramientas forenses como <strong>MVT</strong> (<em>Mobile Verification Toolkit</em>, Amnesty)</td>
+</tr>
+<tr>
+<td><strong>macOS</strong></td>
+<td>FileVault, Gatekeeper, XProtect, SIP, perfiles MDM; EDR con Endpoint Security Framework; amenazas crecientes (<em>infostealers</em> como Atomic Stealer)</td>
+</tr>
+</tbody></table></div>
+<h2 id="279-practica-integrada">27.9 Práctica integrada</h2>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 27.1 — Defender for Endpoint (prueba).</strong> Si tienes un tenant de pruebas con licencias E5 o Defender for Business, incorpora WS01 y ejecuta las <strong>simulaciones de evaluación</strong> del portal y algunos <em>atomics</em> (cap. 26). Explora el árbol de procesos, aísla el equipo, ejecuta <em>live response</em> y recoge el paquete de investigación. Escribe tres consultas de <em>Advanced Hunting</em>.</p>
+</blockquote>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 27.2 — Velociraptor en el laboratorio.</strong> Instala el servidor de Velociraptor en SRV-LNX01 y los clientes en WS01 y DC01. Lanza <em>hunts</em> de: tareas programadas, servicios, claves Run, conexiones de red y <em>Prefetch</em>. Ejecuta antes un par de técnicas de persistencia con Atomic Red Team y encuéntralas.</p>
+</blockquote>
+<blockquote class="practica">
+<p>🧪 <strong>Práctica 27.3 — Auditoría de exclusiones y cobertura.</strong> Escribe un script que compare la lista de equipos del AD con la lista de equipos que reportan a tu EDR/Wazuh y genere un informe de equipos <strong>sin protección</strong>. Revisa las exclusiones de Defender en tus equipos y justifica o elimina cada una.</p>
+</blockquote>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li><strong>AV → EPP → EDR → XDR → MDR/ITDR</strong>: de firmas a telemetría, comportamiento, correlación y servicio gestionado.</li>
+<li>Un EDR combina <strong>sensor</strong> (kernel, ETW, AMSI, eBPF), <strong>motor local</strong>, <strong>nube</strong> y <strong>consola</strong>; su telemetría es la base del <em>hunting</em>.</li>
+<li>Respuesta: <strong>aislar</strong>, matar, cuarentena, bloquear IOC, <strong>live response</strong>, paquetes de investigación; definir quién puede hacer qué.</li>
+<li>Configuración: <strong>cobertura total</strong>, modo bloqueo, <strong>tamper protection</strong>, exclusiones mínimas, anillos de actualización y plan de recuperación masiva.</li>
+<li>Ataques al EDR: <strong>BYOVD</strong>, desinstalación, silenciado, unhooking; <strong>alerta de sensores que dejan de reportar</strong>.</li>
+<li>Abiertos: Defender AV + Sysmon + Wazuh, Elastic Defend, <strong>Velociraptor</strong>, <strong>osquery</strong>.</li>
+</ul>
+<h2 id="autoevaluacion">Autoevaluación</h2>
+<ol>
+<li>¿Qué diferencia esencial hay entre un EPP y un EDR?</li>
+<li>¿Qué aporta un XDR respecto a un EDR?</li>
+<li>¿Qué sigue funcionando cuando aíslas un equipo con el EDR?</li>
+<li>¿Por qué las exclusiones amplias son peligrosas?</li>
+<li>¿Qué es BYOVD y qué controles lo mitigan?</li>
+<li>¿Qué lección operativa dejó el incidente de CrowdStrike de 2024?</li>
+</ol>
+<details>
+<summary><strong>Soluciones</strong></summary><ol>
+<li>El EPP se centra en <strong>prevenir</strong>; el EDR añade <strong>telemetría continua</strong>, detección por comportamiento, <strong>investigación</strong> y <strong>respuesta</strong>.</li>
+<li>Correlación de señales de varias capas (endpoint, identidad, correo, nube, red) en incidentes unificados y respuesta coordinada.</li>
+<li>La comunicación del equipo con la consola/nube del EDR, para seguir investigando y respondiendo.</li>
+<li>Porque crean zonas ciegas donde el atacante puede colocar y ejecutar su malware sin ser analizado.</li>
+<li>Cargar un driver legítimo vulnerable para obtener acceso al kernel y desactivar el EDR. Mitigan: lista de bloqueo de drivers vulnerables, HVCI, App Control, impedir privilegios de administrador y alertar de carga de drivers/servicios kernel nuevos.</li>
+<li>Desplegar actualizaciones en <strong>anillos</strong> cuando sea posible y tener un <strong>plan de recuperación masiva</strong> (acceso a claves BitLocker, procedimientos, personal), porque la propia herramienta de seguridad puede causar una caída.</li>
+</ol>
+</details><h2 id="referencias">Referencias</h2>
+<ul>
+<li>MITRE ATT&amp;CK Evaluations: <a href="https://evals.mitre.org">https://evals.mitre.org</a></li>
+<li>Microsoft Learn: <em>Defender for Endpoint</em>, <em>Advanced hunting schema reference</em>.</li>
+<li>Velociraptor: <a href="https://docs.velociraptor.app">https://docs.velociraptor.app</a> · osquery: <a href="https://osquery.io">https://osquery.io</a></li>
+<li>Microsoft, <em>Recommended driver block rules</em>; LOLDrivers: <a href="https://www.loldrivers.io">https://www.loldrivers.io</a></li>
+<li>CISA, avisos sobre técnicas de evasión de EDR utilizadas por grupos de ransomware.</li>
+<li>Matt Hand, <em>Evading EDR</em> (No Starch Press, 2023): útil para entender cómo funcionan por dentro.</li>
+</ul>
+
+    <nav class="anterior-siguiente" aria-label="Capítulos">
+      <a href="26-ingenieria-deteccion.html"><small>← Anterior</small>Capítulo 26. Ingeniería de detección: Sigma, detection-as-code y cobertura ATT&amp;CK</a>
+      <a class="sig" href="28-respuesta-incidentes.html"><small>Siguiente →</small>Capítulo 28. Respuesta a incidentes y operación del SOC</a>
+    </nav>
+  </main>
+  <aside class="en-pagina" aria-label="En esta página"><h4>En esta página</h4><a href="#lo-que-aprenderas">Lo que aprenderás</a><a href="#271-evolucion">27.1 Evolución</a><a href="#272-como-funciona-un-edr">27.2 Cómo funciona un EDR</a><a href="#273-responder-con-un-edr">27.3 Responder con un EDR</a><a href="#274-hunting-en-la-telemetria-del-endpoint">27.4 Hunting en la telemetría del endpoint</a><a href="#275-configurar-bien-el-edr">27.5 Configurar bien el EDR</a><a href="#276-ataques-contra-el-edr">27.6 Ataques contra el EDR</a><a href="#277-alternativas-abiertas-y-combinaciones">27.7 Alternativas abiertas y combinaciones</a><a href="#278-moviles-y-macos">27.8 Móviles y macOS</a><a href="#279-practica-integrada">27.9 Práctica integrada</a><a href="#resumen">Resumen</a><a href="#autoevaluacion">Autoevaluación</a><a href="#referencias">Referencias</a></aside>
+</div>
+
+<div class="visor" onclick="this.classList.remove('abierto')"><img alt=""></div>
+<script src="../assets/vendor/mermaid.min.js"></script>
+<script src="../assets/js/libro.js"></script>
+</body></html>
