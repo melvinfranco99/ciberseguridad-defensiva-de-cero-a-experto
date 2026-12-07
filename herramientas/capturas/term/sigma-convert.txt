@@ -1,0 +1,19 @@
+analista@lab-ubuntu: ~/detecciones
+bash
+$ sigma check reglas/windows/office_powershell.yml
+Parsing Sigma rules  [####################################]  100%
+Checking Sigma rules  [####################################]  100%
+=== Summary ===
+Found 0 errors, 0 condition errors and [[verde:0 issues]].
+$ sigma convert -t kusto -p microsoft_xdr reglas/windows/office_powershell.yml
+Parsing Sigma rules  [####################################]  100%
+DeviceProcessEvents
+| where (InitiatingProcessFolderPath endswith "\\WINWORD.EXE" or InitiatingProcessFolderPath endswith "\\EXCEL.EXE"
+   or InitiatingProcessFolderPath endswith "\\POWERPNT.EXE" or InitiatingProcessFolderPath endswith "\\OUTLOOK.EXE")
+   and ((FolderPath endswith "\\powershell.exe" or FolderPath endswith "\\pwsh.exe")
+   or (ProcessVersionInfoOriginalFileName in~ ("PowerShell.EXE", "pwsh.dll")))
+   and (ProcessCommandLine contains " -enc" or ProcessCommandLine contains " /enc" or ... or ProcessCommandLine contains "IEX")
+$ sigma convert -t splunk -p splunk_windows reglas/windows/office_powershell.yml
+ParentImage IN ("*\\WINWORD.EXE", "*\\EXCEL.EXE", "*\\POWERPNT.EXE", "*\\OUTLOOK.EXE") (Image IN ("*\\powershell.exe",
+"*\\pwsh.exe") OR OriginalFileName IN ("PowerShell.EXE", "pwsh.dll")) CommandLine IN ("* -enc*", "* /enc*", ..., "*IEX*")
+$ [[gris:# Una regla, muchos SIEM. Prueba siempre el resultado en tu plataforma.]]
