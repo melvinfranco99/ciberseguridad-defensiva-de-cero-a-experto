@@ -1,0 +1,15 @@
+analista@sift: /cases/INC-0412
+bash
+$ vol -q -f WS01-mem.raw windows.pstree | grep -A3 -i winword
+* 5112   4120   WINWORD.EXE     0xc50b8a2f1080  21   -   1   False  2026-12-07 07:12:58.000000
+** 6120  5112   [[rojo:powershell.exe]]  0xc50b8b0c4080  14   -   1   False  2026-12-07 07:13:10.000000
+*** 7344 6120   [[rojo:rundll32.exe]]    0xc50b8b3a2080   6   -   1   False  2026-12-07 07:13:41.000000
+$ vol -q -f WS01-mem.raw windows.netscan | grep 7344
+0xc50b8c1e4a20  TCPv4  10.10.0.21  51544  [[rojo:203.0.113.77]]  443  ESTABLISHED  7344  rundll32.exe  2026-12-07 07:13:43
+$ vol -q -f WS01-mem.raw windows.malfind --pid 7344
+PID   Process       Start VPN       End VPN         Tag   Protection               CommitCharge  PrivateMemory
+7344  rundll32.exe  0x1c4a0000000   0x1c4a003ffff   VadS  [[rojo:PAGE_EXECUTE_READWRITE]]   64            1
+
+[[rojo:4d 5a 90 00 03 00 00 00 04 00 00 00 ff ff 00 00   MZ..............]]
+b8 00 00 00 00 00 00 00 40 00 00 00 00 00 00 00   ........@.......
+$ [[gris:# Región RWX privada con cabecera MZ en rundll32 → PE inyectado en memoria (T1055)]]
