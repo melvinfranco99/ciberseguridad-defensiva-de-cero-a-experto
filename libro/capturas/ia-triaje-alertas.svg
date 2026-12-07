@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1078" height="336" viewBox="0 0 1078 336" role="img" aria-label="Captura de terminal: analista@lab-ubuntu: ~/soc-ia">
+<defs><filter id="s" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity="0.35"/></filter></defs>
+<rect x="4" y="4" width="1070" height="328" rx="10" fill="#0d1117" filter="url(#s)"/>
+<path d="M4 14 a10 10 0 0 1 10 -10 h1050 a10 10 0 0 1 10 10 v20 h-1070 z" fill="#21262d"/>
+<circle cx="24" cy="19" r="6" fill="#ff5f57"/><circle cx="44" cy="19" r="6" fill="#febc2e"/><circle cx="64" cy="19" r="6" fill="#28c840"/>
+<text x="539" y="23" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">analista@lab-ubuntu: ~/soc-ia</text>
+<g font-family="'JetBrains Mono','Fira Code','DejaVu Sans Mono',Consolas,monospace" font-size="14" fill="#c9d1d9">
+<text x="18" y="64" xml:space="preserve"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#ffffff">python3 triaje_wazuh.py --entrada /var/ossec/logs/alerts/alerts.json --ultimas 6</tspan></text>
+<text x="18" y="83" xml:space="preserve">Analizando 6 alertas con el modelo configurado (datos anonimizados)...</text>
+<text x="18" y="102" xml:space="preserve"></text>
+<text x="18" y="121" xml:space="preserve"> ID    HOST       REGLA                                         VEREDICTO              CONF.  ATT&amp;CK</text>
+<text x="18" y="140" xml:space="preserve"> ────  ─────────  ────────────────────────────────────────────  ─────────────────────  ─────  ──────────</text>
+<text x="18" y="159" xml:space="preserve"> 1041  WS01       PowerShell codificado lanzado por Word         <tspan fill="#ff7b72">probable_malicioso</tspan>      92   T1566.001 T1059.001</text>
+<text x="18" y="178" xml:space="preserve"> 1042  WS01       Tarea programada creada: \AtomicTask           <tspan fill="#e3b341">sospechoso</tspan>             70   T1053.005</text>
+<text x="18" y="197" xml:space="preserve"> 1043  SRV-LNX01  sshd: fuerza bruta (5712)                      <tspan fill="#e3b341">sospechoso</tspan>             65   T1110.001</text>
+<text x="18" y="216" xml:space="preserve"> 1044  DC01       4624 tipo 3 de cuenta de equipo                <tspan fill="#3fb950">probable_benigno</tspan>        88   —</text>
+<text x="18" y="235" xml:space="preserve"> 1045  SRV-LNX01  Integrity checksum changed: /etc/passwd        <tspan fill="#e3b341">sospechoso</tspan>             55   T1136.001</text>
+<text x="18" y="254" xml:space="preserve"> 1046  WS02       Ejecución de setup.exe desde Descargas         <tspan fill="#ff7b72">revisión_humana</tspan>        --   <tspan fill="#ff7b72">⚠ posible inyección en full_log</tspan></text>
+<text x="18" y="273" xml:space="preserve"></text>
+<text x="18" y="292" xml:space="preserve">Informe guardado en informes/triaje-2026-12-07.md</text>
+<text x="18" y="311" xml:space="preserve"><tspan fill="#8b949e">Nota: la IA sugiere; las acciones de contención requieren aprobación del analista.</tspan></text>
+</g>
+</svg>

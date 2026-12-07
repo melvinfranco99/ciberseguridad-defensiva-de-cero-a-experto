@@ -1,0 +1,16 @@
+analista@lab-ubuntu: ~/soc-ia
+bash
+$ python3 triaje_wazuh.py --entrada /var/ossec/logs/alerts/alerts.json --ultimas 6
+Analizando 6 alertas con el modelo configurado (datos anonimizados)...
+
+ ID    HOST       REGLA                                         VEREDICTO              CONF.  ATT&CK
+ ────  ─────────  ────────────────────────────────────────────  ─────────────────────  ─────  ──────────
+ 1041  WS01       PowerShell codificado lanzado por Word         [[rojo:probable_malicioso]]      92   T1566.001 T1059.001
+ 1042  WS01       Tarea programada creada: \AtomicTask           [[amarillo:sospechoso]]             70   T1053.005
+ 1043  SRV-LNX01  sshd: fuerza bruta (5712)                      [[amarillo:sospechoso]]             65   T1110.001
+ 1044  DC01       4624 tipo 3 de cuenta de equipo                [[verde:probable_benigno]]        88   —
+ 1045  SRV-LNX01  Integrity checksum changed: /etc/passwd        [[amarillo:sospechoso]]             55   T1136.001
+ 1046  WS02       Ejecución de setup.exe desde Descargas         [[rojo:revisión_humana]]        --   [[rojo:⚠ posible inyección en full_log]]
+
+Informe guardado en informes/triaje-2026-12-07.md
+[[gris:Nota: la IA sugiere; las acciones de contención requieren aprobación del analista.]]
