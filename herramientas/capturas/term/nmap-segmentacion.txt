@@ -1,0 +1,18 @@
+analista@ws-usuario: ~
+bash
+$ sudo nmap -sS -Pn -p 22,443,445,1433,3389,5985 10.10.99.0/28 10.40.0.10
+Starting Nmap 7.95 ( https://nmap.org ) at 2026-12-07 12:10 CET
+Nmap scan report for 10.10.99.2   (sw-nucleo-mgmt)
+PORT     STATE    SERVICE
+22/tcp   [[verde:filtered]] ssh
+443/tcp  [[verde:filtered]] https
+Nmap scan report for 10.10.99.5   (ilo-srv-esx01)
+PORT     STATE    SERVICE
+22/tcp   [[verde:filtered]] ssh
+443/tcp  [[rojo:open]]     https        [[rojo:← ¡la consola iLO del hipervisor es alcanzable desde usuarios!]]
+Nmap scan report for 10.40.0.10   (sql-prod01)
+PORT     STATE    SERVICE
+1433/tcp [[rojo:open]]     ms-sql-s     [[rojo:← la BBDD solo debería aceptar a los servidores de aplicación]]
+3389/tcp [[verde:filtered]] ms-wbt-server
+5985/tcp [[verde:filtered]] wsman
+Nmap done: 17 IP addresses (17 hosts up) scanned in 6.84 seconds
