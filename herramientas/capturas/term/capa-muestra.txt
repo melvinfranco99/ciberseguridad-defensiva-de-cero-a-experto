@@ -1,0 +1,27 @@
+remnux@remnux: ~/casos/INC-0412
+bash
+$ capa upd.dll
+┌──────────────┬───────────────────────────────────────────────────────────────┐
+│ md5          │ 6e1f0c2b8f4a1d3c9b7e5a2f0d4c8b1a                              │
+│ sha256       │ 9b2c4e1f7a3d5c8b0e6f2a4d1c7b9e3f5a8d0c2e4b6f1a3c5e7d9b0f2a4c6e8d1 │
+│ os / format  │ windows / pe (dll) · arch amd64                               │
+└──────────────┴───────────────────────────────────────────────────────────────┘
+┌──────────────────────────┬────────────────────────────────────────────────────┐
+│ ATT&CK Tactic            │ ATT&CK Technique                                   │
+├──────────────────────────┼────────────────────────────────────────────────────┤
+│ [[rojo:DEFENSE EVASION]]          │ Obfuscated Files or Information T1027              │
+│                          │ [[rojo:Process Injection T1055]]                            │
+│ DISCOVERY                │ System Information Discovery T1082                 │
+│ [[rojo:PERSISTENCE]]              │ Scheduled Task/Job::Scheduled Task T1053.005       │
+│ COMMAND AND CONTROL      │ Application Layer Protocol::Web Protocols T1071.001 │
+└──────────────────────────┴────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────┬────────────────────────────────┐
+│ Capability                                   │ Namespace                      │
+├──────────────────────────────────────────────┼────────────────────────────────┤
+│ encode data using XOR (3 matches)            │ data-manipulation/encoding/xor │
+│ [[rojo:inject shellcode using CreateRemoteThread]]     │ host-interaction/process/inject│
+│ send HTTP request (2 matches)                 │ communication/http/client      │
+│ create scheduled task                        │ host-interaction/task          │
+│ check if process is running under debugger   │ anti-analysis/anti-debugging   │
+│ get hostname / get OS version                │ host-interaction/os/info       │
+└──────────────────────────────────────────────┴────────────────────────────────┘
