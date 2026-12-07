@@ -1,0 +1,25 @@
+analista@srv-lnx01: ~
+bash
+$ sudo lynis audit system --quick
+[ Lynis 3.1.x ]
+...
+[+] SSH Support
+------------------------------------
+  - Checking running SSH daemon                               [ FOUND ]
+    - SSH option: PermitRootLogin                             [ [[rojo:SUGGESTION]] ]
+    - SSH option: PasswordAuthentication                      [ [[rojo:SUGGESTION]] ]
+    - SSH option: X11Forwarding                               [ [[rojo:SUGGESTION]] ]
+[+] Kernel Hardening
+------------------------------------
+  - Comparing sysctl key pairs with scan profile
+    - kernel.kptr_restrict (exp: 2)                           [ [[rojo:DIFFERENT]] ]
+    - net.ipv4.conf.all.log_martians (exp: 1)                 [ [[rojo:DIFFERENT]] ]
+    - kernel.randomize_va_space (exp: 2)                      [ [[verde:OK]] ]
+...
+  Lynis security scan details:
+
+  Hardening index : [[amarillo:58]] [[[amarillo:###########]]         ]
+  Tests performed : 268
+  Plugins enabled : 0
+
+  -> Después de aplicar el capítulo 8:  Hardening index : [[verde:84]] [[[verde:################]]    ]

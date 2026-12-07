@@ -1,0 +1,11 @@
+root@srv-lnx01: ~
+bash
+# ausearch -k identidad -ts today -i
+----
+type=PROCTITLE msg=audit(07/12/26 11:58:03.412:2291) : proctitle=sh -c echo "x:x:0:0::/:/bin/bash" >> /etc/passwd
+type=PATH msg=audit(07/12/26 11:58:03.412:2291) : item=1 name=[[rojo:/etc/passwd]] inode=393621 mode=file,644 ouid=root
+type=CWD msg=audit(07/12/26 11:58:03.412:2291) : cwd=/home/bruno
+type=SYSCALL msg=audit(07/12/26 11:58:03.412:2291) : arch=x86_64 syscall=openat success=yes exit=3
+  ppid=4410 pid=4411 [[amarillo:auid=bruno]] uid=root gid=root euid=root tty=pts/1 ses=7
+  comm=sh exe=/usr/bin/dash subj=unconfined key=[[verde:identidad]]
+# # auid=bruno: aunque se ejecutó como root (sudo), sabemos QUIÉN lo hizo
