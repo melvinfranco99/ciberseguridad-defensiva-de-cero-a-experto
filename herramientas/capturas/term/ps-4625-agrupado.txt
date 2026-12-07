@@ -1,0 +1,17 @@
+Administrador: Windows PowerShell — WS01
+powershell
+PS C:\> .\Agrupa-4625.ps1 -Horas 24
+
+Count Name
+----- ----
+[[rojo:  412 Administrator, 10.10.0.66]]
+[[rojo:  118 agarcia, 10.10.0.66]]
+[[amarillo:   37 svc_backup, 10.10.0.66]]
+    3 blopez, 10.10.0.21
+    1 csanz, 10.10.0.22
+
+PS C:\> Get-WinEvent -FilterHashtable @{LogName='Security';Id=4740} -MaxEvents 3 | Format-Table TimeCreated,Message -Wrap
+
+TimeCreated           Message
+-----------           -------
+07/12/2026 11:03:12   [[rojo:Se bloqueó una cuenta de usuario.]] ... Nombre de cuenta: agarcia ... Equipo: WS01

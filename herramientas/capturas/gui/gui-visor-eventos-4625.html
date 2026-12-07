@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=1280,height=760"><link rel="stylesheet" href="_win.css">
+<style>.body{flex:1;display:flex;min-height:0}.tree{width:230px;border-right:1px solid #ddd;padding:6px;font-size:12px;line-height:1.75}.tree .on{background:#cce8ff}
+.center{flex:1;display:flex;flex-direction:column;min-width:0}.list{height:290px;overflow:hidden;border-bottom:3px solid #e5e5e5}
+.det{flex:1;padding:10px 14px;font-size:12px;overflow:hidden}.det h3{font-size:13px;margin-bottom:6px;font-weight:600}.det pre{font-family:Consolas,monospace;font-size:11.5px;line-height:1.45}
+.act{width:200px;border-left:1px solid #ddd;padding:6px 10px;font-size:12px;line-height:1.9;color:#1d4ed8}.act b{color:#111;display:block;background:#eee;margin:0 -10px;padding:0 10px}
+.hl{background:#fde68a}</style></head><body><div class="w">
+<div class="t">📋 Visor de eventos<div class="ctl"><span>—</span><span>☐</span><span>✕</span></div></div>
+<div class="menu"><span>Archivo</span><span>Acción</span><span>Ver</span><span>Ayuda</span></div>
+<div class="body"><div class="tree">📁 Visor de eventos (local)<br>&nbsp;&nbsp;📁 Vistas personalizadas<br>&nbsp;&nbsp;📂 Registros de Windows<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;📄 Aplicación<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="on">📄 Seguridad</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;📄 Instalación<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;📄 Sistema<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;📄 Eventos reenviados<br>&nbsp;&nbsp;📁 Registros de aplicaciones y s...<br>&nbsp;&nbsp;📁 Suscripciones</div>
+<div class="center"><div class="tool">Seguridad &nbsp;·&nbsp; Filtrado: Registro: Security; Origen: ; Id. del evento: 4625. Número de eventos: 567</div>
+<div class="list"><table><tr><th>Palabras clave</th><th>Fecha y hora</th><th>Origen</th><th>Id. del evento</th><th>Categoría de la tarea</th></tr><tr><td>🔒 Error de auditoría</td><td>07/12/2026 11:03:59</td><td>Microsoft Windows security auditing.</td><td>4625</td><td>Logon</td></tr><tr><td>🔒 Error de auditoría</td><td>07/12/2026 11:03:56</td><td>Microsoft Windows security auditing.</td><td>4625</td><td>Logon</td></tr><tr class=sel><td>🔒 Error de auditoría</td><td>07/12/2026 11:03:53</td><td>Microsoft Windows security auditing.</td><td>4625</td><td>Logon</td></tr><tr><td>🔒 Error de auditoría</td><td>07/12/2026 11:03:50</td><td>Microsoft Windows security auditing.</td><td>4625</td><td>Logon</td></tr><tr><td>🔒 Error de auditoría</td><td>07/12/2026 11:03:47</td><td>Microsoft Windows security auditing.</td><td>4625</td><td>Logon</td></tr><tr><td>🔒 Error de auditoría</td><td>07/12/2026 11:03:44</td><td>Microsoft Windows security auditing.</td><td>4625</td><td>Logon</td></tr><tr><td>🔒 Error de auditoría</td><td>07/12/2026 11:03:41</td><td>Microsoft Windows security auditing.</td><td>4625</td><td>Logon</td></tr><tr><td>🔒 Error de auditoría</td><td>07/12/2026 11:03:38</td><td>Microsoft Windows security auditing.</td><td>4625</td><td>Logon</td></tr><tr><td>🔒 Error de auditoría</td><td>07/12/2026 11:03:35</td><td>Microsoft Windows security auditing.</td><td>4625</td><td>Logon</td></tr><tr><td>🔒 Error de auditoría</td><td>07/12/2026 11:03:32</td><td>Microsoft Windows security auditing.</td><td>4625</td><td>Logon</td></tr><tr><td>🔒 Error de auditoría</td><td>07/12/2026 11:03:29</td><td>Microsoft Windows security auditing.</td><td>4625</td><td>Logon</td></tr><tr><td>🔒 Error de auditoría</td><td>07/12/2026 11:03:26</td><td>Microsoft Windows security auditing.</td><td>4625</td><td>Logon</td></tr><tr><td>🔒 Error de auditoría</td><td>07/12/2026 11:02:23</td><td>Microsoft Windows security auditing.</td><td>4625</td><td>Logon</td></tr></table></div>
+<div class="det"><h3>Evento 4625, Microsoft Windows security auditing.</h3><pre>Error de inicio de sesión de una cuenta.
+
+Sujeto:                        Id. de seguridad: NULL SID     Nombre de cuenta: -
+<span class="hl">Tipo de inicio de sesión:      3</span>
+
+Cuenta con error de inicio de sesión:
+    Id. de seguridad:          NULL SID
+    <span class="hl">Nombre de cuenta:          Administrator</span>
+    Dominio de cuenta:         EMPRESA
+
+Información de error:
+    Motivo del error:          Nombre de usuario desconocido o contraseña incorrecta.
+    Estado:                    0xC000006D
+    <span class="hl">Subestado:                 0xC000006A</span>
+
+Información de red:
+    Nombre de estación de trabajo: KALI
+    <span class="hl">Dirección de red de origen:     10.10.0.66</span>
+    Puerto de origen:              49822
+
+Información detallada de autenticación:
+    Proceso de inicio de sesión:   NtLmSsp
+    Paquete de autenticación:      NTLM</pre></div></div>
+<div class="act"><b>Acciones</b>Abrir registro guardado...<br>Crear vista personalizada...<br>Filtrar registro actual...<br>Borrar filtro<br>Propiedades<br>Buscar...<br>Guardar eventos filtrados...<br><b>Evento 4625</b>Propiedades del evento<br>Copiar<br>Guardar eventos seleccionados</div>
+</div></div><div class="note">Recreación ilustrativa · laboratorio</div></body></html>
