@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Arquitectura de un EDR">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="960" height="430" rx="16" fill="#f8fafc"/>
+<text x="480" y="36" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">¿Cómo funciona un EDR?</text>
+<rect x="30" y="60" width="380" height="340" rx="14" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="220" y="86" text-anchor="middle" font-weight="700" font-size="15">💻 Endpoint</text>
+<g font-size="13" text-anchor="middle">
+<rect x="50" y="100" width="340" height="60" rx="10" fill="#e0f2fe"/><text x="220" y="124" font-weight="700" fill="#075985">Modo usuario</text><text x="220" y="144" font-size="12">procesos · AMSI (scripts) · hooks · ETW</text>
+<rect x="50" y="172" width="340" height="60" rx="10" fill="#ede9fe"/><text x="220" y="196" font-weight="700" fill="#5b21b6">Kernel</text><text x="220" y="216" font-size="12">callbacks proceso/imagen/registro · minifiltro · ETW-TI</text>
+<rect x="50" y="244" width="340" height="76" rx="10" fill="#0f766e"/><text x="220" y="270" font-weight="700" fill="#fff">Sensor / agente del EDR</text><text x="220" y="290" fill="#ccfbf1" font-size="12">motor local: ML · comportamiento · anti-ransomware</text><text x="220" y="308" fill="#ccfbf1" font-size="12">prevención en tiempo real · tamper protection</text>
+<text x="220" y="348" font-size="12" fill="#475569">Linux: eBPF · macOS: Endpoint Security Framework</text>
+<text x="220" y="372" font-size="12" fill="#b91c1c" font-weight="700">⚠ Objetivo del atacante: BYOVD, silenciar, desinstalar</text>
+</g>
+<rect x="500" y="60" width="200" height="340" rx="14" fill="#7c3aed"/>
+<g text-anchor="middle" font-size="13" fill="#fff"><text x="600" y="92" font-weight="700" font-size="15">☁️ Nube del EDR</text><text x="600" y="140">Telemetría</text><text x="600" y="158" font-size="11.5" fill="#ede9fe">30–180 días</text><text x="600" y="206">Analítica y</text><text x="600" y="224">correlación</text><text x="600" y="272">Inteligencia</text><text x="600" y="290">de amenazas global</text><text x="600" y="338">Sandbox · ML</text></g>
+<g font-size="13"><rect x="750" y="60" width="190" height="100" rx="12" fill="#fee2e2" stroke="#b91c1c"/><text x="764" y="86" font-weight="700" fill="#b91c1c">🚨 Consola</text><text x="764" y="108">alertas · incidentes</text><text x="764" y="128">árbol de procesos</text><text x="764" y="148">hunting (KQL…)</text>
+<rect x="750" y="176" width="190" height="110" rx="12" fill="#dcfce7" stroke="#15803d"/><text x="764" y="202" font-weight="700" fill="#15803d">🛡️ Respuesta</text><text x="764" y="224">aislar equipo</text><text x="764" y="244">matar · cuarentena</text><text x="764" y="264">live response</text>
+<rect x="750" y="302" width="190" height="98" rx="12" fill="#e0f2fe" stroke="#0369a1"/><text x="764" y="328" font-weight="700" fill="#0369a1">🔗 APIs</text><text x="764" y="350">SIEM · SOAR</text><text x="764" y="370">ticketing</text></g>
+<g stroke="#475569" stroke-width="3" fill="none" marker-end="url(#a)"><path d="M392 270 H496"/><path d="M702 110 H746"/><path d="M702 230 H746"/><path d="M702 350 H746"/></g>
+<path d="M496 300 H396" stroke="#15803d" stroke-width="3" fill="none" marker-end="url(#a)" stroke-dasharray="7 5"/>
+<text x="444" y="262" text-anchor="middle" font-size="11.5" fill="#475569">eventos</text><text x="444" y="318" text-anchor="middle" font-size="11.5" fill="#15803d">órdenes</text>
+</svg>

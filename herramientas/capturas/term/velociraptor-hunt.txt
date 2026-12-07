@@ -1,0 +1,11 @@
+analista@srv-lnx01: ~ (velociraptor query)
+bash
+$ velociraptor --config server.config.yaml query "SELECT Fqdn, Name, Command, Arguments FROM hunt_results(hunt_id='H.CT3QK8', artifact='Windows.System.TaskScheduler') WHERE Command =~ '(?i)powershell|mshta|rundll32' OR Arguments =~ '(?i)-enc|http|appdata'" --format table
++---------+------------------------+--------------------------------------------+---------------------------------------------+
+| Fqdn    | Name                   | Command                                    | Arguments                                   |
++---------+------------------------+--------------------------------------------+---------------------------------------------+
+| [[rojo:WS01]]    | [[rojo:\AtomicTask]]            | C:\Windows\System32\WindowsPowerShell\...  | [[rojo:-nop -w hidden -enc SQBFAFgAIAAoAE4A...]]     |
+| [[rojo:WS02]]    | [[rojo:\Microsoft\OneDriveSync]] | [[rojo:C:\Users\Public\svchost.exe]]             | -k netsvcs                                  |
+| DC01    | \Mantenimiento\Backup  | C:\Scripts\backup.cmd                      | [[gris:(legítimo: documentado en CMDB)]]             |
++---------+------------------------+--------------------------------------------+---------------------------------------------+
+$ [[gris:# 2 hallazgos sospechosos en 3 equipos · «svchost.exe» en C:\Users\Public nunca es legítimo]]
