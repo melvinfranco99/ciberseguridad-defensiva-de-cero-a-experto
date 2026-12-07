@@ -1,0 +1,19 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=1280,height=660"><link rel="stylesheet" href="_base.css">
+<style>.side{background:#03787c}.side a.on{background:#025e61}.logo{color:#fff!important}
+.panel{background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:16px 20px;font-size:14px}
+.sl{display:flex;gap:22px;align-items:stretch;margin:10px 0 16px}.lvl{flex:1;border:2px solid #e2e8f0;border-radius:8px;padding:10px;text-align:center;font-size:13px}.lvl.on{border-color:#03787c;background:#e6f4f4;font-weight:600}
+.lvl .ic{font-size:22px}.row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eef2f7;padding:9px 0}.tog{width:40px;height:20px;border-radius:10px;background:#03787c;position:relative}.tog:after{content:"";position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff}.tog.off{background:#cbd5e1}.tog.off:after{left:3px;right:auto}
+select{padding:4px 8px;border:1px solid #cbd5e1;border-radius:4px;font-size:13px}.warn{background:#fef3c7;border-left:4px solid #b45309;padding:8px 12px;font-size:13px;margin-top:10px}</style></head><body>
+<div class="win"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><div class="url"><b>🔒</b>https://empresa-admin.sharepoint.com/_layouts/15/online/AdminHome.aspx#/sharing</div></div>
+<div class="app"><div class="side"><div class="logo">SharePoint admin</div><a>Inicio</a><a>Sitios</a><a>Directivas</a><a class="on">Uso compartido</a><a>Control de acceso</a><a>Configuración</a><a>Informes</a></div>
+<div class="main"><h1>Uso compartido externo</h1><div class="panel">
+<b>Contenido que se puede compartir con:</b>
+<div class="sl"><div class="lvl"><div class="ic">🌍</div>Cualquiera<br><small>enlaces sin inicio de sesión</small></div><div class="lvl on"><div class="ic">👥</div>Invitados nuevos y existentes<br><small>deben iniciar sesión o usar código</small></div><div class="lvl"><div class="ic">👤</div>Solo invitados existentes</div><div class="lvl"><div class="ic">🏢</div>Solo personas de la organización</div></div>
+<div class="row"><span>Limitar el uso compartido externo por dominio (lista de permitidos: proveedor-a.es, socio-b.com)</span><div class="tog"></div></div>
+<div class="row"><span>Los invitados deben iniciar sesión con la misma cuenta a la que se envió la invitación</span><div class="tog"></div></div>
+<div class="row"><span>El acceso de invitados caduca automáticamente tras</span><select><option>60 días</option></select></div>
+<div class="row"><span>Tipo de vínculo predeterminado</span><select><option>Personas específicas (solo las que el usuario elija)</option></select></div>
+<div class="row"><span>Permiso predeterminado del vínculo</span><select><option>Ver</option></select></div>
+<div class="row"><span>Los vínculos «Cualquiera» caducan en</span><select disabled><option>No aplicable (deshabilitado)</option></select></div>
+<div class="warn">⚠️ 37 sitios tienen una configuración más permisiva heredada de antes del cambio. Revísalos en <b>Sitios activos → Uso compartido externo</b>.</div>
+</div></div></div></div><div class="note">Recreación ilustrativa · laboratorio</div></body></html>

@@ -1,0 +1,23 @@
+Windows PowerShell · Exchange Online
+powershell
+PS C:\IR> Get-InboxRule -Mailbox agarcia@empresa.es | Select-Object Name, Enabled, SubjectOrBodyContainsWords, MoveToFolder, ForwardTo | Format-List
+
+Name                       : [[rojo:.]]
+Enabled                    : True
+SubjectOrBodyContainsWords : {[[rojo:factura, pago, IBAN, transferencia, phishing, hackeo]]}
+MoveToFolder               : [[rojo:RSS Feeds]]
+ForwardTo                  : {}
+
+Name                       : Boletines
+Enabled                    : True
+SubjectOrBodyContainsWords : {newsletter}
+MoveToFolder               : Boletines
+ForwardTo                  : {}
+
+PS C:\IR> Get-Mailbox agarcia@empresa.es | Select-Object ForwardingSmtpAddress, DeliverToMailboxAndForward
+
+ForwardingSmtpAddress                    DeliverToMailboxAndForward
+---------------------                    --------------------------
+[[rojo:smtp:a.garcia.fact@proton.example]]      True
+
+PS C:\IR> [[gris:# Regla con nombre "." + reenvío externo = patrón clásico de BEC]]
