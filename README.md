@@ -2,6 +2,8 @@
 
 Libro profesional en español para trabajar en **ciberseguridad defensiva (Blue Team)**, desde los fundamentos hasta nivel de certificación, con una **web complementaria** más visual: vídeos animados narrados, simuladores interactivos y tarjetas de repaso.
 
+🌐 **Web:** https://melvinfranco99.github.io/ciberseguridad-defensiva-de-cero-a-experto/ · 📕 [Descargar PDF](https://melvinfranco99.github.io/ciberseguridad-defensiva-de-cero-a-experto/descargas/ciberseguridad-defensiva.pdf)
+
 | | |
 |---|---|
 | 📘 **Libro** | 38 capítulos + 5 apéndices · ~132 000 palabras · 41 ilustraciones · 38 capturas · 56 diagramas |
